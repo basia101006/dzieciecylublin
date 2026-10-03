@@ -1,0 +1,622 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Polish (`pl`).
+class AppLocalizationsPl extends AppLocalizations {
+  AppLocalizationsPl([String locale = 'pl']) : super(locale);
+
+  @override
+  String get localizationBootstrap =>
+      'Lokalizacja aplikacji jest skonfigurowana.';
+
+  @override
+  String get errorInvalidCredentials => 'Nieprawidłowy email lub hasło.';
+
+  @override
+  String get errorAnonymousAuthDisabled =>
+      'Logowanie jako gość jest obecnie wyłączone.';
+
+  @override
+  String get errorEmailAlreadyRegistered =>
+      'Ten adres e-mail jest już zarejestrowany.';
+
+  @override
+  String get errorEmail => 'Sprawdź adres email i spróbuj ponownie.';
+
+  @override
+  String get errorPassword => 'Sprawdź hasło i spróbuj ponownie.';
+
+  @override
+  String get errorPasswordResetCodeRequired =>
+      'Wpisz kod resetu z wiadomości email.';
+
+  @override
+  String get errorPasswordResetCodeInvalid =>
+      'Kod resetu jest nieprawidłowy. Sprawdź go i spróbuj ponownie.';
+
+  @override
+  String get errorPasswordResetCodeExpired =>
+      'Kod resetu wygasł. Poproś o nowy i spróbuj ponownie.';
+
+  @override
+  String get errorPasswordTooShort =>
+      'Użyj hasła o długości co najmniej 6 znaków.';
+
+  @override
+  String get errorPasswordsDoNotMatch => 'Hasła nie są takie same.';
+
+  @override
+  String get errorNetwork => 'Problem z połączeniem. Spróbuj ponownie.';
+
+  @override
+  String get errorPurchase =>
+      'Nie udało się dokończyć zakupu. Spróbuj ponownie.';
+
+  @override
+  String get errorPurchaseRestoreFailed =>
+      'Nie udało się przywrócić zakupów. Spróbuj ponownie.';
+
+  @override
+  String get errorPurchaseIdentityNotReady =>
+      'Nie udało się zweryfikować Twojego konta do zakupów. Spróbuj ponownie.';
+
+  @override
+  String get errorDeleteAccountSetupRequired =>
+      'Delete account wymaga jeszcze dokończenia setupu w Supabase.';
+
+  @override
+  String get errorDeleteAccountFailed =>
+      'Nie udało się usunąć konta. Spróbuj ponownie.';
+
+  @override
+  String get errorSharedUsersSetupRequired =>
+      'Brakuje tabeli shared_users albo jej schema nie zgadza się z template.';
+
+  @override
+  String get errorDeleteAccountNotImplemented =>
+      'Usuwanie konta nie jest jeszcze gotowe.';
+
+  @override
+  String get errorUnknown => 'Wystąpił nieoczekiwany błąd.';
+
+  @override
+  String errorWithKey(Object errorKey) {
+    return 'Wystąpił błąd: $errorKey';
+  }
+
+  @override
+  String get guestDisplayName => 'Gość';
+
+  @override
+  String get registeredUserDisplayName => 'Użytkownik';
+
+  @override
+  String get loadingLabel => 'Ładowanie...';
+
+  @override
+  String get sessionErrorTitle => 'Błąd sesji';
+
+  @override
+  String get accountTypeGuest => 'gość';
+
+  @override
+  String get accountTypeRegistered => 'zalogowany';
+
+  @override
+  String get commonYes => 'tak';
+
+  @override
+  String get commonNo => 'nie';
+
+  @override
+  String get limitAccessGuest => 'gość';
+
+  @override
+  String get limitAccessRegistered => 'zarejestrowany';
+
+  @override
+  String get limitAccessPro => 'Pro';
+
+  @override
+  String get homeTitle => 'Start';
+
+  @override
+  String get homePlaceholderAppBarTitle => 'Home';
+
+  @override
+  String get homePlaceholderTitle => 'Home Screen';
+
+  @override
+  String get homePlaceholderBody => 'Tutaj będziesz pracować w kroku home.';
+
+  @override
+  String homePlaceholderStatus(Object value) {
+    return 'Status: $value';
+  }
+
+  @override
+  String get freeLabel => 'Free';
+
+  @override
+  String get upgradeToProButtonLabel => 'Upgrade to Pro';
+
+  @override
+  String get proActiveButtonLabel => 'Pro aktywne';
+
+  @override
+  String get homeRevenueCatKeysMissingBody =>
+      'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikację ponownie, zanim przetestujesz paywall.';
+
+  @override
+  String get currentSessionTitle => 'Aktualna sesja';
+
+  @override
+  String sessionUserId(Object value) {
+    return 'ID użytkownika: $value';
+  }
+
+  @override
+  String sessionAccountType(Object value) {
+    return 'Typ konta: $value';
+  }
+
+  @override
+  String sessionPro(Object value) {
+    return 'Pro: $value';
+  }
+
+  @override
+  String sessionEmail(Object value) {
+    return 'E-mail: $value';
+  }
+
+  @override
+  String sessionDisplayNameValue(Object value) {
+    return 'Nazwa wyświetlana: $value';
+  }
+
+  @override
+  String sessionFirstName(Object value) {
+    return 'Imię: $value';
+  }
+
+  @override
+  String get developerToolsTitle => 'Narzędzia deweloperskie';
+
+  @override
+  String get retryButtonLabel => 'Spróbuj ponownie';
+
+  @override
+  String get welcomeTitle => 'Witaj';
+
+  @override
+  String get welcomeBody =>
+      'Kontynuuj jako gość albo zaloguj się na istniejące konto.';
+
+  @override
+  String get continueAsGuestButtonLabel => 'Kontynuuj jako gość';
+
+  @override
+  String get loginButtonLabel => 'Zaloguj się';
+
+  @override
+  String get loginScreenTitle => 'Logowanie';
+
+  @override
+  String get loginExistingAccountTitle => 'Zaloguj się na istniejące konto';
+
+  @override
+  String get loginExistingAccountBody =>
+      'Użyj adresu e-mail i hasła, aby przełączyć się na istniejące konto.';
+
+  @override
+  String get emailFieldLabel => 'E-mail';
+
+  @override
+  String get passwordFieldLabel => 'Hasło';
+
+  @override
+  String get forgotPasswordButtonLabel => 'Nie pamiętasz hasła?';
+
+  @override
+  String get forgotPasswordScreenTitle => 'Reset hasła';
+
+  @override
+  String get forgotPasswordTitle => 'Zresetuj hasło';
+
+  @override
+  String get forgotPasswordBody =>
+      'Wpisz adres e-mail, a wyślemy Ci kod resetu hasła.';
+
+  @override
+  String get sendResetCodeButtonLabel => 'Wyślij kod';
+
+  @override
+  String get resetPasswordScreenTitle => 'Ustaw nowe hasło';
+
+  @override
+  String get resetPasswordTitle => 'Wpisz kod resetu';
+
+  @override
+  String resetPasswordBody(Object email) {
+    return 'Wysłaliśmy kod resetu na adres $email. Wpisz go poniżej i ustaw nowe hasło.';
+  }
+
+  @override
+  String get resetCodeFieldLabel => 'Kod resetu';
+
+  @override
+  String get confirmPasswordFieldLabel => 'Potwierdź nowe hasło';
+
+  @override
+  String get resetPasswordButtonLabel => 'Zmień hasło';
+
+  @override
+  String get passwordResetSuccessSnackbar => 'Hasło zostało zmienione';
+
+  @override
+  String get switchAccountWarningTitle => 'Przełączasz konto';
+
+  @override
+  String get switchAccountWarningBody =>
+      'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa i Pro nie łączą się automatycznie.';
+
+  @override
+  String get passwordResetGuestWarningTitle => 'Przełączasz konto';
+
+  @override
+  String get passwordResetGuestWarningBody =>
+      'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa i Pro nie łączą się automatycznie.';
+
+  @override
+  String get registerScreenTitle => 'Rejestracja';
+
+  @override
+  String get secureGuestAccountTitle => 'Zabezpiecz to konto gościa';
+
+  @override
+  String get secureGuestAccountBody =>
+      'To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.';
+
+  @override
+  String get registerButtonLabel => 'Zarejestruj się';
+
+  @override
+  String get registerLoginInsteadHint =>
+      'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.';
+
+  @override
+  String get registerLoginInsteadButtonLabel => 'Zaloguj się na to konto';
+
+  @override
+  String get profileSavedSnackbar => 'Profil zapisany';
+
+  @override
+  String get proEnabledSnackbar => 'Pro aktywowane';
+
+  @override
+  String get profileTitle => 'Profil';
+
+  @override
+  String get profileLanguageSectionTitle => 'Język aplikacji';
+
+  @override
+  String get profileLanguageSectionDescription =>
+      'Wybierz, czy aplikacja ma używać języka urządzenia, polskiego czy angielskiego.';
+
+  @override
+  String get firstNameFieldLabel => 'Imię';
+
+  @override
+  String get languageOptionSystem => 'Automatyczny';
+
+  @override
+  String get languageOptionSystemDescription =>
+      'Używa języka urządzenia. Dla nieobsługiwanych języków aplikacja wraca do English.';
+
+  @override
+  String get languageOptionPolish => 'Polski';
+
+  @override
+  String get languageOptionEnglish => 'English';
+
+  @override
+  String get saveFirstNameButtonLabel => 'Zapisz imię';
+
+  @override
+  String get accountSecuredSnackbar => 'Konto zabezpieczone';
+
+  @override
+  String get logoutButtonLabel => 'Wyloguj się';
+
+  @override
+  String get buyProButtonLabel => 'Kup Pro';
+
+  @override
+  String get restorePurchasesButtonLabel => 'Przywróć zakupy';
+
+  @override
+  String get purchasesRestoredSnackbar => 'Zakupy przywrócone';
+
+  @override
+  String get proPlaceholderTitle => 'Zakupy Pro nie są jeszcze podłączone';
+
+  @override
+  String get proPlaceholderBodyProfile =>
+      'Template ma już przygotowany flow upgrade do Pro w UI, ale prawdziwy paywall RevenueCat trzeba jeszcze podłączyć w etapie konfiguracji RevenueCat.';
+
+  @override
+  String get deleteAccountButtonLabel => 'Usuń konto';
+
+  @override
+  String get discardChangesTitle => 'Odrzucić zmiany?';
+
+  @override
+  String get discardChangesBody =>
+      'Masz niezapisane zmiany. Jeśli wyjdziesz teraz, zostaną utracone.';
+
+  @override
+  String get stayButtonLabel => 'Zostań';
+
+  @override
+  String get discardButtonLabel => 'Odrzuć';
+
+  @override
+  String get closeButtonLabel => 'Zamknij';
+
+  @override
+  String get protectProBannerTitle => 'Zabezpiecz dostęp do Pro';
+
+  @override
+  String get protectProBannerBody =>
+      'To konto gościa ma już Pro. Zarejestruj to konto, aby nie stracić dostępu w przyszłości.';
+
+  @override
+  String get developerDiagnosticsTitle => 'Diagnostyka tylko dla debug';
+
+  @override
+  String get developerDiagnosticsBody =>
+      'Użyj tego ekranu, aby sprawdzić lokalną konfigurację aplikacji i status integracji.';
+
+  @override
+  String get revenueCatDisconnectedTitle => 'RevenueCat nie jest podłączony';
+
+  @override
+  String get revenueCatDisconnectedBody =>
+      'Dodaj klucze RevenueCat do config/api-keys.json, gdy będziesz gotowy testować subskrypcje.';
+
+  @override
+  String get revenueCatDebugMissingTestStoreTitle =>
+      'Brakuje klucza Test Store';
+
+  @override
+  String get revenueCatDebugMissingTestStoreBody =>
+      'Buildy debug używają klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikację ponownie.';
+
+  @override
+  String get sessionSectionTitle => 'Sesja';
+
+  @override
+  String get loggedInLabel => 'Zalogowany';
+
+  @override
+  String get anonymousLabel => 'Anonimowy';
+
+  @override
+  String get limitAccessLabel => 'Dostęp do limitów';
+
+  @override
+  String get proLabel => 'Pro';
+
+  @override
+  String get userIdLabel => 'ID użytkownika';
+
+  @override
+  String get emailLabel => 'E-mail';
+
+  @override
+  String get displayNameLabel => 'Nazwa wyświetlana';
+
+  @override
+  String get supabaseSectionTitle => 'Supabase';
+
+  @override
+  String get keysConfiguredLabel => 'Klucze skonfigurowane';
+
+  @override
+  String get supabaseUrlLabel => 'Supabase URL';
+
+  @override
+  String get revenueCatSectionTitle => 'RevenueCat';
+
+  @override
+  String get supportedPlatformLabel => 'Wspierana platforma';
+
+  @override
+  String get platformKeyConfiguredLabel => 'Klucz platformy skonfigurowany';
+
+  @override
+  String get testStoreKeyConfiguredLabel => 'Klucz Test Store skonfigurowany';
+
+  @override
+  String get sdkActiveLabel => 'SDK aktywne';
+
+  @override
+  String get activeKeyTypeLabel => 'Typ aktywnego klucza';
+
+  @override
+  String get activeSdkKeyLabel => 'Aktywny klucz SDK';
+
+  @override
+  String get activeKeyTypeMissing => 'Brak';
+
+  @override
+  String get activeKeyTypeTestStore => 'Test Store';
+
+  @override
+  String get activeKeyTypeAppStore => 'App Store';
+
+  @override
+  String get activeKeyTypeGooglePlay => 'Google Play';
+
+  @override
+  String get proSourceLabel => 'Źródło Pro';
+
+  @override
+  String get proSourceRevenueCat => 'RevenueCat';
+
+  @override
+  String get proSourceDeveloperOverride => 'Developer override';
+
+  @override
+  String get missingValueLabel => 'brak';
+
+  @override
+  String get debugForceProTitle => 'Debug: wymuś status Pro';
+
+  @override
+  String get debugForceProSubtitle =>
+      'Działa tylko bez aktywnego RevenueCat i tylko w debugowym narzędziu.';
+
+  @override
+  String get storeScreenshotsSectionTitle => 'Store screenshots';
+
+  @override
+  String get storeScreenshot1ButtonLabel => 'Screenshot 1';
+
+  @override
+  String get storeScreenshot2ButtonLabel => 'Screenshot 2';
+
+  @override
+  String get storeScreenshot3ButtonLabel => 'Screenshot 3';
+
+  @override
+  String get storeScreenshot4ButtonLabel => 'Screenshot 4';
+
+  @override
+  String get storeScreenshot5ButtonLabel => 'Screenshot 5';
+
+  @override
+  String get missingSupabaseAgentPrompt =>
+      'Połącz `Supabase MCP` z moim projektem Supabase i uzupełnij `config/api-keys.json` wartościami `SUPABASE_URL` oraz `SUPABASE_PUBLISHABLE_KEY`.';
+
+  @override
+  String get missingSupabaseTitle => 'Brakuje kluczy Supabase';
+
+  @override
+  String get missingSupabaseBody =>
+      'Dodaj klucze Supabase do pliku konfiguracyjnego i uruchom aplikację ponownie.';
+
+  @override
+  String get missingSupabaseFileLabel => 'Uzupełnij ten plik';
+
+  @override
+  String get missingSupabaseFilePath => 'config/api-keys.json';
+
+  @override
+  String get missingSupabaseStep1Title => 'Krok 1: zainstaluj `Supabase MCP`';
+
+  @override
+  String get missingSupabaseStep1Body =>
+      'Najpierw dodaj `Supabase MCP` do swojego agenta AI.';
+
+  @override
+  String get missingSupabaseStep2Title => 'Krok 2: wklej ten prompt agentowi';
+
+  @override
+  String get copyPromptButtonLabel => 'Kopiuj prompt';
+
+  @override
+  String get promptCopiedSnackbar => 'Prompt skopiowany';
+
+  @override
+  String get missingSupabaseStep3Title =>
+      'Krok 3: zamknij i otwórz aplikację ponownie';
+
+  @override
+  String get missingSupabaseStep3Body =>
+      'Gdy agent uzupełni plik z kluczami, zamknij aplikację i uruchom ją jeszcze raz.';
+
+  @override
+  String get sharedUsersAgentPrompt =>
+      'Uruchom plik komendy `docs/commands/04_supabase/08_supabase-shared-users-setup.md` i doprowadź tabelę `shared_users` do minimalnej zgodności z tym projektem używając `Supabase MCP`.';
+
+  @override
+  String get sharedUsersSetupTitle =>
+      'Brakuje tabeli `shared_users` w Supabase';
+
+  @override
+  String get sharedUsersSetupBody =>
+      'Aplikacja nie może wczytać dodatkowych danych użytkowników (takich jak np. imię), bo tabela `shared_users` nie istnieje albo jej struktura nie zgadza się z założeniami minimalnymi.';
+
+  @override
+  String get sharedUsersGuideLabel => 'Skorzystaj z gotowej instrukcji:';
+
+  @override
+  String get sharedUsersGuideFile =>
+      'docs/commands/04_supabase/08_supabase-shared-users-setup.md';
+
+  @override
+  String get sharedUsersAiPromptTitle => 'Wklej ten prompt agentowi AI';
+
+  @override
+  String get sharedUsersAiHelpBody =>
+      'Jeżeli Twój agent AI ma dostęp do Supabase MCP, ustawi wszystko wg. przygotowanej instrukcji za Ciebie autmatycznie.';
+
+  @override
+  String get deleteAccountConfirmationTitle => 'Usuń konto';
+
+  @override
+  String get deleteAccountPermanentWarning =>
+      'Twoje konto zostanie trwale usunięte wraz ze wszystkimi danymi. Tej operacji nie można cofnąć.';
+
+  @override
+  String get deleteAccountOtherAppsWarning =>
+      'Stracisz również dostęp do następujących aplikacji:';
+
+  @override
+  String get deleteAccountAppsCheckFailed =>
+      'Nie udało się sprawdzić, które inne aplikacje używają tego konta. Usunięcie nadal skasuje wspólne konto Supabase i może wpłynąć na inne aplikacje tego developera.';
+
+  @override
+  String get deleteAccountCheckboxLabel =>
+      'Rozumiem, że dane we wszystkich aplikacjach zostaną usunięte';
+
+  @override
+  String get deleteAccountCheckboxLabelSimple =>
+      'Rozumiem, że ta operacja jest nieodwracalna';
+
+  @override
+  String get deleteAccountSuccessSnackbar => 'Konto usunięte';
+
+  @override
+  String get deleteAccountConfirmButton => 'Usuń moje konto';
+
+  @override
+  String get reviewDebugDialogTitle => 'Debug: prośba o ocenę';
+
+  @override
+  String get reviewDebugDialogBody =>
+      'Build produkcyjny spróbowałby teraz pokazać natywną prośbę o ocenę aplikacji.';
+
+  @override
+  String get reviewDebugDialogOkButtonLabel => 'OK';
+
+  @override
+  String get connectivityLabel => 'Internet';
+
+  @override
+  String get connectivityStatusConnected => 'połączony';
+
+  @override
+  String get connectivityStatusDisconnected => 'brak połączenia';
+
+  @override
+  String get connectivityStatusChecking => 'sprawdzanie...';
+
+  @override
+  String get connectivityOfflineBanner => 'Brak połączenia z internetem';
+}

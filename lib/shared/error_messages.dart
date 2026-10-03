@@ -1,0 +1,127 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../l10n/l10n.dart';
+
+String mapErrorToKey(Object error) {
+  // gotrue errors carry stable typed codes; prefer them over message
+  // heuristics so a backend copy change cannot silently break the mapping.
+  if (error is AuthException) {
+    final keyForCode = _keyForAuthErrorCode(error.code);
+    if (keyForCode != null) return keyForCode;
+  }
+
+  // Fallback heuristics for non-gotrue errors and for AuthExceptions
+  // without a recognized code.
+  final message = error.toString().toLowerCase();
+
+  if (message.contains('realtimesubscribeexception') &&
+      message.contains('invalidjwttoken')) {
+    return 'unknown_error';
+  }
+
+  if (message.contains('otp has expired')) {
+    return 'password_reset_code_expired';
+  }
+
+  if (message.contains('otp provided is invalid or has expired') ||
+      message.contains('token verification') ||
+      ((message.contains('otp') || message.contains('token')) &&
+          message.contains('invalid'))) {
+    return 'password_reset_code_invalid';
+  }
+
+  if (message.contains('weak password') ||
+      message.contains('password too weak') ||
+      message.contains('password is too weak')) {
+    return 'password_too_short';
+  }
+
+  if (message.contains('invalid login credentials')) {
+    return 'invalid_credentials';
+  }
+
+  if (message.contains('anonymous sign-ins are disabled')) {
+    return 'anonymous_auth_disabled';
+  }
+
+  // Legacy gotrue copy ("User already registered") predates typed codes and
+  // must win over the generic email heuristic below.
+  if (message.contains('already registered')) {
+    return 'email_already_registered';
+  }
+
+  if (message.contains('email')) {
+    return 'email_error';
+  }
+
+  if (message.contains('password')) {
+    return 'password_error';
+  }
+
+  if (message.contains('network')) {
+    return 'network_error';
+  }
+
+  if (message.contains('purchase')) {
+    return 'purchase_error';
+  }
+
+  if (message.contains('delete_account_setup_required')) {
+    return 'delete_account_setup_required';
+  }
+
+  if (message.contains('delete_account_failed')) {
+    return 'delete_account_failed';
+  }
+
+  if ((message.contains('shared_users') || message.contains('profiles')) &&
+      (message.contains('schema cache') ||
+          message.contains('column') ||
+          message.contains('relation'))) {
+    return 'shared_users_setup_required';
+  }
+
+  return 'unknown_error';
+}
+
+/// Maps typed Supabase Auth error codes to error keys. Codes are sent by the
+/// server in the `error_code` response field (see
+/// https://supabase.com/docs/guides/auth/debugging/error-codes); only codes
+/// with a matching user-facing message are mapped, the rest fall back to the
+/// message heuristics in [mapErrorToKey].
+String? _keyForAuthErrorCode(String? code) {
+  return switch (code) {
+    'invalid_credentials' => 'invalid_credentials',
+    'email_exists' || 'user_already_exists' => 'email_already_registered',
+    'otp_expired' => 'password_reset_code_expired',
+    'weak_password' => 'password_too_short',
+    'same_password' => 'password_error',
+    'anonymous_provider_disabled' => 'anonymous_auth_disabled',
+    _ => null,
+  };
+}
+
+String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
+  return switch (errorKey) {
+    'invalid_credentials' => l10n.errorInvalidCredentials,
+    'anonymous_auth_disabled' => l10n.errorAnonymousAuthDisabled,
+    'email_already_registered' => l10n.errorEmailAlreadyRegistered,
+    'email_error' => l10n.errorEmail,
+    'password_error' => l10n.errorPassword,
+    'password_reset_code_required' => l10n.errorPasswordResetCodeRequired,
+    'password_reset_code_invalid' => l10n.errorPasswordResetCodeInvalid,
+    'password_reset_code_expired' => l10n.errorPasswordResetCodeExpired,
+    'password_too_short' => l10n.errorPasswordTooShort,
+    'passwords_do_not_match' => l10n.errorPasswordsDoNotMatch,
+    'network_error' => l10n.errorNetwork,
+    'purchase_error' => l10n.errorPurchase,
+    'purchase_restore_failed' => l10n.errorPurchaseRestoreFailed,
+    'purchase_identity_not_ready' => l10n.errorPurchaseIdentityNotReady,
+    'delete_account_setup_required' => l10n.errorDeleteAccountSetupRequired,
+    'delete_account_failed' => l10n.errorDeleteAccountFailed,
+    'shared_users_setup_required' => l10n.errorSharedUsersSetupRequired,
+    'delete_account_not_implemented' => l10n.errorDeleteAccountNotImplemented,
+    'unknown_error' || null => l10n.errorUnknown,
+    _ => l10n.errorWithKey(errorKey),
+  };
+}

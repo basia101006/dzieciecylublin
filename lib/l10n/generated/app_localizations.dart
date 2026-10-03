@@ -1,0 +1,1226 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_pl.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('pl'),
+  ];
+
+  /// Technical placeholder used to bootstrap Flutter localization before migrating existing UI strings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Lokalizacja aplikacji jest skonfigurowana.'**
+  String get localizationBootstrap;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nieprawidłowy email lub hasło.'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorAnonymousAuthDisabled.
+  ///
+  /// In pl, this message translates to:
+  /// **'Logowanie jako gość jest obecnie wyłączone.'**
+  String get errorAnonymousAuthDisabled;
+
+  /// No description provided for @errorEmailAlreadyRegistered.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten adres e-mail jest już zarejestrowany.'**
+  String get errorEmailAlreadyRegistered;
+
+  /// No description provided for @errorEmail.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprawdź adres email i spróbuj ponownie.'**
+  String get errorEmail;
+
+  /// No description provided for @errorPassword.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprawdź hasło i spróbuj ponownie.'**
+  String get errorPassword;
+
+  /// No description provided for @errorPasswordResetCodeRequired.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz kod resetu z wiadomości email.'**
+  String get errorPasswordResetCodeRequired;
+
+  /// No description provided for @errorPasswordResetCodeInvalid.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kod resetu jest nieprawidłowy. Sprawdź go i spróbuj ponownie.'**
+  String get errorPasswordResetCodeInvalid;
+
+  /// No description provided for @errorPasswordResetCodeExpired.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kod resetu wygasł. Poproś o nowy i spróbuj ponownie.'**
+  String get errorPasswordResetCodeExpired;
+
+  /// No description provided for @errorPasswordTooShort.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użyj hasła o długości co najmniej 6 znaków.'**
+  String get errorPasswordTooShort;
+
+  /// No description provided for @errorPasswordsDoNotMatch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Hasła nie są takie same.'**
+  String get errorPasswordsDoNotMatch;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In pl, this message translates to:
+  /// **'Problem z połączeniem. Spróbuj ponownie.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorPurchase.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się dokończyć zakupu. Spróbuj ponownie.'**
+  String get errorPurchase;
+
+  /// No description provided for @errorPurchaseRestoreFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się przywrócić zakupów. Spróbuj ponownie.'**
+  String get errorPurchaseRestoreFailed;
+
+  /// No description provided for @errorPurchaseIdentityNotReady.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zweryfikować Twojego konta do zakupów. Spróbuj ponownie.'**
+  String get errorPurchaseIdentityNotReady;
+
+  /// No description provided for @errorDeleteAccountSetupRequired.
+  ///
+  /// In pl, this message translates to:
+  /// **'Delete account wymaga jeszcze dokończenia setupu w Supabase.'**
+  String get errorDeleteAccountSetupRequired;
+
+  /// No description provided for @errorDeleteAccountFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się usunąć konta. Spróbuj ponownie.'**
+  String get errorDeleteAccountFailed;
+
+  /// No description provided for @errorSharedUsersSetupRequired.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brakuje tabeli shared_users albo jej schema nie zgadza się z template.'**
+  String get errorSharedUsersSetupRequired;
+
+  /// No description provided for @errorDeleteAccountNotImplemented.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuwanie konta nie jest jeszcze gotowe.'**
+  String get errorDeleteAccountNotImplemented;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wystąpił nieoczekiwany błąd.'**
+  String get errorUnknown;
+
+  /// Fallback error message for unknown error keys.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wystąpił błąd: {errorKey}'**
+  String errorWithKey(Object errorKey);
+
+  /// No description provided for @guestDisplayName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gość'**
+  String get guestDisplayName;
+
+  /// No description provided for @registeredUserDisplayName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użytkownik'**
+  String get registeredUserDisplayName;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ładowanie...'**
+  String get loadingLabel;
+
+  /// No description provided for @sessionErrorTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Błąd sesji'**
+  String get sessionErrorTitle;
+
+  /// No description provided for @accountTypeGuest.
+  ///
+  /// In pl, this message translates to:
+  /// **'gość'**
+  String get accountTypeGuest;
+
+  /// No description provided for @accountTypeRegistered.
+  ///
+  /// In pl, this message translates to:
+  /// **'zalogowany'**
+  String get accountTypeRegistered;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In pl, this message translates to:
+  /// **'tak'**
+  String get commonYes;
+
+  /// No description provided for @commonNo.
+  ///
+  /// In pl, this message translates to:
+  /// **'nie'**
+  String get commonNo;
+
+  /// No description provided for @limitAccessGuest.
+  ///
+  /// In pl, this message translates to:
+  /// **'gość'**
+  String get limitAccessGuest;
+
+  /// No description provided for @limitAccessRegistered.
+  ///
+  /// In pl, this message translates to:
+  /// **'zarejestrowany'**
+  String get limitAccessRegistered;
+
+  /// No description provided for @limitAccessPro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pro'**
+  String get limitAccessPro;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Start'**
+  String get homeTitle;
+
+  /// No description provided for @homePlaceholderAppBarTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Home'**
+  String get homePlaceholderAppBarTitle;
+
+  /// No description provided for @homePlaceholderTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Home Screen'**
+  String get homePlaceholderTitle;
+
+  /// No description provided for @homePlaceholderBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tutaj będziesz pracować w kroku home.'**
+  String get homePlaceholderBody;
+
+  /// No description provided for @homePlaceholderStatus.
+  ///
+  /// In pl, this message translates to:
+  /// **'Status: {value}'**
+  String homePlaceholderStatus(Object value);
+
+  /// No description provided for @freeLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Free'**
+  String get freeLabel;
+
+  /// No description provided for @upgradeToProButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get upgradeToProButtonLabel;
+
+  /// No description provided for @proActiveButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pro aktywne'**
+  String get proActiveButtonLabel;
+
+  /// No description provided for @homeRevenueCatKeysMissingBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikację ponownie, zanim przetestujesz paywall.'**
+  String get homeRevenueCatKeysMissingBody;
+
+  /// No description provided for @currentSessionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktualna sesja'**
+  String get currentSessionTitle;
+
+  /// No description provided for @sessionUserId.
+  ///
+  /// In pl, this message translates to:
+  /// **'ID użytkownika: {value}'**
+  String sessionUserId(Object value);
+
+  /// No description provided for @sessionAccountType.
+  ///
+  /// In pl, this message translates to:
+  /// **'Typ konta: {value}'**
+  String sessionAccountType(Object value);
+
+  /// No description provided for @sessionPro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pro: {value}'**
+  String sessionPro(Object value);
+
+  /// No description provided for @sessionEmail.
+  ///
+  /// In pl, this message translates to:
+  /// **'E-mail: {value}'**
+  String sessionEmail(Object value);
+
+  /// No description provided for @sessionDisplayNameValue.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa wyświetlana: {value}'**
+  String sessionDisplayNameValue(Object value);
+
+  /// No description provided for @sessionFirstName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Imię: {value}'**
+  String sessionFirstName(Object value);
+
+  /// No description provided for @developerToolsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Narzędzia deweloperskie'**
+  String get developerToolsTitle;
+
+  /// No description provided for @retryButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spróbuj ponownie'**
+  String get retryButtonLabel;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Witaj'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontynuuj jako gość albo zaloguj się na istniejące konto.'**
+  String get welcomeBody;
+
+  /// No description provided for @continueAsGuestButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontynuuj jako gość'**
+  String get continueAsGuestButtonLabel;
+
+  /// No description provided for @loginButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaloguj się'**
+  String get loginButtonLabel;
+
+  /// No description provided for @loginScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Logowanie'**
+  String get loginScreenTitle;
+
+  /// No description provided for @loginExistingAccountTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaloguj się na istniejące konto'**
+  String get loginExistingAccountTitle;
+
+  /// No description provided for @loginExistingAccountBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użyj adresu e-mail i hasła, aby przełączyć się na istniejące konto.'**
+  String get loginExistingAccountBody;
+
+  /// No description provided for @emailFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'E-mail'**
+  String get emailFieldLabel;
+
+  /// No description provided for @passwordFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Hasło'**
+  String get passwordFieldLabel;
+
+  /// No description provided for @forgotPasswordButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie pamiętasz hasła?'**
+  String get forgotPasswordButtonLabel;
+
+  /// No description provided for @forgotPasswordScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Reset hasła'**
+  String get forgotPasswordScreenTitle;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zresetuj hasło'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz adres e-mail, a wyślemy Ci kod resetu hasła.'**
+  String get forgotPasswordBody;
+
+  /// No description provided for @sendResetCodeButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij kod'**
+  String get sendResetCodeButtonLabel;
+
+  /// No description provided for @resetPasswordScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ustaw nowe hasło'**
+  String get resetPasswordScreenTitle;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz kod resetu'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @resetPasswordBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wysłaliśmy kod resetu na adres {email}. Wpisz go poniżej i ustaw nowe hasło.'**
+  String resetPasswordBody(Object email);
+
+  /// No description provided for @resetCodeFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kod resetu'**
+  String get resetCodeFieldLabel;
+
+  /// No description provided for @confirmPasswordFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Potwierdź nowe hasło'**
+  String get confirmPasswordFieldLabel;
+
+  /// No description provided for @resetPasswordButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmień hasło'**
+  String get resetPasswordButtonLabel;
+
+  /// No description provided for @passwordResetSuccessSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Hasło zostało zmienione'**
+  String get passwordResetSuccessSnackbar;
+
+  /// No description provided for @switchAccountWarningTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przełączasz konto'**
+  String get switchAccountWarningTitle;
+
+  /// No description provided for @switchAccountWarningBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa i Pro nie łączą się automatycznie.'**
+  String get switchAccountWarningBody;
+
+  /// No description provided for @passwordResetGuestWarningTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przełączasz konto'**
+  String get passwordResetGuestWarningTitle;
+
+  /// No description provided for @passwordResetGuestWarningBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa i Pro nie łączą się automatycznie.'**
+  String get passwordResetGuestWarningBody;
+
+  /// No description provided for @registerScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rejestracja'**
+  String get registerScreenTitle;
+
+  /// No description provided for @secureGuestAccountTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zabezpiecz to konto gościa'**
+  String get secureGuestAccountTitle;
+
+  /// No description provided for @secureGuestAccountBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.'**
+  String get secureGuestAccountBody;
+
+  /// No description provided for @registerButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zarejestruj się'**
+  String get registerButtonLabel;
+
+  /// No description provided for @registerLoginInsteadHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.'**
+  String get registerLoginInsteadHint;
+
+  /// No description provided for @registerLoginInsteadButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaloguj się na to konto'**
+  String get registerLoginInsteadButtonLabel;
+
+  /// No description provided for @profileSavedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Profil zapisany'**
+  String get profileSavedSnackbar;
+
+  /// No description provided for @proEnabledSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pro aktywowane'**
+  String get proEnabledSnackbar;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Profil'**
+  String get profileTitle;
+
+  /// No description provided for @profileLanguageSectionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Język aplikacji'**
+  String get profileLanguageSectionTitle;
+
+  /// No description provided for @profileLanguageSectionDescription.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz, czy aplikacja ma używać języka urządzenia, polskiego czy angielskiego.'**
+  String get profileLanguageSectionDescription;
+
+  /// No description provided for @firstNameFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Imię'**
+  String get firstNameFieldLabel;
+
+  /// No description provided for @languageOptionSystem.
+  ///
+  /// In pl, this message translates to:
+  /// **'Automatyczny'**
+  String get languageOptionSystem;
+
+  /// No description provided for @languageOptionSystemDescription.
+  ///
+  /// In pl, this message translates to:
+  /// **'Używa języka urządzenia. Dla nieobsługiwanych języków aplikacja wraca do English.'**
+  String get languageOptionSystemDescription;
+
+  /// No description provided for @languageOptionPolish.
+  ///
+  /// In pl, this message translates to:
+  /// **'Polski'**
+  String get languageOptionPolish;
+
+  /// No description provided for @languageOptionEnglish.
+  ///
+  /// In pl, this message translates to:
+  /// **'English'**
+  String get languageOptionEnglish;
+
+  /// No description provided for @saveFirstNameButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz imię'**
+  String get saveFirstNameButtonLabel;
+
+  /// No description provided for @accountSecuredSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Konto zabezpieczone'**
+  String get accountSecuredSnackbar;
+
+  /// No description provided for @logoutButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyloguj się'**
+  String get logoutButtonLabel;
+
+  /// No description provided for @buyProButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kup Pro'**
+  String get buyProButtonLabel;
+
+  /// No description provided for @restorePurchasesButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywróć zakupy'**
+  String get restorePurchasesButtonLabel;
+
+  /// No description provided for @purchasesRestoredSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakupy przywrócone'**
+  String get purchasesRestoredSnackbar;
+
+  /// No description provided for @proPlaceholderTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakupy Pro nie są jeszcze podłączone'**
+  String get proPlaceholderTitle;
+
+  /// No description provided for @proPlaceholderBodyProfile.
+  ///
+  /// In pl, this message translates to:
+  /// **'Template ma już przygotowany flow upgrade do Pro w UI, ale prawdziwy paywall RevenueCat trzeba jeszcze podłączyć w etapie konfiguracji RevenueCat.'**
+  String get proPlaceholderBodyProfile;
+
+  /// No description provided for @deleteAccountButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń konto'**
+  String get deleteAccountButtonLabel;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzucić zmiany?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Masz niezapisane zmiany. Jeśli wyjdziesz teraz, zostaną utracone.'**
+  String get discardChangesBody;
+
+  /// No description provided for @stayButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zostań'**
+  String get stayButtonLabel;
+
+  /// No description provided for @discardButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzuć'**
+  String get discardButtonLabel;
+
+  /// No description provided for @closeButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zamknij'**
+  String get closeButtonLabel;
+
+  /// No description provided for @protectProBannerTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zabezpiecz dostęp do Pro'**
+  String get protectProBannerTitle;
+
+  /// No description provided for @protectProBannerBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'To konto gościa ma już Pro. Zarejestruj to konto, aby nie stracić dostępu w przyszłości.'**
+  String get protectProBannerBody;
+
+  /// No description provided for @developerDiagnosticsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Diagnostyka tylko dla debug'**
+  String get developerDiagnosticsTitle;
+
+  /// No description provided for @developerDiagnosticsBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użyj tego ekranu, aby sprawdzić lokalną konfigurację aplikacji i status integracji.'**
+  String get developerDiagnosticsBody;
+
+  /// No description provided for @revenueCatDisconnectedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'RevenueCat nie jest podłączony'**
+  String get revenueCatDisconnectedTitle;
+
+  /// No description provided for @revenueCatDisconnectedBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj klucze RevenueCat do config/api-keys.json, gdy będziesz gotowy testować subskrypcje.'**
+  String get revenueCatDisconnectedBody;
+
+  /// No description provided for @revenueCatDebugMissingTestStoreTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brakuje klucza Test Store'**
+  String get revenueCatDebugMissingTestStoreTitle;
+
+  /// No description provided for @revenueCatDebugMissingTestStoreBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Buildy debug używają klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikację ponownie.'**
+  String get revenueCatDebugMissingTestStoreBody;
+
+  /// No description provided for @sessionSectionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sesja'**
+  String get sessionSectionTitle;
+
+  /// No description provided for @loggedInLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zalogowany'**
+  String get loggedInLabel;
+
+  /// No description provided for @anonymousLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Anonimowy'**
+  String get anonymousLabel;
+
+  /// No description provided for @limitAccessLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dostęp do limitów'**
+  String get limitAccessLabel;
+
+  /// No description provided for @proLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pro'**
+  String get proLabel;
+
+  /// No description provided for @userIdLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'ID użytkownika'**
+  String get userIdLabel;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'E-mail'**
+  String get emailLabel;
+
+  /// No description provided for @displayNameLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa wyświetlana'**
+  String get displayNameLabel;
+
+  /// No description provided for @supabaseSectionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Supabase'**
+  String get supabaseSectionTitle;
+
+  /// No description provided for @keysConfiguredLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Klucze skonfigurowane'**
+  String get keysConfiguredLabel;
+
+  /// No description provided for @supabaseUrlLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Supabase URL'**
+  String get supabaseUrlLabel;
+
+  /// No description provided for @revenueCatSectionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'RevenueCat'**
+  String get revenueCatSectionTitle;
+
+  /// No description provided for @supportedPlatformLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wspierana platforma'**
+  String get supportedPlatformLabel;
+
+  /// No description provided for @platformKeyConfiguredLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Klucz platformy skonfigurowany'**
+  String get platformKeyConfiguredLabel;
+
+  /// No description provided for @testStoreKeyConfiguredLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Klucz Test Store skonfigurowany'**
+  String get testStoreKeyConfiguredLabel;
+
+  /// No description provided for @sdkActiveLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'SDK aktywne'**
+  String get sdkActiveLabel;
+
+  /// No description provided for @activeKeyTypeLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Typ aktywnego klucza'**
+  String get activeKeyTypeLabel;
+
+  /// No description provided for @activeSdkKeyLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktywny klucz SDK'**
+  String get activeSdkKeyLabel;
+
+  /// No description provided for @activeKeyTypeMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak'**
+  String get activeKeyTypeMissing;
+
+  /// No description provided for @activeKeyTypeTestStore.
+  ///
+  /// In pl, this message translates to:
+  /// **'Test Store'**
+  String get activeKeyTypeTestStore;
+
+  /// No description provided for @activeKeyTypeAppStore.
+  ///
+  /// In pl, this message translates to:
+  /// **'App Store'**
+  String get activeKeyTypeAppStore;
+
+  /// No description provided for @activeKeyTypeGooglePlay.
+  ///
+  /// In pl, this message translates to:
+  /// **'Google Play'**
+  String get activeKeyTypeGooglePlay;
+
+  /// No description provided for @proSourceLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Źródło Pro'**
+  String get proSourceLabel;
+
+  /// No description provided for @proSourceRevenueCat.
+  ///
+  /// In pl, this message translates to:
+  /// **'RevenueCat'**
+  String get proSourceRevenueCat;
+
+  /// No description provided for @proSourceDeveloperOverride.
+  ///
+  /// In pl, this message translates to:
+  /// **'Developer override'**
+  String get proSourceDeveloperOverride;
+
+  /// No description provided for @missingValueLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'brak'**
+  String get missingValueLabel;
+
+  /// No description provided for @debugForceProTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Debug: wymuś status Pro'**
+  String get debugForceProTitle;
+
+  /// No description provided for @debugForceProSubtitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Działa tylko bez aktywnego RevenueCat i tylko w debugowym narzędziu.'**
+  String get debugForceProSubtitle;
+
+  /// No description provided for @storeScreenshotsSectionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Store screenshots'**
+  String get storeScreenshotsSectionTitle;
+
+  /// No description provided for @storeScreenshot1ButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Screenshot 1'**
+  String get storeScreenshot1ButtonLabel;
+
+  /// No description provided for @storeScreenshot2ButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Screenshot 2'**
+  String get storeScreenshot2ButtonLabel;
+
+  /// No description provided for @storeScreenshot3ButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Screenshot 3'**
+  String get storeScreenshot3ButtonLabel;
+
+  /// No description provided for @storeScreenshot4ButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Screenshot 4'**
+  String get storeScreenshot4ButtonLabel;
+
+  /// No description provided for @storeScreenshot5ButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Screenshot 5'**
+  String get storeScreenshot5ButtonLabel;
+
+  /// No description provided for @missingSupabaseAgentPrompt.
+  ///
+  /// In pl, this message translates to:
+  /// **'Połącz `Supabase MCP` z moim projektem Supabase i uzupełnij `config/api-keys.json` wartościami `SUPABASE_URL` oraz `SUPABASE_PUBLISHABLE_KEY`.'**
+  String get missingSupabaseAgentPrompt;
+
+  /// No description provided for @missingSupabaseTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brakuje kluczy Supabase'**
+  String get missingSupabaseTitle;
+
+  /// No description provided for @missingSupabaseBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj klucze Supabase do pliku konfiguracyjnego i uruchom aplikację ponownie.'**
+  String get missingSupabaseBody;
+
+  /// No description provided for @missingSupabaseFileLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uzupełnij ten plik'**
+  String get missingSupabaseFileLabel;
+
+  /// No description provided for @missingSupabaseFilePath.
+  ///
+  /// In pl, this message translates to:
+  /// **'config/api-keys.json'**
+  String get missingSupabaseFilePath;
+
+  /// No description provided for @missingSupabaseStep1Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Krok 1: zainstaluj `Supabase MCP`'**
+  String get missingSupabaseStep1Title;
+
+  /// No description provided for @missingSupabaseStep1Body.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najpierw dodaj `Supabase MCP` do swojego agenta AI.'**
+  String get missingSupabaseStep1Body;
+
+  /// No description provided for @missingSupabaseStep2Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Krok 2: wklej ten prompt agentowi'**
+  String get missingSupabaseStep2Title;
+
+  /// No description provided for @copyPromptButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kopiuj prompt'**
+  String get copyPromptButtonLabel;
+
+  /// No description provided for @promptCopiedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prompt skopiowany'**
+  String get promptCopiedSnackbar;
+
+  /// No description provided for @missingSupabaseStep3Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Krok 3: zamknij i otwórz aplikację ponownie'**
+  String get missingSupabaseStep3Title;
+
+  /// No description provided for @missingSupabaseStep3Body.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gdy agent uzupełni plik z kluczami, zamknij aplikację i uruchom ją jeszcze raz.'**
+  String get missingSupabaseStep3Body;
+
+  /// No description provided for @sharedUsersAgentPrompt.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uruchom plik komendy `docs/commands/04_supabase/08_supabase-shared-users-setup.md` i doprowadź tabelę `shared_users` do minimalnej zgodności z tym projektem używając `Supabase MCP`.'**
+  String get sharedUsersAgentPrompt;
+
+  /// No description provided for @sharedUsersSetupTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brakuje tabeli `shared_users` w Supabase'**
+  String get sharedUsersSetupTitle;
+
+  /// No description provided for @sharedUsersSetupBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aplikacja nie może wczytać dodatkowych danych użytkowników (takich jak np. imię), bo tabela `shared_users` nie istnieje albo jej struktura nie zgadza się z założeniami minimalnymi.'**
+  String get sharedUsersSetupBody;
+
+  /// No description provided for @sharedUsersGuideLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Skorzystaj z gotowej instrukcji:'**
+  String get sharedUsersGuideLabel;
+
+  /// No description provided for @sharedUsersGuideFile.
+  ///
+  /// In pl, this message translates to:
+  /// **'docs/commands/04_supabase/08_supabase-shared-users-setup.md'**
+  String get sharedUsersGuideFile;
+
+  /// No description provided for @sharedUsersAiPromptTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wklej ten prompt agentowi AI'**
+  String get sharedUsersAiPromptTitle;
+
+  /// No description provided for @sharedUsersAiHelpBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jeżeli Twój agent AI ma dostęp do Supabase MCP, ustawi wszystko wg. przygotowanej instrukcji za Ciebie autmatycznie.'**
+  String get sharedUsersAiHelpBody;
+
+  /// No description provided for @deleteAccountConfirmationTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń konto'**
+  String get deleteAccountConfirmationTitle;
+
+  /// No description provided for @deleteAccountPermanentWarning.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje konto zostanie trwale usunięte wraz ze wszystkimi danymi. Tej operacji nie można cofnąć.'**
+  String get deleteAccountPermanentWarning;
+
+  /// No description provided for @deleteAccountOtherAppsWarning.
+  ///
+  /// In pl, this message translates to:
+  /// **'Stracisz również dostęp do następujących aplikacji:'**
+  String get deleteAccountOtherAppsWarning;
+
+  /// No description provided for @deleteAccountAppsCheckFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się sprawdzić, które inne aplikacje używają tego konta. Usunięcie nadal skasuje wspólne konto Supabase i może wpłynąć na inne aplikacje tego developera.'**
+  String get deleteAccountAppsCheckFailed;
+
+  /// No description provided for @deleteAccountCheckboxLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozumiem, że dane we wszystkich aplikacjach zostaną usunięte'**
+  String get deleteAccountCheckboxLabel;
+
+  /// No description provided for @deleteAccountCheckboxLabelSimple.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozumiem, że ta operacja jest nieodwracalna'**
+  String get deleteAccountCheckboxLabelSimple;
+
+  /// No description provided for @deleteAccountSuccessSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Konto usunięte'**
+  String get deleteAccountSuccessSnackbar;
+
+  /// No description provided for @deleteAccountConfirmButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń moje konto'**
+  String get deleteAccountConfirmButton;
+
+  /// No description provided for @reviewDebugDialogTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Debug: prośba o ocenę'**
+  String get reviewDebugDialogTitle;
+
+  /// No description provided for @reviewDebugDialogBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Build produkcyjny spróbowałby teraz pokazać natywną prośbę o ocenę aplikacji.'**
+  String get reviewDebugDialogBody;
+
+  /// No description provided for @reviewDebugDialogOkButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'OK'**
+  String get reviewDebugDialogOkButtonLabel;
+
+  /// No description provided for @connectivityLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Internet'**
+  String get connectivityLabel;
+
+  /// No description provided for @connectivityStatusConnected.
+  ///
+  /// In pl, this message translates to:
+  /// **'połączony'**
+  String get connectivityStatusConnected;
+
+  /// No description provided for @connectivityStatusDisconnected.
+  ///
+  /// In pl, this message translates to:
+  /// **'brak połączenia'**
+  String get connectivityStatusDisconnected;
+
+  /// No description provided for @connectivityStatusChecking.
+  ///
+  /// In pl, this message translates to:
+  /// **'sprawdzanie...'**
+  String get connectivityStatusChecking;
+
+  /// Persistent banner shown at the top of the screen when the device has no internet access.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak połączenia z internetem'**
+  String get connectivityOfflineBanner;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'pl'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'pl':
+      return AppLocalizationsPl();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

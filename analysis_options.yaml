@@ -1,0 +1,56 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# The issues identified by the analyzer are surfaced in the UI of Dart-enabled
+# IDEs (https://dart.dev/tools#ides-and-editors). The analyzer can also be
+# invoked from the command line by running `flutter analyze`.
+
+# The following line activates a set of recommended lints for Flutter apps,
+# packages, and plugins designed to encourage good coding practices.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  # The lint rules applied to this project can be customized in the
+  # section below to disable rules from the `package:flutter_lints/flutter.yaml`
+  # included above or to enable additional rules. A list of all available lints
+  # and their documentation is published at https://dart.dev/lints.
+  #
+  # Instead of disabling a lint rule for the entire project in the
+  # section below, it can also be suppressed for a single line of code
+  # or a specific dart file by using the `// ignore: name_of_lint` and
+  # `// ignore_for_file: name_of_lint` syntax on the line or in the file
+  # producing the lint.
+  rules:
+    # The rules below encode conventions from AGENTS.md so the analyzer
+    # enforces them instead of relying on prose alone.
+    #
+    # AGENTS.md "Conventions": "Używaj relative imports." (lib/ only; tests
+    # importing package:myapp are not affected by this lint).
+    prefer_relative_imports: true
+    # Keeps dart:/package:/relative import sections ordered and sorted,
+    # supporting the import conventions above.
+    directives_ordering: true
+    # Single consistent quote style across the template (matches existing code).
+    prefer_single_quotes: true
+    # AGENTS.md: errors must never be swallowed — a Future dropped inside an
+    # async function swallows its errors. Intentional fire-and-forget must be
+    # explicit via unawaited().
+    unawaited_futures: true
+    # NOTE: discarded_futures is intentionally NOT enabled — it flags every
+    # pattern this architecture mandates (cubit constructor loads, sync
+    # close()/dispose() subscription cancels, sync UI callbacks firing cubit
+    # methods whose state arrives via the bloc stream), forcing unawaited()
+    # boilerplate on ~30 intentional fire-and-forget sites with zero real bugs.
+    # AGENTS.md: "loguj surowy błąd przez debugPrint" — never print().
+    # Already part of flutter_lints, re-affirmed here as a documented convention.
+    avoid_print: true
+    # NOTE: require_trailing_commas is intentionally NOT enabled — the
+    # Dart 3.8+ tall-style formatter owns trailing commas and the codebase
+    # is already formatted with it.
+
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options
+
+analyzer:
+  errors:
+    invalid_annotation_target: ignore
