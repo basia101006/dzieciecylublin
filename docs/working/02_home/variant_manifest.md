@@ -1,15 +1,13 @@
 # Home Variants
 
-count: 3
-labels: A, B, C
-titles:
-- A: Mapa Dzielnic
-- B: Feed "Od Mam Dla Mam"
-- C: Szybkie DziaÅ‚anie
-style_notes: brak
+count: 5
+labels: A, B, C, D, E
+style_notes: pastelowe, miêkkie dla mam, ciemny motyw od razu, bez domyœlnych Material kolorów, custom ThemeData, Google Fonts
 status:
 - A: pending
 - B: pending
 - C: pending
+- D: pending
+- E: pending
 chosen: null
 chosen_path: null
