@@ -5,7 +5,7 @@ To jest projekt Flutter na `iOS` i `Android`.
 ## App Context
 
 <app_description>
-Tutaj będzie skrócony opis tworzonej aplikacji.
+Dziecięcy Lublin to lokalny marketplace dla mam z Lublina, umożliwiający kupno, sprzedaż i oddawanie rzeczy dla dzieci i domowych z odbiórem w swojej dzielnicy – bez wysyłki. Aplikacja rozwiązuje problem chaosu na grupach Facebooka i kosztów kurierów, łącząc mammy wokół rzeczy, które dzieci szybko wyrastają. Pełny opis produktu znajduje się w pliku IDEA.md. Agent: aktualizuj ten opis wraz z rozwojem aplikacji, jeśli zmieni się jej zakres lub istota.
 </app_description>
 
 # Course Workflow
@@ -115,7 +115,7 @@ Przy formularzach i `TextField` obowiązkowo stosuj zasady z `docs/skills/flutte
 # Supabase
 
 Projekt współdzieli Supabase z innymi aplikacjami.
-Wszystkie zasoby specyficzne dla tej apki (tabele, buckety, RPC, triggery, Edge Functions) muszą mieć prefix `<supabase_table_prefix>_`, np. `<supabase_table_prefix>_tasks`.
+Wszystkie zasoby specyficzne dla tej apki (tabele, buckety, RPC, triggery, Edge Functions) muszą mieć prefix `dzieciecylublin__`, np. `dzieciecylublin__tasks`.
 Tabele współdzielone (np. `shared_users`) — bez prefixu. Nie twórz triggerów na `auth.users` bez mojej zgody.
 Nazwy kolumn w bazie zawsze zapisuj w `snake_case`.
 Logika `Supabase` ma być tylko w `Data Source`; wyjątek: bootstrap aplikacji i DI mogą inicjalizować klienta.
