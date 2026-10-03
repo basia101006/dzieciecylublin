@@ -13,7 +13,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 | Status | Etap | Plik komendy |
 | --- | --- | --- |
-| `⬜ not-started` | `start` | `docs/commands/01_start.md` |
+| `🟡 in-progress` | `start` | `docs/commands/01_start.md` |
 | `⬜ not-started` | `home` | `docs/commands/02_home.md` |
 | `⬜ not-started` | `redesign` | `docs/commands/03_redesign.md` |
 | `⬜ not-started` | `supabase` | `docs/commands/04_supabase.md` |
