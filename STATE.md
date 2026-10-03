@@ -6,15 +6,15 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 ## Aktualny stan
 
-- Aktualny etap: `start`
-- Ostatni zakończony etap: —
+- Aktualny etap: `home`
+- Ostatni zakończony etap: `start`
 
 ## Etapy
 
 | Status | Etap | Plik komendy |
 | --- | --- | --- |
-| `🟡 in-progress` | `start` | `docs/commands/01_start.md` |
-| `⬜ not-started` | `home` | `docs/commands/02_home.md` |
+| `✅ done` | `start` | `docs/commands/01_start.md` |
+| `🟡 in-progress` | `home` | `docs/commands/02_home.md` |
 | `⬜ not-started` | `redesign` | `docs/commands/03_redesign.md` |
 | `⬜ not-started` | `supabase` | `docs/commands/04_supabase.md` |
 | `⬜ not-started` | `plan` | `docs/commands/05_plan.md` |
