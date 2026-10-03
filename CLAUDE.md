@@ -5,7 +5,7 @@ To jest projekt Flutter na `iOS` i `Android`.
 ## App Context
 
 <app_description>
-Dziecięcy Lublin to lokalny marketplace dla mam z Lublina, umożliwiający kupno, sprzedaż i oddawanie rzeczy dla dzieci i domowych z odbiórem w swojej dzielnicy – bez wysyłki. Aplikacja rozwiązuje problem chaosu na grupach Facebooka i kosztów kurierów, łącząc mammy wokół rzeczy, które dzieci szybko wyrastają. Pełny opis produktu znajduje się w pliku IDEA.md. Agent: aktualizuj ten opis wraz z rozwojem aplikacji, jeśli zmieni się jej zakres lub istota.
+Dziecięcy Lublin to lokalny marketplace dla Mam z Lublina, umożliwiający kupno, sprzedaż i oddawanie rzeczy dla dzieci i domowych z odbiorem w swojej dzielnicy – bez wysyłki. Aplikacja rozwiązuje problem chaosu na grupach Facebooka i kosztów kurierów, łącząc Mamy wokół rzeczy, które dzieci szybko wyrastają. Pełny opis produktu znajduje się w pliku IDEA.md. Agent: aktualizuj ten opis wraz z rozwojem aplikacji, jeśli zmieni się jej zakres lub istota.
 </app_description>
 
 # Course Workflow
