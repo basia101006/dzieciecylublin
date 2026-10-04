@@ -1,63 +1,202 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 
-import '../../../../../app/developer/ui/developer_screen.dart';
-import '../../../../../features/profiles/presentation/ui/profile_screen.dart';
-import '../../../../../l10n/l10n.dart';
+import 'theme.dart';
+import 'fake_data.dart';
+import 'map_view.dart'
+    show MapView, ClusterMarkersLayer, DistrictLabelMarkers, DistrictPolygonsLayer;
+import 'bottom_sheet_list.dart';
+import 'listing_card.dart';
+import 'add_listing_fab.dart';
 
-class HomeVariantAScreen extends StatelessWidget {
+class HomeVariantAScreen extends StatefulWidget {
   const HomeVariantAScreen({super.key});
 
   @override
+  State<HomeVariantAScreen> createState() => _HomeVariantAScreenState();
+}
+
+class _HomeVariantAScreenState extends State<HomeVariantAScreen>
+    with TickerProviderStateMixin {
+  static const _initialCenter = LatLng(51.2465, 22.5684);
+  static const _initialZoom = 11.5;
+
+  String? _selectedDistrictId;
+  List<Listing> _selectedListings = [];
+  bool _isSheetOpen = false;
+  LatLng _mapCenter = _initialCenter;
+  double _mapZoom = _initialZoom;
+
+  late final MapController _mapController;
+
+  @override
+  void initState() {
+    super.initState();
+    _mapController = MapController();
+  }
+
+  void _onDistrictTap(String districtId) {
+    final district = District.fakeDistricts.firstWhere((d) => d.id == districtId);
+    final listings = Listing.forDistrict(districtId);
+
+    setState(() {
+      _selectedDistrictId = districtId;
+      _selectedListings = listings;
+      _isSheetOpen = true;
+    });
+    HapticFeedback.mediumImpact();
+  }
+
+  void _onClusterTap(List<Listing> clusterListings) {
+    if (clusterListings.length == 1) {
+      _onListingTap(clusterListings.first);
+    } else {
+      final districtId = clusterListings.first.districtId;
+      _onDistrictTap(districtId);
+      _mapController.move(
+        LatLng(
+          clusterListings.map((l) => l.location.latitude).reduce((a, b) => a + b) / clusterListings.length,
+          clusterListings.map((l) => l.location.longitude).reduce((a, b) => a + b) / clusterListings.length,
+        ),
+        (_mapZoom + 1).clamp(11.0, 18.0),
+      );
+    }
+    HapticFeedback.mediumImpact();
+  }
+
+  void _onMapTap(LatLng latLng) {
+    if (_isSheetOpen) {
+      _closeSheet();
+    }
+  }
+
+  void _onPositionChanged(LatLng center, double zoom) {
+    _mapCenter = center;
+    _mapZoom = zoom;
+  }
+
+  void _closeSheet() {
+    setState(() {
+      _isSheetOpen = false;
+      _selectedDistrictId = null;
+      _selectedListings = [];
+    });
+  }
+
+  void _onListingTap(Listing listing) {
+    HapticFeedback.lightImpact();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Szczegóły: ${listing.title}'),
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  Future<void> _onRefresh() async {
+    await Future.delayed(const Duration(milliseconds: 800));
+    if (mounted) {
+      setState(() {});
+      HapticFeedback.lightImpact();
+    }
+  }
+
+  void _onFabPressed() {
+    HapticFeedback.heavyImpact();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Dodawanie ogłoszenia – placeholder'),
+        duration: Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              'Variant',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Colors.black.withValues(alpha: 0.52),
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: MapView(
+              initialCenter: _mapCenter,
+              initialZoom: _mapZoom,
+              selectedDistrictId: _selectedDistrictId,
+              listings: Listing.fakeListings,
+              onDistrictTap: _onDistrictTap,
+              onClusterTap: _onClusterTap,
+              onMapTap: _onMapTap,
+              onPositionChanged: _onPositionChanged,
             ),
-            const SizedBox(height: 4),
-            Text(
-              'A',
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
-                height: 1,
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              icon: const Icon(Icons.person_outline),
-              label: Text('Profil użytkownika'),
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-              ),
-            ),
-            if (kDebugMode) ...[
-              const SizedBox(height: 4),
-              Align(
-                alignment: Alignment.center,
-                child: ElevatedButton.icon(
-                  onPressed: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const DeveloperScreen(),
+          ),
+          if (_isSheetOpen)
+            Positioned.fill(
+              child: GestureDetector(
+                onTap: _closeSheet,
+                child: Container(
+                  color: Colors.transparent,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: BottomSheetList(
+                      district: District.fakeDistricts.firstWhere((d) => d.id == _selectedDistrictId),
+                      listings: _selectedListings,
+                      onListingTap: _onListingTap,
+                      onClose: _closeSheet,
+                      onRefresh: _onRefresh,
                     ),
                   ),
-                  icon: const Icon(Icons.developer_mode),
-                  label: Text(context.l10n.developerToolsTitle),
                 ),
               ),
-            ],
-          ],
-        ),
+          ),
+          Positioned(
+            right: 16,
+            bottom: _isSheetOpen ? 120 : 16,
+            child: AddListingFAB(onPressed: _onFabPressed),
+          ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Align(
+                alignment: Alignment.topLeft,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: cs.surface,
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: [
+                      BoxShadow(
+                        color: cs.shadow.withValues(alpha: 0.1),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.location_on, size: 20, color: cs.primary),
+                      const SizedBox(width: 8),
+                      Text(
+                        _selectedDistrictId != null
+                            ? District.fakeDistricts.firstWhere((d) => d.id == _selectedDistrictId).name
+                            : 'Lublin – wybierz dzielnicę',
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: cs.onSurface,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
