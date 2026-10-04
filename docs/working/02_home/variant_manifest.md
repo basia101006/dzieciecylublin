@@ -10,6 +10,6 @@ style_notes: brak
 status:
 - A: done
 - B: done
-- C: pending
+- C: done
 chosen: null
 chosen_path: null
