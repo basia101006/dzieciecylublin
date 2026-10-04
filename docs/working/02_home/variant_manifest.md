@@ -9,7 +9,7 @@ titles:
 style_notes: brak
 status:
 - A: done
-- B: pending
+- B: done
 - C: pending
 chosen: null
 chosen_path: null
