@@ -91,7 +91,7 @@ class _HomeVariantCScreenState extends State<HomeVariantCScreen>
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => HelpSheet(
+      builder: (_) => GiveSheet(
         onClose: () => Navigator.pop(context),
         onAsk: (data) {
           ScaffoldMessenger.of(context).showSnackBar(
