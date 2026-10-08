@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'; // Dodane dla HapticFeedback
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
-import 'theme.dart';
-import 'fake_data.dart';
-import 'map_view.dart'
+import 'package:myapp/theme/theme.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/fake_data.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/map_view.dart'
     show MapView, ClusterMarkersLayer, DistrictLabelMarkers, DistrictPolygonsLayer;
-import 'bottom_sheet_list.dart';
-import 'listing_card.dart';
-import 'add_listing_fab.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/bottom_sheet_list.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/listing_card.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/add_listing_fab.dart';
 
 class HomeVariantAScreen extends StatefulWidget {
   const HomeVariantAScreen({super.key});
@@ -152,7 +153,7 @@ class _HomeVariantAScreenState extends State<HomeVariantAScreen>
                   ),
                 ),
               ),
-          ),
+            ),
           Positioned(
             right: 16,
             bottom: _isSheetOpen ? 120 : 16,

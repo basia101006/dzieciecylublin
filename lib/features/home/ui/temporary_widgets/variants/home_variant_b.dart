@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart'; // Dodane dla ScrollDirection
+import 'package:flutter/services.dart'; // Dodane dla HapticFeedback
 
-import 'theme.dart';
-import 'fake_data.dart';
-import 'listing_card.dart';
-import 'district_chips.dart';
-import 'empty_state.dart';
-import 'bottom_app_bar.dart';
+import 'package:myapp/theme/theme.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/fake_data.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/listing_card.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/district_chips.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/empty_state.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/bottom_app_bar.dart';
+import 'package:myapp/features/home/ui/temporary_widgets/variants/add_listing_fab.dart'; // Import dla AddListingFAB
 
 class HomeVariantBScreen extends StatefulWidget {
   const HomeVariantBScreen({super.key});
