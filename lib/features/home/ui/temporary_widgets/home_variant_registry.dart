@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'variants/home_variant_a.dart';
 import 'variants/home_variant_b.dart';
 import 'variants/home_variant_c.dart';
+import 'variants/home_variant_d.dart';
+import 'variants/home_variant_e.dart';
+import 'variants/home_variant_f.dart';
 
 class PreviewVariant {
   const PreviewVariant({
@@ -20,4 +23,7 @@ final homePreviewVariants = List<PreviewVariant>.unmodifiable([
   PreviewVariant(label: 'A', builder: (_) => const HomeVariantAScreen()),
   PreviewVariant(label: 'B', builder: (_) => const HomeVariantBScreen()),
   PreviewVariant(label: 'C', builder: (_) => const HomeVariantCScreen()),
+  PreviewVariant(label: 'D', builder: (_) => const HomeVariantDScreen()),
+  PreviewVariant(label: 'E', builder: (_) => const HomeVariantEScreen()),
+  PreviewVariant(label: 'F', builder: (_) => const HomeVariantFScreen()),
 ]);

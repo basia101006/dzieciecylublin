@@ -28,7 +28,7 @@ class App extends StatelessWidget {
       child: BlocBuilder<AppLocaleCubit, AppLocaleState>(
         builder: (context, state) {
           return MaterialApp(
-            title: 'Dziecięcy Lublin',
+            title: 'XII',
             debugShowCheckedModeBanner: false,
             locale: state.localeOrNull,
             localizationsDelegates: AppLocalizations.localizationsDelegates,

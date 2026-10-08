@@ -1,101 +1,62 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; // Dodane dla HapticFeedback
 
-import 'package:myapp/theme/theme.dart';
-import 'package:myapp/features/home/ui/temporary_widgets/variants/fake_data.dart';
-import 'package:myapp/features/home/ui/temporary_widgets/variants/action_tile.dart';
-import 'package:myapp/features/home/ui/temporary_widgets/variants/search_sheet.dart';
-import 'package:myapp/features/home/ui/temporary_widgets/variants/give_sheet.dart';
-import 'package:myapp/features/home/ui/temporary_widgets/variants/help_sheet.dart';
+import '../../../../../app/developer/ui/developer_screen.dart';
+import '../../../../../features/profiles/presentation/ui/profile_screen.dart';
+import '../../../../../l10n/l10n.dart';
 
-class HomeVariantCScreen extends StatefulWidget {
+class HomeVariantCScreen extends StatelessWidget {
   const HomeVariantCScreen({super.key});
 
   @override
-  State<HomeVariantCScreen> createState() => _HomeVariantCScreenState();
-}
-
-class _HomeVariantCScreenState extends State<HomeVariantCScreen> {
-  final List<Map<String, dynamic>> actionTiles = [
-    {
-      'title': 'Szukam pomocy',
-      'subtitle': 'Przeglądaj ogłoszenia i mapę',
-      'icon': Icons.search_rounded,
-      'color': Colors.blue,
-      'type': 'search',
-    },
-    {
-      'title': 'Chcę pomóc',
-      'subtitle': 'Dodaj swoje ogłoszenie lub wsparcie',
-      'icon': Icons.favorite_rounded,
-      'color': Colors.green,
-      'type': 'give',
-    },
-    {
-      'title': 'Strefa wiedzy',
-      'subtitle': 'Poradniki i przydatne informacje',
-      'icon': Icons.menu_book_rounded,
-      'color': Colors.amber,
-      'type': 'help',
-    },
-  ];
-
-  void _openSheet(String type) {
-    HapticFeedback.mediumImpact();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) {
-        if (type == 'search') return const SearchSheet();
-        if (type == 'give') return const GiveSheet();
-        return const HelpSheet();
-      },
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
     return Scaffold(
-      backgroundColor: cs.surface,
-      appBar: AppBar(
-        title: Text(
-          'Jak możemy pomóc?',
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 16),
-              ...actionTiles.asMap().entries.map((entry) {
-                final index = entry.key;
-                final tile = entry.value;
-                return Padding(
-                  padding: EdgeInsets.only(
-                    bottom: index < actionTiles.length - 1 ? 16 : 0,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(
+              'Variant',
+              style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Colors.black.withValues(alpha: 0.52),
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.2,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'C',
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                color: Colors.black,
+                fontWeight: FontWeight.w800,
+                height: 1,
+              ),
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.person_outline),
+              label: Text('Profil użytkownika'),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+              ),
+            ),
+            if (kDebugMode) ...[
+              const SizedBox(height: 4),
+              Align(
+                alignment: Alignment.center,
+                child: ElevatedButton.icon(
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const DeveloperScreen(),
+                    ),
                   ),
-                  child: ActionTile(
-                    title: tile['title'] as String,
-                    subtitle: tile['subtitle'] as String,
-                    icon: tile['icon'] as IconData,
-                    color: tile['color'] as Color,
-                    onTap: () => _openSheet(tile['type'] as String),
-                  ),
-                );
-              }),
+                  icon: const Icon(Icons.developer_mode),
+                  label: Text(context.l10n.developerToolsTitle),
+                ),
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );
