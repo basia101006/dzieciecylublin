@@ -7,7 +7,7 @@ status:
 - A: done
 - B: done
 - C: done
-- D: pending
+- D: done
 - E: pending
 - F: pending
 - G: pending
