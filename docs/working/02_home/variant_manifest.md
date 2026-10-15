@@ -13,7 +13,7 @@ status:
 - G: done
 - H: done
 - I: done
-- J: pending
+- J: done
 titles:
 - A: Swipe deck decyzji
 - B: Timeline postępu
