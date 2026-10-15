@@ -20,7 +20,17 @@ class PreviewVariant {
 }
 
 final homePreviewVariants = List<PreviewVariant>.unmodifiable([
-  PreviewVariant(label: 'A', builder: (_) => const HomeVariantAScreen()),
+  PreviewVariant(
+    label: 'A',
+    builder: (_) => const HomeVariantAScreen(),
+    theme: ThemeData(
+      colorScheme: ColorScheme.light(
+        surface: Colors.white,
+        onSurface: Colors.black,
+        primary: Color(0xFF673AB7),
+      ),
+    ),
+  ),
   PreviewVariant(label: 'B', builder: (_) => const HomeVariantBScreen()),
   PreviewVariant(label: 'C', builder: (_) => const HomeVariantCScreen()),
   PreviewVariant(label: 'D', builder: (_) => const HomeVariantDScreen()),

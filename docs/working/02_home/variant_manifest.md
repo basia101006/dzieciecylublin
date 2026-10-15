@@ -4,7 +4,7 @@ count: 10
 labels: A, B, C, D, E, F, G, H, I, J
 style_notes: brak
 status:
-- A: pending
+- A: done
 - B: pending
 - C: pending
 - D: pending

@@ -1,9 +1,4 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../../app/developer/ui/developer_screen.dart';
-import '../../../../../features/profiles/presentation/ui/profile_screen.dart';
-import '../../../../../l10n/l10n.dart';
 
 class HomeVariantAScreen extends StatelessWidget {
   const HomeVariantAScreen({super.key});
@@ -11,53 +6,118 @@ class HomeVariantAScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              'Variant',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Colors.black.withValues(alpha: 0.52),
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
+      body: _SwipeCard(
+        onDismiss: () {
+          // Logika odrzucenia - pokaz kolejna ofertę
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Odrzucono ofertę')),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // Akcja dodawania oferty
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Dodaj ogłoszenie')),
+          );
+        },
+        tooltip: 'Dodaj ogłoszenie',
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+class _SwipeCard extends StatelessWidget {
+  final VoidCallback onDismiss;
+
+  const _SwipeCard({
+    required this.onDismiss,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Dismissible(
+      key: const Key('swipe_card'),
+      direction: DismissDirection.endToStart,
+      onDismissed: (_) => onDismiss.call(),
+      background: _buildDismissBackground(),
+      child: AnimatedContainer(
+        duration: Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        width: 320,
+        height: 400,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 8,
+              offset: Offset(0, 4),
             ),
-            const SizedBox(height: 4),
-            Text(
-              'A',
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
-                height: 1,
-              ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              icon: const Icon(Icons.person_outline),
-              label: Text('Profil użytkownika'),
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-              ),
-            ),
-            if (kDebugMode) ...[
-              const SizedBox(height: 4),
-              Align(
-                alignment: Alignment.center,
-                child: ElevatedButton.icon(
-                  onPressed: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const DeveloperScreen(),
-                    ),
-                  ),
-                  icon: const Icon(Icons.developer_mode),
-                  label: Text(context.l10n.developerToolsTitle),
-                ),
-              ),
-            ],
           ],
         ),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [CardContent()],
+        ),
+      ),
+    );
+  }
+
+  Container _buildDismissBackground() {
+    return Container(
+      color: Colors.red,
+      alignment: Alignment.centerRight,
+      padding: EdgeInsets.only(right: 20),
+      child: Icon(Icons.close, color: Colors.white, size: 30),
+    );
+  }
+}
+
+class CardContent extends StatelessWidget {
+  const CardContent({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.pets,
+            size: 64,
+            color: Color(0xFF673AB7),
+          ),
+          SizedBox(height: 16),
+          Text(
+            'Czyste buciki wielkoformatowe',
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 8),
+          Text(
+            '0 zł (oddaj)',
+            style: TextStyle(
+              color: Colors.grey,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 8),
+          Text(
+            'Centrum',
+            style: TextStyle(
+              color: Colors.grey,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
       ),
     );
   }
