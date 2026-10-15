@@ -14,5 +14,16 @@ status:
 - H: pending
 - I: pending
 - J: pending
+titles:
+- A: Swipe deck decyzji
+- B: Timeline postępu
+- C: Quick Add Flow
+- D: Nearby Grid
+- E: Category First
+- F: Social Feed
+- G: Search Focus
+- H: Favorites Priority
+- I: Recent Activity
+- J: Map View
 chosen: null
 chosen_path: null
