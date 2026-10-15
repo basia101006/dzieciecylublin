@@ -75,5 +75,15 @@ final homePreviewVariants = List<PreviewVariant>.unmodifiable([
       ),
     ),
   ),
-  PreviewVariant(label: 'F', builder: (_) => const HomeVariantFScreen()),
+  PreviewVariant(
+    label: 'F',
+    builder: (_) => const HomeVariantFScreen(),
+    theme: ThemeData(
+      colorScheme: ColorScheme.light(
+        surface: Colors.white,
+        onSurface: Colors.black,
+        primary: Color(0xFF009688),
+      ),
+    ),
+  ),
 ]);

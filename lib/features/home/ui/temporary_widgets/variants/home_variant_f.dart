@@ -1,63 +1,141 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../../app/developer/ui/developer_screen.dart';
-import '../../../../../features/profiles/presentation/ui/profile_screen.dart';
-import '../../../../../l10n/l10n.dart';
 
 class HomeVariantFScreen extends StatelessWidget {
   const HomeVariantFScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              'Variant',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Colors.black.withValues(alpha: 0.52),
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
-              ),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            title: Text('Dziecięcy Lublin'),
+            backgroundColor: Color(0xFF673AB7),
+            foregroundColor: Colors.white,
+            floating: true,
+            snap: true,
+          ),
+          SliverToBoxAdapter(
+            child: _FeedHeader(colorScheme: colorScheme),
+          ),
+          SliverList.builder(
+            itemCount: 6,
+            itemBuilder: (context, index) {
+              return _FeedCard(index: index);
+            },
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Dodaj swoją ofertę')),
+          );
+        },
+        tooltip: 'Dodaj ofertę',
+        child: const Icon(Icons.add, color: Colors.white),
+      ),
+    );
+  }
+}
+
+class _FeedHeader extends StatelessWidget {
+  final ColorScheme colorScheme;
+
+  const _FeedHeader({
+    required this.colorScheme,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: colorScheme.surface,
+      padding: EdgeInsets.all(16),
+      child: Row(
+        children: [
+          Icon(
+            Icons.pets,
+            size: 32,
+            color: colorScheme.primary,
+          ),
+          const SizedBox(width: 12),
+          Text(
+            'Co nowego?',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurface,
             ),
-            const SizedBox(height: 4),
-            Text(
-              'F',
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                color: Colors.black,
-                fontWeight: FontWeight.w800,
-                height: 1,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeedCard extends StatelessWidget {
+  final int index;
+
+  const _FeedCard({
+    required this.index,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final TextTheme textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      color: colorScheme.surface,
+      padding: EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.pets,
+                size: 20,
+                color: colorScheme.onSurface,
               ),
-            ),
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              icon: const Icon(Icons.person_outline),
-              label: Text('Profil użytkownika'),
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-              ),
-            ),
-            if (kDebugMode) ...[
-              const SizedBox(height: 4),
-              Align(
-                alignment: Alignment.center,
-                child: ElevatedButton.icon(
-                  onPressed: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const DeveloperScreen(),
-                    ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Oferta ${index + 1}',
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurface,
                   ),
-                  icon: const Icon(Icons.developer_mode),
-                  label: Text(context.l10n.developerToolsTitle),
                 ),
               ),
             ],
-          ],
-        ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Cena: 0 zł | Oddaj',
+            style: textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Icon(
+                Icons.location_on,
+                size: 12,
+                color: colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 4),
+              Text(
+                'Centrum',
+                style: textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
