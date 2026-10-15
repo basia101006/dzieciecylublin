@@ -6,6 +6,7 @@ import 'variants/home_variant_c.dart';
 import 'variants/home_variant_d.dart';
 import 'variants/home_variant_e.dart';
 import 'variants/home_variant_f.dart';
+import 'variants/home_variant_g.dart';
 
 class PreviewVariant {
   const PreviewVariant({
@@ -83,6 +84,17 @@ final homePreviewVariants = List<PreviewVariant>.unmodifiable([
         surface: Colors.white,
         onSurface: Colors.black,
         primary: Color(0xFF009688),
+      ),
+    ),
+  ),
+  PreviewVariant(
+    label: 'G',
+    builder: (_) => const HomeVariantGScreen(),
+    theme: ThemeData(
+      colorScheme: ColorScheme.light(
+        surface: Colors.white,
+        onSurface: Colors.black,
+        primary: Color(0xFF7B1FA2),
       ),
     ),
   ),
