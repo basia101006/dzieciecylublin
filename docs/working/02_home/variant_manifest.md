@@ -5,7 +5,7 @@ labels: A, B, C, D, E, F, G, H, I, J
 style_notes: brak
 status:
 - A: done
-- B: pending
+- B: done
 - C: pending
 - D: pending
 - E: pending
