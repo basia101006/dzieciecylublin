@@ -6,7 +6,9 @@ style_notes: brak
 status:
 - A: done
 - B: done
-- C: pending
+- C: done
+chosen: A
+chosen_path: lib/features/home/ui/temporary_widgets/variants/home_variant_a.dart
 titles:
 - A: Swipe deck decyzji
 - B: Timeline postępu
