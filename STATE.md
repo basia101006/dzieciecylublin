@@ -16,6 +16,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | `✅ done` | `start` | `docs/commands/01_start.md` |
 | `🟡 in-progress` | `home` | `docs/commands/02_home.md` |
 | `⬜ not-started` | `redesign` | `docs/commands/03_redesign.md` |
+| `✅ done` | `register_screen` | - |
 | `⬜ not-started` | `supabase` | `docs/commands/04_supabase.md` |
 | `⬜ not-started` | `plan` | `docs/commands/05_plan.md` |
 | `⬜ not-started` | `build` | `docs/commands/06_build.md` |
@@ -57,4 +58,4 @@ curl -sS -X PATCH "https://auedkfdtobshqutwinee.supabase.co/functions/v1/apps-ap
   -d '{"stage":"start","status":"in_progress","template_version":"v1.9"}'
 ```
 
-Jeżeli sync się nie uda, zgłoś to krótko i kontynuuj lokalnie.
+Jeśli sync się nie uda, zgłoś to krótko i kontynuuj lokalnie.

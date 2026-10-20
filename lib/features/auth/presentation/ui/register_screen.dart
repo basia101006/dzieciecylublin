@@ -33,24 +33,30 @@ class _RegisterView extends StatefulWidget {
 class _RegisterViewState extends State<_RegisterView> {
   late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
+  late final TextEditingController _confirmPasswordController;
   late final FocusNode _emailFocusNode;
   late final FocusNode _passwordFocusNode;
+  late final FocusNode _confirmPasswordFocusNode;
 
   @override
   void initState() {
     super.initState();
     _emailController = TextEditingController();
     _passwordController = TextEditingController();
+    _confirmPasswordController = TextEditingController();
     _emailFocusNode = FocusNode();
     _passwordFocusNode = FocusNode();
+    _confirmPasswordFocusNode = FocusNode();
   }
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     _emailFocusNode.dispose();
     _passwordFocusNode.dispose();
+    _confirmPasswordFocusNode.dispose();
     super.dispose();
   }
 
@@ -67,7 +73,12 @@ class _RegisterViewState extends State<_RegisterView> {
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
-          appBar: AppBar(title: Text(l10n.registerScreenTitle)),
+          appBar: AppBar(
+            title: Text(l10n.registerScreenTitle),
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
+          ),
           body: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
@@ -81,6 +92,9 @@ class _RegisterViewState extends State<_RegisterView> {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          const SizedBox(height: 60),
+                          _PandaHeader(),
+                          const SizedBox(height: 32),
                           Text(
                             l10n.secureGuestAccountTitle,
                             style: Theme.of(context).textTheme.headlineSmall,
@@ -91,6 +105,8 @@ class _RegisterViewState extends State<_RegisterView> {
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 24),
+                          _CloudCategories(),
+                          const SizedBox(height: 24),
                           TextField(
                             controller: _emailController,
                             focusNode: _emailFocusNode,
@@ -100,6 +116,9 @@ class _RegisterViewState extends State<_RegisterView> {
                             autofillHints: const [AutofillHints.email],
                             decoration: InputDecoration(
                               labelText: l10n.emailFieldLabel,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                             textInputAction: TextInputAction.next,
                             onSubmitted: (_) =>
@@ -116,6 +135,28 @@ class _RegisterViewState extends State<_RegisterView> {
                             obscureText: true,
                             decoration: InputDecoration(
                               labelText: l10n.passwordFieldLabel,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            textInputAction: TextInputAction.next,
+                            onSubmitted: (_) =>
+                                _confirmPasswordFocusNode.requestFocus(),
+                          ),
+                          const SizedBox(height: 16),
+                          TextField(
+                            controller: _confirmPasswordController,
+                            focusNode: _confirmPasswordFocusNode,
+                            enabled: !isLoading,
+                            keyboardType: TextInputType.visiblePassword,
+                            textCapitalization: TextCapitalization.none,
+                            autofillHints: const [AutofillHints.newPassword],
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              labelText: l10n.confirmPasswordFieldLabel,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
                             textInputAction: TextInputAction.done,
                             onSubmitted: (_) => _submit(context),
@@ -134,21 +175,6 @@ class _RegisterViewState extends State<_RegisterView> {
                               const _LoginInsteadAction(),
                             ],
                           ],
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: isLoading
-                                ? null
-                                : () => _submit(context),
-                            child: isLoading
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(l10n.registerButtonLabel),
-                          ),
                         ],
                       );
                     },
@@ -171,9 +197,6 @@ class _RegisterViewState extends State<_RegisterView> {
   }
 }
 
-/// Way out when the upgrade email already has an account: offer logging in to
-/// it. The copy repeats the guest-switch warning from the login screen,
-/// because logging in switches the session away from the guest account.
 class _LoginInsteadAction extends StatelessWidget {
   const _LoginInsteadAction();
 
@@ -201,5 +224,164 @@ class _LoginInsteadAction extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// Header with two pandas holding balloons
+class _PandaHeader extends StatelessWidget {
+  const _PandaHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Center(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _PandaChild(
+            size: 140,
+            color: theme.colorScheme.primary,
+            balloonColor: Color(0xFFFFC8A8),
+          ),
+          const SizedBox(width: 24),
+          _PandaChild(
+            size: 100,
+            color: Color(0xFFFFB6C1),
+            balloonColor: Color(0xFF81D4FA),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PandaChild extends StatelessWidget {
+  const _PandaChild({
+    required this.size,
+    required this.color,
+    required this.balloonColor,
+  });
+
+  final double size;
+  final Color color;
+  final Color balloonColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            _Balloon(color: balloonColor),
+            const SizedBox(width: 8),
+            _Balloon(color: Color(0xFFC8E6C9)),
+            const SizedBox(width: 8),
+            _Balloon(color: Color(0xFFFDE57B)),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _Balloon extends StatelessWidget {
+  const _Balloon({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+      ),
+    );
+  }
+}
+
+/// Clouds with categories around the pand a
+class _CloudCategories extends StatelessWidget {
+  const _CloudCategories();
+
+  @override
+  Widget build(BuildContext context) {
+    final categories = [
+      'Platforma Sprzedażowa',
+      'Opieka Zdrowotna',
+      'Nianie',
+      'Atrakcje',
+      'Zajęcia dodatkowe',
+      'Sklepy Stacjonarne',
+      'Korepetycja',
+      'Pogaduchy',
+      'Wydarzenia',
+      'Edukacja',
+    ];
+
+    return Center(
+      child: Wrap(
+        spacing: 8.0,
+        runSpacing: 8.0,
+        alignment: WrapAlignment.center,
+        children: categories.map((category) => _CategoryChip(category: category)).toList(),
+      ),
+    );
+  }
+}
+
+class _CategoryChip extends StatelessWidget {
+  const _CategoryChip({required this.category});
+
+  final String category;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = _getCategoryColor(category);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+      ),
+      child: Text(
+        category,
+        style: TextStyle(
+          color: color,
+          fontSize: 10,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
+  Color _getCategoryColor(String category) {
+    const colorMap = {
+      'Platforma Sprzedażowa': Color(0xFF66BB6A),
+      'Opieka Zdrowotna': Color(0xFF42A5F5),
+      'Nianie': Color(0xFFFB8C00),
+      'Atrakcje': Color(0xFFAB47BC),
+      'Zajęcia dodatkowe': Color(0xFF00BCD4),
+      'Sklepy Stacjonarne': Color(0xFFFFC107),
+      'Korepetycja': Color(0xFF7E57C2),
+      'Pogaduchy': Color(0xFFFF5722),
+      'Wydarzenia': Color(0xFF26A69A),
+      'Edukacja': Color(0xFFEF9A9A),
+    };
+    return colorMap[category] ?? Color(0xFF78909C);
   }
 }

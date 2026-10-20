@@ -1,106 +1,100 @@
-﻿# Home Variant A - Swipe Deck Decisions
+﻿# home_variant_a.md
 
-## Cel wariantu
-Pokazać użytkownikowi jedną ofertę na raz w formie przewijanych kart, umożliwiając szybkie przekswipeowanie ofert "w lewo" (odrzucenie) lub "w prawo" (interes). Główna interakcja to gest swipe, idealny dla zapracowanych Mam, którzy chcą szybko przefiltrować oferty.
+## Cel
+Przedstawienie rzeczy do oddania lub zdobycia poprzez swipe decisions - użytkownik przeciska karty w lewo lub w prawo, podobnie jak w aplikacjach datingowych.
 
 ## Opisowa nazwa wariantu
 Swipe deck decyzji
 
 ## Dlaczego pasuje do tej apki
-Główny use case apki to dodawanie ogłoszeń "w 2 minuty" i przeglądanie ofert. Swipe deck decyzyjny pozwala użytkownikowi szybko ocenić ofertę bez konieczności czytania długich opisów - decyduje "na pierwszy rzut oka".
+Użytkownikom Lublińszczyzny zależy na szybkim przeglądzeniu ofert bez konieczności czytania długich opisów. Swipe jest naturalny dla mobilnych urządzeń i pozwala szybko ocenić wartość rzeczy.
 
 ## Archetyp
-Explorer / Decider
+Decyzja / Selekcja
 
 ## Gęstość
-Niska - jedna karta oferty na ekranie
+Niska - jeden element na ekranie w głównym widoku
 
 ## Pierwszy fokus wzroku
-Górna karta oferty z zdjęciem pandy i podstawowym info (tytuł, cena/darmo)
+Pionowy kartik z przyciskiem akcji swipe
 
 ## Visual direction
-Dynamiczny, przygoda, "co dzisiaj znajdę?"
+Przejrzysty, duże karty, minimal tekst, wyraźna animacja swipe
 
 ## ThemeData notes
-Jasne kolory, akcent orangowy/pomarańczowy dla CTA "Dodaj ogłoszenie", okrągłe rogi kart, lekka cień na kartach
+Jasne tło, mocne akcenty kolorystyczne, duża typografia dla tytułów kart, mniejsza dla informacji pomocniczych
 
 ## Paleta kolorów
-- Tło główne: jasny kremowy/biały
-- Akcent CTA: pomarańczowy #FF9500
-- Tekst primary: ciemny brązowy #333333
-- Tekst secondary: szary #666666
+- Tło główne: jasne kremowe (#FFF8F0)
+- Akcent główny: ciepły pomarańcz (#FF8A65)
+- Akcent pomocniczy: morska zieleń (#88C0D0)
+- Tekst primary: ciemny brąz (#5D4037)
+- Tekst secondary: szary (#7D858E)
 
 ## Typografia
-- Nagłówek: Inter SemiBold 18px
-- Treść karty: Inter Regular 14px
-- Przyciski: Inter Medium 16px
+- Nagłówek: Display Large, wag 700
+- Tekst karta: Body Medium, wag 500
+- Tekst pomocniczy: Caption, wag 400
 
 ## Komponenty i spacing
-- Karta oferty: 16px padding we wszystkich krawędziach, zaokrąglone rogi 12px
-- Przycisk FAB: 56x56 dp, kołowy kształt
-- Margines między kartami w stacku: 8px
+- Kartą główną z padded marginem 24px
+- Przyciskami akcji min 48x48px
+- Espacing poziome: 16px wewnątrz karty, 24px między kartami
+- Espacing pionowe: 12px w treści karty
 
-## Kształty, głębię i motion
-- Kształt kart: border radius 12px
-- Głęboka cień: elevation 4 przy tocarte, elevation 2 przy nartouc
-- Motion: smooth swipe animation 200ms, fade in nowej karty po swipe
+## Kształty, głębia i motion
+- Radius karty: 12px
+- Elevation: 2dp w stanie nieruchomym, 4dp przy najechaniu
+- Animacja swipe: 200ms smooth drag, 150ms snap back przy cofnięciu, 200ms tilt przy aktywnym swipingu
 
 ## Treatment głównego CTA
-Floating Action Button po prawej dołu z ikoną "+", etykieta "Dodaj ogłoszenie". Primary action - tap w FAB otwiera ekran dodawania oferty.
+Główny CTA to sam gest swipowania - wizualna strzałka wskazująca kierunek + napis "Daję" / "Szukam" na dole ekranu
 
 ## Informacje zostawione na Home
-- Tylko jedna oferta na ekranie (aktualna do przewijania)
-- FAB przycisk "Dodaj ogłoszenie"
-- Tekst pomocniczy "Przeciągnij w lewo by odrzucić, w prawo by lubić"
+- Tytuł rzeczy (krótki, max 40 znaków)
+- Miniatura zdjęcia
+- Stan rzeczy (dostępna, oddana, reserved)
+- Cena opcjonalna
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty po tapie w kartę
-- Formularz dodawania oferty (krok po kroku)
-- Profil użytkownika po tapie w awatar
+- Pełny opis rzeczy
+- Multiple zdjęcia
+- Dane kontaktowe
+- Lokalizacja dzielnicy
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_a.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_card.dart` - karta oferty
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/ui/widgets/swipe_card.dart` - główny widget karty do swipowania
+- `lib/features/home/ui/widgets/swipe_controls.dart` - przyciski directions (left/right)
+- `lib/features/home/models/item_model.dart` - model rzeczy do przeciągania
 
 ## Układ ekranu
-- Scaffold z SingleChildScrollView (lub ConstrainedBox dla height)
-- Center lub Stack z jedną kartą w centrum
-- FAB w prawym dolnym rogu
-- Brak aplikbaru na tym ekranie (prosty ekran fokusu)
+- Górny pasek z tytułem aplikacji i ikoną powiadomień
+- Środek: główny swipe deck z kartami
+- Dolny pasek z przyciskami alternatywnymi lub profilem
 
 ## Fake data
-- Tytuł oferty: "Czyste buciki wielkoformatowe, wielkość 28"
-- Cena: "0 zł (oddaj)"
-- Zdjęcie: placeholder pandy w różowym ubranku
-- Informacja o dzielnicy: "Centrum"
+- 5 przykładowych rzeczy do oddania: "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa"
+- Każda z unikalnym zdjęciem placeholder'owym i unikalnym tytułem
 
 ## Nawigacja
-- Swipe left: odrzucenie oferty, pokazanie kolejnej
-- Swipe right: polubienie/ofertacja, pokazanie komunikatu "Lubię to!"
-- Tap w kartę: otwiera szczegóły oferty
-- Tap w FAB: ekran dodawania oferty
+- Swipe left: "Oddaj/przekaż komuś innemu"
+- Swipe right: "Weź dla siebie / Zainteresuj się"
+- Tap w kartę: otwórz szczegóły bottom sheet
 
-## Główny gest i mikrointerakcje
-- Swipe left/right z minimalną odległością 50px dla aktywacji
-- Wibracja urządzenia przy aktywnym swipe
-- Szybka animacja fade przy zmianie karty (150ms)
-- Mikrointerakcja: delikatne powiększenie karty pod palcem (scale 1.05 podczas touch)
-
-## Sub-ekrany lub placeholdery
-- HomeVariantACardPlaceholder - placeholder podczas ładowania danych
-- HomeVariantADetailScreen - ek szczegółów oferty po tapie
+## Gesty i mikrointerakcje
+- Drag horizontal: przesuwanie karty w lewo/prawo
+- Prędkość zależna od szybkości przesunięcia palcem
+- Hover state: karta lekko się powiększa przy najechaniu
+- Snap animation: karta "zjada" w wskazanym kierunku
 
 ## Sposób podpięcia do preview
-- Wariant A jest domyślnie wyświetlany w HomePreviewShell
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- Każdy wariant implementuje interface `HomeVariantContract`
+HomePreviewShell pokazuje carousel z fetchowymi kartami swipe do testowania gestów.
 
 ## Kryteria akceptacji
-- [ ] Jedna karta oferty widoczna na ekranie
-- [ ] Gest swipe działa płynnie w obie strony
-- [ ] FAB "Dodaj ogłoszenie" jest dostępny i klikalny
-- [ ] Animacja zmiany karty jest płynna (200ms max)
-- [ ] Wibracja przy aktywnym swipie
-- [ ] Po swipe w lewo: pokazana jest kolejna oferta
-- [ ] Po swipe w prawo: pokazany jest komunikat "Lubię to!"
+- [ ] Użytkownik może swipe lewo prawą kartę płynnym gestem
+- [ ] Karta snapuje w odpowiednim kierunku przy puśnięciu
+- [ ] Animacja tilt podczas aktywnego swipingu
+- [ ] Stan karty aktualizuje się po akcji (done/pending)
+- [ ] Bottom sheet z szczegółami otwiera się po tapie w kartę
+- [ ] Minimalna 3 karty w decku jednocześnie
+- [ ] Gesty działają na obu orientacjach (portrait/landscape)

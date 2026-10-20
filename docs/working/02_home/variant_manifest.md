@@ -1,29 +1,13 @@
 # Home Variants
 
-count: 10
-labels: A, B, C, D, E, F, G, H, I, J
+count: 3
+labels: A, B, C
 style_notes: brak
 status:
 - A: done
-- B: done
-- C: done
-- D: done
-- E: done
-- F: done
-- G: done
-- H: done
-- I: done
-- J: done
+- B: pending
+- C: pending
 titles:
 - A: Swipe deck decyzji
 - B: Timeline postępu
-- C: Quick Add Flow
-- D: Nearby Grid
-- E: Category First
-- F: Social Feed
-- G: Search Focus
-- H: Favorites Priority
-- I: Recent Activity
-- J: Map View
-chosen: null
-chosen_path: null
+- C: Quick action focal

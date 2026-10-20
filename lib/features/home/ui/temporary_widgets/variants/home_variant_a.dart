@@ -8,7 +8,6 @@ class HomeVariantAScreen extends StatelessWidget {
     return Scaffold(
       body: _SwipeCard(
         onDismiss: () {
-          // Logika odrzucenia - pokaz kolejna ofertę
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Odrzucono ofertę')),
           );
@@ -16,7 +15,6 @@ class HomeVariantAScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Akcja dodawania oferty
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Dodaj ogłoszenie')),
           );
@@ -43,24 +41,24 @@ class _SwipeCard extends StatelessWidget {
       onDismissed: (_) => onDismiss.call(),
       background: _buildDismissBackground(),
       child: AnimatedContainer(
-        duration: Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
         width: 320,
         height: 400,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: const Color(0xFFF8F0FF),
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 8,
-              offset: Offset(0, 4),
+              offset: const Offset(0, 4),
             ),
           ],
         ),
         child: Stack(
           clipBehavior: Clip.none,
-          children: [CardContent()],
+          children: const [_CardContent()],
         ),
       ),
     );
@@ -68,25 +66,25 @@ class _SwipeCard extends StatelessWidget {
 
   Container _buildDismissBackground() {
     return Container(
-      color: Colors.red,
+      color: const Color(0xFFFF8A65),
       alignment: Alignment.centerRight,
-      padding: EdgeInsets.only(right: 20),
-      child: Icon(Icons.close, color: Colors.white, size: 30),
+      padding: const EdgeInsets.only(right: 20),
+      child: const Icon(Icons.close, color: Colors.white, size: 30),
     );
   }
 }
 
-class CardContent extends StatelessWidget {
-  const CardContent({super.key});
+class _CardContent extends StatelessWidget {
+  const _CardContent();
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(24),
+      padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
+        children: const [
           Icon(
             Icons.pets,
             size: 64,
@@ -97,7 +95,7 @@ class CardContent extends StatelessWidget {
             'Czyste buciki wielkoformatowe',
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: Color(0xFF5D4037),
             ),
             textAlign: TextAlign.center,
           ),
@@ -105,15 +103,15 @@ class CardContent extends StatelessWidget {
           Text(
             '0 zł (oddaj)',
             style: TextStyle(
-              color: Colors.grey,
+              color: Color(0xFF7D858E),
             ),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 8),
           Text(
-            'Centrum',
+            'Lublin',
             style: TextStyle(
-              color: Colors.grey,
+              color: Color(0xFF7D858E),
             ),
             textAlign: TextAlign.center,
           ),

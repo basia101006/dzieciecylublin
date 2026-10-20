@@ -1,106 +1,96 @@
-﻿# Home Variant B - District Carousel
+﻿# home_variant_b.md
 
-## Cel wariantu
-Pokazać użytkownikowi dostępne dzielnice od razu przy wejściu na Home, umożliwiając szybki wybór lokalizacji przed przeglądaniem ofert. Główna wartość to natychmiastowe odpowiedzenie na pytanie "która dzielnica ma coś ciekawego?".
+## Cel
+Przedstawienie rzeczy poprzez timeline postępu - użytkownik widzi kolejność wydarzeń i postęp w zdobyciu rzeczy, od czego zaczynają i gdzie są w drodze.
 
 ## Opisowa nazwa wariantu
-District Carousel
+Timeline postępu
 
 ## Dlaczego pasuje do tej apki
-Kluczowa cecha apki to podział na dzielnice - carousel natychmiast pokazuje które dzielnice mają coś ciekawego. Użytkownik nie musi szukać opcji wyboru dzielnicy - widzi ją od razu.
+Użytkownicy cenią przejrzystość i rozumienie "droga jaką muszą przejść". Timeline pokazuje jasny ścieżkę postępu - od znalezienia rzeczy po jej odbiór, co motywuje do działania.
 
 ## Archetyp
-Local Explorer
+Postęp / Droga
 
 ## Gęstość
-Średnia - po 3-4 dzielnice z wyróżnieniami na ekranie
+Średnia - compact timeline layout z kluczowymi mijankami
 
 ## Pierwszy fokus wzroku
-Tytuł dzielnicy + liczba dostępnych przedmiotów
+Lewy górny róg - data rozpoczęcia lub najważniejszy punkt timeline'u
 
 ## Visual direction
-Mapa wgląd, "która dzielnica blisko mnie?"
+Linia czasowa z oznaczeniami milestones, ikonami etapów, przewijanie pionowe
 
 ## ThemeData notes
-Strefa kolorystyczne per dzielnica (niebieski, zielony, pomarańczowy itd), spójna typografia, jasne tło
+Spojrzysta paleta, wyraźna separacja etapów linią, spójna typografia dat i opisów
 
 ## Paleta kolorów
-- Tło główne: jasny niebieski gradient lub jednolity
-- Aktywny district: niebieski #2196F3
-- Nieaktywny district: szary claro #E0E0E0
-- Tekst primary: ciemny brązowy #333333
+- Tło główne: białe (#FFFFFF)
+- Tło timeline: jasnoszare (#F5F5F5)
+- Akcent etapu: niebieski (#4A90E2)
+- Tekst dat: ciemny szary (#4A4A4A)
+- Tekst opisów: średni szary (#5F6368)
 
 ## Typografia
-- Tytuł dzielnicy: Inter SemiBold 16px
-- Liczba ofert: Inter Regular 12px
-- Przyciski: Inter Medium 14px
+- Tytuł timeline: Headline Medium, wag 600
+- Data etapu: Body Small, wag 400
+- Opis etapu: Caption, wag 400
 
 ## Komponenty i spacing
-- Element district: 72x48 dp z padding 12px po bokach
-- Margines między elementami district: 8px
-- Kształt: lekko zaokrąglone kąty 8px
+- Timeline line height: 4px ciągła linia
+-punkty milestones: koła diameter 8px z 16px odstępami
+- Espacing poziome między punktami: 40px (adaptacyjne)
+- Espacing pionowe: 24px między grupami etapów
 
-## Kształty, głębię i motion
-- Kształt elementu district: border radius 8px
-- Efekt hover/selekcji: lekka zmiana cienia i wypełnienia kolorem
-- Motion: slide-in animation przy pojawianiu się carousel, scalable selection effect
+## Kształty, głębią i motion
+- Kąty okrągłych markerów: 50%
+- Animacja pojawianiu się etapu: 300ms fade-in delay po 100ms każdy kolejny
+- Pulse effect na aktywny etap: 2s loop, subtelne
 
 ## Treatment głównego CTA
-Primary CTA: "Wybierz dzielnicę" na samej górze ekranu, lub tap w wybrany district > pokazanie ofert z tej dzielnicy. Secondary: ikona lupy do wyszukiwania.
+Główny CTA to przycisk "Dołącz do rozegranej" lub "Pokaż mi kolejny etap" na dole timeline'a, który prowadzi do akcji dodawania rzeczy.
 
 ## Informacje zostawione na Home
-- Carousel districtów (3-4 elementy)
-- Tekst "Wybierz dzielnicę" jako etykieta
-- Mikroikona mapy obok wyboru dzielnicy
+- Tytuł timeline'a "Mój postęp w recebiu rzeczy"
+- Ikona etapu u dołu timeline'a (np. cel goal icon)
+- Licznik "X dni do odbioru" lub "Pozostało kroków"
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełna lista ofert po wybraniu dzielnicy
-- Filtracja po dzielnicy w innym ekranie
-- Mapa lokalna dzielnicy jako oddzielny ekran
+- Pełny opis każdego etapu timeline'a
+- Szczegóły odbioru i daty
+- Lista rzeczy związanych z tym timeline'em
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_b.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_district_item.dart` - element district w carousel
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/ui/widgets/timeline_widget.dart` - główny widget timeline'a
+- `lib/features/home/ui/widgets/timeline_milestone.dart` - pojedynczy punkt milestones
+- `lib/features/home/models/timeline_model.dart` - model punktów timeline'u
 
 ## Układ ekranu
-- Scaffold z AppBar z tytułem "Dziecięcy Lublin"
-- CarouselView.builder z elementami district pod przyciskiem AppBar
-- Lista ofert pod carouselem (po wybraniu dzielnicy)
-- Brak FAB na tym ekranie (akcja odbywa się po wyborze dzielnicy)
+- Górny pasek z tytułem i przyciskiem nawigacyjnym
+- Środek: pionowy timeline z linią i markerami
+- Dolny pasek z głównym CTA przyciskiem
 
 ## Fake data
-- District 1: "Centrum" - 12 dostępnych ofert
-- District 2: "Śródmieście" - 8 dostępnych ofert
-- District 3: "Wrightów" - 5 dostępnych ofert
-- District 4: "Centrum" - 3 dostępne oferty (możliwość duplikatów w symulacji)
+- 4 przykładowe etapy timeline'u: "Znaleziono rzecz", "Zatwierdzono wymianę", "Umówiono się", "Odbiór completed"
+- Każdy etap z unikalną ikoną i krótkim opisem daty
 
 ## Nawigacja
-- Tap w district w carousel: przełączenie do trybu ofert z wybranej dzielnicy
-- Swipe lewo/prawo w carousel: zmiana aktywnego districtu
-- Pull-to-refresh odświeżenie ofert dla wybranej dzielnicy
-- Back button lub ikona "Powrót" powrót do carousel districtów
+- Tap w milestone: otwórz bottom sheet z szczegółami etapu
+- Swipe w lewo/wo prawo: nawigacja między etapami (opcjonalnie)
+- CTA na dole: przejście do ekranu dodawania rzeczy
 
-## Główny gest i mikrointerakcje
-- Tap w district element: aktywacja i pokazanie ofert
-- Swipe lewo/prawo w carousel: zmiana aktywnego districtu z animacją
-- Mikrointerakcja: delikatne powiększenie przy toucherze (scale 1.05)
-- Animation: 250ms slide when changing active district
-
-## Sub-ekrany lub placeholdery
-- HomeVariantBDistrictCarouselPlaceholder - placeholder carousel districtów
-- HomeVariantBOfferListPlaceholder - placeholder listy ofert dla dzielnicy
-- HomeVariantBDetailScreen - szczegóły oferty po tapie
+## Gesty i mikrointerakcje
+- Tap w milestone: ekspansja do szczegółów
+- Long press: opcjonalne menu akcji
+- Animacja fade-in kolejnych etapów przy scrollu
 
 ## Sposób podpięcia do preview
-- Wariant B jest wyświetlany w HomePreviewShell po domyślnym lub przy wyborze "District Carousel" ze switchera
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- District items implemented jako część routingu wariantu
+HomePreviewShell pokazuje timeline z 4 przykładowymi etapami do testowania tapów i nawigacji.
 
 ## Kryteria akceptacji
-- [ ] Carousel districtów zawiera minimum 3 dzielnice
-- [ ] Tap w district aktywuje wyświetlanie ofert z tej dzielnicy
-- [ ] Animacja zmiany districtu jest płynna (250ms max)
-- [ ] Wybrana dzielnica jest wyraźnie wyróżniona wizualnie
-- [ ] Powrót do carousel po zamknięciu listy ofert działa płynnie
-- [ ] Pull-to-refresh odświeża oferty dla aktualnie wybranej dzielnicy
+- [ ] Timeline linia jest widoczna od lewej do prawej (portrait) lub góry do dołu (landscape)
+- [ ] Milestone marker'y są klikalne i pokazują szczegóły
+- [ ] Aktywny etap ma wyraźne wyróżnienie wizualne
+- [ ] Przejście do dolnego CTA działa poprawnie
+- [ ] Timeline adaptuje się do orientacji ekranu
+- [ ] Faktyczne dane timeline'u odpowiadają strukturze IDEA.md

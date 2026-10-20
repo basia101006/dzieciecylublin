@@ -144,7 +144,16 @@ class _ProfileViewState extends State<_ProfileView> {
         child: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: Scaffold(
-            appBar: AppBar(title: Text(l10n.profileTitle)),
+            appBar: AppBar(
+  backgroundColor: Theme.of(context).colorScheme.surface,
+  foregroundColor: Theme.of(context).colorScheme.onSurface,
+  title: Text(
+    l10n.profileTitle,
+    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+      color: Theme.of(context).colorScheme.onSurface,
+    ),
+  ),
+),
             body: SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
@@ -199,9 +208,24 @@ class _ProfileViewState extends State<_ProfileView> {
                                   keyboardType: TextInputType.name,
                                   // Remember to keep it, even when you refactor this widget
                                   textCapitalization: TextCapitalization.words,
-                                  decoration: InputDecoration(
-                                    labelText: l10n.firstNameFieldLabel,
-                                  ),
+decoration: InputDecoration(
+  labelText: l10n.firstNameFieldLabel,
+  border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(20),
+    borderSide: BorderSide(
+      color: Theme.of(context).colorScheme.outline,
+    ),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(20),
+    borderSide: BorderSide(
+      color: Theme.of(context).colorScheme.primary,
+    ),
+  ),
+  labelStyle: TextStyle(
+    color: Theme.of(context).colorScheme.onSurface,
+  ),
+),
                                   textInputAction: TextInputAction.done,
                                   onSubmitted: (_) =>
                                       _saveFirstName(context, session),
@@ -487,9 +511,19 @@ class _AppLanguageDropdown extends StatelessWidget {
           children: [
             DropdownButtonFormField<AppLocaleOptionModel>(
               initialValue: state.selectedOption,
-              decoration: InputDecoration(
-                helperText: l10n.profileLanguageSectionDescription,
-              ),
+decoration: InputDecoration(
+  helperText: l10n.profileLanguageSectionDescription,
+  border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(20),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(20),
+    borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+  ),
+  labelStyle: TextStyle(
+    color: Theme.of(context).colorScheme.onSurface,
+  ),
+),
               items: [
                 DropdownMenuItem(
                   value: AppLocaleOptionModel.system,

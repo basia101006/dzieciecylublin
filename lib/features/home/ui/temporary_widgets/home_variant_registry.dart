@@ -29,9 +29,9 @@ final homePreviewVariants = List<PreviewVariant>.unmodifiable([
     builder: (_) => const HomeVariantAScreen(),
     theme: ThemeData(
       colorScheme: ColorScheme.light(
-        surface: Colors.white,
-        onSurface: Colors.black,
-        primary: Color(0xFF673AB7),
+        surface: const Color(0xFFF8F0FF),
+        onSurface: const Color(0xFF5D4037),
+        primary: const Color(0xFF8A65FF),
       ),
     ),
   ),
