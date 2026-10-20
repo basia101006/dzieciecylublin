@@ -5,127 +5,137 @@ class HomeVariantBScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colorScheme = Theme.of(context).colorScheme;
+    final milestones = [
+      {'label': 'Znaleziono rzecz', 'description': 'Przeglądasz ofertę dziecięcą', 'icon': Icons.search, 'isActive': true},
+      {'label': 'Zatwierdzono wymianę', 'description': 'Umówiono się na spotkanie', 'icon': Icons.check_circle, 'isActive': false},
+      {'label': 'Umówiono się', 'description': 'Wybrano datę i miejsce', 'icon': Icons.calendar_today, 'isActive': false},
+      {'label': 'Odbiór completed', 'description': 'Odebrano rzecz', 'icon': Icons.done, 'isActive': false},
+    ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Dzielnice'),
-        backgroundColor: Color(0xFF673AB7),
-        foregroundColor: Colors.white,
-      ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: _DistrictCarousel(colorScheme: colorScheme),
+          AppBar(
+            title: const Text('Mój postęp'),
+            backgroundColor: Colors.white,
+            foregroundColor: Colors.black,
+            elevation: 0,
           ),
-          _SelectDistrictButton(colorScheme: colorScheme),
+          const SizedBox(height: 24),
+          _buildTimeline(context, milestones),
+          const Spacer(),
+          _buildCTA(context),
         ],
       ),
+      bottomNavigationBar: _buildBottomBar(context),
     );
   }
-}
 
-class _DistrictCarousel extends StatelessWidget {
-  final ColorScheme colorScheme;
-
-  const _DistrictCarousel({
-    required this.colorScheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: [
-          _DistrictItem(
-            title: 'Centrum',
-            count: 12,
-            isActive: true,
-            colorScheme: colorScheme,
-          ),
-          _DistrictItem(
-            title: 'Śródmieście',
-            count: 8,
-            isActive: false,
-            colorScheme: colorScheme,
-          ),
-          _DistrictItem(
-            title: 'Wrightów',
-            count: 5,
-            isActive: false,
-            colorScheme: colorScheme,
-          ),
-          _DistrictItem(
-            title: 'Center',
-            count: 3,
-            isActive: false,
-            colorScheme: colorScheme,
-          ),
-        ],
+  Widget _buildTimeline(BuildContext context, List<dynamic> milestones) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: List.generate(milestones.length, (index) {
+          final m = milestones[index];
+          final isActive = m['isActive'];
+          return Container(
+            margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.grey[100],
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 4,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: isActive ? Colors.blue : Colors.grey,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(
+                    m['icon'],
+                    size: 20,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        m['label'],
+                        style: TextStyle(
+                          fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
+                          color: isActive ? Colors.blue : Colors.grey,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        m['description'],
+                        style: const TextStyle(
+                          color: Color(0xFF5F6368),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }
-}
 
-class _DistrictItem extends StatelessWidget {
-  final String title;
-  final int count;
-  final bool isActive;
-  final ColorScheme colorScheme;
-
-  const _DistrictItem({
-    required this.title,
-    required this.count,
-    required this.isActive,
-    required this.colorScheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(right: 8),
-      child: FilterChip(
-        label: Text(title),
-        labelPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        backgroundColor: isActive
-            ? colorScheme.primary.withValues(alpha: 0.1)
-            : colorScheme.surface,
-        selectedColor: colorScheme.primary,
-        selected: isActive,
-        onSelected: (selected) {},
-        avatar: Icon(
-          Icons.location_on,
-          size: 20,
-          color: isActive ? colorScheme.primary : null,
-        ),
-      ),
-    );
-  }
-}
-
-class _SelectDistrictButton extends StatelessWidget {
-  final ColorScheme colorScheme;
-
-  const _SelectDistrictButton({
-    required this.colorScheme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _buildCTA(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(16),
-      child: ElevatedButton.icon(
+      padding: const EdgeInsets.all(24),
+      child: ElevatedButton(
         onPressed: () {
-          // Akcja wyboru dzielnicy
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Wybrano dzielnicę')),
+            const SnackBar(content: Text('Dołącz do rozegranej')),
           );
         },
-        icon: Icon(Icons.search),
-        label: Text('Wybierz dzielnicę'),
         style: ElevatedButton.styleFrom(
-          backgroundColor: colorScheme.primary,
+          backgroundColor: Color(0xFF4A90E2),
+          foregroundColor: Colors.white,
+          minimumSize: const Size(double.infinity, 56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+        child: const Text('Dołącz do rozegranej'),
+      ),
+    );
+  }
+
+  Widget _buildBottomBar(context) {
+    return Container(
+      color: Colors.grey[200],
+      height: 56,
+      child: const Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16),
+        child: Row(
+          children: [
+            Icon(Icons.favorite_border),
+            SizedBox(width: 8),
+            Text('Obserwowani'),
+            Spacer(),
+            Icon(Icons.message),
+          ],
         ),
       ),
     );

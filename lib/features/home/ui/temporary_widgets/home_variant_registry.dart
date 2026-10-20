@@ -35,14 +35,14 @@ final homePreviewVariants = List<PreviewVariant>.unmodifiable([
       ),
     ),
   ),
-  PreviewVariant(
+PreviewVariant(
     label: 'B',
     builder: (_) => const HomeVariantBScreen(),
     theme: ThemeData(
       colorScheme: ColorScheme.light(
         surface: Colors.white,
         onSurface: Colors.black,
-        primary: Color(0xFF009688),
+        primary: const Color(0xFF4A90E2),
       ),
     ),
   ),
