@@ -5,7 +5,7 @@ labels: A, B, C
 style_notes: brak
 status:
 - A: done
-- B: pending
+- B: done
 - C: pending
 titles:
 - A: Swipe deck decyzji
