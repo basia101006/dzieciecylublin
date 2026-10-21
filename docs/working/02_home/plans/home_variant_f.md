@@ -1,111 +1,118 @@
-# Home Variant F - Social Feed
+# home_variant_f.md
 
-## Cel wariantu
-Pokazać użytkownikowi feed społecznościowy w formie przewijanych kart, utrzymujący zaangażowanie przez codzienną lekką konsumpcję ofert. Główna wartość to nawyk powrotów do aplikacji - "co nowego?".
+## Cel
+Widok mapy dzielnic Lublin z markerami ofert i chmurkami kategorii u góry. Użytkownik widzi gdzie oferty są w okolicy i może nawigować po mapie.
 
 ## Opisowa nazwa wariantu
-Social Feed
+Map View with Categories
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy są przyzwyczajeni do feedów społecznościowych - swipeable cards utrzymują ich zaangażowanie i sprawiają, że aplikacja wydaje się "żywa" z nowymi ofertami codziennie.
+Lokalizacja dzielnic jest kluczowa w aplikacji "Dziecięcy Lublin" – użytkownik chce wiedzieć, które oferty są blisko niego, a które dalej. Mapowanie spatialne pozwala lepiej zaplanować odwody piesze z wózkiem dziecięcym.
 
 ## Archetyp
-Engager / Browser
+Lokalizacja / Mapowanie
 
 ## Gęstość
-Średnia - jedna karta oferty na raz w formie przewijania
+Średnia – mapa w tle (70% szerokości ekranu), pasek kategorii u góry (30% szerokości), markery ofert na mapie
 
 ## Pierwszy fokus wzroku
-Aktualna karta oferty z zdjęciem i krótkim opisem
+Środek ekranu – mapa dzielnic Lublin
 
 ## Visual direction
-Social, dynamiczny, "co nowego?"
+Mapa dzielnic Lublin, markery ofert, chmury kategorii jako pasek u góry, pandas w rogu jako maskotka
 
 ## ThemeData notes
-Karte zaokrąglone, lekkie cienie, spójna animacja swipe, bright ale ciepłe kolory by nie męczyły oka przy długim przewijaniu
+Kolorystyka mapy, ikony w stylu flat, pasek kategorii w wyraźnych kolorach, mapa nie może rywalizować z markerami o uwagę
 
 ## Paleta kolorów
-- Tło główne: białe #FFFFFF lub bardzo jasne #FAFAFA
-- Karta oferty: białe #FFFFFF z białym tłem wewnątrz
-- Aktywny stan przy swipe: żółty/pomarańczowy obramowanie #FF9500
-- Tekst primary: ciemny brązowy #333333
-- Tekst na karcie: szary #555555
+- Tło mapy: szare urbano (#E0E0E0)
+- Markery ofert: kolorowe w zależności od kategorii (niebieski, różowy, zielony, pomarańczowy itd.)
+- Pasek kategorii: biały z kolorowymi etykietami, wysokość 32px
+- Pandas w rogu: niebieski (#4A90E2) i różowy (#FFB6C1)
+- Tekst: ciemny szary (#212121)
 
 ## Typografia
-- Tytuł oferty na karcie: Inter Medium 13px
-- Opis na karcie: Inter Regular 11px (ograniczony do 2 linie)
-- Data dodania: Inter Small 10px
+- Nazwa dzielnicy: Body Medium, wag 500
+- Liczba ofert obok markera: Caption, wag 400
+- Nagłówek "Dziecięcy Lublin": Headline Small, wag 600
 
 ## Komponenty i spacing
-- Karta oferty: wysokość 180dp, szerokość pełna z padding 12px poziomo i pionowo
-- Margines między kartami w feedzie: 8px poziomo i pionowo (przy stacku)
-- Przy carousel: full width karty o wysokości 180dp
+- Mapa: szerokość 70% ekranu, wysokość dopasowana do treści
+- Pasek kategorii: wysokość 32px, pełna szerokość ekranu z paddingiem 16px z każdej strony
+- Markery ofert: rozmiar 32x32px, odstęp między markerami 24px
+- Pandas w rogu: promień 24px, oddalone od rogu o 32px
 
-## Kształty, głębię i motion
-- Kształt kart: border radius 10px
-- Głęboka cień: elevation 1 przy static, elevation 2 przy najechanie/tap
-- Motion: swipe animation 200ms lewo/prawo, fade nowej karty 150ms, entrance scale 0->1 200ms
+## Kształty, głębią i motion
+- Animacja powiększania przy pinch: 200ms, ease-out
+- Marker pulsuje: 3s loop, subtelne
+- Pandas w rogu: delikatne mruganie co 4s
+- Przejście między widokami: eased slide (200ms)
 
 ## Treatment głównego CTA
-"Dodaj swoją ofertę" na końcu feed'a lub na dole jako przycisk Floating Action Button. Primary CTA to dodawanie oferty na koniec przewijania.
+Główny CTA to "+ Dodaj ofertę" na środku mapy lub na dole paska kategorii. Ma być widoczny, ale nie rywalizować o uwagę z markerami na mapie.
+
+## Hierarchy contract
+1. Jeden dominujący fokus: mapa dzielnic (70% ekranu)
+2. Drugorzędne: pasek kategorii u góry (30% ekranu), markery ofert na mapie, pandas w rogu
+3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego, długiego tekstu na mapie, elementów rywalizujących o uwagę użytkownika poza mapą
 
 ## Informacje zostawione na Home
-- Aktualna karta oferty (jedna na raz)
-- Ikona "nowość" na karcie gdy oferta jest świeża (first 24h)
-- Progress indicator "przewiń dalej" na dole
+- Tytuł aplikacji: "Dziecięcy Lublin"
+- Mapa dzielnic Lublin z markerami ofert
+- Pasek kategorii u góry z 10 kategoriami
+- Pandas w rogu ekranu jako maskotka
+- Główny przyciel "+ Dodaj ofertę" na środcu mapy lub na dole paska
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty po swipe w lewo lub tapie
-- Akcja "Lubię to!" / komentarz na karcie
-- Profil użytkownika po tapie w awatar authora
+- Pełny opis oferty (opis, cena, stan)
+- Multiple zdjęcia oferty
+- Dane kontaktowe (anonymizowane)
+- Lokalizacja dzielnicyoferty na mapie
+- Kierunek nawigacji do odbioru
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_f.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_feed_card.dart` - pojedyncza karta w feedzie
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/ui/widgets/map_widget.dart` – widget mapy
+- `lib/features/home/widgets/category_bar.dart` – pasek kategorii u góry
+- `lib/features/home/widgets/panda_map_markers.dart` – pandas w rogu mapy
+- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
+- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
 
 ## Układ ekranu
-- Scaffold z SingleChildScrollView lub CustomScrollView z SliverOverScroll
-- Lista kart ofert w formie carousel/single scroll
-- FAB "Dodaj ofertę" na dole ekranu (po przewińnięciu do końca)
-- Może być aplikbar z title "Dziecięcy Lublin" lub brak (zależnie od implementacji)
+- Górny pasek: tytuł aplikacji + pasek kategorii u góry (30% szerokości)
+- Środek: mapa dzielnic Lublin (70% szerokości) z markerami ofert
+- Dolny pasek: przyciel "+ Dodaj ofertę" na środcu mapy lub na dole paska kategorii
+- Dolne rogi: pandas jako maskotka aplikacji
 
 ## Fake data
-- Karta 1: "Czyste buciki, 0 oz, Centrum, dodano wczoraj"
-- Karta 2: "Deska do krojenia, 5 zł, Śródmieście, dodano 2 dni temu"
-- Karta 3: "Wózek spacerowy, oddaj", lewa strona feed'a
-- Karta 4: "Zabawka edukacyjna, 12 zł", prawa strona feed'a
+- Mapa dzielnic Lublin (uproszczona – 5-7 dzielnic)
+- 10 markerów ofert rozłożonych po mapie w zależności od dzielnicy
+- 10 chmur kategorii u góry z liczbą ofert obok
+- Pandas w rogu ekranu (lewy dolny niebieski, prawy dolny różowy)
 
 ## Nawigacja
-- Swipe left/right: przewrót karty (next/previous ofert)
-- Swipe down: odświeżenie feed'a lub pokazanie akcji "Dodaj ofertę"
-- Tap w kartę: otwarcie szczegółów oferty z opcjami "Lubię to" / komentarz
-- Tap w ikonę autora: profil użytkownika
-- Pull-to-refresh: odświeżanie feed'a
+- Pinch zoom na mapie
+- Tap w marker oferty → szczegóły oferty
+- Tap w chmurkę kategorii → nawigacja do ekranu kategorii
+- Swipe na mapie → przesunięcie widoku mapy
+- Tap w pandas w rogu → pokaż bottom sheet z ofertami
 
-## Główny gest i mikrointerakcje
-- Swipe left/right: minimalna odległość 50px dla aktywacji, spryng inertia
-- Mikrointerakcja: delikatne wibracje przy aktywnym swipie
-- Animation: fast swipe 150ms, fade nowej karty 150ms
-- Scale mikro: karta slightly enlarges (1.02x) podczas touch
-
-## Sub-ekrany lub placeholdery
-- HomeVariantFFeedCardPlaceholder - placeholder karty oferty
-- HomeVariantFFeedEmptyPlaceholder - placeholder gdy brak ofert
-- HomeVariantFDetailScreen - ek szczegółów oferty
-- HomeVariantFProfileScreen - profil użytkownika
+## Gesty i mikrointerakcje
+- Pinch zoom na mapie
+- Tap w marker oferty → szczegóły oferty w 300ms
+- Swipe na mapie → przesunięcie widoku
+- Tap w chmurkę kategorii → nawigacja do ekranu kategorii
+- Tap w pandas w rogu → pokaż bottom sheet z ofertami
 
 ## Sposób podpięcia do preview
-- Wariant F jest wyświetlany w HomePreviewShell jako feed społecznościowy
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- Feed zadeklarowany jako stan wirtualny, symulowane karty z danymi fake
+HomePreviewShell pokazuje uproszczoną mapę z markerami i chmurkami kategorii do testowania tapów i nawigacji.
 
 ## Kryteria akceptacji
-- [ ] Feed wyświetla karty ofert po jednej na raz
-- [ ] Gest swipe działa płynnie w obie strony
-- [ ] Animacja przewracania karty jest płynna (150-200ms)
-- [ ] FAB "Dodaj ofertę" widoczny na dole po przewińnięciu
-- [ ] Ikona "nowość" pojawia się na świeżych ofertach (pierwsze 24h)
-- [ ] Mikrointerakcja haptics przy aktywnym swipie
-- [ ] Pull-to-refresh odświeża feed
-- [ ] Tap w kartę otwiera szczegóły oferty
+- [ ] mapa dzielnic Lublin jest widoczna (70% szerokości ekranu)
+- [ ] 10 chmur kategorii u góry z nazwami i liczbą ofert
+- [ ] markery ofert na mapie w zależności od dzielnicy
+- [ ] pandas w rogu ekranu są widoczne i rozpoznawalne
+- [ ] przyciel "+ Dodaj ofertę" jest aktywny
+- [ ] design wygląda równo w orientacjach portrait i landscape
+- [ ] animacja powiększania przy pinch jest płynna (60fps)
+- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
+- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów

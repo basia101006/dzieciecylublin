@@ -1,111 +1,106 @@
-﻿# Home Variant D - Nearby Grid
+﻿# home_variant_d.md
 
-## Cel wariantu
-Pokazać użytkownikowi siatkę ofert uporządkowaną od najbliższej dzielnicy, pozwalającą na szybkie zobaczenie rzeczy w okolicy. Główna wartość to fizyczna bliskość - "co mam w okolicy?".
+## Cel
+Ekran główny z fokusu na jednej głównej akcji (primary CTA) – przyciel "+ Dodaj rzecz" – z dwoma pandas w rogach jako maskotka aplikacji. Minimalistyczny design bez rozpraszających elementów.
 
 ## Opisowa nazwa wariantu
-Nearby Grid
+Focal CTA with Pandas
 
 ## Dlaczego pasuje do tej apki
-Użytkownik chce zobaczyć rzeczy blisko siebie - grid uporządkowany od najbliższej dzielnicy realizuje natychmiastowy potrzebę znalezienia czegoś w okolicy spacerowej z wózkiem.
+Użytkownicy cenią przejrzystość – "co mam teraz zrobić?". Jeden główny cel eliminuje decyzyjny szum i kieruje uwagę bezpośrednio do najważniejszej akcji – dodania rzeczy lub przeglądania ofert. Pandas w rogach dodają ciepła i rozpoznawalności marki bez zabierania uwagi.
 
 ## Archetyp
-Browser / Shopper
+Celowe działanie / Fokalizacja
 
 ## Gęstość
-Średnia/wysoka - siatka 2x2 lub 3x3 ofert na ekranie
+Bardzo niska – jeden główny element na ekranie, dużo przestrzeni białej
 
 ## Pierwszy fokus wzroku
-Lewa górna karta (najbliższa oferta)
+Środek ekranu – dominujący przyciel CTA
 
 ## Visual direction
-Przestrzenna, "co mam w okolicy?"
+Minimalistyczny design, dużo przestrzeni wokół fokusa, jeden wyraźny akcent kolorystyczny (zielony lub pomarańczowy), pandas w rogach jako subtelna dekoracja
 
 ## ThemeData notes
-Siatka wyraźne obramowanie, spójne spacing, cienie pod kartami, konsekwentna kolejność odległości
+Jeden kolor akcentu na tle neutralnym, duży przyciel CTA, mała ilość tekstu, surowa typografia
 
 ## Paleta kolorów
-- Tło główne: białe #FFFFFF
-- Karty ofert: białe #FFFFFF z łagodnym cieniem
-- Aktywny stan: niebieski obramowanie #2196F3
-- Tekst primary: ciemny brązowy #333333
-- Tekst secondary: szary #666666
+- Tło główne: białe (#FFFFFF) lub bardzo jasne szare (#FAFAFA)
+- Akcent główny: jeden wyraźny kolor (zielony #4CAF50 lub pomarańczowy #FF5722)
+- Tekst primary: ciemny (#212121)
+- Tekst disabled: jasny szary (#757575)
 
 ## Typografia
-- Nagłówek na karcie: Inter Medium 12px
-- Cena/opis na karcie: Inter Regular 10px
-- Tytuł dzielnicy: Inter Small 10px
+- Nagłówek: Display XLarge, wag 800, center
+- Tekst CTA: Button Large, wag 700
+- Tekst pomocniczy: Body Small, wag 400
 
 ## Komponenty i spacing
-- Siatka: disposition_grid(children: ..., crossAxisCount: 2)
-- Margines między kartami: 8px poziomo i pionowo
-- Margines ekranu: 16px po bokach
-- Karta oferty: wysokość ograniczone 140px, szerokość pełna z padding 12px
+- Główny CTA przyciel: min 56x56 dp, pełna szerokość ekranu z paddingiem 24px z każdej strony
+- Espacing: 48px między głównym elementem a resztą ekranu
+- Żadnych dodatkowych komponentów na głównym ekranie poza tytułem aplikacji na górze
+- Pandasy w rogach: promień 20px, oddalone od rogu o 32px, elevated 2dp
 
-## Kształty, głębię i motion
-- Kształt kart: border radius 8px
-- Głęboka cień: elevation 2 stałe na kartach
-- Motion: pojawianie się kart z animacją scale 0->1 (150ms), hover effect scale 1.03
+## Kształty, głębią i motion
+- Radius przyciela: 8px (nieco ostry), lub 16px dla bardziej okrągłego wariantu
+- Elevation: 4dp stały przyciel
+- Animacja: 200ms scale down przy najechaniu, 300ms fade przy akcji
+- Powiększenie przyciśnięcia przyciela: 0.95x przez 0.1s, powrót do 1.0x
 
 ## Treatment głównego CTA
-"Znajdź rzeczy blisko domu" jako tekst pod siatką lub ikona mapy w lewym górnym rogu. Brak FAB na ekranie głównym (akcja "Dodaj ogłoszenie" w innym miejscu nawigacji).
+Główny CTA to duży przyciel z ikoną i tekstem: "+ Dodaj rzecz" lub "Przeglądaj oferty". Przyciel ma kontrastowy kolor na tle białym, lub białą czcionkę na kolorowym tle. Centralnie umieszczony, przyciąga wzrok. Pandasy w rogach są subtelne – nie konkurują o uwagę z przycieniem.
+
+## Hierarchy contract
+1. Jeden dominujący fokus: główny przyciel CTA
+2. Wszystko drugie: pandas w rogu ekranu jako decoration, informacja na dole o liczbie ofert
+3. Czego styl nie może podbić do tej samej wagi: żadnych elementów rywalizujących o uwagę użytkownika z głównym przycieniem, żadnych długich opisów na głównym ekranie, żadnych chmur kategorii
 
 ## Informacje zostawione na Home
-- Siatka ofert (2x2 lub 3x3)
-- Miniatury ofert z zdjęciem, tytułem i ceną
-- Tekst "Znajdź rzeczy blisko domu" pod siatką
-- Ikona mapy w lewym górnym rogu (opcjonalnie)
+- Tytuł aplikacji na samej górze (krótki, 2-3 znaki)
+- Ikona aplikacji lub logo
+- Sam główny CTA przyciel
+- Może minuta instrukcji "co dalej" jako subtelny tekst pod CTA
+- Pandasy w rogach ekranu jako maskotka w małej skali
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełna oferta po tapie w kartę
-- Map lokalna z położeniem oferty
-- Filtracja po odległości w innym ekranie
+- Pełny ekran wyboru: "Co robisz dzisiaj?" z opcjami: Dodaj rzecz, Przeglądaj, Moje rzeczy
+- Bottom sheet z listą ostatnio dodawanych rzeczy
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_d.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_grid_card.dart` - pojedyncza karta w siatce
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/ui/widgets/fab_button.dart` – główny widget przyciela FAB
+- `lib/features/home/ui/screens/home_minimal_screen.dart` – główny ekran Home w tym wariancie
+- `lib/features/home/models/minimal_model.dart` – uproszczony model stanu
 
 ## Układ ekranu
-- Scaffold z body jako GridView.builder z 2x2 lub 3x3 disposition
-- Brak aplikbaru (prosty ekran fokusu na siatce)
-- Tekst informacyjny "Znajdź rzeczy blisko domu" lub ikona mapy
-- Brak FAB (akcja dodawania znajduje się w profilu lub innym ekranie)
+- Górny pasek: tytuł aplikacji lewy górny róg, ikona prawa górny róg (opcjonalnie)
+- Środek: pusty space z koncentracją na głównym CTA przyciel wyśrodkowanym
+- Dolny pasek: pusty lub subtelny tekst instruktażowy
+- Dolne rogi: pandas jako maskotka aplikacji w skali 1/4 rozmiaru ekranu
 
 ## Fake data
-- Karta 1: "Czyste buciki, 0 zł, Centrum" (najbliższa)
-- Karta 2: "Deska do krojenia, 5 zł, Śródmieście"
-- Karta 3: "Wózek spacerowy, oddaj", lewa dolna
-- Karta 4: "Zabawka edukacyjna, 12 zł", prawa dolna
+- Jeden przykładowy CTA przyciel: "+ Dodaj rzecz" jako główny element testowy
+- Tytuł aplikacji: "Lublin" lub ikona marker miasta
+- Pandasy w rogach: skryptowe nazwy "Basia" i "Zosia"
 
 ## Nawigacja
-- Tap w kartę oferty: otwarcie szczegółów oferty
-- Pull-to-refresh: odświeżenie siatki ofert (symulacja nowych ofert)
-- Ikona mapy: otwarcie mapy lokalnej z zaznaczeniem dzielnicy
-- Brak możliwości sortowania na ekranie głównym (tylko odległość)
+- Tap w CTA: natychmiastowa odpowiedź (skala 0.95 na 0.1s, potem otwarcie bottom sheet)
+- Swipe w dół: zamknięcie bottom sheet bez akcji
+- Inne gesty: minimalne, unikane na głównym ekranie
 
-## Główny gest i mikrointerakcje
-- Tap w kartę oferty: powiększenie karty do 105% i otwarcie szczegółów
-- Mikrointerakcja: delikatne wibracje przy tapie w kartę
-- Animaion: scale 1.0 -> 1.05 przy tocarte karty (100ms)
-- Pull-to-refresh: animacja obracającego się indykatora (300ms)
-
-## Sub-ekrany lub placeholdery
-- HomeVariantDGridPlaceholder - placeholder siatki podczas ładowania
-- HomeVariantDSingleCardPlaceholder - placeholder pojedynczej karty
-- HomeVariantDDetailScreen - ek szczegółów oferty po tapie
-- HomeVariantDMapScreen - mapa lokalna z podziałem na dzielnice
+## Gesty i mikrointerakcje
+- Tap w CTA: natychmiastowa odpowiedź (skala 0.95 na 0.1s, potem otwarcie bottom sheet)
+- Hover/press effect: subtelne powiększenie przyciśnięcia
+- Animacja pojawiania się bottom sheet: 200ms slide up z eased curve
 
 ## Sposób podpięcia do preview
-- Wariant D jest wyświetlany w HomePreviewShell jako domyślny layout siatki
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- Grid items zaimplementowane jako symulowane dane, nie pobierane z API
+HomePreviewShell pokazuje centered CTA przyciel "+ Dodaj rzecz" do testowania tapów i reakcji na akcję.
 
 ## Kryteria akceptacji
-- [ ] Siatka ofert wyświetla się poprawnie (2x2 lub 3x3)
-- [ ] Karty uporządkowane od najbliższej dzielnicy (symulacja)
-- [ ] Tap w kartę otwiera szczegóły oferty
-- [ ] Pull-to-refresh odświeża siatkę ofert
-- [ ] Mikrointerakcja tapu w kartę (powiększenie + wibracja)
-- [ ] Animacja pojawiania się kart (scale entrance)
-- [ ] Tekst "Znajdź rzeczy blisko domu" widoczny pod siatką
+- [ ] Gówny przyciel CTA przyciel jest wizualnie wyodrębniony i przyciąga wzrok
+- [ ] Tap w CTA otwiera bottom sheet z opcjami akcji w 300ms
+- [ ] Ekran nie zawiera żadnych innych elementów rywalizujących o uwagę użytkownika
+- [ ] Przyciel ma odpowiedni target touch (min 48x48dp)
+- [ ] Animacja najechania i akcji jest płynna
+- [ ] Design wygląda równo w orientacjach portrait i landscape (główny przyciel zachowuje centralne rozmieszczenie)
+- [ ] Tekst na przycieliu jest krótki i czytelny (max 3 słowa)
+- [ ] Pandasy w rogu nie konkurują o uwagę z głównym przyciem

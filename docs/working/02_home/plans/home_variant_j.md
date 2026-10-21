@@ -1,116 +1,100 @@
-# Home Variant J - Map View
+# home_variant_j.md
 
-## Cel wariantu
-Pokazać użytkownikowi mapę Lublin z rozpropagowanymi punktami ofert, pozwalającą na wizualne poznanie gdzie rzeczy są dostępne w dzielnicach. Główna wartość to lokalizacja przestrzenna - "gdzie one są na mapie?".
+## Cel
+Minimalist with Pandas – absolutna czystość, minimum elementów, dwa pandas jako główna oznaka. Maximalizacja czystości, dwa pandas jako główna oznaka, absolutne minimum informacji na ekranie.
 
 ## Opisowa nazwa wariantu
-Map View
+Minimalist with Pandas
 
 ## Dlaczego pasuje do tej apki
-Lokalizacja dzieli na dzielnice - mapa wizualna pokazuje gdzie rzeczy są dostępne wizualnie. Użytkownik widzi dystrybucję ofert po dzielnicach od razu, bez czytania list.
+Maximalizacja czystości, dwa pandas jako główna oznaka, absolutne minimum informacji na ekranie. Dla użytkowników którzy cenią minimalizm i szybki dostęp do głównej funkcji bez rozpraszania uwagi setkami elementów.
 
 ## Archetyp
-Locator / Map Browser
+Minimalizm
 
 ## Gęstość
-Niska - mapa z punktami na niej (nie lista tekstowa)
+Bardzo niska – dwa pandas + bardzo mała liczba informacji
 
 ## Pierwszy fokus wzroku
-Mapa Lublin z rozpropagowanymi punktami
+Środek ekranu – dwa pandas
 
 ## Visual direction
-Przestrzenna, lokalizacyjna
+Białe tło, dwa pandas w centrum, minimalny tekst, ikony kategorii jako tiny odgałęzienia, duży przyciel "+" na dole
 
 ## ThemeData notes
-Położenie mapy, punkty w kolorach per typ przedmiotu, legenda, czytelne oznaczenia dzielnic
+Czysta biel, dwa kolory (niebieski/pomarańczowy) dla pandas, szary tekst, zero dodatkowych kolorów
 
 ## Paleta kolorów
-- Tło mapy: jasny szary #F5F5F5 lub biały #FFFFFF
--Punkty ofert: kolory per kategori (niebieski dla ubrań, zielony dla zabawek, pomarańczowy dla sprzętu)
-- Tekst dzielnic: ciemny brązowy #333333
-- legenda: szary #555555
+- Tło główne: białe (#FFFFFF)
+- Dwa pandas: niebieski (#4A90E2) i różowy (#FFB6C1)
+- Szary tekst: #757575
 
 ## Typografia
-- Tytuł "Wybierz dzielnicę": Inter Medium 14px
-- Nazwa dzielnicy na mapie: Inter Regular 12px
-- Legenda: Inter Small 10px
+- Wielki tekst "Dziecięcy Lublin": Display Large, wag 800, center
+- Małe liczby, ikony kategorii jako linie: Caption, wag 400
+- Tekst pomocniczy: Body Small, wag 400
 
 ## Komponenty i spacing
-- Componenta mapy: full width ekranu, height 250dp (lub większa przy potrzebie)
-- Punkt na mapie: wielkość 8-12dp w zależności od concentracji ofert w dzielnicy
-- Margines mapy: 16px po bokach ekranu
-- Legenda: height 40dp, padding 8px pionowo
+- Dwa pandas centered: zajmują 30% wysokości ekranu, odstęp pionowy między elementami 48px
+- Duży przyciel "+" na dole centered: min 48x48dp, colocado na środku ekranu
+- Ogromne marginesy po bokach ekranu: 48px po lewej i prawej
 
-## Kształty, głębię i motion
-- Kształt punktów na mapie: kołowe (circle), kolor per kategori
-- Motion: fade-in punktów przy ładowaniu mapy, pulse punktów nowych ofert (24h), zoom animacja przy pinche
+## Kształty, głębią i motion
+- Delikatne pulse na pandasach: 3s loop, subtelne
+- Fade-in przy appear: 200ms
+- Przyciel "+" delikatnie powiększa przyciśnięcia: 1.05x przez 0.1s
 
 ## Treatment głównego CTA
-"Obejrzyj mapę dzielnic" jako przycisk akcji na górze lub ikona mapy w lewym górnym rogu. Primary CTA to przełączenie między widem mapy a listą ofert. Może też być przycisk "Pokać mapę" który pojawia się przy zoomie.
+Główny CTA to "+ Dodaj ofertę" jako jedyny duży element na ekranie poniżej pandas. Jedyne duże elementy na całym ekranie – skupienie absolutnej uwagi na jednej akcji.
+
+## Hierarchy contract
+1. Jeden dominujący focie: dwa pandas centered (30% wysokości)
+2. Jedyjny drugi focie: jedyny duży CTA poniżej (pozostali)
+3. Czego styl nie może podbić do tej samej wagi: żadnych chmur kategorii, żadnych kart ofert, żadnych długich tekstów, tylko absolutne minimum
 
 ## Informacje zostawione na Home
-- Mapa Lublin z rozpropagowanymi punktami ofert po dzielnicach
-- Legenda po lewej stronie lub dole (typy ofert: ubrania, zabawki, sprzęt)
-- Tytuł "Wybierz dzielnicę" lub tekst pod mapą
-- Brak listy tekstowej ofert (tylko wizualna mapa z punktami)
+- Tytuł aplikacji: "Dziecięcy Lublin"
+- Dwa pandas centered center ekranu
+- Jeden duży CTA "+ Dodaj ofertę" na dole centered
+- Minimalny tekst krawędziowy (liczby kategorii jako tiny linie na krawędziach)
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełna oferta po tapie w punkt na mapie
-- Szczegóły oferty w panelu bocznym lub odd ekranie
-- Możliwość filtrowania punktów po kategorii na mapie
-- Panel wybierania dzielnicy jako bottom sheet
+- Pełny opis oferty (opis, cena, stan)
+- Multiple zdjęcia oferty
+- Dane kontaktowe (anonymizowane)
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_j.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_map.dart` - komponent mapy
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/widgets/pandas_center.dart` – pandas centered center ekranu
+- `lib/features/home/widgets/fab_bottom.dart` – przyciel na dole centered
+- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
+- `lib/features/home/models/minimal_model.dart` – model minimalny
 
 ## Układ ekranu
-- Scaffold z body jako Stack lub CustomPaint z mapą Lublina
-- Punkty ofert jakoCircleAvatar lub CustomContainer w miejscach na mapie
-- Legenda po lewej stronie ekranu (stałe) lub dole (przy przewijaniu)
-- Tytuł "Dziecięcy Lublin" lub "Wybierz dzielnicę" na samej górze
-- Brak FAB (akcja mapy to przełączenie widoku lub wybór dzielnicy)
+- Środek ekranu: dwa pandas centered (30% wysokości ekranu)
+- Dolny pasek: duży przyciel "+ Dodaj ofertę" centered na dole ekranu
+- Ogromne marginesy po bokach ekranu (48px po lewej i prawej)
 
 ## Fake data
-- Mapa Lublin (symulacja - prostokąt lub uproszczony kontur)
-- Punkt 1: Centrum - niebieski (ubrania), 5 ofert
-- Punkt 2: Śródmieście - zielony (zabawki), 3 oferty
-- Punkt 3: Wrightów - pomarańczowy (sprzęt), 1 oferta
-- Punkt 4: Center - niebieski (ubrania), 2 oferty (duplikat symulacji)
-- Legenda: "Ubrania (niebieski)", "Zabawki (zielony)", "Sprzęt (pomarańczowy)"
+- Dwa pandas centered: niebieski "Basia", różowa "Zosia", trzymają baloniki
+- Duży przyciel "+ Dodaj ofertę" na dole centered
+- Ogromne marginesy po bokach ekranu (48px)
 
 ## Nawigacja
-- Tap w punkt na mapie: otwarcie szczegółów oferty lub powiększenie mapy wokół punktu
-- Pinch zoom: powiększenie/mapie i przesuwanie
-- Ikona mapy w navbarze: przełączenie między widem mapy a listą ofert
-- Back button: powrót do poprzedniego widoku (mapa <-> lista)
-- Bottom sheet wybierający dzielnicę: po tapie w legendę lub obszar mapy bez punktu
+- Tap w pandas centered → szczegóły oferty bottom sheet
+- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
 
-## Główny gest i mikrointerakcje
-- Tap w punkt na mapie: powiększenie mapy wokół punktu (animate 200ms) lub otwarcie szczegółów
-- Pinch zoom / spread: powiększanie i pomniejszanie mapy
-- Mikrointerakcja: delikatne pulsing punktu nowej oferty (2s cykl), zmiana koloru przy hover
-- Animaion: fade-in punktów przy ładowaniu mapy (200ms), pulse nowych ofert
-
-## Sub-ekrany lub placeholdery
-- HomeVariantJMapPlaceholder - placeholder komponentu mapy gdy dane ładowane
-- HomeVariantJSinglePointPlaceholder - placeholder pojedynczego punktu na mapie
-- HomeVariantJDetailScreen - ek szczegółów oferty
-- HomeVariantJLegendPanel - panel legendy typów ofert
+## Gesty i mikrointerakcje
+- Tap w pandas centered → animacja, szczegóły oferty
+- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
 
 ## Sposób podpięcia do preview
-- Wariant J jest wyświetlany w HomePreviewShell jako komponent mapy
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- Map zadeklarowana jako stan wirtualny (punkty symulowane na stałe położeniach), nie jest to mapa dynamiczna z API
+HomePreviewShell pokazuje pandas centered + duży przyciel na dole do testowania tapów i nawigacji.
 
 ## Kryteria akceptacji
-- [ ] Mapa Lublin wyświetla się poprawnie jako tło/komponent
-- [ ] Punkty ofert rozpropagowane na mapie po dzielnicach (min. 3-4 punkty)
-- [ ] Punkty w kolorach per typ przedmiotu (według legendy)
-- [ ] Legenda widoczna i czytelna (typy: ubrania, zabawki, sprzęt)
-- [ ] Tap w punkt na mapie otwiera szczegóły oferty lub powiększa mapę
-- [ ] Pinch zoom działa płynnie (powiększanie/pomniejszanie mapy)
-- [ ] Mikrointerakcja pulsing dla nowych ofert (2s cykl)
-- [ ] Przełączanie mapa <-> lista przez ikonę/mapę w navbarze
-- [ ] Bottom sheet wyboru dzielnicy po tapie w legendę
+- [ ] dwa pandas centered center ekranu są widoczne i rozpoznawalne
+- [ ] duży przyciel "+ Dodaj ofertę" na dole centered jest aktywny
+- [ ] ogromne marginesy po bokach ekranu (48px) są obecne
+- [ ] design wygląda równo w orientacjach portrait i landscape
+- [ ] animacja delikatnego pulse na pandasach jest płynna (60fps)
+- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
+- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów

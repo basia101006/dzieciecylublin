@@ -1,110 +1,109 @@
-# Home Variant G - Search Focus
+# home_variant_g.md
 
-## Cel wariantu
-Pokazać użytkownikowi duży pasek wyszukiwania na samej górze ekranu z przykładowymi frazami, pozwalającym na szybkie znalezienie czegoś konkretnego. Główna wartość to bezpośredniość - "znajdź to, czego szukasz".
+## Cel
+Pionowa lista ofert z szybkimi filtrami u góry – użytkownicy przewijają listę, szybko dobierając filtry. Idealne dla osób które lubią przewijać treść w pionie, a nie przeciskać kart.
 
 ## Opisowa nazwa wariantu
-Search Focus
+List View with Quick Filters
 
 ## Dlaczego pasuje do tej apki
-Użytkownik wie czego szuka - wpisz frazę i szybko znajdź. Ten wariant kładzie nacisk na wyszukiwanie jako główny punkt wejścia na Home, bez rozpraszaczy na początku.
+Użytkownicy lubią przewijać listę – szybki dobór filtrów, łatwa nawigacja, brak konieczności uczenia się gestów swipu. Działa dobrze przy większej liczbie ofert, pozwala szybko znaleźć interesującą kategorię.
 
 ## Archetyp
-Searcher / Intended Finder
+Lista / Katalog
 
 ## Gęstość
-Średnia - duży pasek wyszukiwania + przykładowe sugestie pod nim
+Wysoka – lista ofert zajmuje większość ekranu, filtr u góry zajmuje minimalną przestrzeń
 
 ## Pierwszy fokus wzroku
-Pasek wyszukiwania na samej górze ekranu z przykładowymi frazami
+Góra ekranu – nagłówek "Ostatnie oferty"
 
 ## Visual direction
-Funkcjonalny, bezpośredni
+Pionowa lista kart ofert, pask filtra u góry, każda karta ma zdjęcie, tytuł, cenę, stan
 
 ## ThemeData notes
-Pasek wyszukiwania z ikoną lupy, kontrastowy tło, czytelna czcionka, przykładowe frazy w szarym tekście jako placeholder
+Kartki listy z lekkim cieniem, pas filtrowalny z ikonami, spójna kolorystyka przez cały ekran
 
 ## Paleta kolorów
-- Tło główne: białe #FFFFFF
-- Pasek wyszukiwania: przezroczysty lub jasny szary #F5F5F5
-- Ikona lupy: niebieska #2196F3
-- Tekst w pasku: ciemny szary #777777 (placeholder), czarny przy wpisywaniu
-- Tło klawiatury: białe
+- Białe karty: #FFFFFF
+- Niebieski pasek filtrowalny: #4A90E2
+- Czarna nazwa oferty: #212121
+- Pomarańczowy stan: #FF5722
+- Zielony stan: #4CAF50
 
 ## Typografia
-- Placeholder w pasku: Inter Regular 14px (np. "Czego szukasz?")
-- Tytuł ekranu: Inter SemiBold 18px nad paskiem
-- Tekst wyników: Inter Medium 14px
+- Nagłówek "Ostatnie oferty": Headline Small, wag 600
+- Tytuł oferty w karcie: Body Medium, wag 500
+- Cena oferty: Caption, wag 400
+- Tekst filtru: Label, wag 500
 
 ## Komponenty i spacing
-- Pasek wyszukiwania: height 48dp, pełna szerokości ekranu, padding horizontal 16px
-- Ikona lupy: lewy element paska, wielkość 24dp
-- Przykładowe frazy: height 24dp każda, padding vertical 4px, horizontal 8px
+- Kartki listy: wysokość 44px odstęp, szerokość pełna ekranu minus 16px paddingu lewego i prawego
+- Pasek filtrowalny: wysokość 36px, pełna szerokość ekranu z paddingiem 8px z każdej strony
+- Przyciel "+ Dodaj ofertę" na dole: min 48x48px, colocado na dole center
 
-## Kształty, głębię i motion
-- Kształt paska wyszukiwania: border radius 24px (okrągłe, wyraźne)
-- Motion: fade-in przykładowych fraz przy pojawianiu się ekranu, scale input 1.0->1.05 przy najechaniu
-- Animation keyboard: slide-up 250ms, fade-out przykładów 200ms
+## Kształty, głębią i motion
+- Powolne pojawianie się nowych wierszy przy scrollu: 300ms fade-in
+- Kartka listy ma lekki cień #E0E0E0
+- Przyciel na dole ma subtelne powiększenie 1.05x przyciśnięcia
 
 ## Treatment głównego CTA
-"Znajdź to, czego szukasz" jako placeholder w pasku wyszukiwania. Po wyszukaniu: przekierowanie do listy ofert z wynikami. CTA primary to wyszukiwanie.
+Główny CTA to "+ Dodaj ofertę" jako przyciel na dole listy. Ma być widoczny, ale nie rywalizować o uwagę z kartami ofert – znajduje się na samym dole, po wszystkich kartach.
+
+## Hierarchy contract
+1. Jeden dominujący fokus: pionowa lista ofert
+2. Drugorzędny: pasek filtrowalny u góry, przyciel na dole
+3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego poza samymi kartami ofert, długiego tekstu wewnątrz kart, elementów rywalizujących o uwagę użytkownika poza główną listą
 
 ## Informacje zostawione na Home
-- Pasek wyszukiwania na samej górze z ikoną lupy i placeholderem "Czego szukasz?"
-- 3-5 przykładowych fraz pod paskiem (np. "buciki", "zabawka", "wózek")
-- Brak listy ofert na ekranie głównym (po wyszukaniu użytkownik trafia do listy)
+- Tytuł aplikacji: "Dziecięcy Lublin"
+- Nagłówek "Ostatnie oferty"
+- Lista ofert (każda karta: zdjęcie, tytuł, cena, stan)
+- Przyciel "+ Dodaj ofertę" na dole listy
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Wyniki wyszukiwania jako oddzielny ekran z listą ofert
-- Możliwość filtrowania wyników po kategorii lub dzielnicy w innej warstwie
-- Historia ostatnich wyszukiwań w panelie bocznym
+- Pełny opis oferty (opis, cena, stan)
+- Multiple zdjęcia oferty
+- Dane kontaktowe (anonymizowane)
+- Lokalizacja dzielnicy oferty
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_g.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_search_bar.dart` - pasek wyszukiwania
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/ui/widgets/list_item.dart` – pojedyncza karta oferty w liście
+- `lib/features/home/widgets/quick_filter_bar.dart` – pasek filtrowalny u góry
+- `lib/features/home/lists/offer_list.dart` – lista ofert
+- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
+- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
 
 ## Układ ekranu
-- Scaffold z AppBar z tytułem "Dziecięcy Lublin" (opcjonalnie)
-- Body: główny element to pasek wyszukiwania na samej górze + przykładowe frazy poniżej
-- Brak FAB (akcja wyszukiwania prowadzi do innego ekranu)
-- Puste miejsce poniżej paska (aż do momentu wyszukania)
+- Góra ekranu: nagłówek "Ostatnie oferty" + pasek filtrowalny (36px wysokości)
+- Środek: pionowa lista kart ofert (scrollowalna)
+- Dolna część ekranu: przyciel "+ Dodaj ofertę" na dole listy
 
 ## Fake data
-- Placeholder w pasku: "Czego szukasz?"
-- Przykładowe frazy: "Czyste buciki", "Zabawka edukacyjna", "Wózek spacerowy", "Deska do krojenia"
-- Tekst przykładów: szary, lekko przezroczysty jako hint
+- 20 ofert do wyświetlenia w liście: "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa", "Rower 12'", "Desk child", "Educational set", "Toy collection", "Baby gear", "Desk child v2", "Educational set v2", "Toy collection v2", "Baby gear v2", "Rower 16' v2", "Książka bajkowa v2", "Zabawka pluszowa v2", "Stolik dziecięcy v2", "Zestaw klocki v2"
 
 ## Nawigacja
-- Tap w pasek wyszukiwania: otwarcie klawiatury i focus na pole wyszukiwania
-- Wyświetlenie przykładowych fraz pod paskiem jako sugerowane szybkie wyszukiwania
-- Tekst wpisany w pasku: przekierowanie do listy ofert z wynikami
-- Klawisz "Anuluj" / "Gotowe": zamknięcie klawiatury i powrót do Home
-- Back button: powrót do poprzedniego ekranu lub Home
+- Swipe w lewo/prawo na ofertę → akcja (oddaj/weź)
+- Tap w ofertę → szczegóły oferty bottom sheet
+- Tap w filtr → zastosuj filtr i odśwież listę
+- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
 
-## Główny gest i mikrointerakcje
-- Tap w pasek wyszukiwania: focus klawiatury i animacja przykładów (fade out 200ms)
-- Mikrointerakcja: ikona lupy lekko świeci (puls 2s) przy focusie paska
-- Animation: pole wyszukiwania rozszerza się przy focusie (szerokość z 200dp do pełna), 250ms
-- Przy najechaniu na przykładową frazę: mała animacja selection (scale 1.0->1.05)
-
-## Sub-ekrany lub placeholdery
-- HomeVariantGSearchBarPlaceholder - placeholder pasek wyszukiwania z przykładmi fraz
-- HomeVariantGResultsListPlaceholder - placeholder listy wyników wyszukiwania
-- HomeVariantGDetailScreen - ek szczegółów oferty
-- HomeVariantGRecentSearchesPanel - panel historii ostatnich wyszukiwań (opcjonalnie)
+## Gesty i mikrointerakcje
+- Swipe w lewo/prawo na ofertę → akcja (oddaj/weź)
+- Tap w ofertę → szczegóły oferty bottom sheet w 300ms
+- Tap w filtr → zastosuj filtr i odśwież listę
+- Pull-to-refresh: przewiń na górę i puszczć odświeżenie listy
 
 ## Sposób podpięcia do preview
-- Wariant G jest wyświetlany w HomePreviewShell jako ekran z paskiem wyszukiwania
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- Search bar zadeklarowany jako stan wirtualny, przykładowe frazy są hardcoded
+HomePreviewShell pokazuje uproszczoną listę ofert z filtrem u góry do testowania tapów i scrollowania.
 
 ## Kryteria akceptacji
-- [ ] Pasek wyszukiwania widoczny na samym górze ekranu
-- [ ] Ikona lupy znajduje się po lewej stronie paska
-- [ ] Placeholder "Czego szukasz?" widoczny w pasku (lub przykładowa fraza)
-- [ ] Minimum 3 przykładowe frazy pod paskiem jako szybkie sugerowane wyszukiwania
-- [ ] Tap w pasek wyszukiwania otwiera klawiatury
-- [ ] Animation focus i rozszerzanie paska (250ms)
-- [ ] Przykładowe frazy przyciskowe do szybkiego wyszukiwania
-- [ ] Back/klawisz anulowania zamyka klawiatury i wraca do Home
+- [ ] pionowa lista ofert zajmuje większość ekranu
+- [ ] pasek filtrowalny u góry ma wysokość 36px i zawiera ikony kategorii
+- [ ] oferty są wyświetlane w kartekach z zdjęciem, tytułem, ceną, stanem
+- [ ] przyciel "+ Dodaj ofertę" na dole listy jest aktywny
+- [ ] design wygląda równo w orientacjach portrait i landscape
+- [ ] przewijanie listy jest płynne (60fps)
+- [ ] filtr po tapie powoduje odświeżenie listy z odpowiednimi ofertami
+- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
+- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów

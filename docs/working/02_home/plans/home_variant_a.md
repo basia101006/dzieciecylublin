@@ -1,100 +1,122 @@
 ﻿# home_variant_a.md
 
 ## Cel
-Przedstawienie rzeczy do oddania lub zdobycia poprzez swipe decisions - użytkownik przeciska karty w lewo lub w prawo, podobnie jak w aplikacjach datingowych.
+Przedstawienie dwóch pandas w centrum ekranu (Panda braciszek ubrana na niebiesko i Panda siostrzyczka ubrana na różo), które trzymają kolorowe baloniki, z chmurkami kategorii wokół oraz słońcem i uśmiechniętymi buźkami między chmurkami. Główny nacisk na wizualny design "dwie pandy" z kategoriami jako tło.
 
 ## Opisowa nazwa wariantu
-Swipe deck decyzji
+Dwie Pandy i Chmurki Kategorii
 
 ## Dlaczego pasuje do tej apki
-Użytkownikom Lublińszczyzny zależy na szybkim przeglądzeniu ofert bez konieczności czytania długich opisów. Swipe jest naturalny dla mobilnych urządzeń i pozwala szybko ocenić wartość rzeczy.
+Użytkownicy (Mamy z Lublina) odpowiadają na wizualny rozpoznawalny design – dwa pandas budują zaufanie i ciepło, a chmury kategorii szybko informują, co można w aplikacji znaleźć. Projekcja emocjonalna pandas zachęca do interakcji, a kategorie ułatwiają nawigację.
 
 ## Archetyp
-Decyzja / Selekcja
+Opieka / Troska / Eksploracja
 
 ## Gęstość
-Niska - jeden element na ekranie w głównym widoku
+Niska – dwa główne elementy (pandas) na środku + chmury kategorii wokół + słońce/buźki między nimi
 
 ## Pierwszy fokus wzroku
-Pionowy kartik z przyciskiem akcji swipe
+Środek ekranu – dwa pandas trzymające baloniki
 
 ## Visual direction
-Przejrzysty, duże karty, minimal tekst, wyraźna animacja swipe
+Miękki, dziecięcy styl, zaokrąglone krawędzie, animacje "wybubrowane", jasne kolory, miękkie kształty
 
 ## ThemeData notes
-Jasne tło, mocne akcenty kolorystyczne, duża typografia dla tytułów kart, mniejsza dla informacji pomocniczych
+Jasne tło, pastelowe akcenty (niebieski/pomarańczowy), zaokrąglone komponenty, miękka typografia, delikatne cienie
 
 ## Paleta kolorów
-- Tło główne: jasne kremowe (#FFF8F0)
-- Akcent główny: ciepły pomarańcz (#FF8A65)
-- Akcent pomocniczy: morska zieleń (#88C0D0)
-- Tekst primary: ciemny brąz (#5D4037)
-- Tekst secondary: szary (#7D858E)
+- Tło główne: biało-creme (#FFF8F0)
+- Niebieski (panda braciszek): #4A90E2
+- Różowy (panda siostrzyczka): #FFB6C1
+- Zielony (kategoria "Opieka zdrowotna"): #88C0D0
+- Pomarańczowy (kategoria "Platforma Sprzedażowa"): #FF8C00
+- Szary tekst: #5D4037
+- Białe elementy: #FFFFFF
 
 ## Typografia
-- Nagłówek: Display Large, wag 700
-- Tekst karta: Body Medium, wag 500
-- Tekst pomocniczy: Caption, wag 400
+- Nazwa aplikacji: Display Large, wag 700, okrągła czcionka
+- Tytuł pandas: Body Medium, wag 500
+- Tekst kategorii: Caption, wag 400
+- Wyśrodkowany tekst "Dziecięcy Lublin": Headline Medium, wag 600
 
 ## Komponenty i spacing
-- Kartą główną z padded marginem 24px
-- Przyciskami akcji min 48x48px
-- Espacing poziome: 16px wewnątrz karty, 24px między kartami
-- Espacing pionowe: 12px w treści karty
+- Pandę główne: promień 24px, elevated 4dp
+- Chmury kategorii: promień 16px, delikatny cień
+- Słońce/buźki: promień 50%, świecący efekt
+- Przycisk "+ Dodaj rzecz": min 48x48px, okrąglek
 
-## Kształty, głębia i motion
-- Radius karty: 12px
-- Elevation: 2dp w stanie nieruchomym, 4dp przy najechaniu
-- Animacja swipe: 200ms smooth drag, 150ms snap back przy cofnięciu, 200ms tilt przy aktywnym swipingu
+## Kształty, głębią i motion
+- Radius pandas: 24px (okrągłe)
+- Elevation pandas: 4dp stały, 6dp przy najechaniu
+- Animacja pandas: delikatne pływanie pionowe (2s loop), mruganie oczami co 3s
+- Chmury: unoszą się lentekrotnie w lewo/w prawo (1.5s loop)
+- Słońce: delikatne mruganie co 4s
+- Przyciśnięcie pandas: małe wibracje wibracyjne
 
 ## Treatment głównego CTA
-Główny CTA to sam gest swipowania - wizualna strzałka wskazująca kierunek + napis "Daję" / "Szukam" na dole ekranu
+Główny CTA to "+ Dodaj rzecz" umieszczony na dole środkiem ekranu, okrągły przycisk z ikoną plusa. Alternatywnie – tap w którąkolwiek panda otwiera bottom sheet z ofertami.
+
+## Hierarchy contract
+1. Najważniejszy: dwa pandas w centrum ekranu
+2. Drugorzędne: chmury kategorii u góry i na boku, słońce/buźki między chmurkami
+3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego, długiego tekstu, elementów rywalizujących o uwagę użytkownika
 
 ## Informacje zostawione na Home
-- Tytuł rzeczy (krótki, max 40 znaków)
-- Miniatura zdjęcia
-- Stan rzeczy (dostępna, oddana, reserved)
-- Cena opcjonalna
+- Tytuł aplikacji: "Dziecięcy Lublin"
+- Ikona pandas jako maskotka aplikacji
+- Szybki podgląd: "X oferta w Twojej dzielnicy"
+- Główny przycisk: "+ Dodaj rzecz"
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis rzeczy
-- Multiple zdjęcia
-- Dane kontaktowe
-- Lokalizacja dzielnicy
+- Pełny opis oferty (opis, cena, stan)
+- Multiple zdjęcia oferty
+- Dane kontaktowe (anonymizowane)
+- Kalendarz terminów odbioru
+- Lista ulubionych ofert
 
 ## Struktura plików
-- `lib/features/home/ui/widgets/swipe_card.dart` - główny widget karty do swipowania
-- `lib/features/home/ui/widgets/swipe_controls.dart` - przyciski directions (left/right)
-- `lib/features/home/models/item_model.dart` - model rzeczy do przeciągania
+- `lib/features/home/ui/widgets/panda_widget.dart` – główny widget pandas
+- `lib/features/home/ui/widgets/category_cloud.dart` – chmury kategorii
+- `lib/features/home/ui/widgets/sun_smiles_widget.dart` – słońce i uśmiechnięte buźki
+- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
+- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
 
 ## Układ ekranu
-- Górny pasek z tytułem aplikacji i ikoną powiadomień
-- Środek: główny swipe deck z kartami
-- Dolny pasek z przyciskami alternatywnymi lub profilem
+- Górny pasek: tytuł aplikacji "Dziecięcy Lublin" + ikona pandas
+- Środek: dwa pandas (niebieski i różowy) trzymające baloniki, rozmieszczone pionowo lub poziomo w zależności od orientacji
+- Wokół pandas: chmury kategorii rozproszone wokół ekranu
+- Między chmurki: słońce i uśmiechnięte buźki
+- Dolny pasek: przyciel "+ Dodaj rzecz" centered
 
 ## Fake data
-- 5 przykładowych rzeczy do oddania: "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa"
-- Każda z unikalnym zdjęciem placeholder'owym i unikalnym tytułem
+- Panda braciszek: niebieska, imię "Basia", trzyma 3 baloniki różowe, żółte, zielone
+- Panda siostrzyczka: różowa, imię "Zosia", trzyma 2 baloniki niebieskie, białe
+- Kategory: po 2-3 oferty w każdej z 10 kategorii
+- Słońce/buźki: animowane co 2s nowy obrazek
 
 ## Nawigacja
-- Swipe left: "Oddaj/przekaż komuś innemu"
-- Swipe right: "Weź dla siebie / Zainteresuj się"
-- Tap w kartę: otwórz szczegóły bottom sheet
+- Tap w którąkolwiek panda → otwórz bottom sheet z ofertami
+- Tap w chmurkę kategorii → nawigacja do ekranu kategorii
+- Tap w słońce/bużkę → animacja losowa zmiany koloru lub animacja
+- Swipe w lewo/prawo → przełączenie między ofertami w bottom sheet
 
 ## Gesty i mikrointerakcje
-- Drag horizontal: przesuwanie karty w lewo/prawo
-- Prędkość zależna od szybkości przesunięcia palcem
-- Hover state: karta lekko się powiększa przy najechaniu
-- Snap animation: karta "zjada" w wskazanym kierunku
+- Tap w panda → animacja wibracji + otwarcie bottom sheet
+- Long press na panda → pokaz informacji o pandas (imie, wiek "symboliczny")
+- Swipe w lewo/prawo między chmurkami kategorii
+- Tap w słońce → zmiana koloru tła lub animacja "słońca wzejścia"
+- Hover state (mobile: press) na pandas: małe powiększenie 1.05x
 
 ## Sposób podpięcia do preview
-HomePreviewShell pokazuje carousel z fetchowymi kartami swipe do testowania gestów.
+HomePreviewShell pokazuje centralne pandas z chmurkami kategorii do testowania tapów i nawigacji.
 
 ## Kryteria akceptacji
-- [ ] Użytkownik może swipe lewo prawą kartę płynnym gestem
-- [ ] Karta snapuje w odpowiednim kierunku przy puśnięciu
-- [ ] Animacja tilt podczas aktywnego swipingu
-- [ ] Stan karty aktualizuje się po akcji (done/pending)
-- [ ] Bottom sheet z szczegółami otwiera się po tapie w kartę
-- [ ] Minimalna 3 karty w decku jednocześnie
-- [ ] Gesty działają na obu orientacjach (portrait/landscape)
+- [ ] dwa pandas są wyśrodkowane na ekranie i widać obie postacie
+- [ ] chmury kategorii są klikalne i nawigują do odpowiednich ekranów
+- [ ] słońce i buźki między chmurkami animują się płynnie
+- [ ] tap w panda otwiera bottom sheet z ofertami w 300ms
+- [ ] przyciel "+ Dodaj rzecz" na dole ekranu jest aktywny
+- [ ] design wygląda równo w orientacjach portrait i landscape
+- [ ] animacja pandas (pływanie, mruganie) jest płynna (60fps)
+- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
+- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów

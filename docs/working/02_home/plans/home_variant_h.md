@@ -1,112 +1,111 @@
-# Home Variant H - Favorites Priority
+# home_variant_h.md
 
-## Cel wariantu
-Pokazać użytkownikowi ulubione przedmioty na samej górze ekranu, budując lojalność i pozwalając szybki dostęp do tego, co najważniejsze. Główna wartość to personalizacja - "to jest Twoje przestrzenie".
+## Cel
+Floating Action Button w centrum + kategorie rozproszone wokół + pandas w rogach jako maskotka aplikacji. Główny impuls to FAB, a kategorie dostępne po długim naciśnięciu lub po tapie w FAB rozszerzający się do siatki.
 
 ## Opisowa nazwa wariantu
-Favorites Priority
+Floating Action + Categories
 
 ## Dlaczego pasuje do tej apki
-Zaawansowani użytkownicy mają ulubione przedmioty / dzielnice - pokazanie ich first buduje lojalność i zachęca do powrotów do aplikacji. Główna wartość to "to jest Twoje".
+FAB (Floating Action Button) jako główny impuls do dodawania rzeczy, a kategorie rozproszone wokół pozwalają na szybki podgląd dostępnych kategorii bez konieczności wychodzenia z ekranu głównego. Pandas w rogach budują emocjonalny związek i rozpoznawalność marki.
 
 ## Archetyp
-Loyalist / Saver
+Action / Initiation
 
 ## Gęstość
-Niska - lista ulubionych z wyróżnieniem, minimalny szum
+Średnia – FAB w centrum, kategorie wokół, pandas w rogach
 
 ## Pierwszy fokus wzroku
-Tekst "Twoje ulubione" + lista z ikoną serduszka
+Środek ekranu – FAB
 
 ## Visual direction
-Personalny, "to jest Twoje przestrzenie"
+FAB z ikoną "+", kategorie rozproszone wokół w łuku, pandas w rogach ekranu, animacja rozszerzania FAB do siatki kategorii
 
 ## ThemeData notes
-Wyraźne ikony serduszka (wypełnione/puste), wyróżnione tło dla ulubionych, spójna kolorystyka personalna
+FAB z kontrastowym kolorem, kategorie w pastelach, pandas w tych samych kolorach co w innych wariantach, spójna typografia przez cały ekran
 
 ## Paleta kolorów
-- Tło główne: białe #FFFFFF
-- Tło ulubionych przedmiotów: bardzo jasny różowy/brązowy #FFF0E1 (współczułowy dla "ulubionych")
-- Ikona serduszka (wypełnione): różowe #FFCCD5
-- Ikona serduszka (puste): szare claro #CCCCCC
-- Tekst primary: ciemny brązowy #333333
+- FAB: zielony "#4CAF50" lub pomarańczowy "#FF5722"
+- Kategorie: pastelowe odcienie niebieskiego, różu, zieleni, pomarańczu
+- Pandas: niebieski (#4A90E2) i różowy (#FFB6C1)
+- Tło: białe (#FFFFFF) lub bardzo jasne szare (#FAFAFA)
 
 ## Typografia
-- Tytuł "Twoje ulubienne": Inter SemiBold 16px
-- Nazwa przedmiotu na liście: Inter Regular 13px
-- Ikona serduszka: 20x20 dp
+- Tekst FAB: "Dodaj rzecz", wag 600
+- Tekst kategorii: wag 400, mniejszy niż FAB
+- Reszta tekstu: wag 400
 
 ## Komponenty i spacing
-- Sekcja "Twoje ulubione": height 80dp z nagłówkiem i listą
-- Element listy ulubionych: height 48dp z padding 8px pionowo, padding horizontal 12px
-- Margines między elementami listy: 4px
-- Padding ekranu poziome: 16px
+- FAB: min 56x56dp, colocado na środku ekranu
+- Kategorie: rozproszone wokół FAB w odległości 80px, rozmiar kołowy 40x40dp
+- Pandas w rogu: promień 24px, oddalone od rogu o 32px, elevated 2dp
 
-## Kształty, głębię i motion
-- Kształt elementu ulubionego: border radius 8px (lekkie zaokrąglenie)
-- Głęboka cień: elevation 1 na elementach ulubionych
-- Motion: appear animation świeżych ulubionych (scale 0->1 200ms), heartbeat ikony serduszka przy dodaniu nowego
+## Kształty, głębią i motion
+- Animacja FAB rozszerzającego się do siatki kategorii: 200ms, eased curve
+- Kategorie po rozszerzeniu FAB: pojawiają się stopniowo po 100ms każdy
+- Pandas w rogu: mruganie co 4s
+- Powiększenie FAB przyciśnięcia: 0.95x przez 0.1s, powrót do 1.0x
 
 ## Treatment głównego CTA
-"Dodaj do ulubionych" jako interakcja na kartach (ikona serduszka). Primary CTA to oznaczenie/odznaczenie ulubienia. Może też być przycisk "Zarządzaj ulubionymi" w panelu.
+Główny CTA to FAB – główny przyciel rozszerzający się do siatki kategorii po tapie. Po rozszerzeniu FAB disappeara i zamienia się w siatkę kategorii, a pod spodem pojawia się przyciel "+ Dodaj ofertę" na dole center.
+
+## Hierarchy contract
+1. Jeden dominujący fokus: FAB centralny
+2. Drugi poziom: kategorie rozproszone wokół FAB, pandas w rogu ekranu
+3. Trzeci poziom: przyciel "+ Dodaj ofertę" na dole center po rozszerzeniu FAB
+4. Czego styl nie może podbić do tej samej wagi: żadnych elementów rywalizujących o uwagę z FAB na etapie początkowym, żadnych długich opisów na ekranie początkowym, żadnych chmur kategorii wieżących nad FAB
 
 ## Informacje zostawione na Home
-- Sekcja "Twoje ulubione" z nagłówkiem i listą przedmiotów (3-5 elementów max)
-- Ikona serduszka przy każdym przedmiocie (wypełnione lub puste w zależności od statusu)
-- Brak ofert obcych użytkowników jako głównego elementu
+- Tytuł aplikacji: "Dziecięcy Lublin"
+- FAB centralny z ikoną "+"
+- Kategorie rozproszone wokół (po tapie w FAB)
+- Pandas w rogu ekranu jako maskotka
+- Po rozszerzeniu FAB: przyciel "+ Dodaj ofertę" na dole center
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełna oferta po tapie w ulubioną kartę
-- Akcja "Usuń z ulubionych" (tap w ikonę serduszka)
-- Ekran zarządzania całą listą ulubionych w innym miejscu aplikacji
+- Pełny ekran wyboru: "Co robisz dzisiaj?" z opcjami: Dodaj rzecz, Przeglądaj, Moje rzeczy
+- Bottom sheet z listą ostatnio dodawanych rzeczy
 
 ## Struktura plików
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_h.dart` - główny widget wariantu
-- `lib/features/home/ui/temporary_widgets/variants/home_variant_favorite_item.dart` - element ulubionego przedmiotu
-- `lib/features/home/ui/temporary_widgets/home_preview_shell.dart` - powłoka podglądu
+- `lib/features/home/ui/widgets/fab_button.dart` – główny widget przyciela FAB
+- `lib/features/home/ui/widgets/category_expander.dart` – kategorie rozszerzające się z FAB
+- `lib/features/home/widgets/panda_corner.dart` – panda w rogu ekranu
+- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
+- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
 
 ## Układ ekranu
-- Scaffold z body jako SingleChildScrollView
-- Sekcja "Twoje ulubione" na samej górze (nagłówek + lista)
-- Reszta ekranu pozostaje pusta lub komunikat "Dodaj coś do ulubionych" gdy brak ulubionych
-- Brak FAB (akcja dodawania do ulubionych znajduje się na kartach ofert)
+- Środek ekranu: FAB z ikoną "+"
+- Wokół FAB: kategorie rozproszone wokół w łuku (po tapie w FAB)
+- Dolne rogi ekranu: pandas jako maskotka aplikacji
+- Po rozszerzeniu FAB: przyciel "+ Dodaj ofertę" na dole center
 
 ## Fake data
-- Tytuł sekcji: "Twoje ulubione" (podświetlone niebiesko/lub czerwono)
-- Przedmiot 1: "Ulubione buciki" (ikona serduszka wypełnione)
-- Przedmiot 2: "Ulubiona zabawka" (ikona serduszka wypełnione)
-- Przedmiot 3: "Planowana zabawka" (ikona serduszka puste - do dodania)
-- Tekst komunikatu gdy brak ulubionych: "Dodaj coś do ulubionych by tutaj pojawić się"
+- Jeden FAB: "+ Dodaj rzecz" z ikoną plusa
+- Kategorie po rozszerzeniu FAB: 10 kategorii wokół (Platforma Sprzedażowa, Opieka zdrowotna, Nianie, Atrakcje, Zajęcia dodatkowe, Sklepy stacjonarne, Korepetycje, Pogaduchy, Wydarzenia, Edukacja)
+- Pandas w rogu: niebieski i różowy, imiona "Basia" i "Zosia"
 
 ## Nawigacja
-- Tap w ulubiony przedmiot: otwarcie szczegółów oferty
-- Tap w ikonę serduszka: przełączenie statusu ulubionego (wypełnione <-> puste) z animacją
-- Swipe lewo na elemencie: opcja "Usuń z ulubionych"
-- Back button: powrót do poprzedniego ekranu lub Home
+- Tap w FAB → rozszerzanie do siatki kategorii (animacja 200ms)
+- Długie naciśnięcie na FAB → bezpośrednie otwarcie bottom sheet z ofertami
+- Tap w kategorię po rozszerzeniu FAB → nawigacja do ekranu kategorii
+- Tap w pandas w rogu → pokaż bottom sheet z ofertami
 
-## Główny gest i mikrointerakcje
-- Tap w ikonę serduszka: przełączenie statusu z animacją wypełniania/pustego serduszka (scale 0->1 200ms), krótkie haptics
-- Mikrointerakcja: delikatne pulsing ikony nowo dodanego ulubionego (3s cykl)
-- Swipe lewo: pokazanie przycisku "Usuń" z confirm dialogiem
-- Animation: usunięcie elementu z animacją swipe-out (150ms)
-
-## Sub-ekrany lub placeholdery
-- HomeVariantHFavoriteSectionPlaceholder - placeholder sekcji ulubionych gdy brak danych
-- HomeVariantHFavoriteItemPlaceholder - placeholder pojedynczego elementu ulubionego
-- HomeVariantHDetailScreen - ek szczegółów oferty
-- HomeVariantHManageFavoritesScreen - ek zarządzania ulubionymi (opcjonalnie)
+## Gesty i mikrointerakcje
+- Tap w FAB → rozszerzanie do siatki kategorii (animacja 200ms)
+- Długie naciśnięcie na FAB → bezpośrednie otwarcie bottom sheet
+- Tap w kategorię po rozszerzeniu FAB → nawigacja do ekranu kategorii
+- Tap w pandas w rogu → pokaż bottom sheet z ofertami
+- Hover state (mobile: press) na FAB: subtelne powiększenie 1.05x
 
 ## Sposób podpięcia do preview
-- Wariant H jest wyświetlany w HomePreviewShell jako ekran z sekcją ulubionych
-- Przełączanie między wariantami przez HomeVariantSwitcher
-- Favorite items zadeklarowane jako stan wirtualny (fake data), nie pobierane z backendu
+HomePreviewShell pokazuje FAB centralny + kategorie po tapie + pandas w rogu do testowania tapów i nawigacji.
 
 ## Kryteria akceptacji
-- [ ] Sekcja "Twoje ulubione" widoczna na samej górze ekranu
-- [ ] Minimum 1 ulubiony przedmiot wyświetlany (lub komunikat gdy brak)
-- [ ] Ikona serduszka wyraźnie wyróżnia status (wypełnione/puste)
-- [ ] Tap w ikonę serduszka przełącza status z animacją
-- [ ] Mikrointerakcja pulsing dla nowych ulubionych
-- [ ] Swipe lewo pokazuje przycisk "Usuń" z confirm dialogiem
-- [ ] Tap w przedmiot otwiera szczegóły oferty
-- [ ] Animation usunięciaelementu ze swipe (150ms)
+- [ ] FAB centralny jest widoczny i ma min. 56x56dp
+- [ ] po tapie w FAB kategorie rozszerzają się wokół (animacja 200ms)
+- [ ] Długie naciśnięcie na FAB otwiera bottom sheet bezpośrednio
+- [ ] pandas w rogu ekranu są widoczne i rozpoznawalne
+- [ ] Design wygląda równo w orientacjach portrait i landscape
+- [ ] animacja rozszerzania FAB jest płynna (60fps)
+- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
+- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów

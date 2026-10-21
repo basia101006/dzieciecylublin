@@ -1,95 +1,113 @@
 ﻿# home_variant_c.md
 
 ## Cel
-Przedstawienie rzeczy poprzez quick action focal - jeden wyraźny główny przycisk akcji, który od razu mówi użytkownikowi co ma zrobić. Minimalizm i fokusa.
+Interaktywny swipe deck ofert – użytkownik przeciska oferty w lewo/prawo, podobnie jak w aplikacjach randkowych, decydując czy oddać rzecz czy oddać dalej. Główna interakcja to gest swipingu.
 
 ## Opisowa nazwa wariantu
-Quick action focal
+Swipe Deck Items
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy doceniają przejrzystość - "co teraz robić?". jeden główny cel eliminuje decyzyjny szum i kieruje uwagę bezpośrednio do najważniejszej akcji - dodania rzeczy lub przeglądania ofert.
+Użytkownicy lubią przeciskać karty – naturalne dla mobilnych urządzeń, szybkie przeglądanie ofert, decydowanie "daję / szukam". Gest swipingu jest intuicyjny na touchach i angażuje użytkownika dłużej niż statyczne karty.
 
 ## Archetyp
-Celowy działanie / Fokalizacja
+Decyzja / Selekcja
 
 ## Gęstość
-Bardzo niska - jeden główny element na ekranie, dużo przestrzeni białej
+Niska – jeden element na ekranie w głównym widoku (karta oferty)
 
 ## Pierwszy fokus wzroku
-Środek ekranu - dominujący przycisk CTA
+Środek ekranu – karta oferty do swipingu
 
 ## Visual direction
-Minimalistyczny design, dużo przestrzeni wokół fokusa, jeden wyraźny akcent kolorystyczny
+Carousel kart z zdjęciem, ceną, stanem, wyraźna animacja tilt podczas swipingu, numer oferty "1 z 10"
 
 ## ThemeData notes
-Jasne tło, jeden mocny akcent, duży przycisk CTA, małe ilości tekstu, surowa typografia
+Karty z spójną strukturą, cień, lekki gradient, kolorowe akcenty na górze (panda), czytelna hierarchia informacji
 
 ## Paleta kolorów
-- Tło główne: białe (#FFFFFF) lub bardzo jasne szare (#FAFAFA)
-- Akcent główny: jeden wyraźny kolor (np. zieleń #4CAF50 lub pomarańcz #FF9800)
-- Tekst primary: ciemny (#212121)
-- Tekst disabled: jasny szary (#757575)
+- Tło główne: biały (#FFFFFF)
+- Karta oferty: biała (#FFFFFF) z lekkimi cieniami #E0E0E0
+- Akcent górny (panda na karcie): #4A90E2 (niebieski)
+- Tekst primary: ciemny szary (#212121)
+- Tekst sekundarny: średni szary (#757575)
 
 ## Typografia
-- Nagłówek: Display XLarge, wag 800, centrowany
-- Tekst CTA: Button Large, wag 700
-- Tekst pomocniczy: Body Small, wag 400
+- Tytuł oferty: Headline Small, wag 600, center within card
+- Cena oferty: Body Large, wag 500
+- Stan oferty: Caption, wag 400, tag kolorystycznie (zielony = oddana, pomarańczowa = dostępna)
+- Numer oferty: Overline, wag 400
 
 ## Komponenty i spacing
-- Główny CTA przycisk: min 56x56 dp, pełna szerokość ekranu z paddingiem 24px z każdej strony
-- Espacing: 48px między głównym elementem a resztą ekranu
-- Żadnych dodatkowych komponentów na głównym ekranie poza tytułem aplikacji na górze
+- Karta oferty: wysokość 200dp, szerokość pełna ekranu minus 32px paddingu, promień 12px, cień 2dp
+- Przyciski akcji w stopce karty: min 40x40px, odstęp między przyciskami 8px
+- Numer oferty: "1 z 10" – nad kartą, mały promień 4px
 
 ## Kształty, głębią i motion
-- Radius przycisku: 8px (nieco ostry), lub 16px dla bardziej okrągłego wariantu
-- Elevation: 4dp stały przycisku CTA
-- Animacja: 200ms scale down przy najechaniu, 300ms fade przy akcji
+- Animacja tilt podczas swipingu: 200ms, ease-out, kąt maksymalny 15 stopni
+- Snap animation: 150ms snap w kierunku swipu
+- Hover state: karta lekko się powiększa 1.02x przyciśnięcia
+- Poświęcenie oferty: karta "znika" w kierunku swipu z animacją 200ms
 
 ## Treatment głównego CTA
-Główny CTA to duży przycisk z ikoną i tekstem: "+ Dodaj rzecz" lub "Przeglądaj oferty". Przycisk ma kontrastowy kolor na tle białym, lub białą czcionkę na kolorowym tle. Centralnie umieszczony, przyciąga wzrok.
+Główny CTA to gest swipowania samego w lewo/prawo – wizualna strzałka na dole ekranu wskazująca kierunek "Oddaj / Weź". Alternatywnie – przyciel "Zobacz ofertę" po lewym swipie.
+
+## Hierarchy contract
+1. Najważniejsza: karta oferty do swipingu (środek ekranu)
+2. Drugorzędne: numer oferty "1 z 10" na górze, przyciski akcji w stopce karty
+3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego poza kartą, długiego tekstu wewnątrz karty, elementów rywalizujących o uwagę poza kartą
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji na samej górze (krótki, 2-3 znaki)
-- Ikona aplikacji lub logo
-- Sam główny CTA przycisk
-- Może minuta instrukcji "co dalej" jako subtelny tekst pod CTA
+- Tytuł aplikacji: "Dziecięcy Lublin"
+- Numer oferty "1 z 10" (podczas przeglądania)
+- Szybki podgląd: "Przeciągnij w lewo lub w prawo, by zdecydować"
+- Główna informacja: "Decyduj co z tym zrobisz"
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny ekran wyboru: "Co robisz dzisiaj?" z opcjami: Dodaj rzecz, Przeglądaj, Moje rzeczy
-- Bottom sheet z listą ostatnio dodawanych rzeczy
+- Pełny opis oferty (opis, cena, stan)
+- Multiple zdjęć oferty
+- Dane kontaktowe (anonymizowane)
+- Lokalizacja dzielnicy oferty
+- Przyciel "Zapisz ulubioną"
 
 ## Struktura plików
-- `lib/features/home/ui/widgets/cta_button.dart` - główny widget przyciska CTA
-- `lib/features/home/ui/screens/home_minimal_screen.dart` - główny ekran Home w tym wariancie
-- `lib/features/home/models/minimal_model.dart` - uproszczony model stanu
+- `lib/features/home/ui/widgets/swipe_card.dart` – główny widget oferty do swipingu
+- `lib/features/home/ui/widgets/swipe_controls.dart` – przyciski directions (left/right)
+- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home z swipe deck
+- `lib/features/home/models/offer_model.dart` – model oferty do przeciągania
+- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
 
 ## Układ ekranu
-- Górny pasek: tytuł aplikacji lewy górny róg, ikona prawa górny róg (opcjonalnie)
-- Środek: pusty space z koncentracją na głównym CTA przycisku wyśrodkowanym
-- Dolny pasek: pusty lub subtelny tekst instruktażowy
+- Górny pasek: tytuł aplikacji "Dziecięcy Lublin" + numer oferty "1 z 10" center
+- Środek: karta oferty do swipingu (animated container z tilt effect)
+- Dolny pasek: wizualna strzałka wskazująca kierunek "Oddaj / Weź" + przyciel "Zobacz ofertę"
 
 ## Fake data
-- Jeden przykładowy CTA przycisk: "+ Dodaj rzecz" jako główny element testowy
-- Tytuł aplikacji: "Lublin" lub ikona marker miasta
+- 10 ofert do przeciągania: "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa", "Rower 12'", "Desk child", "Educational set", "Toy collection", "Baby gear"
+- Każda oferta ma unikalny zdjęcie placeholder'owe i unikalny stan (dostępna/oddana/reserved)
 
 ## Nawigacja
-- Tap w CTA: otwórz wybór akcji bottom sheet ("Dodaj rzecz", "Przeglądaj oferty", "Moje rzeczy")
-- Swipe w dół: zamknięcie bottom sheet bez akcji
-- Inne gesty: minimalne, unikane na głównym ekranie
+- Swipe left: "Oddaj/przekaż komuś innemu"
+- Swipe right: "Weź dla siebie / Zainteresuj się"
+- Tap w kartę: otwórz szczegóły oferty bottom sheet
+- Przyciel "Zapisz ulubioną" na dole bottom sheet
 
 ## Gesty i mikrointerakcje
-- Tap w CTA: natychmiastowa odpowiedź (skala 0.95 na 0.1s, potem otwarcie bottom sheet)
-- Hover/press effect: subtelne powiększenie przyciśnięcia
-- Animacja pojawiania się bottom sheet: 200ms slide up z eased curve
+- Drag horizontal: przesuwanie karty w lewo/prawo prędkością zależną od szybkości palca
+- Prędkość zależna od szybkości przesunięcia palcem
+- Hover state: karta lekko się powiększa 1.02x przyciśnięcia
+- Snap animation: karta "zjada" w wskazanym kierunku w 150ms
+- Poświęcenie oferty: animacja 200ms w kierunku swipu
 
 ## Sposób podpięcia do preview
-HomePreviewShell pokazuje centered CTA przycisk "+ Dodaj rzecz" do testowania tapów i reakcji na akcję.
+HomePreviewShell pokazuje carousel z ofertami do swipingu do testowania gestów.
 
 ## Kryteria akceptacji
-- [ ] Gówny CTA przycisk jest wizualnie wyodrębniony i przyciąga wzrok
-- [ ] Tap w CTA otwiera bottom sheet z opcjami akcji w 300ms
-- [ ] Ekran nie zawiera żadnych innych elementów rywalizujących o uwagę użytkownika
-- [ ] Przycisk ma odpowiedni target touch (min 48x48dp)
-- [ ] Animacja najechania i akcji jest płynna
-- [ ] Design wygląda równo w orientacjach portrait i landscape (główny CTA zachowuje centralne rozmieszczenie)
-- [ ] Tekst na przycisku jest krótki i czytelny (max 3 słowa)
+- [ ] użytkownik może swipe lewo/prawo kartę płynnym gestem
+- [ ] karta snapuje w odpowiednim kierunku przy puśnięciu
+- [ ] animacja tilt podczas aktywnego swipingu
+- [ ] stan oferty aktualizuje się po akcji (oddana/dostępna/reserved)
+- [ ] bottom sheet z szczegółami otwiera się po tapie w kartę
+- [ ] minimalna 3 karty w decku jednocześnie (dla testowania)
+- [ ] gesty działają na obu orientacjach (portrait/landscape)
+- [ ] animacja tilt jest płynna (60fps)
+- [ ] Full wartości hex dla kolorów
