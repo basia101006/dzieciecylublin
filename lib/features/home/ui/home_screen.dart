@@ -17,8 +17,8 @@ class _SwipeCard extends StatelessWidget {
   static const _kText = 'Przeciągnij w lewo lub w prawo';
   static const _kFontSize = 18.0;
   static const _kFontWeight = FontWeight.w500;
-  static const _kTextColor = Color(0xFF5D4037);
-  static const _kBackgroundColor = Color(0xFFF8F0);
+  static const _kTextColor = Color(0xFF5D4037FF);
+  static const _kBackgroundColor = Color(0xFFF8F0FF);
   static const _kCardRadius = 12.0;
   static const _kBoxShadowColor = Colors.black;
   static const _kBoxShadowBlurRadius = 8.0;
