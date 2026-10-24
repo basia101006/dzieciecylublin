@@ -4,7 +4,7 @@ count: 10
 labels: A, B, C, D, E, F, G, H, I, J
 style_notes: brak
 status:
-- A: done
+- A: pending
 - B: pending
 - C: pending
 - D: pending
@@ -14,5 +14,5 @@ status:
 - H: pending
 - I: pending
 - J: pending
-chosen: A
-chosen_path: lib/features/home/ui/temporary_widgets/variants/home_variant_a.dart
+chosen: null
+chosen_path: null
