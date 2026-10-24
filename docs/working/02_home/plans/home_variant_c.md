@@ -1,113 +1,126 @@
-﻿# home_variant_c.md
+﻿# Home Variant C - Swipe Category Deck
 
-## Cel
-Interaktywny swipe deck ofert – użytkownik przeciska oferty w lewo/prawo, podobnie jak w aplikacjach randkowych, decydując czy oddać rzecz czy oddać dalej. Główna interakcja to gest swipingu.
+## Cel wariantu
+Przewracanie kartami między kategoriami - użytkownik przewraca kartę w lewo lub w prawo, aby przejść do następnej kategorii. Platforma Sprzedażowa jako pierwsza karta, którą użytkownik widzi jako pierwszy.
 
 ## Opisowa nazwa wariantu
-Swipe Deck Items
+Swipe Category Deck
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy lubią przeciskać karty – naturalne dla mobilnych urządzeń, szybkie przeglądanie ofert, decydowanie "daję / szukam". Gest swipingu jest intuicyjny na touchach i angażuje użytkownika dłużej niż statyczne karty.
+Gest przewracania kartami jest angażujący i zabawiający, co pasuje do aplikacji dla mam - luźnego, codziennego użytkowania. Platforma Sprzedażowa jako pierwsza karta natychmiast komunikuje, że to jest główny cel aplikacji. Interakcja swipe jest naturalna dla urządzeń mobilnych.
 
 ## Archetyp
-Decyzja / Selekcja
+Explorer / Deck
 
 ## Gęstość
-Niska – jeden element na ekranie w głównym widoku (karta oferty)
+Średnia - jedna kategoria na ekran, użytkownik widzi tylko aktywną kartę. Eliminuje zmęczenie decyzyjne przez pokazywanie wszystkiego naraz.
 
 ## Pierwszy fokus wzroku
-Środek ekranu – karta oferty do swipingu
+Platforma Sprzedażowa jako pierwsza karta w dekcie (po lewej stronie, łatwy dostęp thumb).
+
+## Główne CTA
+"+ Dodaj rzecz" pojawia się jako floating button na dole prawo, który jest dostępny niezależnie od tego, która karta jest aktywna. Po kliknięcie w aktywną kartę - pokazanie ofert dla tej kategorii.
 
 ## Visual direction
-Carousel kart z zdjęciem, ceną, stanem, wyraźna animacja tilt podczas swipingu, numer oferty "1 z 10"
+Animacja "przewracania karty" (flip animation 400ms), progress bar na górze pokazujący który numer karty z całkowitej liczby 10, cienie dla głębi kart.
 
 ## ThemeData notes
-Karty z spójną strukturą, cień, lekki gradient, kolorowe akcenty na górze (panda), czytelna hierarchia informacji
+- Dynamiczne kolory berdasarkan aktywnej kategorii (każda karta ma swój kolor akcentowy)
+- Tło: białe z delikatnym cieniem dla kart
+- Animacje: płynne flip, eased curve
 
 ## Paleta kolorów
-- Tło główne: biały (#FFFFFF)
-- Karta oferty: biała (#FFFFFF) z lekkimi cieniami #E0E0E0
-- Akcent górny (panda na karcie): #4A90E2 (niebieski)
-- Tekst primary: ciemny szary (#212121)
-- Tekst sekundarny: średni szary (#757575)
+- Karta aktywna: wyróżniony kolor kategorii (różne odcienie)
+- Karty nieaktywne: jaśniejsze odcienie tego samego koloru, przezroczystość 0.5
+- Tło aplikacji: #FFFFFF
+- "+ Dodaj rzecz": #5D4037 (brązowy)
+- Progress bar: #5D4037
 
 ## Typografia
-- Tytuł oferty: Headline Small, wag 600, center within card
-- Cena oferty: Body Large, wag 500
-- Stan oferty: Caption, wag 400, tag kolorystycznie (zielony = oddana, pomarańczowa = dostępna)
-- Numer oferty: Overline, wag 400
+- Nagłówek na karcie: 20px, FontWeight.bold, na górze każdej karty
+- Nazwa kategorii: 16px, FontWeight.w600, pod nagłówkiem
+- Opis ofert: 14px, FontWeight.normal
 
 ## Komponenty i spacing
-- Karta oferty: wysokość 200dp, szerokość pełna ekranu minus 32px paddingu, promień 12px, cień 2dp
-- Przyciski akcji w stopce karty: min 40x40px, odstęp między przyciskami 8px
-- Numer oferty: "1 z 10" – nad kartą, mały promień 4px
+- Karta: wysokość 200px, szerokość: full screen width (z lekkim marginesem po bokach)
+- Margines między kartami: 16px (przy swipe)
+- Padding wewnątrz karty: 16px
+- "+ Dodaj rzecz": floating button, wysokość 56px, szerokość 56px, position: bottom right, odległość 16px od krawędzi
+- Progress bar: wysokość 4px, na samej górze ekranu, szerokość: 100% width
 
-## Kształty, głębią i motion
-- Animacja tilt podczas swipingu: 200ms, ease-out, kąt maksymalny 15 stopni
-- Snap animation: 150ms snap w kierunku swipu
-- Hover state: karta lekko się powiększa 1.02x przyciśnięcia
-- Poświęcenie oferty: karta "znika" w kierunku swipu z animacją 200ms
+## Kształty, głębia i motion
+- Border radius: 16px dla kart (okrąglone rogi, przypominające karty indeksowe)
+- Box shadow: elevation 4 dla aktywnej karty, 2 dla nieaktywnych
+- Motion: 
+  - Flip animation 400ms przy swipe lewo/prawo (3D rotation)
+  - Progress bar fill animation przy przewijaniu
+  - Scale animation 0.95→1.0 przy najechaniu na przyciel
 
 ## Treatment głównego CTA
-Główny CTA to gest swipowania samego w lewo/prawo – wizualna strzałka na dole ekranu wskazująca kierunek "Oddaj / Weź". Alternatywnie – przyciel "Zobacz ofertę" po lewym swipie.
-
-## Hierarchy contract
-1. Najważniejsza: karta oferty do swipingu (środek ekranu)
-2. Drugorzędne: numer oferty "1 z 10" na górze, przyciski akcji w stopce karty
-3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego poza kartą, długiego tekstu wewnątrz karty, elementów rywalizujących o uwagę poza kartą
+"+ Dodaj rzecz" przyciel pływający:
+- Pozycja: bottom right, 16px margin od krawędzi ekranu
+- Kolor tła: #5D4037, tekst: Colors.white
+- Shape: Circle (okrągły przyciel) lub przyciel z zaokrąglonymi rogami
+- Animacja: appear 300ms przy zmianie karty, scale 0.95→1.0 przy najechaniu
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Numer oferty "1 z 10" (podczas przeglądania)
-- Szybki podgląd: "Przeciągnij w lewo lub w prawo, by zdecydować"
-- Główna informacja: "Decyduj co z tym zrobisz"
+- Dek kart (widoczny tylko górny fragment każdej karty, lub pełna karta aktywna)
+- Platforma Sprzedażowa jako pierwsza karta (lewa strona dekta)
+- Progress bar na górze pokazujący numer karty z 10
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęć oferty
-- Dane kontaktowe (anonymizowane)
-- Lokalizacja dzielnicy oferty
-- Przyciel "Zapisz ulubioną"
+- Po przewróceniu karty → ekran ofert dla wybranej kategorii
+- Szczegóły oferty na ekranie szczegółowym
+- Bottom sheet z informacją o nowej ofercie lub polecanym przedmiocie
 
-## Struktura plików
-- `lib/features/home/ui/widgets/swipe_card.dart` – główny widget oferty do swipingu
-- `lib/features/home/ui/widgets/swipe_controls.dart` – przyciski directions (left/right)
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home z swipe deck
-- `lib/features/home/models/offer_model.dart` – model oferty do przeciągania
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+## Strukturę plików
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_c.dart
+lib/features/home/ui/widgets/category_deck.dart (nowy widget dek kart)
+lib/features/home/ui/widgets/swipe_controls.dart (already exists, reuse)
+lib/features/home/ui/widgets/flip_card_animation.dart (nowy widget animacji flip)
+```
 
 ## Układ ekranu
-- Górny pasek: tytuł aplikacji "Dziecięcy Lublin" + numer oferty "1 z 10" center
-- Środek: karta oferty do swipingu (animated container z tilt effect)
-- Dolny pasek: wizualna strzałka wskazująca kierunek "Oddaj / Weź" + przyciel "Zobacz ofertę"
+1. Górna część: Progress bar pokazujący numer karty z 10
+2. Środek: Dek kart - widoczna pełna karta aktywna (po lewej: Platforma Sprzedażowa), reszta kart częściowo widoczna po prawej jako "przewijane"
+3. Dol prawo: "+ Dodaj rzecz" floating button
+4. Dol lewe: Może być pokazany podgląd ofert lub pusty stan
 
 ## Fake data
-- 10 ofert do przeciągania: "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa", "Rower 12'", "Desk child", "Educational set", "Toy collection", "Baby gear"
-- Każda oferta ma unikalny zdjęcie placeholder'owe i unikalny stan (dostępna/oddana/reserved)
+- 10 kart kategorii, każda z unikalnym kolorem akcentowym
+- Platforma Sprzedażowa jako karta numer 1 (lewa)
+- Każda karta ma: tytuł kategorii, krótki opis, ikonę/lupę w prawego górnego rogu
+- Przy swipe: pokazywanie fragmentu kolejnej karty po prawej stronie (preview)
 
 ## Nawigacja
-- Swipe left: "Oddaj/przekaż komuś innemu"
-- Swipe right: "Weź dla siebie / Zainteresuj się"
-- Tap w kartę: otwórz szczegóły oferty bottom sheet
-- Przyciel "Zapisz ulubioną" na dole bottom sheet
+- Swipe left/right - przejście do kolejnej karty kategorii
+- Tapping w kartę → szczegółowy widok ofert dla tej kategorii
+- Tapping w "+ Dodaj rzecz" → ekran dodawania ogłoszenia (dostępny zawsze)
+- Progress bar klikalny - skok do wybranej kategorii (numer 1-10)
 
-## Gesty i mikrointerakcje
-- Drag horizontal: przesuwanie karty w lewo/prawo prędkością zależną od szybkości palca
-- Prędkość zależna od szybkości przesunięcia palcem
-- Hover state: karta lekko się powiększa 1.02x przyciśnięcia
-- Snap animation: karta "zjada" w wskazanym kierunku w 150ms
-- Poświęcenie oferty: animacja 200ms w kierunku swipu
+## Główny gest i mikrointerakcje
+- Primary gesture: Swipe left/right do przewracania kart
+- Micro-interactions:
+  - Flip animation 400ms z eased curve (3D rotation around Y axis)
+  - Progress bar update przy każdym swipe
+  - Scale animation 0.95→1.0 na "+ Dodaj rzecz" przy najechaniu
+  - Ripple effect przy tapping w przyciel
+  - Shadow depth zmiana przy flipie karty (karta aktywna ma cień głębszy)
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje carousel z ofertami do swipingu do testowania gestów.
+## Sub-ekrany lub placeholdery
+- HomeVariantCScreen (preview deck)
+- Category offers screen po przewróceniu karty
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] użytkownik może swipe lewo/prawo kartę płynnym gestem
-- [ ] karta snapuje w odpowiednim kierunku przy puśnięciu
-- [ ] animacja tilt podczas aktywnego swipingu
-- [ ] stan oferty aktualizuje się po akcji (oddana/dostępna/reserved)
-- [ ] bottom sheet z szczegółami otwiera się po tapie w kartę
-- [ ] minimalna 3 karty w decku jednocześnie (dla testowania)
-- [ ] gesty działają na obu orientacjach (portrait/landscape)
-- [ ] animacja tilt jest płynna (60fps)
-- [ ] Full wartości hex dla kolorów
+- [ ] 10 kart kategorii widocznych w decku (podgląd), aktywna karta pełna
+- [ ] Platforma Sprzedażowa jako pierwsza karta (lewa strona)
+- [ ] Swipe left/right działa płynnie z animacją flip
+- [ ] Progress bar na górze aktualizuje się przy każdym swipe
+- [ ] "+ Dodaj rzecz" floating button widoczny i dostępny z każdej karty
+- [ ] Animacje są płynne (60fps, brak dropped frames)
+- [ ] Tapping w kartę otwiera ekran ofert dla tej kategorii
+- [ ] Layout dostosowuje się do różnych szerokości ekranu (orientacja landscape/portrait)
+- [ ] Brak błędów flutter analyze
+- [ ] Gest swipe jest intuicyjny dla użytkowników mobilnych

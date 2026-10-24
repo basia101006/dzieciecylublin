@@ -1,111 +1,134 @@
-# home_variant_h.md
+# Home Variant H - Search Bar First
 
-## Cel
-Floating Action Button w centrum + kategorie rozproszone wokół + pandas w rogach jako maskotka aplikacji. Główny impuls to FAB, a kategorie dostępne po długim naciśnięciu lub po tapie w FAB rozszerzający się do siatki.
+## Cel wariantu
+Wyszukiwanie jako pierwszy element Home. Użytkownik wpisuje szukany przedmiot, a system wyświetla dopasowane oferty. Platforma Sprzedażowa jako domyślna kategoria wyszukiwania.
 
 ## Opisowa nazwa wariantu
-Floating Action + Categories
+Search Bar First
 
 ## Dlaczego pasuje do tej apki
-FAB (Floating Action Button) jako główny impuls do dodawania rzeczy, a kategorie rozproszone wokół pozwalają na szybki podgląd dostępnych kategorii bez konieczności wychodzenia z ekranu głównego. Pandas w rogach budują emocjonalny związek i rozpoznawalność marki.
+Wielu użytkowników aplikacji marketplace wchodzi z konkretnym celem - szukać konkretnego przedmiotu (np. "rower dziecięcy", "kubek z nadrukiem", "zabawka 2-latka"). Umieszczenie wyszukiwarki na samej górze ekranu natychmiast pozwala na rozpoczęcie wyszukiwania bez zbędnego przewijania czy naciskania w kategorii. Platforma Sprzedażowa jako domyślna kategoria wyszukiwania immediately komunikuje typ wyników.
 
 ## Archetyp
-Action / Initiation
+Search / Find
 
 ## Gęstość
-Średnia – FAB w centrum, kategorie wokół, pandas w rogach
+Średnia - pole wyszukiwania na pełnej szerokości na górze, wyniki wyszukiwania poniżej. Skupienie na znalezieniu konkretnego przedmiotu, a nie przeglądanie wszystkich kategorii.
 
 ## Pierwszy fokus wzroku
-Środek ekranu – FAB
+Pasek wyszukiwania na samej górze ekranu z placeholderem "Co szukasz? Wpisz nazwę przedmiotu...".
+
+## Główne CTA
+"+ Dodaj rzecz" na dole ekranu, ale drugoplanowe względem wyszukiwania. Po wpisaniu tekstu i wybraniu oferty → CTA staje się aktywne (lub pojawia się ekran z ofertami).
 
 ## Visual direction
-FAB z ikoną "+", kategorie rozproszone wokół w łuku, pandas w rogach ekranu, animacja rozszerzania FAB do siatki kategorii
+Live search results pojawiające się poniżej pola wyszukiwania, sugerowane kategorie po wpisaniu tekstu, animacja "pływania" wyników do ekranu. Szybki podgląd ofert pod podaniem pierwszych liter.
 
 ## ThemeData notes
-FAB z kontrastowym kolorem, kategorie w pastelach, pandas w tych samych kolorach co w innych wariantach, spójna typografia przez cały ekran
+- Pole wyszukiwania wyróżnione, ikona lupy po lewej
+- Wyniki wyszukiwania w niższej części z wyraźnym podziałem
+- Całość jasna, czytelna, przewidywalna
 
 ## Paleta kolorów
-- FAB: zielony "#4CAF50" lub pomarańczowy "#FF5722"
-- Kategorie: pastelowe odcienie niebieskiego, różu, zieleni, pomarańczu
-- Pandas: niebieski (#4A90E2) i różowy (#FFB6C1)
-- Tło: białe (#FFFFFF) lub bardzo jasne szare (#FAFAFA)
+- Pole wyszukiwania: biała ramka #FFFFFF z cienkim border #E0E0E0, tło wewnątrz #FAFAFA
+- Ikona lupy: #757575 (po lewej stronie pola)
+- Tekst wpisywany: #212121, czytelny na tle pola wyszukiwania
+- Wyniki wyszukiwania: białe tło z shadow, rounded corners 8px
+- "+ Dodaj rzecz": #5D4037 (brązowy), pojawia się na dole jako przyciel drugoplanowy
+- Tytuł sekcji wyników: #212121, czcionka pogrubiona
 
 ## Typografia
-- Tekst FAB: "Dodaj rzecz", wag 600
-- Tekst kategorii: wag 400, mniejszy niż FAB
-- Reszta tekstu: wag 400
+- Placeholder w polu wyszukiwania: 16px, kolor #757575, font italic
+- Tekst wpisywany: 16px, #212121, FontWeight.normal
+- Nazwa kategorii wyników: 14px, FontWeight.w600
+- Opis oferty w wynikach: 12px, #757575
 
 ## Komponenty i spacing
-- FAB: min 56x56dp, colocado na środku ekranu
-- Kategorie: rozproszone wokół FAB w odległości 80px, rozmiar kołowy 40x40dp
-- Pandas w rogu: promień 24px, oddalone od rogu o 32px, elevated 2dp
+- Pasek wyszukiwania na samej górze: wysokość 60px, width: full width ekranu
+- Pole wyszukiwania: height 48px wewnątrz paska filtrowania, padding lewe 16px (dla ikony lupy + pole tekstowe)
+- Ikona lupy: 24px x 24px, po lewej stronie pola tekstowego
+- Wyniki wyszukiwania: siatka lub lista poniżej filtrowania, padding 16px
+- "+ Dodaj rzecz": na środku doło, width: double.infinity, pojawia się pod wynikami wyszukiwania
 
-## Kształty, głębią i motion
-- Animacja FAB rozszerzającego się do siatki kategorii: 200ms, eased curve
-- Kategorie po rozszerzeniu FAB: pojawiają się stopniowo po 100ms każdy
-- Pandas w rogu: mruganie co 4s
-- Powiększenie FAB przyciśnięcia: 0.95x przez 0.1s, powrót do 1.0x
+## Kształty, głębia i motion
+- Border radius: 8px dla pola wyszukiwania i kart z wynikami
+- Box shadow: lekki shadow dla pola wyszukiwania (2dp), karty wyników (4dp)
+- Motion:
+  - Live search: wyniki pojawiają się zanimanim fade-in 200ms przy każdym literze
+  - Przy wpisywaniu tekstu: ikona "clear" (x) pojawia się po prawej stronie pola gdy tekst > 0
+  - Expand animation 300ms karty oferty po kliknięciu
+  - Fade-out "+ Dodaj rzecz" przy bardzo długim tekście wyszukiwania (opcjonalnie)
 
 ## Treatment głównego CTA
-Główny CTA to FAB – główny przyciel rozszerzający się do siatki kategorii po tapie. Po rozszerzeniu FAB disappeara i zamienia się w siatkę kategorii, a pod spodem pojawia się przyciel "+ Dodaj ofertę" na dole center.
-
-## Hierarchy contract
-1. Jeden dominujący fokus: FAB centralny
-2. Drugi poziom: kategorie rozproszone wokół FAB, pandas w rogu ekranu
-3. Trzeci poziom: przyciel "+ Dodaj ofertę" na dole center po rozszerzeniu FAB
-4. Czego styl nie może podbić do tej samej wagi: żadnych elementów rywalizujących o uwagę z FAB na etapie początkowym, żadnych długich opisów na ekranie początkowym, żadnych chmur kategorii wieżących nad FAB
+"+ Dodaj rzecz" przyciel:
+- Pojawia się na dole ekranu pod sekcją wyników wyszukiwania (nie dominuje)
+- Kolor tła: #5D4037 (brązowy)
+- Kolor tekstu: Colors.white
+- FontSize: 18, FontWeight.bold
+- Shape: BorderRadius.circular(24)
+- Pozycja: Center dolni, pojawia się dynamicznie po sformatowaniu wyszukiwania lub jako stały element pod wyszukiwaniem
+- Animacja: fade-in 300ms pojawianie się
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- FAB centralny z ikoną "+"
-- Kategorie rozproszone wokół (po tapie w FAB)
-- Pandas w rogu ekranu jako maskotka
-- Po rozszerzeniu FAB: przyciel "+ Dodaj ofertę" na dole center
+- Pasek wyszukiwania na samej górze (pełna szerokość, placeholder "Co szukasz?")
+- Wyniki wyszukiwania dynamiczne poniżej pola (po typed tekście)
+- "+ Dodaj rzecz" na dole (drugoplanowy, pojawia się po wyszukiwaniu lub stały na dole)
+- Brak widocznej siatki kategorii na start - skupienie na wyszukiwaniu
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny ekran wyboru: "Co robisz dzisiaj?" z opcjami: Dodaj rzecz, Przeglądaj, Moje rzeczy
-- Bottom sheet z listą ostatnio dodawanych rzeczy
+- Po wpisaniu tekstu i wybraniu oferty → ekran z ofertami spełniającymi kryteria wyszukiwania
+- Bottom sheet z doprecyzowaniem wyszukiwania (np. "tylko moja dzielnica", "tylko darmowe")
+- Szczegóły oferty po kliknięcie w wynik wyszukiwania
 
 ## Struktura plików
-- `lib/features/home/ui/widgets/fab_button.dart` – główny widget przyciela FAB
-- `lib/features/home/ui/widgets/category_expander.dart` – kategorie rozszerzające się z FAB
-- `lib/features/home/widgets/panda_corner.dart` – panda w rogu ekranu
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_h.dart
+lib/features/home/ui/widgets/search_bar_widget.dart (nowy widget paska wyszukiwania)
+lib/features/home/ui/widgets/search_results_area.dart (obszar wyników poniżej wyszukiwania)
+```
 
 ## Układ ekranu
-- Środek ekranu: FAB z ikoną "+"
-- Wokół FAB: kategorie rozproszone wokół w łuku (po tapie w FAB)
-- Dolne rogi ekranu: pandas jako maskotka aplikacji
-- Po rozszerzeniu FAB: przyciel "+ Dodaj ofertę" na dole center
+1. Góra: Pasek wyszukiwania (pełna szerokość, wysokość 60px z placeholderm)
+2. Środek: Wyniki wyszukiwania dynamiczne - pojawiają się poniżej pola wyszukiwania, siatka lub lista
+3. Dół: "+ Dodaj rzecz" - przyciel pojawia się pod wynikami wyszukiwania
 
 ## Fake data
-- Jeden FAB: "+ Dodaj rzecz" z ikoną plusa
-- Kategorie po rozszerzeniu FAB: 10 kategorii wokół (Platforma Sprzedażowa, Opieka zdrowotna, Nianie, Atrakcje, Zajęcia dodatkowe, Sklepy stacjonarne, Korepetycje, Pogaduchy, Wydarzenia, Edukacja)
-- Pandas w rogu: niebieski i różowy, imiona "Basia" i "Zosia"
+- Pasek wyszukiwania: placeholder "Co szukasz? Wpisz nazwę przedmiotu..."
+- Przy początkowym stanie: tekst "Wpisz coś, aby znaleźć oferty" lub puste pole z hintem
+- Wyniki wyszukiwania fake: 3-5 ofert po wpisaniu kilku znaków (np. "rei" → pokaż oferty z "rower", "kubek" itd.)
+- "+ Dodaj rzecz": stały tekst na dole ekranu (po wyniki lub jako stały element)
 
 ## Nawigacja
-- Tap w FAB → rozszerzanie do siatki kategorii (animacja 200ms)
-- Długie naciśnięcie na FAB → bezpośrednie otwarcie bottom sheet z ofertami
-- Tap w kategorię po rozszerzeniu FAB → nawigacja do ekranu kategorii
-- Tap w pandas w rogu → pokaż bottom sheet z ofertami
+- Tapping w pole wyszukiwania → aktywacja pola, klawiatura pojawia się, placeholder znika
+- Typowanie w pole wyszukiwania → live results pojawiają się poniżej (automatycznie, bez przyciela Apply)
+- Tapping w ofertę w wynikach → ekran szczegółowy oferty
+- Tapping w "+ Dodaj rzecz" → ekran dodawania nowego ogłoszenia
+- Ikona "clear" (x) po prawej stronie pola gdy tekst > 0 → czyszczenie pola wyszukiwania
 
-## Gesty i mikrointerakcje
-- Tap w FAB → rozszerzanie do siatki kategorii (animacja 200ms)
-- Długie naciśnięcie na FAB → bezpośrednie otwarcie bottom sheet
-- Tap w kategorię po rozszerzeniu FAB → nawigacja do ekranu kategorii
-- Tap w pandas w rogu → pokaż bottom sheet z ofertami
-- Hover state (mobile: press) na FAB: subtelne powiększenie 1.05x
+## Główny gest i mikrointerakcje
+- Primary gesture: Typowanie w pole wyszukiwania (kliknięcie w pole, wpisanie tekstu)
+- Micro-interactions:
+  - Live search: wyniki pojawiają się fade-in 200ms przy każdym nowym znaku
+  - Ikona "clear" (x) pojawia się po prawej stronie pola gdy tekst > 0, tapping → czyszczenie pola
+  - Przekazywaniefocus na pole wyszukiwania przy tapingu (klawiatura pojawia się automatycznie)
+  - Expand animation 300ms karty oferty po kliknięciu
+  - Fade-out ikony lupy lub zmiana koloru pola przy focus (ease curve)
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje FAB centralny + kategorie po tapie + pandas w rogu do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantHScreen (preview z paskiem wyszukiwania)
+- Search results screen (po wpisaniu tekstu i znalezieniu ofert)
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] FAB centralny jest widoczny i ma min. 56x56dp
-- [ ] po tapie w FAB kategorie rozszerzają się wokół (animacja 200ms)
-- [ ] Długie naciśnięcie na FAB otwiera bottom sheet bezpośrednio
-- [ ] pandas w rogu ekranu są widoczne i rozpoznawalne
-- [ ] Design wygląda równo w orientacjach portrait i landscape
-- [ ] animacja rozszerzania FAB jest płynna (60fps)
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] Pasek wyszukiwania na samej górze ekranu (pełna szerokość, placeholder "Co szukasz?")
+- [ ] Live filtering - wyniki pojawiają się przy typed tekście (fade-in 200ms)
+- [ ] Ikona lupy po lewej stronie pola wyszukiwania
+- [ ] Ikona "clear" (x) pojawia się po wpisaniu tekstu
+- [ ] "+ Dodaj rzecz" pojawia się na dole pod wynikami wyszukiwania (lub stały element)
+- [ ] Wyniki wyszukiwania dynamiczne, aktualizowane przy każdym znaku
+- [ ] Tapping w ofertę w wynikach otwiera ekran szczegółowy
+- [ ] Tapping w "+ Dodaj rzecz" otwiera ekran dodawania ogłoszenia
+- [ ] Layout dostosowuje się do różnych szerokości ekranu (pasek wyszukiwania responsywny)
+- [ ] Tekst w placeholderach i filtrach jest czytelny
+- [ ] Brak błędów flutter analyze
+- [ ] Aplikacja nie "zamraża" podczas wpisywania tekstu (live search nie blokuje UI)

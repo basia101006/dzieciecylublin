@@ -1,108 +1,129 @@
-﻿# home_variant_e.md
+﻿# Home Variant E - Filter Focus Layout
 
-## Cel
-Timeline of categories with pandas as milestones – użytkownik widzi postęp przez kategorię, a pandas pojawiają się jako mile stones w drodze do celu.
+## Cel wariantu
+Zaawansowane filtrowanie jako główny element Home. Użytkownik widzi pola filtrowania od razu i może wyszukać konkretną rzecz (po dzielnicy, kategorii, cenie) bez konieczności przeszukiwania ofert. Platforma Sprzedażowa jako pierwsza opcja w filtrach.
 
 ## Opisowa nazwa wariantu
-Timeline with Categories
+Filter Focus Layout
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy lubią widzieć postęp – "ile już zrobiłem, ile zostało". Timeline pokazuje jasną ścieżkę – od dodania pierwszej oferty do osiągnięcia celu, co motywuje do działania. Pandas pojawiają się jako mile stones (np. przy 25%, 50%, 75% postępu), budując emocjonalny związek.
+Użytkownicy aplikacji marketplace często wiedzą, czego dokładnie szukają (np. "ubranie 3-letnie", "rower dziecięcy", "kubek z nadrukiem"). Umieszczenie filtrowania na samym początku Home oszczędza czas i pozwala na szybkie znalezienie odpowiedniej oferty. Platforma Sprzedażowa jako pierwsza kategoria w filtrze natychmiast komunikuje typ wyników.
 
 ## Archetyp
-Postęp / Droga
+Filter / Search oriented
 
 ## Gęstość
-Średnia – pionowy timeline z kategoriami poziomo u góry, pandas pojawiają się jako mile stones w trakcie scrollu
+Wyższa - pola filtrowania wyświetlone od razu, wyniki pojawiają się dynamicznie poniżej. Wymaga interakcji użytkownika, ale daje natychmiastową wartość.
 
 ## Pierwszy fokus wzroku
-Lewa góra – data dodania pierwszej oferty lub punkt startowy timeline'u
+Pasek filtrowania na samej górze ekranu z placeholderem "Filtruj: dzielnica, kategoria, cena".
+
+## Główne CTA
+"+ Dodaj rzecz" dostępne zawsze na dole ekranu, ale drugoplanowe względem filtrowania. Po wybraniu filtracji → CTA staje się aktywne (lub pojawia się nowy ekran z ofertami).
 
 ## Visual direction
-Pionowy timeline z kategoriami poziomo u góry, pandas pojawiają się jako mile stones w trakcie scrollu, linia łącząca milestones
+Live filtering przy typed tekstu - wyniki pojawiają się dynamicznie poniżej pola wyszukiwania. Szybki podgląd ofert po sformatowaniu filtrów. Podział na sekcje: "Polecane", "Nowość", "W pobliżu".
 
 ## ThemeData notes
-Czyszysta struktura timeline, wyraźne separator, pandas jako mile stones w innym kolorze niż chmury kategorii
+- Poles filtrowania wyraźne z ikonami obok pól
+- Wyniki w niższej części ekranu z wyraźnym podziałem na sekcje
+- Całe UI jasne, czytelne, przewidywalne
 
 ## Paleta kolorów
-- Tło główne: białe (#FFFFFF)
-- Tło timeline: jasnoszare (#F5F5F5)
-- Kategoria u góry: różne kolory dla każdej z 10 kategorii (patrz wariant B)
-- Pandas milestones: niebieski (#4A90E2) i różowy (#FFB6C1)
-- Tekst oferty: ciemny szary (#5F6368)
+- Poles filtrowania: biała ramka #FFFFFF z cienkim border #E0E0E0, tło wewnątrz pola #FAFAFA
+- Ikony przy polach filtrowania: #757575 (search, location, price filter icons)
+- Tytuł sekcji wyników: #212121, czcionka pogrubiona
+- Wyniki ofert: białe tło z shadow, rounded corners 8px
+- "+ Dodaj rzecz": #5D4037 (brązowy), pojawia się na dole jako przyciel drugoplanowy
 
 ## Typografia
-- Tytuł timeline: Headline Medium, wag 600
-- Data etapu: Body Small, wag 400
-- Opis etapu: Caption, wag 400
+- Placeholder w polu filtrowania: 16px, kolor #757575, font italic
+- Tekst wprowadzony do filtrowania: 16px, #212121, FontWeight.normal
+- Nagłówek sekcji wyników: 18px, FontWeight.bold
+- Opis oferty: 14px, #757575
 
 ## Komponenty i spacing
-- Linia timeline: wysokość 4px ciągła linia
-- Punkty milestones: koła diameter 8px z 16px odstępami poziomo
-- Odstęp poziomy między punktami: 40px (adaptacyjne)
-- Odstęp pionowe: 24px między grupami etapów
-- Pandas milestones: pojawiają się koło wpisu co 3 oferty
+- Pasek filtrowania na samej górze: wysokość 60px, width: full width ekranu
+- Podział na 3 sekcje filtrowania: (1) Dzielnica, (2) Kategoria, (3) Cena
+- Każda sekcja filtrowania: ikona po lewej, pole tekstowe po prawej, odstęp 8px między sekcjami
+- Wyniki ofert: siatka lub lista poniżej filtrowania, padding 16px
+- "+ Dodaj rzecz": na środku doło, width: double.infinity, pojawia się pod filtrowaniem
 
-## Kształty, głębią i motion
-- Kąty okrągłych markerów: 50%
-- Animacja pojawiania się milestones: 300ms fade-in delay po 100ms każdy kolejny
-- Pulse effect na milestone: 2s loop, subtelne
-- Pandas pojawiające się jako mile stones: delikatne "wybijanie się" z linii
+## Kształty, głębia i motion
+- Border radius: 8px dla pól filtrowania i kart z ofertami
+- Box shadow: lekki shadow dla pól filtrowania (2dp), karty ofert (4dp)
+- Motion: 
+  - Live filter: wyniki pojawiają się zanimacją fade-in 200ms przy każdym literze
+  - Filtrowanie w czasie rzeczywistym - nie ma przyciela "Apply", wyniki pojawiają się automatycznie
+  - Po kliknięciu w ofertę: expand animation 300ms karty oferty
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj rzecz" na dole timeline'a, który prowadzi do akcji dodawania rzeczy, ale nie jest głównym fokusem wizualnym – fokus jest na timeline i milestones z pandas.
-
-## Hierarchy contract
-1. Jeden dominujący fokus: timeline postępu z kategoriami u góry
-2. Drugorzędne: pandas milestones pojawiające się w trakcie scrollu, CTA na dole
-3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego poza timeline, długiego tekstu, elementów rywalizujących o uwagę użytkownika poza timeline'm
+"+ Dodaj rzecz" przyciel:
+- Pojawia się na dole ekranu pod sekcją filtrowania (nie dominuje)
+- Kolor tła: #5D4037 (brązowy)
+- Kolor tekstu: Colors.white
+- FontSize: 18, FontWeight.bold
+- Shape: BorderRadius.circular(24)
+- Pozycja: Center dolnie, pojawia się dynamicznie po sformatowaniu filtrowania lub jako stały element pod filtrowaniem
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Linia timeline z kategoriami u góry
-- Pandas milestones pojawiające się co 3 oferty
-- Licznik "X dni do osiągnięcia celu" lub "Pozostało kroków"
+- Pasek filtrowania na samej górze (3 sekcje: dzielnica, kategoria, cena)
+- Miejsce na wyniki ofert poniżej filtrowania (dynamiczne, pojawiają się przy typed tekstu)
+- "+ Dodaj rzecz" na dole (drugoplanowy, pojawia się po filtrowaniu lub jest stały na dole)
+- Brak widocznej siatki kategorii na start - skupienie na filtrach
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis każdego etapu timeline'a
-- Szczegóły odbioru i daty
-- Lista rzeczy związanych z tym timeline'em
+- Po sformatowaniu filtrowania → ekran z ofertami spełniającymi kryteria
+- Bottom sheet z dodatkowymi opcjami filtrowania (np. stan przedmiotu, wiek dziecka)
+- Szczegóły oferty po kliknięciu w wynik
 
-## Struktura plików
-- `lib/features/home/ui/widgets/timeline_widget.dart` – główny widget timeline'a
-- `lib/features/home/widgets/timeline_milestone.dart` – pojedynczy punkt milestones
-- `lib/features/home/widgets/panda_milestone_marker.dart` – marker pandas jako mile stones
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+## Strukturę plików
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_e.dart
+lib/features/home/ui/widgets/filter_bar.dart (nowy widget paska filtrowania)
+lib/features/home/ui/widgets/filter_results_area.dart (obszar wyników poniżej filtrowania)
+```
 
 ## Układ ekranu
-- Górny pasek: kategorie u góry (przesuwne chmury lub lista)
-- Środek: pionowy timeline z linią i markerami
-- Dolny pasek: przyciel "+ Dodaj rzecz" na dole timeline'a
+1. Góra: Pasek filtrowania (3 sekcje: dzielnica, kategoria, cena) - wysokość 60px
+2. Środek: Wyniki ofert dynamiczne - pojawiają się poniżej filtrowania, siatka lub lista
+3. Dół: "+ Dodaj rzecz" - przyciel pojawia się pod filtrowaniem/wynikami
 
 ## Fake data
-- 4 przykładowe etapy timeline'u: "Znaleziono ofertę", "Zatwierdzono wymianę", "Umówiono się", "Odbiór completed"
-- Każdy etap z unikalną ikoną i krótkim opisem daty
-- Pandas milestones pojawiają się przy etapie 2 i 4 (po 25% i 75% postępu)
+- Pasek filtrowania: placeholder "Wybierz dzielnicę" / "Wybierz kategorię" / "Wybierz cenę"
+- 3 sekcje filtrowania z ikonami: lokalizacja (ikona mapy), kategoria (ikona kwiatka/zyrki), cena (ikona dolara)
+- Wyniki ofert fake: 3-5 ofert z danymi: tytuł, cena, nazwa dzielnicy, zdjęcie placeholder
+- "+ Dodaj rzecz": stały tekst, pojawia się pod filtrowaniem
 
 ## Nawigacja
-- Tap w milestone → ekspansja do szczegółów
-- Swipe w lewo/w prawo: nawigacja między etapami (opcjonalnie)
-- CTA na dole: przejście do ekranu dodawania rzeczy
+- Tapping w pole filtrowania → aktywacja pola, klawiatura pojawia się, placeholder znika
+- Typowanie w pole filtrowania → live results pojawiają się poniżej (automatycznie, bez przyciela Apply)
+- Tapping w ofertę → ekran szczegółowy oferty
+- Tapping w "+ Dodaj rzecz" → ekran dodawania nowego ogłoszenia
 
-## Gesty i mikrointerakcje
-- Tap w milestone → ekspansja do szczegółów
-- Long press: opcjonalne menu akcji
-- Animacja fade-in kolejnych etapów przy scrollu
+## Główny gest i mikrointerakcje
+- Primary gesture: Typowanie w pole filtrowania (kliknięcie w pole, wpisanie tekstu)
+- Micro-interactions:
+  - Live filter: wyniki pojawiają się fade-in 200ms przy każdym nowym znaku
+  - Ikony przy polach filtrowania: pulsacja 2s (optional, przyciągająca uwagę)
+  - Przy długości tekstu > 0: ikona "clear" (x) po prawej stronie pola do wyczyszczenia filtrowania
+  - Expand animation 300ms karty oferty po kliknięciu
+  - Fade-out "+ Dodaj rzecz" przy bardzo długim tekście filtrowania (opcjonalnie)
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje timeline z kategoriami i pandas milestones do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantEScreen (preview z paskiem filtrowania)
+- Filter results screen (po sformatowaniu filtrowania)
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] Timeline linia jest widoczna od lewej do prawej (portrait) lub góry do dołu (landscape)
-- [ ] Milestone marker'y są klikalne i pokazują szczegóły
-- [ ] Pandas milestones pojawiają się co 3 oferty
-- [ ] Aktywny milestone ma wyraźne wyróżnienie wizualne
-- [ ] Przyciel na dole działa poprawnie
-- [ ] Timeline adaptuje się do orientacji ekranu
-- [ ] faktyczne dane timeline'u odpowiadają strukturze IDEA.md
+- [ ] Pasek filtrowania na samej górze ekranu (3 sekcje: dzielnica, kategoria, cena)
+- [ ] Ikony przy polach filtrowania (lokalizacja, kategoria, cena)
+- [ ] Live filtering - wyniki pojawiają się przy typed tekście (fade-in 200ms)
+- [ ] "+ Dodaj rzecz" pojawia się na dole pod filtrowaniem (lub jest stały element)
+- [ ] Wyniki ofert dynamiczne, aktualizowane przy każdym znaku
+- [ ] Tapping w ofertę otwiera ekran szczegółowy
+- [ ] Tapping w "+ Dodaj rzecz" otwiera ekran dodawania ogłoszenia
+- [ ] Layout dostosowuje się do różnych szerokości ekranu (pasek filtrowania responsywny)
+- [ ] Tekst w placeholderach i filtrach jest czytelny
+- [ ] Brak błędów flutter analyze
+- [ ] Filtrowanie nie blokuje interakcji użytkownika (nie "zamraża" aplikacji)

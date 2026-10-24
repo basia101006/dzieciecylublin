@@ -1,106 +1,131 @@
-# home_variant_i.md
+# Home Variant I - Category Carousel with Priority
 
-## Cel
-Hybrid Grid – dwie pandy na górze ekranu, a siatka ofert 2x3 poniżej. Połączenie dwóch światów – pandy jako główna oznaka + siatka ofert do przeglądania.
+## Cel wariantu
+Obrotowy carousel kategorii - użytkownik może przewinąć wszystkie kategorie w lewo lub w prawo. Platforma Sprzedażowa jako pierwszy element carouselu (pozycja 0, główna).
 
 ## Opisowa nazwa wariantu
-Hybrid Grid
+Category Carousel with Priority
 
 ## Dlaczego pasuje do tej apki
-Połączenie dwóch światów – pandy jako główna oznaka aplikacji "Dziecięcy Lublin" oraz siatka ofert do przewijania i przeglądania. Użytkownicy najpierw widzą pandy (rozpoznawalność marki), a następnie siatkę ofert do przeglądania (funkcja główna aplikacji).
+Carousel jest angażujący wizualnie i pozwala na prześwietlenie wszystkich 10 kategorii w zabawczy sposób. Dla aplikacji dziecięcej, gdzie użytkownicy (Mamy) chętniej eksplorują nawigację, carousel daje przyjemność z przeglądania. Platforma Sprzedażowa jako pierwszy elementcarouselu natychmiast komunikuje, że to jest główna funkcjonalność aplikacji.
 
 ## Archetyp
-Połączenie / Hybrid
+Carousel / Rotating
 
 ## Gęstość
-Średnia – pandy na górze zajmują 40% wysokości ekranu, siatka ofert 2x3 zajmuje 60% dolnej części
+Średnia - 3-4 kategorie widać naraz, reszta do przewijania. Użytkownik nie jest przytłoczony wszystkim naraz, ale ma możliwość przejrzenia wszystkich kategorii.
 
 ## Pierwszy fokus wzroku
-Góra ekranu – dwie pandasy
+Platforma Sprzedażowa jako pierwszy element carouselu (pozycja 0, lewa strona, wyróżniona).
+
+## Główne CTA
+"+ Dodaj rzecz" pojawia się w konfiguracji aktywnej kategorii - po przewróceniu karty kategorii, przyciel staje się aktywny lub pojawia się pod aktywną kartą.
 
 ## Visual direction
-Dwie pandasy na samej górze ekranu, siatka ofert 2x3 poniżej, przyciel "+ Dodaj ofertę" na dole środkowym między kolumnami siatki
+Animacja obracania się karty, efekt głębi, strzałki navigacyjne po bokach carouselu, progress bar na górze pokazujący numer karty z całkowitej liczby 10.
 
 ## ThemeData notes
-Spójna paleta przez cały ekran, pandas w tym samym stylu co na stronie głównej, siatka ofert biało-czarna z kolorowymi akcentami
+- Karuzeł z cieniowaniem, aktywna kategoria wyróżniona, reszta przezroczysta
+- Dinamyczne kolory berdasarkan aktywnej karty w carouselu
+- Strzałki navigacyjne widoczne przy hovering lub jako stały element na bokach
 
 ## Paleta kolorów
-- Góra (pandas): niebieski (#4A90E2) i różowy (#FFB6C1)
-- Siatka ofert: biało-czarna z kolorowymi akcentami (cena zielona #4CAF50, stan pomarańczowy #FF5722)
-- Tło: białe (#FFFFFF)
+- Tło carouselu: #FFFFFF lub #FAFAFA
+- Aktywna kategoria w carouselu: wyróżniony kolor (główny brąz #5D4037 lub inny akcentowy kolor)
+- Nieaktywne kategorie w carouselu: przezroczyste lub cieńsze kolory (opacity 0.5)
+- Strzałki navigacyjne: #5D4037 (brązowe) lub #757575 (neutralne)
+- "+ Dodaj rzecz": #5D4037 (brązowy), pojawia się po aktywnej kategorii
+- Progress bar: #5D4037
 
 ## Typografia
-- Nagłówek "Dziecięcy Lublin": Headline Large, wag 700, center
-- Nazwy pandas: Body Medium, wag 500, center
-- Tytuł oferty w siatce: Caption, wag 400
-- Cena oferty: overline, wag 400
+- Nazwa kategorii w carouselze: 18px, FontWeight.bold, na środku każdej karty
+- Numer karty (progress): 12px, #757575, górny róg carouselu
 
 ## Komponenty i spacing
-- Pandasy na górze: zajmowane 40% wysokości ekranu, rozstawione pionowo na środku ekranu, promień 24px
-- Siatka ofert 2x3: zajmowana 60% dolnej części ekranu, odstęp między komórkami 16px poziomo i pionowo
-- Przyciel "+ Dodaj ofertę" na dole środkowym: min 48x48px, colocado na środku między kolumnami siatki
+- Karusel: wysokość 200px, szerokość: full screen width
+- Każda karta w carouselze: wysokość pełna carouselu, szerokość ok. 25% (dla 4 kart wizualnych naraz)
+- Margines między kartami w carouselze: 8px
+- "+ Dodaj rzecz": pojawia się po aktywnej karcie, position zmienny w zależności od położenia karty
+- Progress bar: wysokość 4px, na samej górze ekranu, szerokość: 100% width, aktualizuje się przy każdym swipe
 
-## Kształty, głębią i motion
-- Pandasy na górze: delikatne pionowe pływanie (2s loop)
-- Siatka ofert: cień 2dp, animacja pojawiania się nowych komórek 200ms eased
-- Przyciel na dole: delikatne powiększenie 1.05x przyciśnięcia
+## Kształty, głębia i motion
+- Border radius: 16px dla kart w carouselze (okrąglone rogi, przypominające karty indeksowe)
+- Box shadow: elevation 2 dla nieaktywnych kart, elevation 4 dla aktywnej karty
+- Motion:
+  - Obracanie karty 400ms przy swipe lewo/prawo (3D rotation around Y axis)
+  - Progress bar fill animation przy przewijaniu (animacja wypełniania procentowego)
+  - Scale animation 0.95→1.0 na "+ Dodaj rzecz" przy najechaniu
+  - Fade-in nowych kategorii przy ładowaniu (200ms)
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj ofertę" na dole środkowym, pod siatką ofert. Ma być widoczny, ale nie rywalizować o uwagę z pandami na górze – znajduje się bezpośrednio pod siatką, jako naturalny next step.
-
-## Hierarchy contract
-1. Pierwszym focie: dwie pandasy na górze ekranu (40% wysokości)
-2. Drugim focie: siatka ofert 2x3 poniżej (60% wysokości)
-3. Trzecim focie: przyciel "+ Dodaj ofertę" na dole środkowym (pozostali)
-4. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego poza strukturą panday + siatka, długiego tekstu wewnątrz komórek siatki, elementów rywalizujących o uwagę poza tą strukturą
+"+ Dodaj rzecz" przyciel pojawiający się po aktywnej karcie:
+- Pojawienie się: fade-in 300ms przy zmianie aktywnej karty w carouselu
+- Kolor tła: #5D4037 (brązowy)
+- Kolor tekstu: Colors.white
+- FontSize: 18, FontWeight.bold
+- Shape: BorderRadius.circular(24) lub przyciel typu "pill"
+- Pozycja: po prawej stronie aktywnej karty lub na środku dołu (zależnie od implementacji)
+- Animacja: pojawienie się przy zmianie karty, scale 0.95→1.0 przy najechaniu
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Dwie pandasy na górze ekranu (niebieska i różowa)
-- Siatka ofert 2x3 poniżej
-- Przyciel "+ Dodaj ofertę" na dole środkowym, pod siatką
+- Carousel kategorii (Platforma Sprzedażowa jako pierwszy element, lewa strona)
+- Progress bar na górze pokazujący numer karty z 10
+- Może być pokazany podgląd ofert dla aktywnej kategorii (lub stan pusty)
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęcia oferty
-- Dane kontaktowe (anonymizowane)
-- Lokalizacja dzielnicy oferty
+- Po przewróceniu karty → ekran ofert dla wybranej kategorii
+- Szczegóły oferty na ekranie szczegółowym
+- Bottom sheet z informacją o nowej ofercie lub polecanym przedmiocie
 
-## Struktura plików
-- `lib/features/home/widgets/pandas_top.dart` – pandas na górze ekranu
-- `lib/features/home/widgets/grid_2x3.dart` – siatka ofert 2x3 poniżej
-- `lib/features/home/widgets/fab_bottom.dart` – przyciel na dole środkowym
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/models/hybrid_model.dart` – model hybrydowy
+## Strukturę plików
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_i.dart
+lib/features/home/ui/widgets/category_carousel.dart (nowy widget carousel kategorii)
+lib/features/home/ui/widgets/carousel_navigation_arrows.dart (strzałki nawigacyjne)
+lib/features/home/ui/widgets/carousel_progress_bar.dart (progress bar numeru karty)
+```
 
 ## Układ ekranu
-- Góra ekranu: dwie pandasy na środku (40% wysokości)
-- Środek ekranu: siatka ofert 2x3 (60% wysokości)
-- Dolny pasek: przyciel "+ Dodaj ofertę" na środku między kolumnami siatki
+1. Górna część: Progress bar pokazujący numer karty z 10
+2. Środek: Carousel kategorii - Platforma Sprzedażowa jako pierwsza karta (lewa), reszta kart do przewijania w prawo
+3. Dol: "+ Dodaj rzecz" pojawia się po aktywnej karcie (położenie zmienne zależne od karty)
 
 ## Fake data
-- Dwie pandasy na górze: niebieska "Basia", różowa "Zosia", trzymają baloniki
-- Siatka ofert 2x3: 6 ofert do pokazania (z alternacją co 2 wiersze): "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa", "Rower 12'"
-- Przyciel "+ Dodaj ofertę" na dole środkowym
+- 10 kart w carouselze, każda z unikalnym kolorem akcentowym i nazwą kategorii
+- Platforma Sprzedażowa jako karta numer 1 (lewa, aktywna na start)
+- Każda karta ma: tytuł kategorii, krótki opis/ikona, numer karty w pasie postępu
+- Progress bar na górze: showing "1/10" na start (Platforma Sprzedażowa)
+- Przy swipe: aktualizacja numeru w progress barze
 
 ## Nawigacja
-- Tap w pandas na górze → szczegóły oferty bottom sheet
-- Tap w ofertę w siatce → szczegóły oferty bottom sheet
-- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
+- Swipe left/right - przewracanie do kolejnej karty kategorii
+- Tapping w kartę kategorii → szczegółowy widok ofert dla wybranej kategorii
+- Tapping w "+ Dodaj rzecz" → ekran dodawania ogłoszenia (dostępny po aktywnej kategorii)
+- Progress bar klikalny - skok do wybranej kategorii (numer 1-10)
 
-## Gesty i mikrointerakcje
-- Tap w pandas na górze → animacja, szczegóły oferty
-- Tap w ofertę w siatce → szczegóły oferty bottom sheet
-- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
+## Główny gest i mikrointerakcje
+- Primary gesture: Swipe left/right do przewracania carouselu
+- Micro-interactions:
+  - Obracanie karty 400ms z eased curve (3D rotation around Y axis)
+  - Progress bar update przy każdym swipe (animate fill percentage)
+  - Scale animation 0.95→1.0 na "+ Dodaj rzecz" przy najechaniu
+  - Ripple effect przy tapping w "+ Dodaj rzecz"
+  - Fade-in nowych kategorii przy ładowaniu (200ms)
+  - Strzałki nawigacyjne pojawiają się przy hovering na bokach carouselu (opcjonalnie)
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje pandas na górze + siatkę ofert 2x3 + przyciel na dole do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantIScreen (preview carousel)
+- Category offers screen po przewróceniu karty
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] dwie pandasy na górze ekranu są widoczne i rozpoznawalne
-- [ ] siatka ofert 2x3 poniżej jest wyświetlana poprawnie
-- [ ] przyciel "+ Dodaj ofertę" na dole środkowym jest aktywny
-- [ ] design wygląda równo w orientacjach portrait i landscape
-- [ ] animacja pionowego pływania pandas jest płynna (60fps)
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] Carousel kategorii widoczny na ekranie (Platforma Sprzedażowa jako pierwsza karta lewa)
+- [ ] Swipe left/right działa płynnie z animacją obracania karty
+- [ ] Progress bar na górze aktualizuje się przy każdym swipe (numer karty z 10)
+- [ ] "+ Dodaj rzecz" pojawia się po aktywnej karcie w carouselu
+- [ ] Animacje obracania karty są płynne (60fps, brak dropped frames)
+- [ ] Tapping w kartę otwiera ekran ofert dla wybranej kategorii
+- [ ] Layout dostosowuje się do różnych szerokości ekranu (carousel responsive)
+- [ ] Tekst i elementy są czytelne
+- [ ] Brak błędów flutter analyze
+- [ ] Strzałki nawigacyjne pojawiają się przy hovering (opcjonalnie, ale dobrze UX)

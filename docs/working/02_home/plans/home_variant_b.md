@@ -1,121 +1,119 @@
-﻿# home_variant_b.md
+﻿# Home Variant B - Category Priority Bottom Tabs
 
-## Cel
-Główny naczesk na chmurki kategorii z pionowym pasem na górze ekranu, a pandas w dolnych rogach jako maskotka aplikacji. Użytkownik od razu widzi dostępne kategorie i może je wybrać.
+## Cel wariantu
+Wyświetlenie zakładek na samej górze ekranu z wyborem kategorii na dole. Użytkownik najpierw wybiera kategorię, a następnie widzi powiązane z nią oferty. Platforma Sprzedażowa jako pierwsza zakładka na górze.
 
 ## Opisowa nazwa wariantu
-Category Clouds Priority
+Category Priority Bottom Tabs
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy chcą szybko zobaczyć, jakie kategorie są dostępne (Platforma Sprzedażowa, Opieka zdrowotna itd.) bez czytania długich opisów. Chmury kategorii pozwalają szybko nawigować, a pandas w rogu dodają ciepła i rozpoznawalności marki.
+Dla aplikacji mobilnej intuicyjna nawigacja na górze z zakładkami (tabs) jest wzorcem znanym użytkownikom. Umieszczenie wyboru kategorii na dole ekranu pozwala na łatwe przewijanie treści w głównym obszarze bez konieczności sięgania na górę ekranu po raz kolejny. Platforma Sprzedażowa jako pierwsza zakładka natychmiast komunikuje cel aplikacji.
 
 ## Archetyp
-Odróżnianie / Exploracja
+Navigation / Bottom
 
 ## Gęstość
-Średnia – chmury kategorii zajmują górną część ekranu, pandas w rogach, reszta spazio na oferty
+Niska - jeden wiersz zakładek na górze + główny obszar pod spodem. Użytkownik widzi tylko aktywną kategorię na raz, co zmniejsza kognitywny próg.
 
 ## Pierwszy fokus wzroku
-Lewy górny róg – chmura "Platforma Sprzedażowa"
+Wybór kategorii na dole ekranu (przyciąganie uwagi przez kontrastowy kolor aktywnej zakładki).
+
+## Główne CTA
+"+ Dodaj rzecz" pojawia się po wybraniu kategorii, jako aktywny przyciel na dole ekranu. Na samej górze widoczna jest aktywna zakładka kategorii.
 
 ## Visual direction
-Klastrujące chmury słów, różnej wielkości w zależności od priorytetu, delikatne animacje unoszenia się, jasne kolory tła
+Sticky tabs na górze ekranu, które śledzą przewijanie lub pozostają na miejscu. Pod spodem dynamiczne ładowanie ofert po wybraniu kategorii. Animacja przejścia przy zmianie zakładki.
 
 ## ThemeData notes
-Wyraźna separacja chmur liniami, spójna typografia, chmury mają lekki cień, pionowy pasek nawigacyjny ma własny styl
+- Motyw jasny z kontrastowymi zakładkami
+- Aktywna zakładka: wyróżniony kolor tła (#5D4037) i tekst
+- Nieaktywne zakładki: przezroczyste lub cieńszy kolor tła
+- Ikony kategorii w zakładkach po 20px, nazwa tekstowa po prawej
 
 ## Paleta kolorów
-- Tło główne: biało-creme (#FFF8F0)
-- Niebieski (kategoria "Platforma Sprzedażowa"): #4A90E2
-- Różowy (kategoria "Nianie"): #FFB6C1
-- Zielony (kategoria "Opieka zdrowotna"): #88C0D0
-- Pomarańczowy (kategoria "Sklepy stacjonarne"): #FF8C00
-- Fioletowy (kategoria "Zajęcia dodatkowe"): #9C27B0
-- Szary tekst: #5D4037
-- Białe elementy: #FFFFFF
+- Primary: #5D4037 (brązowy - tło aktywnej zakładki)
+- Secondary: kolory każdej z 10 kategorii jako tło niewybranej zakładki (przeźroczyste shades)
+- Background: #FFFFFF
+- On Primary: #FFFFFF (tekst na aktywnej zakładce)
+- On Secondary: #212121 (tekst w ofertach)
 
 ## Typografia
-- Nazwa aplikacji: Display Medium, wag 600, center
-- Tytuł kategorii: Body Medium, wag 500
-- Tekst oferty: Caption, wag 400
-- Nagłówek "Dziecięcy Lublin": Headline Small, wag 600
+- Nagłówek główny: 28px, FontWeight.bold, górna część ekranu
+- Tytuł zakładki: 14px, FontWeight.w600, wewnątrz każdej zakładki
+- Treść ofert: 16px, FontWeight.normal
 
 ## Komponenty i spacing
-- Chmury kategorii: wielkość dynamiczna w zależności od priorytetu, odstęp między chmurkami 16px
-- Panda w rogu: promień 20px, elevated 2dp, oddalone od rogu o 24px
-- Pionowy pasek nawigacyjny: wysokość 40px, pełna szerokość ekranu z paddingiem 16px z każdej strony
-- Przyciel "+ Dodaj rzecz": min 48x48px, colocado na dole center
+- Zakładki na górze: wysokość 48px, width: podzielone równo na 10 (lub mniej je niektóre kategorie są grupowane)
+- Odstęp między zakładkami: 2px
+- Padding poziomy: 16px
+- Główna zawartość: padding 16px górnie, 0 dołu (przed przycilem)
+- Przyciel "+ Dodaj rzecz": na środku doło, width: double.infinity, pojawia się po wybraniu kategorii
 
-## Kształty, głębią i motion
-- Kąty chmur: 20% (lekko ostre) lub 50% (okrągłe), zależnie od preferencji wizualnej
-- Elevation chmur: 2dp stały
-- Animacja chmur: powolne unoszenie się w lewo/w prawo (2s loop), delikatnefade-in przy appear
-- Panda w rogu: delikatne mruganie co 4s
-- Przyciel nawigacji: powiększenie 1.05x przyciśnięcia
+## Kształty, głębia i motion
+- Border radius: 8px dla zakładek
+- Box shadow: 0 2px 4px Colors.black12 dla nieaktywnych zakładek, brak dla aktywnej
+- Motion: Tab swipe animation 200ms przy zmianie aktywnej zakładki, fade-in ofert 300ms
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj rzecz" na dole ekranu, przycisk prostokątny szerokość pełna ekranu z paddingiem 24px z każdej strony. Kolor przyciela: zielony "#4CAF50" lub pomarańczowy "#FF5722".
-
-## Hierarchy contract
-1. Najważniejszy: chmury kategorii na górze ekranu
-2. Drugorzędne: pandas w dolnych rogach jako maskotka aplikacji, pionowy pasek nawigacyjny
-3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego, długiego tekstu, elementów rywalizujących o uwagę użytkownika poza chmurkami
+"+ Dodaj rzecz" pojawia się dynamicznie po wybraniu kategorii:
+- Pojawienie się: slide-up 300ms zanimacją ease
+- Kolor: #5D4037 (brązowy), tekst: Colors.white
+- Shape: BorderRadius.circular(24)
+- Animation: scale 0.95→1.0 przy najechaniu
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Pasek nawigacyjny z chmurkami kategorii
-- Licznik ofert "X dostępnych ofert w Lublinie"
-- Główny przyciel "+ Dodaj rzecz" na dole
+- 10 zakładek na górze ekranu (Platforma Sprzedażowa jako pierwsza po lewej)
+- Nagłówek "Dziecięcy Lublin" na samej górze (lub pod zakładkami)
+- Placeholder obszaru treści (puste stanę oczekiwania na wybór kategorii)
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęcia oferty
-- Dane kontaktowe (anonymizowane)
-- Kalendarz terminów odbioru
-- Lista ulubionych ofert
+- Po wybraniu zakładki → ekran ofert dla wybranej kategorii
+- Szczegóły oferty na ekranie szczegółowym
+- Filter options (dzielnica, cena, stan) na bottom sheet po wybraniu oferty
 
-## Struktura plików
-- `lib/features/home/ui/widgets/category_cloud.dart` – chmury kategorii
-- `lib/features/home/widgets/nav_bar.dart` – pionowy pasek nawigacyjny z chmurkami
-- `lib/features/home/widgets/panda_corner.dart` – panda w dolnym rogu ekranu
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+## Strukturę plików
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_b.dart
+lib/features/home/ui/widgets/bottom_tabs_bar.dart (nowy widget zakładek)
+lib/features/home/ui/widgets/category_content_area.dart (obszar treści pod zakładkami)
+```
 
 ## Układ ekranu
-- Górny pasek: tytuł aplikacji + pionowy pasek z chmurkami kategorii (10 kategorii)
-- Środek: pusta przestrzeń lub minimalny tekst powitalny
-- Dolny pasek: przyciel "+ Dodaj rzecz" centered
-- Dolne rogi: pandas jako maskotka aplikacji (niebieski prawy dolny, różowy lewy dolny)
+1. Góra: Nagłówek "Dziecięcy Lublin" (opcjonalnie, lub pod zakładkami)
+2. Środek: 10 zakładek horizontal scrolling lub fixed tabs na górze
+3. Dół: Przyciel "+ Dodaj rzecz" pojawia się po wybraniu kategorii (lub stan początkowy "wybierz kategorię")
 
 ## Fake data
-- 10 chmur kategorii z nazwami: "Platforma Sprzedażowa", "Opieka zdrowotna", "Nianie", "Atrakcje", "Zajęcia dodatkowe", "Sklepy stacjonarne", "Korepetycje", "Pogaduchy", "Wydarzenia", "Edukacja"
-- Każda chmura ma przypisaną liczbę ofert: np. "Platforma Sprzedażowa (15)", "Opieka zdrowotna (8)" itd.
-- Panda lewa dolna: różowa, imię "Zosia", trzyma 1 balonik
-- Panda prawa dolna: niebieska, imię "Basia", trzyma 2 baloniki
+- 10 zakładek z nazwami kategorii (Platforma Sprzedażowa jako pierwsza)
+- Każda zakładka ma ikonę reprezentującą kategorię
+- Przy początkowym stanie: tekst "Wybierz kategorię aby zobaczyć oferty"
+- Po wybraniu: lista ofert dla wybranej kategorii (fake data: 3-5 ofert na start)
 
 ## Nawigacja
-- Tap w chmurkę kategorii → nawigacja do ekranu kategorii (lista ofert w danej kategorii)
-- Tap w panda w rogu → pokaz bottom sheet z najnowszymi ofertami
-- Swipe w lewo/prawo między chmurkami kategorii (next/prev)
-- Tap w przyciel "+ Dodaj rzecz" → otwórz ekran dodawania oferty
+- Tapping w zakładkę → zmiana aktywnej zakładki, załadowanie ofert dla tej kategorii
+- Swipe left/right między zakładkami (opcjonalnie)
+- "+ Dodaj rzecz" pojawia się po wybraniu kategorii
 
-## Gesty i mikrointerakcje
-- Tap w chmurkę kategorii → nawigacja do ekranu kategorii w 300ms
-- Long press na chmurkę → pokaz podglądu ofert w danej kategorii
-- Swipe w lewo/prawo między chmurkami kategorii
-- Tap w panda w rogu → animacja wibracji + bottom sheet z ofertami
-- Hover state (mobile: press) na chmurce: małe powiększenie 1.05x
+## Główny gest i mikrointerakcje
+- Primary gesture: Tapping w zakładkę kategorii
+- Micro-interactions:
+  - Tab change animation 200ms (scale-down/up, color transition)
+  - Ripple effect przy tapping w przyciel "+ Dodaj rzecz" (pojawia się po wyborze)
+  - Fade-in ofert 300ms po zmianie zakładki
+  - Slide-down przy ukryciu przyciela przy przewijaniu w górę (opcjonalnie)
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje górny pasek chmur + pandas w rogu + przyciel na dole do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantBScreen (preview shell z zakładkami)
+- Category offers screen po wyborze zakładki (placeholder)
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] 10 chmur kategorii jest widocznych na górze ekranu
-- [ ] każda chmura ma inną kolor i nazwę kategorii
-- [ ] pandas w dolnych rogach są widoczne i rozpoznawalne
-- [ ] pionowy pasek nawigacyjny działa płynnie
-- [ ] przyciel "+ Dodaj rzecz" na dole ekranu jest aktywny
-- [ ] design wygląda równo w orientacjach portrait i landscape
-- [ ] animacja chmur unoszenia się jest płynna (60fps)
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] 10 zakładek widocznych na górze ekranu
+- [ ] Platforma Sprzedażowa jako pierwsza zakładka po lewej
+- [ ] Wybór zakładki powoduje załadowanie ofert dla tej kategorii
+- [ ] "+ Dodaj rzecz" pojawia się po wybraniu kategorii
+- [ ] Animacje przejścia między zakładkami są płynne
+- [ ] Layout dostosowuje się do różnych szerokości ekranu
+- [ ] Tekst i elementy są czytelne
+- [ ] Brak błędów flutter analyze
+- [ ] Stateless początkowo, aktywność po wyborze kategorii

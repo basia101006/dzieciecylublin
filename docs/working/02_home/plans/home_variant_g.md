@@ -1,109 +1,140 @@
-# home_variant_g.md
+# Home Variant G - List View Priority with Hamburger Menu
 
-## Cel
-Pionowa lista ofert z szybkimi filtrami u góry – użytkownicy przewijają listę, szybko dobierając filtry. Idealne dla osób które lubią przewijać treść w pionie, a nie przeciskać kart.
+## Cel wariantu
+Tradycyjna lista ofert pionowa z menu hamburgerowym w lewym górnym rogu dla dostępu do pozostałych funkcji (kategorie, profil, ustawienia). Platforma Sprzedażowa jako pierwsza oferta na liście.
 
 ## Opisowa nazwa wariantu
-List View with Quick Filters
+List View Priority with Hamburger Menu
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy lubią przewijać listę – szybki dobór filtrów, łatwa nawigacja, brak konieczności uczenia się gestów swipu. Działa dobrze przy większej liczbie ofert, pozwala szybko znaleźć interesującą kategorię.
+Lista ofert to najprostszy i najszybszy sposób pokazania dostępnych rzeczy. Użytkownicy aplikacji marketplace są przyzwyczajeni do przewijania list. Menu hamburgerowe zapewnia dostęp do wszystkich 10 kategorii bez zajmowania miejsca na ekranie głównym. Platforma Sprzedażowa jako pierwsza oferta na liście natychmiast komunikuje, że to jest główny cel aplikacji.
 
 ## Archetyp
-Lista / Katalog
+List / Catalogue
 
 ## Gęstość
-Wysoka – lista ofert zajmuje większość ekranu, filtr u góry zajmuje minimalną przestrzeń
+Wysoka - lista ofert pionowa, ikony na lewo, maksimum treści na ekranie. Użytkownik widzi wiele ofert jednocześnie bez przewijania (visible area zależy od rozdzielczości).
 
 ## Pierwszy fokus wzroku
-Góra ekranu – nagłówek "Ostatnie oferty"
+Pierwsza oferta na liście z małym avatarem sprzedającego i podstawowymi danymi (cena, nazwa przedmiotu).
+
+## Główne CTA
+"+ Dodaj rzecz" w Fixed position na środku dołu ekranu - zawsze dostępny niezależnie od przewijania listy ofert.
 
 ## Visual direction
-Pionowa lista kart ofert, pask filtra u góry, każda karta ma zdjęcie, tytuł, cenę, stan
+Czysta lista z akcentowym kolorem dla nowych ofert (oznaczenie "nowość" na liście), linią progresu przewijania, wyróżnione oferty polecane. Efekt "parallax" minimalny lub brak.
 
 ## ThemeData notes
-Kartki listy z lekkim cieniem, pas filtrowalny z ikonami, spójna kolorystyka przez cały ekran
+- Czysta lista z akcentowym kolorem dla nowych ofert
+- Ikony kategorii w menu hamburgerowym po 20px z nazwą tekstową
+- Linia progresu przewijania u dołu ekranu
 
 ## Paleta kolorów
-- Białe karty: #FFFFFF
-- Niebieski pasek filtrowalny: #4A90E2
-- Czarna nazwa oferty: #212121
-- Pomarańczowy stan: #FF5722
-- Zielony stan: #4CAF50
+- Tło listy ofert: #FFFFFF
+- Pierwsza oferta (Platforma Sprzedażowa): wyróżnione tło #FFF3E0 (jasny brąz) lub border #FFC107 (żółty)
+- Nowe oferty: akcentowy kolor #FFC107 (żółty) na krawędzi oferty
+- Menu hamburgerowe: #212121 (czarne ikony), otwarcie #FFFFFF
+- "+ Dodaj rzecz": #5D4037 (brązowy), fixed position na środku dołu
+- Ikony ofert: #757575 (neutralne)
 
 ## Typografia
-- Nagłówek "Ostatnie oferty": Headline Small, wag 600
-- Tytuł oferty w karcie: Body Medium, wag 500
-- Cena oferty: Caption, wag 400
-- Tekst filtru: Label, wag 500
+- Tytuł oferty: 16px, FontWeight.w600, wiersz na liście
+- Cena oferty: 14px, FontWeight.bold, na końcu tytułu lub obok
+- Nazwa sprzedającego: 12px, FontWeight.normal, kolor #757575, na liście niżej
+- Nagłówek "Dziecięcy Lublin": 24px, FontWeight.bold, góra ekranu
 
 ## Komponenty i spacing
-- Kartki listy: wysokość 44px odstęp, szerokość pełna ekranu minus 16px paddingu lewego i prawego
-- Pasek filtrowalny: wysokość 36px, pełna szerokość ekranu z paddingiem 8px z każdej strony
-- Przyciel "+ Dodaj ofertę" na dole: min 48x48px, colocado na dole center
+- Pionowa lista ofert: każdy wiersz wysokości 80px, width: full screen width
+- Margines między wierszami: 4px
+- Padding poziomy: 16px lewe i prawe
+- Ikona oferty po lewym marginesie: 40px wysokość, 40px szerokość
+- "+ Dodaj rzecz": fixed position, środek dolnie, wysokość 56px, width: double.infinity
+- Menu hamburgerowe: lewy górny róg, ikona trzy kropki (☰), wysokość 48px, width 48px
 
-## Kształty, głębią i motion
-- Powolne pojawianie się nowych wierszy przy scrollu: 300ms fade-in
-- Kartka listy ma lekki cień #E0E0E0
-- Przyciel na dole ma subtelne powiększenie 1.05x przyciśnięcia
+## Kształty, głębia i motion
+- Border radius: 4px dla wierszy listy ofert (delikatne zaokrąglenia)
+- Box shadow: brak lub bardzo lekki (0 1px 2px Colors.black12) dla wierszy listy
+- Motion:
+  - Podświetlenie nowej oferty: fade-in 200ms przy pojawianiu się na liście
+  - Expand przy tapping w wiersz oferty: powiększenie wysokości z 80px do 100px na 0.3s
+  - Menu hamburgerowe: slide-out 250ms lewej stronie przy otwieraniu
+  - "+ Dodaj rzecz" pozostaje Fixed przy przewijaniu (sticky behavior)
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj ofertę" jako przyciel na dole listy. Ma być widoczny, ale nie rywalizować o uwagę z kartami ofert – znajduje się na samym dole, po wszystkich kartach.
-
-## Hierarchy contract
-1. Jeden dominujący fokus: pionowa lista ofert
-2. Drugorzędny: pasek filtrowalny u góry, przyciel na dole
-3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego poza samymi kartami ofert, długiego tekstu wewnątrz kart, elementów rywalizujących o uwagę użytkownika poza główną listą
+"+ Dodaj rzecz" przyciel:
+- Kolor tła: #5D4037 (brązowy)
+- Kolor tekstu: Colors.white
+- FontSize: 18, FontWeight.bold
+- Shape: BorderRadius.circular(24)
+- Pozycja: Fixed na środcu dołu ekranu
+- Behavior: Stays na miejscu przy przewijaniu listy (sticky), nie zakrywa ofert
+- Animacja: scale 0.95→1.0 przy najechaniu, quick fade in/out przy pojawianiu się/zniknięciu (gdy użytkownik przewinie w górę)
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Nagłówek "Ostatnie oferty"
-- Lista ofert (każda karta: zdjęcie, tytuł, cena, stan)
-- Przyciel "+ Dodaj ofertę" na dole listy
+- Pionowa lista ofert (widoczny area zależy od rozdzielczości, zazwyczaj 3-5 ofert na start)
+- Pierwsza oferta wyróżniona (Platforma Sprzedażowa)
+- Menu hamburgerowe w lewym górnym rogu (ikona ☰, dostęp do wszystkich 10 kategorii)
+- "+ Dodaj rzecz" na środku dołu (stałe położenie, przewijanie listy nie wpływa na niego)
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęcia oferty
-- Dane kontaktowe (anonymizowane)
-- Lokalizacja dzielnicy oferty
+- Menu hamburgerowe → ekran nawigacyjny z wyborem kategorii (Platforma Sprzedażowa, Atrakcje, Wydarzenia itd.)
+- Tapping w wiersz oferty → ekran szczegółowy oferty
+- "+ Dodaj rzecz" → ekran dodawania nowego ogłoszenia
+- Bottom sheet po swiping w lewo na wiersz oferty (opcjonalnie: ulubione, raport)
 
 ## Struktura plików
-- `lib/features/home/ui/widgets/list_item.dart` – pojedyncza karta oferty w liście
-- `lib/features/home/widgets/quick_filter_bar.dart` – pasek filtrowalny u góry
-- `lib/features/home/lists/offer_list.dart` – lista ofert
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_g.dart
+lib/features/home/ui/widgets/list_view_offers.dart (nowy widget pionowej listy)
+lib/features/home/ui/widgets/hamburger_menu.dart (nowy widget menu hamburgerowego)
+```
 
 ## Układ ekranu
-- Góra ekranu: nagłówek "Ostatnie oferty" + pasek filtrowalny (36px wysokości)
-- Środek: pionowa lista kart ofert (scrollowalna)
-- Dolna część ekranu: przyciel "+ Dodaj ofertę" na dole listy
+1. Góra lewy róg: Menu hamburgerowe (ikona ☰)
+2. Góra środek: Nagłówek "Dziecięcy Lublin" (mniejszy rozmiar, optional)
+3. Środek: Pionowa lista ofert (pierwsza oferta Platforma Sprzedażowa wyróżniona)
+4. Dół środek: "+ Dodaj rzecz" (fixed position, always visible)
 
 ## Fake data
-- 20 ofert do wyświetlenia w liście: "Stolik dziecięcy", "Zestaw klocki", "Rower 16'", "Książka bajkowa", "Zabawka pluszowa", "Rower 12'", "Desk child", "Educational set", "Toy collection", "Baby gear", "Desk child v2", "Educational set v2", "Toy collection v2", "Baby gear v2", "Rower 16' v2", "Książka bajkowa v2", "Zabawka pluszowa v2", "Stolik dziecięcy v2", "Zestaw klocki v2"
+- 10 ofert fake jako wiersze listy (pierwsza to Platforma Sprzedażowa)
+- Każda oferta: tytuł, cena, nazwa sprzedającego, mała ikona/avatar
+- Pierwsza oferta (Platforma Sprzedażowa) ma wyróżniające tło lub border
+- Reszta ofert: standardowy wygląd listy
+- Menu hamburgerowe: ikona ☰, otwarcie ekranu nawigacji z kategoriami
+- "+ Dodaj rzecz": stały tekst na środku dołu
 
 ## Nawigacja
-- Swipe w lewo/prawo na ofertę → akcja (oddaj/weź)
-- Tap w ofertę → szczegóły oferty bottom sheet
-- Tap w filtr → zastosuj filtr i odśwież listę
-- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
+- Tapping w wiersz oferty → ekran szczegółowy oferty
+- Tapping w menu hamburgerowe ☰ → rozwijanie się panelu lewego z kategoriami
+- Wybór kategorii z menu hamburgerowego → nawigacja do ofert wybranej kategorii
+- "+ Dodaj rzecz" → ekran dodawania nowego ogłoszenia
+- Swipe w lewo na wiersz oferty → bottom sheet (ulubione, raport)
 
-## Gesty i mikrointerakcje
-- Swipe w lewo/prawo na ofertę → akcja (oddaj/weź)
-- Tap w ofertę → szczegóły oferty bottom sheet w 300ms
-- Tap w filtr → zastosuj filtr i odśwież listę
-- Pull-to-refresh: przewiń na górę i puszczć odświeżenie listy
+## Główny gest i mikrointerakcje
+- Primary gesture: Tapping w wiersz oferty / przewijanie listy
+- Micro-interactions:
+  - Podświetlenie nowej oferty: fade-in 200ms przy pojawianiu się na liście
+  - Expand przy tapping w wiersz oferty: powiększenie z 80px do 100px na 0.3s eased curve
+  - Menu hamburgerowe: slide-out 250ms lewej strony, ripple effect przy tapping
+  - "+ Dodaj rzecz" pozostaje Fixed przy przewijaniu (ease motion)
+  - Po swiping w lewo na wiersz: bottom sheet pojawia się z ikonami ulubione/jak raport
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje uproszczoną listę ofert z filtrem u góry do testowania tapów i scrollowania.
+## Sub-ekrany lub placeholdery
+- HomeVariantGScreen (preview z listą ofert i hamburgerem)
+- Navigation drawer screen (po kliknięcie w hamburger menu)
+- Category offers screen (po wyborze kategorii z menu)
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] pionowa lista ofert zajmuje większość ekranu
-- [ ] pasek filtrowalny u góry ma wysokość 36px i zawiera ikony kategorii
-- [ ] oferty są wyświetlane w kartekach z zdjęciem, tytułem, ceną, stanem
-- [ ] przyciel "+ Dodaj ofertę" na dole listy jest aktywny
-- [ ] design wygląda równo w orientacjach portrait i landscape
-- [ ] przewijanie listy jest płynne (60fps)
-- [ ] filtr po tapie powoduje odświeżenie listy z odpowiednimi ofertami
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] Pionowa lista ofert widoczna na ekranie (co najmniej 3-5 wierszy na start)
+- [ ] Pierwsza oferta na liście wyróżniona (Platforma Sprzedażowa - inne tło/border)
+- [ ] Menu hamburgerowe widoczne w lewym górnym rogu (ikona ☰)
+- [ ] "+ Dodaj rzecz" na środku dołu, widoczny przy przewijaniu (sticky)
+- [ ] Tapping w wiersz oferty otwiera ekran szczegółowy
+- [ ] Tapping w hamburger menu otwiera panel nawigacyjny
+- [ ] "+ Dodaj rzecz" działa przy tapping (przekierowanie do dodawania ogłoszenia)
+- [ ] Animacje podświetlania i expandowania są płynne
+- [ ] Layout dostosowuje się do różnych szerokości ekranu
+- [ ] Tekst i elementy są czytelne na białym tle
+- [ ] Brak błędów flutter analyze
+- [ ] Menu hamburgerowe otwiera wszystkie 10 kategorii do wyboru

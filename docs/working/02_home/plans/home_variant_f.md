@@ -1,118 +1,128 @@
-# home_variant_f.md
+# Home Variant F - Mosaic Layout with Categories Center
 
-## Cel
-Widok mapy dzielnic Lublin z markerami ofert i chmurkami kategorii u góry. Użytkownik widzi gdzie oferty są w okolicy i może nawigować po mapie.
+## Cel wariantu
+Układ mozaikowy - wizualnie atrakcyjne przedstawienie ofert w nieregularnym układzie z kategoriami w centrum uwagi. Platforma Sprzedażowa jako centralny element mozaiki.
 
 ## Opisowa nazwa wariantu
-Map View with Categories
+Mosaic Layout with Categories Center
 
 ## Dlaczego pasuje do tej apki
-Lokalizacja dzielnic jest kluczowa w aplikacji "Dziecięcy Lublin" – użytkownik chce wiedzieć, które oferty są blisko niego, a które dalej. Mapowanie spatialne pozwala lepiej zaplanować odwody piesze z wózkiem dziecięcym.
+Mozaika wizualnie angażuje użytkownika od pierwszego olharcia - nieregularny układ kafelków tworzy wrażenie "odkrywania" i "przeglądania" zróżnicowanych ofert. Dla aplikacji dziecięcej, gdzie jest wielu sprzedających i varied items, mozaika pokazuje różnorodność bez przeważania jednego rodzaju ofert. Platforma Sprzedażowa w centrum imediatamente komunikuje, że to jest miejsce transakcyjne.
 
 ## Archetyp
-Lokalizacja / Mapowanie
+Visual / Mosaic
 
 ## Gęstość
-Średnia – mapa w tle (70% szerokości ekranu), pasek kategorii u góry (30% szerokości), markery ofert na mapie
+Średnia-wysoka - many small cards w mozaice, kategorie jako nagłówki. Użytkownik widzi wielu sprzedających i varied items jednocześnie, co jest zachętą do przeglądania.
 
 ## Pierwszy fokus wzroku
-Środek ekranu – mapa dzielnic Lublin
+Platforma Sprzedażowa w centrum mozaiki (kafelek wyróżniony większym rozmiarem lub innym kolorem).
+
+## Główne CTA
+"+ Dodaj rzecz" jako floating button na dole prawo ekranu, który jest dostępny niezależnie od pozycji w mozaice. Po kliknięcie w kafełkę mozaiki → rozwijanie się oferty z danymi sprzedającego.
 
 ## Visual direction
-Mapa dzielnic Lublin, markery ofert, chmury kategorii jako pasek u góry, pandas w rogu jako maskotka
+Animacja "wyskakiwania" kafełki przy tapping, efekty cienia dla głębi, nieregularny układ z-assymetrycznymi odstępami między kafelkami. Kategoria centralna ma delikatne świecenie (glow effect).
 
 ## ThemeData notes
-Kolorystyka mapy, ikony w stylu flat, pasek kategorii w wyraźnych kolorach, mapa nie może rywalizować z markerami o uwagę
+- Nieregularny układ, kolory kategorii jako akcenty
+- Cienie dla głębi wizualnej
+- Spójna typografia mimo nieregularnego layoutu
 
 ## Paleta kolorów
-- Tło mapy: szare urbano (#E0E0E0)
-- Markery ofert: kolorowe w zależności od kategorii (niebieski, różowy, zielony, pomarańczowy itd.)
-- Pasek kategorii: biały z kolorowymi etykietami, wysokość 32px
-- Pandas w rogu: niebieski (#4A90E2) i różowy (#FFB6C1)
-- Tekst: ciemny szary (#212121)
+- Tło ekranu: #FFFFFF lub kremowy #FAFAFA
+- Centralna kafełka Platformy Sprzedażowej: wyróżniona kolorem #5D4037 (brązowy) lub ciepłym żółtym #FFB300
+- Reszta kafelków mozaiki: różne odcienie earth tones (brązy, zielenie, pomarańcze)
+- "+ Dodaj rzecz": #5D4037 (brązowy)
+- Tekst ofert: #212121 (czytelny na różnych kolorach tła kafelków)
 
 ## Typografia
-- Nazwa dzielnicy: Body Medium, wag 500
-- Liczba ofert obok markera: Caption, wag 400
-- Nagłówek "Dziecięcy Lublin": Headline Small, wag 600
+- Tytuł oferty w kafełce: 14px, FontWeight.w600, 2 wiersze max
+- Nazwa sprzedającego: 12px, FontWeight.normal, kolor #757575
+- Cena oferty: 14px, FontWeight.bold, kolor #5D4037
 
 ## Komponenty i spacing
-- Mapa: szerokość 70% ekranu, wysokość dopasowana do treści
-- Pasek kategorii: wysokość 32px, pełna szerokość ekranu z paddingiem 16px z każdej strony
-- Markery ofert: rozmiar 32x32px, odstęp między markerami 24px
-- Pandas w rogu: promień 24px, oddalone od rogu o 32px
+- Kafelki mozaiki: nieregularne wymiary (np. 2 kolumny o zmiennej szerokości)
+- Padding wewnątrz kafelka: 12px
+- Odstęp między kafelkami: nieregularny, 4px lub 8px zależnie od pozycji
+- Główny układ: 2 kolumny mozaiki, wysokość dostosowuje się do liczby ofert
+- "+ Dodaj rzecz": floating button, wysokość 56px, szerokość 56px, position: bottom right, 16px margin od krawędzi
 
-## Kształty, głębią i motion
-- Animacja powiększania przy pinch: 200ms, ease-out
-- Marker pulsuje: 3s loop, subtelne
-- Pandas w rogu: delikatne mruganie co 4s
-- Przejście między widokami: eased slide (200ms)
+## Kształty, głębia i motion
+- Border radius: 8px dla kafelków mozaiki
+- Box shadow: elevation 2 dla każdego kafelka, centralny kafełka ma cień głębszy (elevation 4) i glow effect
+- Motion:
+  - Animacja "wyskakiwania" kafełki 200ms przy tapping (scale 0.95→1.0, translateY -10px)
+  - Efekt glow na centralnej kafełce przy najechaniu (animated glow around card)
+  - Fade-in nowych kafelków przy ładowaniu (200ms)
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj ofertę" na środku mapy lub na dole paska kategorii. Ma być widoczny, ale nie rywalizować o uwagę z markerami na mapie.
-
-## Hierarchy contract
-1. Jeden dominujący fokus: mapa dzielnic (70% ekranu)
-2. Drugorzędne: pasek kategorii u góry (30% ekranu), markery ofert na mapie, pandas w rogu
-3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego, długiego tekstu na mapie, elementów rywalizujących o uwagę użytkownika poza mapą
+"+ Dodaj rzecz" przyciel pływający:
+- Pozycja: bottom right, 16px margin od krawędzi prawej i dolnej
+- Kolor tła: #5D4037 (brązowy)
+- Kolor tekstu: Colors.white
+- Shape: BorderRadius.circular(24) lub Circle (okrągły)
+- Animacja: appear 300ms przy ładowaniu nowych ofert, scale 0.95→1.0 przy najechaniu
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Mapa dzielnic Lublin z markerami ofert
-- Pasek kategorii u góry z 10 kategoriami
-- Pandas w rogu ekranu jako maskotka
-- Główny przyciel "+ Dodaj ofertę" na środcu mapy lub na dole paska
+- Mozaika kafelków z ofertami (nieregularny układ, 2 kolumny)
+- Centralny kafełkaPlatformy Sprzedażowej (wykrywalny wizualnie)
+- "+ Dodaj rzecz" jako floating button na dole prawo
+- Brak sztywnego siatkowego układu - organiczny, "rozrzucony" wzór
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęcia oferty
-- Dane kontaktowe (anonymizowane)
-- Lokalizacja dzielnicyoferty na mapie
-- Kierunek nawigacji do odbioru
+- Tapping w kafełkę mozaiki → ekran ofert sprzedającego, szczegóły transakcji
+- Bottom sheet z informacją "Nowość" lub "Polecane" przy kliknięcie w centralny kafełka
+- Szczegóły oferty (opis, cena, kontakt) na ekranie szczegółowym
 
-## Struktura plików
-- `lib/features/home/ui/widgets/map_widget.dart` – widget mapy
-- `lib/features/home/widgets/category_bar.dart` – pasek kategorii u góry
-- `lib/features/home/widgets/panda_map_markers.dart` – pandas w rogu mapy
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+## Strukturę plików
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_f.dart
+lib/features/home/ui/widgets/mosaic_grid.dart (nowy widget siatki mozaikowej)
+lib/features/home/ui/widgets/mosaic_category_highlight.dart (wskazanie kategorii centralnej)
+```
 
 ## Układ ekranu
-- Górny pasek: tytuł aplikacji + pasek kategorii u góry (30% szerokości)
-- Środek: mapa dzielnic Lublin (70% szerokości) z markerami ofert
-- Dolny pasek: przyciel "+ Dodaj ofertę" na środcu mapy lub na dole paska kategorii
-- Dolne rogi: pandas jako maskotka aplikacji
+1. Środek: Mozaika kafelków ofert (2 kolumny, nieregularny układ, centralny kafełka wyróżniony)
+2. Dół prawo: "+ Dodaj rzecz" floating button
+3. Góra: Może być pokazany nagłówek "Dziecięcy Lublin" na środku lub na górze (mniejszy rozmiar, by nie zdominować mozaiki)
 
 ## Fake data
-- Mapa dzielnic Lublin (uproszczona – 5-7 dzielnic)
-- 10 markerów ofert rozłożonych po mapie w zależności od dzielnicy
-- 10 chmur kategorii u góry z liczbą ofert obok
-- Pandas w rogu ekranu (lewy dolny niebieski, prawy dolny różowy)
+- 15-20 ofert fake jako kafełki mozaikowe
+- Centralny kafełkaPlatformy Sprzedażowej (wykrywalny kolorem/brakiem)
+- Reszta kafelków: różne kolory tła (earth tones), każdy z unikalnym tytułem oferty, ceną, nazwą dzielnicy
+- Każdy kafełka ma zdjęcie placeholder (np. quadrate, różny kolor dla każdej oferty)
+- "+ Dodaj rzecz" floating button na dole prawo
 
 ## Nawigacja
-- Pinch zoom na mapie
-- Tap w marker oferty → szczegóły oferty
-- Tap w chmurkę kategorii → nawigacja do ekranu kategorii
-- Swipe na mapie → przesunięcie widoku mapy
-- Tap w pandas w rogu → pokaż bottom sheet z ofertami
+- Tapping w kafełkę mozaiki → ekran ofert sprzedającego z danymi transakcyjnymi
+- Tapping w centralny kafełkaPlatformy Sprzedażowej → ekran główny ofert sprzedażowych (prioritized)
+- Tapping w "+ Dodaj rzecz" → ekran dodawania nowego ogłoszenia
+- Swipe w lewo na kafełce → opcje (ulubione, raport)
 
-## Gesty i mikrointerakcje
-- Pinch zoom na mapie
-- Tap w marker oferty → szczegóły oferty w 300ms
-- Swipe na mapie → przesunięcie widoku
-- Tap w chmurkę kategorii → nawigacja do ekranu kategorii
-- Tap w pandas w rogu → pokaż bottom sheet z ofertami
+## Główny gest i mikrointerakcje
+- Primary gesture: Tapping w kafełkę mozaiki
+- Micro-interactions:
+  - Animacja "wyskakiwania" 200ms (scale, translateY)
+  - Efekt glow na centralnej kafełce przy najechaniu kursorem/tactile
+  - Ripple effect przy tapping w kafełkę
+  - Scale animation 0.95→1.0 po kliknięciu (efekt nacisku)
+  - Fade-in nowych kafelków przy ładowaniu nowych ofert (200ms)
+  - Shadow depth zmiana przy interakcji (karteczka "wyskakuje" z cieniem głębszym)
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje uproszczoną mapę z markerami i chmurkami kategorii do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantFScreen (preview mozaika)
+- Category seller screen (po kliknięcie w kafełkę)
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] mapa dzielnic Lublin jest widoczna (70% szerokości ekranu)
-- [ ] 10 chmur kategorii u góry z nazwami i liczbą ofert
-- [ ] markery ofert na mapie w zależności od dzielnicy
-- [ ] pandas w rogu ekranu są widoczne i rozpoznawalne
-- [ ] przyciel "+ Dodaj ofertę" jest aktywny
-- [ ] design wygląda równo w orientacjach portrait i landscape
-- [ ] animacja powiększania przy pinch jest płynna (60fps)
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] Mozaika kafelków ofert widoczna na ekranie (nieregularny układ, 2 kolumny)
+- [ ] Centralny kafełkaPlatformy Sprzedażowej jest wizualnie wyróżniony (inny kolor/cień)
+- [ ] "+ Dodaj rzecz" floating button widoczny i dostępny (bottom right)
+- [ ] Animacje "wyskakiwania" kafełek są płynne
+- [ ] Efekt glow na centralnej kafełce działa przy interakcji
+- [ ] Tapping w kafełkę otwiera ekran ofert sprzedającego
+- [ ] Layout dostosowuje się do różnych szerokości ekranu (2 kolumny, responsywne)
+- [ ] Tekst i elementy są czytelne na różnych kolorach tła kafelków
+- [ ] Brak błędów flutter analyze
+- [ ] Organiczny układ (nie sztywna siatka), ale still organized

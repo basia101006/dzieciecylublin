@@ -1,100 +1,134 @@
-# home_variant_j.md
+# Home Variant J - Category-specific Home with Dedicated CTA
 
-## Cel
-Minimalist with Pandas – absolutna czystość, minimum elementów, dwa pandas jako główna oznaka. Maximalizacja czystości, dwa pandas jako główna oznaka, absolutne minimum informacji na ekranie.
+## Cel wariantu
+Każda kategoria ma własny ekran startowy z dedykowanym CTA - personalizacja od razu po wejściu do aplikacji. Użytkownik wybiera kategorię na start, a następnie przekierowuje do dedykowanego widoku dla tej kategorii z odpowiednim CTA.
 
 ## Opisowa nazwa wariantu
-Minimalist with Pandas
+Category-specific Home with Dedicated CTA
 
 ## Dlaczego pasuje do tej apki
-Maximalizacja czystości, dwa pandas jako główna oznaka, absolutne minimum informacji na ekranie. Dla użytkowników którzy cenią minimalizm i szybki dostęp do głównej funkcji bez rozpraszania uwagi setkami elementów.
+Dzięki temu, że każda kategoria ma własny ekran startowy, unikamy mieszania różnych typów ofert na jednym ekranie. Użytkownik, który szuka np. "korepetycji", od razu trafia w odpowiednie miejsce, zamiast przeglądać oferty z wszystkich kategorii. Platforma Sprzedażowa jako pierwsza proponowana kategoria na start - użytkownik ma wybór, czego szuka, a aplikacja natychmiast kieruje go do odpowiedniego widoku.
 
 ## Archetyp
-Minimalizm
+Personalized / Customized
 
 ## Gęstość
-Bardzo niska – dwa pandas + bardzo mała liczba informacji
+Zmienna - zależy od wybranej kategorii przez użytkownika. Przy wyborze kategorii ekran jest czysty i skupiony na jednym typie ofert.
 
 ## Pierwszy fokus wzroku
-Środek ekranu – dwa pandas
+Pytanie "Co dzisiaj szukasz?" z wyborem kategorii pod nim - Platforma Sprzedażowa jako pierwsza opcja na liście kategorii do wyboru.
+
+## Główne CTA
+Po wybraniu kategorii → dedykowany CTA dla wybranej kategorii (np. "Pokaż oferty Sprzedaj" dla Platformy Sprzedażowej, "Zobacz Atrakcje" dla Atrakcji itd.). Na samym początku ekran pyta "Co szukasz?" z listą kategorii.
 
 ## Visual direction
-Białe tło, dwa pandas w centrum, minimalny tekst, ikony kategorii jako tiny odgałęzienia, duży przyciel "+" na dole
+Płynne przejście po wyborze kategorii - animacja transformacji ekranu głównego w dedykowany ekran kategorii. Efekt rozmycia tła (blur) podczas przejścia. Lista kategorii pojawia się pod pytaniem "Co szukasz?".
 
 ## ThemeData notes
-Czysta biel, dwa kolory (niebieski/pomarańczowy) dla pandas, szary tekst, zero dodatkowych kolorów
+- Różne palety kolorów dla różnych kategorii, ale spójna typografia
+- Podczas przejścia między ekranami - efekt blur tła
+- Spójna struktura nawigacji po podziale kategorii
 
 ## Paleta kolorów
-- Tło główne: białe (#FFFFFF)
-- Dwa pandas: niebieski (#4A90E2) i różowy (#FFB6C1)
-- Szary tekst: #757575
+- Ek początkowy: białe tło #FFFFFF, pytanie "Co szukasz?" w kolorze #212121, lista kategorii w neutralnym kolorze #757575
+- Po wyborze Platformy Sprzedażowej: tło przekształca się w ciepły brąz #FFC107 (pomarańczowy/brązowy), CTA zmienia się w "Pokaż oferty Sprzedaj" w kolorze #5D4037 (ciemniejszy brąz)
+- Po wyborze Atrakcji: tło w energiczny żółty #FFEB3B, CTA "Zobacz Atrakcje" w kolorze #FFC107
+- Każda kategoria ma swój akcentowy kolor (10 różnych odcieni earth tones)
+- CTA po wyborze: zawsze czytelny na tle wybranej kategorii
 
 ## Typografia
-- Wielki tekst "Dziecięcy Lublin": Display Large, wag 800, center
-- Małe liczby, ikony kategorii jako linie: Caption, wag 400
-- Tekst pomocniczy: Body Small, wag 400
+- Pytanie "Co szukasz?": 24px, FontWeight.bold, środek ekranu początkowego
+- Nazwy kategorii na liście: 16px, FontWeight.w600, po lewej stronie listy
+- CTA po wyborze kategorii: 18px, FontWeight.bold, na przycielu pod listą kategorii
 
 ## Komponenty i spacing
-- Dwa pandas centered: zajmują 30% wysokości ekranu, odstęp pionowy między elementami 48px
-- Duży przyciel "+" na dole centered: min 48x48dp, colocado na środku ekranu
-- Ogromne marginesy po bokach ekranu: 48px po lewej i prawej
+- Ek początkowy: pytanie "Co szukasz?" na środku, lista kategorii 10 pozycji pod pytaniem, odstęp 16px między pozycjami listy
+- Lista kategorii: wysokość ca. 400px, width: full screen, 10 pozycji z ikonami i nazwami kategorii
+- CTA po wyborze: wysokość 56px, width: double.infinity, na środku dolnej części ekranu po wyborze kategorii
+- Spacing: 16px pionowo między elementami na ekranie początkowym
 
-## Kształty, głębią i motion
-- Delikatne pulse na pandasach: 3s loop, subtelne
-- Fade-in przy appear: 200ms
-- Przyciel "+" delikatnie powiększa przyciśnięcia: 1.05x przez 0.1s
+## Kształty, głębia i motion
+- Border radius: 8px dla przycieli CTA i pól listy kategorii
+- Box shadow: łagodny shadow dla ekranu początkowego, bardziej wyrazisty po wyborze kategorii
+- Motion:
+  - Płynne przejście po wyborze kategorii: transform animation 300ms (ekran główny przekształca się w ekran kategorii)
+  - Efekt blur tła podczas przejścia (blur effect 8dp)
+  - Pojawienie się CTA po wyborze: fade-in 200ms
+  - Animacja wybierania kategorii: scale 1.0→1.05 przy tapping w pozycję listy
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj ofertę" jako jedyny duży element na ekranie poniżej pandas. Jedyne duże elementy na całym ekranie – skupienie absolutnej uwagi na jednej akcji.
+Po wybraniu kategorii → dedykowany CTA dla wybranej kategorii:
+- Kolor tła: zależy od wybranej kategorii (każda ma swój akcentowy kolor)
+- Kolor tekstu: zawsze czytelny na tle wybranej kategorii (kontrast)
+- FontSize: 18px, FontWeight.bold
+- Shape: BorderRadius.circular(24) lub typ "pill"
+- Pozycja: na środku dolnej części ekranu po wyborze kategorii
+- Animacja: pojawienie się fade-in 200ms po wyborze kategorii, transformacja ekranu 300ms
 
-## Hierarchy contract
-1. Jeden dominujący focie: dwa pandas centered (30% wysokości)
-2. Jedyjny drugi focie: jedyny duży CTA poniżej (pozostali)
-3. Czego styl nie może podbić do tej samej wagi: żadnych chmur kategorii, żadnych kart ofert, żadnych długich tekstów, tylko absolutne minimum
-
-## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Dwa pandas centered center ekranu
-- Jeden duży CTA "+ Dodaj ofertę" na dole centered
-- Minimalny tekst krawędziowy (liczby kategorii jako tiny linie na krawędziach)
+## Informacje zostawione na Home (stan początkowy)
+- Pytanie "Co szukasz?" na środku ekranu
+- Lista 10 kategorii do wyboru (Platforma Sprzedażowa jako pierwsza na liście)
+- Brak widocznych ofert na ekranie początkowym - skupienie na wyborze kategorii
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęcia oferty
-- Dane kontaktowe (anonymizowane)
+- Po wybraniu kategorii → dedykowany ekran ofert dla wybranej kategorii (bez mieszania z innymi kategoriami)
+- Bottom sheet z informacją o tym, co możesz znaleźć w wybranej kategorii (opcjonalnie)
+- Szczegóły oferty po kliknięcie w ofertę na dedykowanym ekranie
 
 ## Struktura plików
-- `lib/features/home/widgets/pandas_center.dart` – pandas centered center ekranu
-- `lib/features/home/widgets/fab_bottom.dart` – przyciel na dole centered
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/models/minimal_model.dart` – model minimalny
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_j.dart
+lib/features/home/ui/widgets/category_selector.dart (widget wyboru kategorii na start)
+lib/features/home/ui/widgets/dedicated_cta.dart (dedykowany CTA po wyborze kategorii)
+```
 
-## Układ ekranu
-- Środek ekranu: dwa pandas centered (30% wysokości ekranu)
-- Dolny pasek: duży przyciel "+ Dodaj ofertę" centered na dole ekranu
-- Ogromne marginesy po bokach ekranu (48px po lewej i prawej)
+## Układ ekranu (stan początkowy)
+1. Środek: Pytanie "Co szukasz?" (24px, FontWeight.bold)
+2. Pod pytaniem: Lista 10 kategorii do wyboru (16px, FontWeight.w600, ikony po lewej, nazwa po prawej)
+3. Dół: Opcjonalnie informacja "Wybierz kategorię aby zobaczyć oferty"
+
+## Układ ekranu (po wyborze kategorii Platforma Sprzedażowa)
+1. Przekształcony ekran w dedykowany widok ofert Sprzedażowych
+2. Dedykowany CTA: "Pokaż oferty Sprzedaj" (przyciel, kontrastowy do nowego tła)
+3. Lista ofert sprzedażowych (bez mieszania z kategoriami non-sprzedażowymi)
 
 ## Fake data
-- Dwa pandas centered: niebieski "Basia", różowa "Zosia", trzymają baloniki
-- Duży przyciel "+ Dodaj ofertę" na dole centered
-- Ogromne marginesy po bokach ekranu (48px)
+- Ek początkowy: pytanie "Co szukasz?" i lista 10 kategorii z ikonami (Platforma Sprzedażowa jako pierwsza, reszta: Atrakcje, Wydarzenia, Edukacja itd.)
+- Po wyborze Platformy Sprzedażowej: tło transformuje się w kolor #FFC107, CTA zmienia się w "Pokaż oferty Sprzedaj" w kolorze #5D4037
+- Po wyborze Atrakcji: tło w kolor #FFEB3B, CTA "Zobacz Atrakcje" w kolorze #FFC107
+- Reszta kategorii: własne akcentowe kolory (różne odcje earth tones)
 
 ## Nawigacja
-- Tap w pandas centered → szczegóły oferty bottom sheet
-- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
+- Tapping w którykolwiek z 10 kategorii na ekranie początkowym → przekierowanie do dedykowanego ekranu ofert dla wybranej kategorii
+- Wybór Platformy Sprzedażowej → ekran ofert sprzedażowych z CTA "Pokaż oferty Sprzedaj"
+- Wybór Atrakcji → ekran atrakcji z CTA "Zobacz Atrakcje"
+- Dedykowany CTA → ekran ofert dla wybranej kategorii (kontynuacja nawigacji)
+- Możliwość powrotu do ekranu początkowego ("Co szukasz?") z poziomu dedykowanego ekranu (ikona powrotu/back arrow)
 
-## Gesty i mikrointerakcje
-- Tap w pandas centered → animacja, szczegóły oferty
-- Tap w przyciel "+ Dodaj ofertę" → otwórz ekran dodawania oferty
+## Główny gest i mikrointerakcje
+- Primary gesture: Tapping w którąkolwiek z 10 kategorii na ekranie początkowym
+- Micro-interactions:
+  - Płynne przejście po wyborze kategorii: transform animation 300ms (ekran przekształca się w ekran kategorii z efektem blur tła)
+  - Tapping w pozycję listy: scale 1.0→1.05 z wibracją haptiki (opcjonalnie)
+  - Pojawienie się dedykowanego CTA: fade-in 200ms po wyborze kategorii
+  - Efekt fade-out ekranu początkowego przy przejściu do dedykowanego ekranu (300ms)
+  - Animacja powrotu do ekranu początkowego (ikona back arrow): fade-in 200ms
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje pandas centered + duży przyciel na dole do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantJScreen (preview ek początkowy z pytaniem i listą kategorii)
+- Dedykowany ekran ofert po wyborze kategorii (placeholder z listą ofert dla wybranej kategorii)
+- Add listing screen
 
 ## Kryteria akceptacji
-- [ ] dwa pandas centered center ekranu są widoczne i rozpoznawalne
-- [ ] duży przyciel "+ Dodaj ofertę" na dole centered jest aktywny
-- [ ] ogromne marginesy po bokach ekranu (48px) są obecne
-- [ ] design wygląda równo w orientacjach portrait i landscape
-- [ ] animacja delikatnego pulse na pandasach jest płynna (60fps)
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] Ek początkowy zawiera pytanie "Co szukasz?" i listę 10 kategorii do wyboru
+- [ ] Platforma Sprzedażowa jako pierwsza opcja na liście kategorii
+- [ ] Tapping w którykolwiek z 10 kategorii powoduje przekierowanie do dedykowanego ekranu ofert
+- [ ] Po wyborze Platformy Sprzedażowej: tło przekształca się i pojawia się dedykowany CTA "Pokaż oferty Sprzedaj"
+- [ ] Po wyborze innych kategorii: odpowiednie tło i CTA dostosowane do kategorii
+- [ ] Płynne przejście (transform animation 300ms) po wyborze kategorii z efektem blur tła
+- [ ] Dedykowany CTA pojawia się fade-in 200ms po wyborze kategorii
+- [ ] Layout dostosowuje się do różnych szerokości ekranu (ek początkowy + dedykowane ekrany kategorii)
+- [ ] Tekst i elementy są czytelne na różnych tłach kolorowych (każda kategoria ma swój kolor)
+- [ ] Brak błędów flutter analyze
+- [ ] Możliwość powrotu do ekranu początkowego z dedykowanych ekranów kategorii (ikona back arrow)
+- [ ] Każda kategoria ma swój unikalny kolor akcentowy (10 różnych odcieni)

@@ -1,122 +1,119 @@
-﻿# home_variant_a.md
+﻿# Home Variant A - Category Grid with Priority Tabs
 
-## Cel
-Przedstawienie dwóch pandas w centrum ekranu (Panda braciszek ubrana na niebiesko i Panda siostrzyczka ubrana na różo), które trzymają kolorowe baloniki, z chmurkami kategorii wokół oraz słońcem i uśmiechniętymi buźkami między chmurkami. Główny nacisk na wizualny design "dwie pandy" z kategoriami jako tło.
+## Cel wariantu
+Wyświetlenie wszystkich 10 kategorii w siatce z wyróżnieniem Platformy Sprzedażowej na górze jako priorytetu. Użytkownik od razu widzi główną kategorię marketplace.
 
 ## Opisowa nazwa wariantu
-Dwie Pandy i Chmurki Kategorii
+Category Grid with Priority Tabs
 
 ## Dlaczego pasuje do tej apki
-Użytkownicy (Mamy z Lublina) odpowiadają na wizualny rozpoznawalny design – dwa pandas budują zaufanie i ciepło, a chmury kategorii szybko informują, co można w aplikacji znaleźć. Projekcja emocjonalna pandas zachęca do interakcji, a kategorie ułatwiają nawigację.
+Platforma Sprzedażowa jest głównym use case'em aplikacji Dziecięcy Lublin. Umieszczenie jej na górze siatki kategorii natychmiast komunikuje użytkownikowi, że jest to marketplace, gdzie można coś sprzedać/oddawać/kupić. Pozwala to na szybkie nawigowanie do głównej funkcjonalności bez konieczności przeszukiwania menu.
 
 ## Archetyp
-Opieka / Troska / Eksploracja
+Organizer / Grid
 
 ## Gęstość
-Niska – dwa główne elementy (pandas) na środku + chmury kategorii wokół + słońce/buźki między nimi
+Średnia - wszystkie kategorie widoczne, ale nie przytłaczające. Siatka zapewnia porządek wizualny.
 
 ## Pierwszy fokus wzroku
-Środek ekranu – dwa pandas trzymające baloniki
+Platforma Sprzedażowa (pozycja [0,0] w siatce, wyróżniona innym kolorem/obrameniem)
+
+## Główne CTA
+"+ Dodaj rzecz" - przyciel pojawia się na dole ekranu, jako ostatni element hierarchy. Po kliknięciu w kategorię Platforma Sprzedażowa - otwarcie ekranu ofert sprzedażowych.
 
 ## Visual direction
-Miękki, dziecięcy styl, zaokrąglone krawędzie, animacje "wybubrowane", jasne kolory, miękkie kształty
+Siatka kategorie z wyróżnionym pierwszym miejscem (Platforma Sprzedażowa), animacja "wyskakiwania" ofert po kliknięciu w kategorię, cienie dla głębi.
 
 ## ThemeData notes
-Jasne tło, pastelowe akcenty (niebieski/pomarańczowy), zaokrąglone komponenty, miękka typografia, delikatne cienie
+- Paleta: Ciepłe ziemiste kolory (#5D4037 jako primary, akcenty w kolorach kategorii)
+- Typografia: Rounded sans-serif, rozmiar 16px dla etykiet kategorii
+- Spacing: 8px między elementami siatki, 16px padding wokół ekranu
+- Komponenty: Karty kategorii z zaokrąglonym rogami (12px), hover animation
 
 ## Paleta kolorów
-- Tło główne: biało-creme (#FFF8F0)
-- Niebieski (panda braciszek): #4A90E2
-- Różowy (panda siostrzyczka): #FFB6C1
-- Zielony (kategoria "Opieka zdrowotna"): #88C0D0
-- Pomarańczowy (kategoria "Platforma Sprzedażowa"): #FF8C00
-- Szary tekst: #5D4037
-- Białe elementy: #FFFFFF
+- Primary: #5D4037 (brązowy - główny CTA i nagłówek)
+- Secondary: #4A90E2 (niebieski - Platforma Sprzedażowa jako wyróżniona kategoria)
+- Accent colors for each of 10 categories (różne odcienie z rodziny earth tones)
+- Background: #FAFAFA (jasny szary)
+- On Surface: #212121 (czytelny tekst)
 
 ## Typografia
-- Nazwa aplikacji: Display Large, wag 700, okrągła czcionka
-- Tytuł pandas: Body Medium, wag 500
-- Tekst kategorii: Caption, wag 400
-- Wyśrodkowany tekst "Dziecięcy Lublin": Headline Medium, wag 600
+- Nagłówek główny: 32px, FontWeight.bold, color: #212121
+- Etykiety kategorii: 16px, FontWeight.w600, color: #5D4037
+- Tekst pomocniczy: 14px, FontWeight.normal, color: #757575
 
 ## Komponenty i spacing
-- Pandę główne: promień 24px, elevated 4dp
-- Chmury kategorii: promień 16px, delikatny cień
-- Słońce/buźki: promień 50%, świecący efekt
-- Przycisk "+ Dodaj rzecz": min 48x48px, okrąglek
+- Siatka kategorii: kolumna wiersze po 3-4 kafelki depend on screen width
+- Padding: 16px poziomo, 24px pionowo
+- Margines między kafelkami: 8px
+- Kafelk kategorii: wysokość 80px, szerokość proporcjonalna do liczby kategorii
+- przyciel "+ Dodaj rzecz": wysokość 56px, width: double.infinity, na dole ekranu
 
-## Kształty, głębią i motion
-- Radius pandas: 24px (okrągłe)
-- Elevation pandas: 4dp stały, 6dp przy najechaniu
-- Animacja pandas: delikatne pływanie pionowe (2s loop), mruganie oczami co 3s
-- Chmury: unoszą się lentekrotnie w lewo/w prawo (1.5s loop)
-- Słońce: delikatne mruganie co 4s
-- Przyciśnięcie pandas: małe wibracje wibracyjne
+## Kształty, głębia i motion
+- Border radius: 12px dla kafelków kategorii
+- Box shadow: elevation 2 dla aktywnych kategorii, 0 dla nieaktywnych
+- Motion: scale animation 1.0s przy najechaniu na kafełkę, fade-in przy pojawianiu się ofert po kliknięciu
 
 ## Treatment głównego CTA
-Główny CTA to "+ Dodaj rzecz" umieszczony na dole środkiem ekranu, okrągły przycisk z ikoną plusa. Alternatywnie – tap w którąkolwiek panda otwiera bottom sheet z ofertami.
-
-## Hierarchy contract
-1. Najważniejszy: dwa pandas w centrum ekranu
-2. Drugorzędne: chmury kategorii u góry i na boku, słońce/buźki między chmurkami
-3. Czego styl nie może podbić do tej samej wagi: żadnych gąszczu wizualnego, długiego tekstu, elementów rywalizujących o uwagę użytkownika
+"+ Dodaj rzecz" przyciel:
+- Kolor tła: #5D4037 (brązowy)
+- Kolor tekstu: Colors.white
+- FontSize: 18, FontWeight.bold
+- Shape: BorderRadius.circular(24)
+- Pozycja: Center dolnie, padding: EdgeInsets.all(16)
+- Animacja: scale 0.95→1.0 przy najechaniu, fade-in 300ms przy pojawianiu się
 
 ## Informacje zostawione na Home
-- Tytuł aplikacji: "Dziecięcy Lublin"
-- Ikona pandas jako maskotka aplikacji
-- Szybki podgląd: "X oferta w Twojej dzielnicy"
-- Główny przycisk: "+ Dodaj rzecz"
+- Wszystkie 10 kategorii jako siatka (none przeniesione na sub-ekrany na tym ekranie)
+- Główny nagłówek "Dziecięcy Lublin"
+- Aktywność wizualna: pandy lub inne elementy brandu
 
 ## Informacje przeniesione na sub-ekrany lub bottom sheety
-- Pełny opis oferty (opis, cena, stan)
-- Multiple zdjęcia oferty
-- Dane kontaktowe (anonymizowane)
-- Kalendarz terminów odbioru
-- Lista ulubionych ofert
+- Po kliknięciu w kategorię → otwarcie ekranu ofert dla wybranej kategorii
+- Szczegóły oferty (zdjęcie, opis, cena, dzielnica) na ekru szczegółowym
+- Kontakt kupujący-sprzedający na ekranie czatu/detalu
 
-## Struktura plików
-- `lib/features/home/ui/widgets/panda_widget.dart` – główny widget pandas
-- `lib/features/home/ui/widgets/category_cloud.dart` – chmury kategorii
-- `lib/features/home/ui/widgets/sun_smiles_widget.dart` – słońce i uśmiechnięte buźki
-- `lib/features/home/ui/screens/home_screen.dart` – główny ekran Home
-- `lib/features/home/ui/bottom_sheets/offer_bottom_sheet.dart` – bottom sheet z ofertą
+## Strukturę plików
+```
+lib/features/home/ui/temporary_widgets/variants/home_variant_a.dart
+lib/features/home/ui/widgets/category_grid.dart (nowy widget siatki)
+lib/features/home/ui/widgets/category_card.dart (nowy widget pojedynczego kafelka)
+```
 
 ## Układ ekranu
-- Górny pasek: tytuł aplikacji "Dziecięcy Lublin" + ikona pandas
-- Środek: dwa pandas (niebieski i różowy) trzymające baloniki, rozmieszczone pionowo lub poziomo w zależności od orientacji
-- Wokół pandas: chmury kategorii rozproszone wokół ekranu
-- Między chmurki: słońce i uśmiechnięte buźki
-- Dolny pasek: przyciel "+ Dodaj rzecz" centered
+1. Nagłówek: "Dziecięcy Lublin" (24px padding góra)
+2. Siatka kategorii: 3-4 kolumny, Platforma Sprzedażowa na pozycji [0,0] z wyróżnieniem wizualnym
+3. Przyciel "+ Dodaj rzecz" na środku dołu (fixed position)
 
 ## Fake data
-- Panda braciszek: niebieska, imię "Basia", trzyma 3 baloniki różowe, żółte, zielone
-- Panda siostrzyczka: różowa, imię "Zosia", trzyma 2 baloniki niebieskie, białe
-- Kategory: po 2-3 oferty w każdej z 10 kategorii
-- Słońce/buźki: animowane co 2s nowy obrazek
+- 10 kategorii z nazwami: Platforma Sprzedażowa, Atrakcje, Wydarzenia, Edukacja, Sklepy Stacjonarne, Pogaduchy, Opieka Zdrowotna, Korepetycje, Zajęcia Dodatkowe, Nianie
+- Każda kategoria ma mieć 3-5 przykładowych ofert (fake data: tytuł, cena, nazwa dzielnicy, zdjęcie placeholder)
+- Avatar sprzedający: kreślowe twarze w kolorach kategorii
 
 ## Nawigacja
-- Tap w którąkolwiek panda → otwórz bottom sheet z ofertami
-- Tap w chmurkę kategorii → nawigacja do ekranu kategorii
-- Tap w słońce/bużkę → animacja losowa zmiany koloru lub animacja
-- Swipe w lewo/prawo → przełączenie między ofertami w bottom sheet
+- Tapping w kategorię Platforma Sprzedażowa → rotacja ekranu ofert sprzedażowych
+- Tapping w pozostałe kategorie → ekrany kategorii specyficzne (atrakcje, wydarzenia itd.)
+- "+ Dodaj rzecz" → ekran dodawania nowego ogłoszenia
 
-## Gesty i mikrointerakcje
-- Tap w panda → animacja wibracji + otwarcie bottom sheet
-- Long press na panda → pokaz informacji o pandas (imie, wiek "symboliczny")
-- Swipe w lewo/prawo między chmurkami kategorii
-- Tap w słońce → zmiana koloru tła lub animacja "słońca wzejścia"
-- Hover state (mobile: press) na pandas: małe powiększenie 1.05x
+## Główny gest i mikrointerakcje
+- Primary gesture: Tapping w kafełkę kategorii
+- Micro-interactions: 
+  - Scale animation 10% przy najechaniu kursorem/kontakt tactile
+  - Ripple effect przy tapping w przyciel "+ Dodaj rzecz"
+  - Fade-in 300ms ofert po kliknięciu w kategorię
+  - Slide-up animation przy pojawianiu się przyciela na dole
 
-## Sposób podpięcia do preview
-HomePreviewShell pokazuje centralne pandas z chmurkami kategorii do testowania tapów i nawigacji.
+## Sub-ekrany lub placeholdery
+- HomeVariantAScreen (preview shell)
+- Home offers screen po kliknięciu w kategorię (placeholder z listą ofert)
+- Add listing screen (placeholder z formularzem)
 
 ## Kryteria akceptacji
-- [ ] dwa pandas są wyśrodkowane na ekranie i widać obie postacie
-- [ ] chmury kategorii są klikalne i nawigują do odpowiednich ekranów
-- [ ] słońce i buźki między chmurkami animują się płynnie
-- [ ] tap w panda otwiera bottom sheet z ofertami w 300ms
-- [ ] przyciel "+ Dodaj rzecz" na dole ekranu jest aktywny
-- [ ] design wygląda równo w orientacjach portrait i landscape
-- [ ] animacja pandas (pływanie, mruganie) jest płynna (60fps)
-- [ ] żadnych błędów w wyświetlaniu kolorów (pełne wartości hex 8-cyfrowe)
-- [ ] aplikacja nie zawiera żadnych martwych importów ani nieużywanych widgetów
+- [ ] Wszystkie 10 kategorii widocznych na ekranie jednocześnie
+- [ ] Platforma Sprzedażowa wyróżniona wizualnie (inny kolor/obramowanie)
+- [ ] Siatka dostosowuje się do szerokości ekranu (responsive)
+- [ ] Tapping w kategorię otwiera odpowiedni ekran ofert
+- [ ] "+ Dodaj rzecz" pojawia się na dole ekranu, działa płynnie
+- [ ] Animacje są płynne (60fps)
+- [ ] Tekst i elementy są czytelne na różnych rozdzielczościach
+- [ ] Brak żadnych błędów flutter analyze

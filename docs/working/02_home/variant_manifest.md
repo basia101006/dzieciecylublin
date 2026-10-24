@@ -16,3 +16,14 @@ status:
 - J: pending
 chosen: null
 chosen_path: null
+titles:
+- A: Category Grid with Priority Tabs
+- B: Category Priority Bottom Tabs
+- C: Swipe Category Deck
+- D: CTA Priority with Quick Tabs
+- E: Filter Focus Layout
+- F: Mosaic Layout with Categories Center
+- G: List View Priority with Hamburger Menu
+- H: Search Bar First
+- I: Category Carousel with Priority
+- J: Category-specific Home with Dedicated CTA
