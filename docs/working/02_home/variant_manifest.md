@@ -12,7 +12,7 @@ status:
 - F: done
 - G: done
 - H: done
-- I: pending
+- I: done
 - J: pending
 chosen: null
 chosen_path: null
