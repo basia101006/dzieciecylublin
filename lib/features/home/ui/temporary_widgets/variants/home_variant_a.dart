@@ -5,11 +5,11 @@ class HomeVariantAScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Podstawowy ekran - nie niezbędne skomplikowane widgety na start
     return Scaffold(
-      body: Center(
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Nagłówek
             const Text(
@@ -20,38 +20,108 @@ class HomeVariantAScreen extends StatelessWidget {
                 color: Color(0xFF5D4037),
               ),
             ),
-            const SizedBox(height: 24),
-            
-            // Dwa pandas jako prostokąty kolorowe
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Panda niebieska
-                Container(
-                  width: 60,
-                  height: 60,
-                  color: Color(0xFF4A90E2),
-                ),
-                const SizedBox(width: 24),
-                // Panda różowa
-                Container(
-                  width: 60,
-                  height: 60,
-                  color: Color(0xFFFFB6C1),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            
-            // Tekst informacyjny
-            const Text(
-              'Wariant A: Dwie Pandy i Chmurki Kategorii',
-              style: TextStyle(
-                fontSize: 18,
-                color: Color(0xFF5D4037),
+            const SizedBox(height: 32),
+
+            // Siatka kategorii - prosty wiersz kategorii z wyróżnieniem
+            _buildCategoryRow(context),
+
+            const SizedBox(height: 32),
+
+            // Przyciel "+ Dodaj rzecz"
+            _buildAddButton(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Wiersz kategorii z wyróżnieniem Platformy Sprzedażowej
+  Widget _buildCategoryRow(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // Platforma Sprzedażowa - wyróżniona (ciemny brązowy kafełek)
+        Container(
+          width: 140,
+          height: 40,
+          decoration: BoxDecoration(
+            color: Color(0xFF5D4037),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Center(
+            child: Text(
+              'Platforma Sprzedażowa',
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
             ),
-          ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        // Atrakcje
+        _buildCategoryChip(
+          context,
+          label: 'Atrakcje',
+          color: Color(0xFFFF8C00),
+          onTap: () => debugPrint('Atrakcje tapped'),
+        ),
+        const SizedBox(width: 12),
+        // Wydarzenia
+        _buildCategoryChip(
+          context,
+          label: 'Wydarzenia',
+          color: Color(0xFF4A90E2),
+          onTap: () => debugPrint('Wydarzenia tapped'),
+        ),
+      ],
+    );
+  }
+
+  /// Pojedynczy kafełek kategorii
+  Widget _buildCategoryChip(
+    BuildContext context, {
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            color: Colors.white70,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Przyciel "+ Dodaj rzecz"
+  Widget _buildAddButton(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF5D4037),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: const Center(
+        child: Text(
+          '+ Dodaj rzecz',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ),
     );

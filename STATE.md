@@ -6,7 +6,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 ## Aktualny stan
 
-- Aktualny etap: `home`
+- Aktualny etap: `build`
 - Ostatni zakończony etap: `start`
 
 ## Etapy
