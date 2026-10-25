@@ -11,7 +11,7 @@ status:
 - E: done
 - F: done
 - G: done
-- H: pending
+- H: done
 - I: pending
 - J: pending
 chosen: null
