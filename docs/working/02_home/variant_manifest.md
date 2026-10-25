@@ -13,7 +13,7 @@ status:
 - G: done
 - H: done
 - I: done
-- J: pending
+- J: done
 chosen: null
 chosen_path: null
 titles:
