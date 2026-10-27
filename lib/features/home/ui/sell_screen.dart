@@ -3,7 +3,11 @@ import 'package:flutter/material.dart';
 /// Ekran platformy sprzedażowej: wyszukiwarka, ogłoszenia z okolicy
 /// oraz dolna nawigacja (Obserwowane, Dodaj ogłoszenie, Czat, Profil).
 class SellScreen extends StatelessWidget {
-  const SellScreen({super.key});
+  const SellScreen({super.key, required this.onOpenProfile});
+
+  /// Profil otwierany z dolnej nawigacji. Przekazywane z warstwy `app`, aby
+  /// feature `home` nie importował bezpośrednio feature `profiles`.
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +64,7 @@ class SellScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: const _BottomNav(),
+      bottomNavigationBar: _BottomNav(onOpenProfile: onOpenProfile),
     );
   }
 }
@@ -256,7 +260,9 @@ class _ListingCard extends StatelessWidget {
 }
 
 class _BottomNav extends StatelessWidget {
-  const _BottomNav();
+  const _BottomNav({required this.onOpenProfile});
+
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -265,6 +271,9 @@ class _BottomNav extends StatelessWidget {
       selectedItemColor: Colors.blue,
       unselectedItemColor: Colors.grey,
       currentIndex: 0,
+      onTap: (index) {
+        if (index == 3) onOpenProfile();
+      },
       items: const [
         BottomNavigationBarItem(
           icon: Icon(Icons.favorite_border),

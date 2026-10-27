@@ -6,12 +6,18 @@ import 'sell_screen.dart';
 /// Finalny ekran główny: 10 kategorii z priorytetem Platformy Sprzedażowej.
 /// Brak nagłówka i tekstów wprowadzających — fokus pozostaje na kategoriach.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.onOpenProfile});
+
+  /// Profil otwierany z ekranów kategorii. Przekazywane z warstwy `app`, aby
+  /// feature `home` nie importował bezpośrednio feature `profiles`.
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: SafeArea(child: _CategoryCloud()),
+    return Scaffold(
+      body: SafeArea(
+        child: _CategoryCloud(onOpenProfile: onOpenProfile),
+      ),
     );
   }
 }
@@ -65,7 +71,9 @@ const List<_HomeCategory> _homeCategories = [
 ];
 
 class _CategoryCloud extends StatelessWidget {
-  const _CategoryCloud();
+  const _CategoryCloud({required this.onOpenProfile});
+
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +94,9 @@ class _CategoryCloud extends StatelessWidget {
                 onTap: category.id == _HomeCategoryId.salesPlatform
                     ? () => showDialog<void>(
                           context: context,
-                          builder: (_) => const _SellOptionsDialog(),
+                          builder: (_) => _SellOptionsDialog(
+                            onOpenProfile: onOpenProfile,
+                          ),
                         )
                     : null,
               ),
@@ -142,7 +152,9 @@ class _CategoryChip extends StatelessWidget {
 /// Dialog wyboru trybu Platformy Sprzedażowej.
 /// "Sprzedam" otwiera ekran z wyszukiwarką i ogłoszeniami.
 class _SellOptionsDialog extends StatelessWidget {
-  const _SellOptionsDialog();
+  const _SellOptionsDialog({required this.onOpenProfile});
+
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +177,7 @@ class _SellOptionsDialog extends StatelessWidget {
                 navigator.pop();
                 navigator.push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const SellScreen(),
+                    builder: (_) => SellScreen(onOpenProfile: onOpenProfile),
                   ),
                 );
               },
