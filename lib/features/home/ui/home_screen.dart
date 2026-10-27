@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/l10n.dart';
 import 'sell_screen.dart';
 
-/// Finalny ekran główny: siatka 10 kategorii z priorytetem Platformy
-/// Sprzedażowej. Brak nagłówka i tekstów wprowadzających — fokus na kategoriach.
+/// Finalny ekran główny: 10 kategorii z priorytetem Platformy Sprzedażowej.
+/// Brak nagłówka i tekstów wprowadzających — fokus pozostaje na kategoriach.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.onOpenProfile});
 
@@ -11,51 +12,19 @@ class HomeScreen extends StatelessWidget {
   /// nie importował bezpośrednio feature `profiles`.
   final VoidCallback onOpenProfile;
 
-  static const List<String> _categories = [
-    'Platforma Sprzedażowa',
-    'Atrakcje',
-    'Wydarzenia',
-    'Edukacja',
-    'Sklepy Stacjonarne',
-    'Pogaduchy',
-    'Opieka Zdrowotna',
-    'Korepetycje',
-    'Zajęcia Dodatkowe',
-    'Nianie',
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
-            Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 16,
-                  runSpacing: 16,
-                  children: [
-                    for (final category in _categories)
-                      _CategoryChip(
-                        label: category,
-                        icon: _iconForCategory(category),
-                        onTap: category == 'Platforma Sprzedażowa'
-                            ? () => _showSellOptionsDialog(context)
-                            : null,
-                      ),
-                  ],
-                ),
-              ),
-            ),
+            const _CategoryCloud(),
             Align(
               alignment: Alignment.topRight,
               child: Padding(
                 padding: const EdgeInsets.all(8),
                 child: IconButton(
-                  tooltip: 'Profil',
+                  tooltip: context.l10n.homeProfileTooltip,
                   icon: const Icon(Icons.person_outline),
                   onPressed: onOpenProfile,
                 ),
@@ -68,30 +37,84 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-IconData _iconForCategory(String label) {
-  switch (label) {
-    case 'Platforma Sprzedażowa':
-      return Icons.trending_up;
-    case 'Atrakcje':
-      return Icons.star;
-    case 'Wydarzenia':
-      return Icons.calendar_today;
-    case 'Edukacja':
-      return Icons.school;
-    case 'Sklepy Stacjonarne':
-      return Icons.store;
-    case 'Pogaduchy':
-      return Icons.chat;
-    case 'Opieka Zdrowotna':
-      return Icons.medical_services;
-    case 'Korepetycje':
-      return Icons.person;
-    case 'Zajęcia Dodatkowe':
-      return Icons.autorenew;
-    case 'Nianie':
-      return Icons.child_care;
-    default:
-      return Icons.help;
+/// Identyfikatory kategorii. Stabilne klucze ułatwią późniejsze podpięcie
+/// Cubit/Repository, gdy kategorie przestaną być danymi lokalnymi.
+enum _HomeCategoryId {
+  salesPlatform,
+  attractions,
+  events,
+  education,
+  stationaryShops,
+  chatter,
+  healthcare,
+  tutoring,
+  extracurricular,
+  nannies,
+}
+
+class _HomeCategory {
+  const _HomeCategory(this.id, this.icon);
+
+  final _HomeCategoryId id;
+  final IconData icon;
+
+  String label(AppLocalizations l10n) => switch (id) {
+        _HomeCategoryId.salesPlatform => l10n.homeCategorySalesPlatform,
+        _HomeCategoryId.attractions => l10n.homeCategoryAttractions,
+        _HomeCategoryId.events => l10n.homeCategoryEvents,
+        _HomeCategoryId.education => l10n.homeCategoryEducation,
+        _HomeCategoryId.stationaryShops => l10n.homeCategoryStationaryShops,
+        _HomeCategoryId.chatter => l10n.homeCategoryChatter,
+        _HomeCategoryId.healthcare => l10n.homeCategoryHealthcare,
+        _HomeCategoryId.tutoring => l10n.homeCategoryTutoring,
+        _HomeCategoryId.extracurricular => l10n.homeCategoryExtracurricular,
+        _HomeCategoryId.nannies => l10n.homeCategoryNannies,
+      };
+}
+
+const List<_HomeCategory> _homeCategories = [
+  _HomeCategory(_HomeCategoryId.salesPlatform, Icons.trending_up),
+  _HomeCategory(_HomeCategoryId.attractions, Icons.star),
+  _HomeCategory(_HomeCategoryId.events, Icons.calendar_today),
+  _HomeCategory(_HomeCategoryId.education, Icons.school),
+  _HomeCategory(_HomeCategoryId.stationaryShops, Icons.store),
+  _HomeCategory(_HomeCategoryId.chatter, Icons.chat),
+  _HomeCategory(_HomeCategoryId.healthcare, Icons.medical_services),
+  _HomeCategory(_HomeCategoryId.tutoring, Icons.person),
+  _HomeCategory(_HomeCategoryId.extracurricular, Icons.autorenew),
+  _HomeCategory(_HomeCategoryId.nannies, Icons.child_care),
+];
+
+class _CategoryCloud extends StatelessWidget {
+  const _CategoryCloud();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 16,
+          runSpacing: 16,
+          children: [
+            for (final category in _homeCategories)
+              _CategoryChip(
+                label: category.label(l10n),
+                icon: category.icon,
+                onTap: category.id == _HomeCategoryId.salesPlatform
+                    ? () => showDialog<void>(
+                          context: context,
+                          builder: (_) => const _SellOptionsDialog(),
+                        )
+                    : null,
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -139,53 +162,56 @@ class _CategoryChip extends StatelessWidget {
 
 /// Dialog wyboru trybu Platformy Sprzedażowej.
 /// "Sprzedam" otwiera ekran z wyszukiwarką i ogłoszeniami.
-void _showSellOptionsDialog(BuildContext context) {
-  showDialog<void>(
-    context: context,
-    builder: (BuildContext dialogContext) {
-      return AlertDialog(
-        title: const Text('Platforma Sprzedażowa'),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Wybierz opcję:'),
-              const SizedBox(height: 12),
-              _DialogOption(
-                label: 'Sprzedam',
-                description: 'Opublikuj ofertę sprzedaży',
-                onTap: () {
-                  Navigator.of(dialogContext).pop();
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const SellScreen(),
-                    ),
-                  );
-                },
-              ),
-              _DialogOption(
-                label: 'Oddam',
-                description: 'Oddaj rzecz za darmo',
-                onTap: () => Navigator.of(dialogContext).pop(),
-              ),
-              _DialogOption(
-                label: 'Kupię',
-                description: 'Szukam rzeczy do kupienia',
-                onTap: () => Navigator.of(dialogContext).pop(),
-              ),
-            ],
-          ),
+class _SellOptionsDialog extends StatelessWidget {
+  const _SellOptionsDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return AlertDialog(
+      title: Text(l10n.homeSellDialogTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.homeSellDialogChooseOption),
+            const SizedBox(height: 12),
+            _DialogOption(
+              label: l10n.homeSellOptionSell,
+              description: l10n.homeSellOptionSellDescription,
+              onTap: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SellScreen(),
+                  ),
+                );
+              },
+            ),
+            _DialogOption(
+              label: l10n.homeSellOptionGive,
+              description: l10n.homeSellOptionGiveDescription,
+              onTap: () => Navigator.of(context).pop(),
+            ),
+            _DialogOption(
+              label: l10n.homeSellOptionBuy,
+              description: l10n.homeSellOptionBuyDescription,
+              onTap: () => Navigator.of(context).pop(),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Zamknij'),
-          ),
-        ],
-      );
-    },
-  );
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.homeSellDialogClose),
+        ),
+      ],
+    );
+  }
 }
 
 class _DialogOption extends StatelessWidget {
@@ -201,6 +227,8 @@ class _DialogOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -211,16 +239,19 @@ class _DialogOption extends StatelessWidget {
           children: [
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF5D4037),
+                color: colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               description,
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 12,
+                color: colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
