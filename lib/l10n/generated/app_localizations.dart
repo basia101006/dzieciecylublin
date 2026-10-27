@@ -620,6 +620,90 @@ abstract class AppLocalizations {
   /// **'Imię'**
   String get firstNameFieldLabel;
 
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Edytuj profil'**
+  String get editProfileTitle;
+
+  /// No description provided for @profileEditButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Edytuj profil'**
+  String get profileEditButtonLabel;
+
+  /// No description provided for @personalDataSectionTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dane osobowe'**
+  String get personalDataSectionTitle;
+
+  /// No description provided for @lastNameFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwisko'**
+  String get lastNameFieldLabel;
+
+  /// No description provided for @districtFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzielnica'**
+  String get districtFieldLabel;
+
+  /// No description provided for @phoneFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Telefon'**
+  String get phoneFieldLabel;
+
+  /// No description provided for @childrenFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzieci'**
+  String get childrenFieldLabel;
+
+  /// No description provided for @childrenFieldHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Np. Gabrysia 1 rok, Antoś 5 lat'**
+  String get childrenFieldHint;
+
+  /// No description provided for @avatarFieldLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Avatar'**
+  String get avatarFieldLabel;
+
+  /// No description provided for @avatarFieldHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz awatar'**
+  String get avatarFieldHint;
+
+  /// No description provided for @saveProfileButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz profil'**
+  String get saveProfileButtonLabel;
+
+  /// No description provided for @profileNotProvided.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie podano'**
+  String get profileNotProvided;
+
+  /// No description provided for @profileEmailReadOnlyHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Adres e-mail pochodzi z konta i nie można go tutaj zmienić.'**
+  String get profileEmailReadOnlyHint;
+
+  /// No description provided for @errorProfileSessionMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
+  String get errorProfileSessionMissing;
+
   /// No description provided for @languageOptionSystem.
   ///
   /// In pl, this message translates to:

@@ -16,7 +16,9 @@ import '../../../../features/auth/presentation/ui/login_screen.dart';
 import '../../../../features/auth/presentation/ui/register_screen.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
+import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
+import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -27,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
       providers: [
         BlocProvider<AppLocaleCubit>.value(value: getIt<AppLocaleCubit>()),
         BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
-        BlocProvider<ProfileCubit>(create: (_) => getIt<ProfileCubit>()),
+        BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
         BlocProvider<AccountActionsCubit>(
           create: (_) => getIt<AccountActionsCubit>(),
         ),
@@ -45,34 +47,11 @@ class _ProfileView extends StatefulWidget {
 }
 
 class _ProfileViewState extends State<_ProfileView> {
-  late final TextEditingController _firstNameController;
-  late final FocusNode _firstNameFocusNode;
-
-  @override
-  void initState() {
-    super.initState();
-    _firstNameController = TextEditingController();
-    _firstNameFocusNode = FocusNode();
-  }
-
-  @override
-  void dispose() {
-    _firstNameController.dispose();
-    _firstNameFocusNode.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionCubit>().state;
-    final sharedUser = session.sharedUserOrNull;
-    final firstName = sharedUser?.firstName ?? '';
+    final firstName = session.sharedUserOrNull?.firstName ?? '';
     final l10n = context.l10n;
-
-    if (!_firstNameFocusNode.hasFocus &&
-        _firstNameController.text != firstName) {
-      _firstNameController.text = firstName;
-    }
 
     return MultiBlocListener(
       listeners: [
@@ -132,16 +111,7 @@ class _ProfileViewState extends State<_ProfileView> {
           },
         ),
       ],
-      child: PopScope(
-        canPop: !_hasUnsavedChanges(firstName),
-        onPopInvokedWithResult: (didPop, result) async {
-          if (didPop || !_hasUnsavedChanges(firstName)) return;
-
-          final shouldDiscard = await _confirmDiscardChanges(context);
-          if (!context.mounted || !shouldDiscard) return;
-          Navigator.of(context).pop();
-        },
-        child: GestureDetector(
+      child: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: Scaffold(
             appBar: AppBar(
@@ -179,21 +149,6 @@ class _ProfileViewState extends State<_ProfileView> {
                                 RevenueCatConfig.isEnabled &&
                                 session.isProOrNull == false &&
                                 session.userIdOrNull != null;
-                            final isSavePrimaryAction =
-                                !session.isAnonymousUser && !canBuyPro;
-                            final saveButtonChild = isSavingName
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(l10n.saveFirstNameButtonLabel);
-                            final saveButtonPressed = !isInteractionLocked
-                                ? () => _saveFirstName(context, session)
-                                : null;
-
                             return Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -201,48 +156,23 @@ class _ProfileViewState extends State<_ProfileView> {
                                   const _ProtectProBanner(),
                                   const SizedBox(height: 24),
                                 ],
-                                TextField(
-                                  controller: _firstNameController,
-                                  focusNode: _firstNameFocusNode,
-                                  enabled: !isInteractionLocked,
-                                  keyboardType: TextInputType.name,
-                                  // Remember to keep it, even when you refactor this widget
-                                  textCapitalization: TextCapitalization.words,
-decoration: InputDecoration(
-  labelText: l10n.firstNameFieldLabel,
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(20),
-    borderSide: BorderSide(
-      color: Theme.of(context).colorScheme.outline,
-    ),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(20),
-    borderSide: BorderSide(
-      color: Theme.of(context).colorScheme.primary,
-    ),
-  ),
-  labelStyle: TextStyle(
-    color: Theme.of(context).colorScheme.onSurface,
-  ),
-),
-                                  textInputAction: TextInputAction.done,
-                                  onSubmitted: (_) =>
-                                      _saveFirstName(context, session),
+                                _ProfileHeader(
+                                  firstName: firstName,
+                                  profile: profileState.profile,
+                                  email: session.emailOrNull,
+                                  isEditEnabled:
+                                      !profileState.isLoading &&
+                                      !isInteractionLocked,
+                                  onEdit: () =>
+                                      Navigator.of(context).push<void>(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) =>
+                                              const EditProfileScreen(),
+                                        ),
+                                      ),
                                 ),
-                                const SizedBox(height: 16),
-                                if (isSavePrimaryAction)
-                                  FilledButton(
-                                    onPressed: saveButtonPressed,
-                                    child: saveButtonChild,
-                                  )
-                                else
-                                  OutlinedButton(
-                                    onPressed: saveButtonPressed,
-                                    child: saveButtonChild,
-                                  ),
+                                const SizedBox(height: 24),
                                 if (profileState.errorKey != null) ...[
-                                  const SizedBox(height: 16),
                                   SelectableText(
                                     messageForErrorKey(
                                       l10n,
@@ -254,6 +184,7 @@ decoration: InputDecoration(
                                       ).colorScheme.error,
                                     ),
                                   ),
+                                  const SizedBox(height: 16),
                                 ],
                                 if (accountState.errorKey != null) ...[
                                   const SizedBox(height: 16),
@@ -451,44 +382,158 @@ decoration: InputDecoration(
             ),
           ),
         ),
-      ),
     );
   }
 
-  bool _hasUnsavedChanges(String firstName) {
-    return _firstNameController.text.trim() != firstName.trim();
-  }
+}
 
-  Future<bool> _confirmDiscardChanges(BuildContext context) async {
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.discardChangesTitle),
-        content: Text(context.l10n.discardChangesBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(context.l10n.stayButtonLabel),
+class _ProfileHeader extends StatelessWidget {
+  const _ProfileHeader({
+    required this.firstName,
+    required this.profile,
+    required this.email,
+    required this.isEditEnabled,
+    required this.onEdit,
+  });
+
+  final String firstName;
+  final UserProfileModel? profile;
+  final String? email;
+  final bool isEditEnabled;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final lastName = profile?.lastName ?? '';
+    final fullName = [firstName, lastName]
+        .where((part) => part.trim().isNotEmpty)
+        .join(' ');
+    final avatar = _avatarText(
+      firstName: firstName,
+      lastName: lastName,
+      emoji: profile?.avatarEmoji ?? '',
+    );
+    final notProvided = l10n.profileNotProvided;
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x11000000),
+            blurRadius: 16,
+            offset: Offset(0, 6),
           ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(context.l10n.discardButtonLabel),
+        ],
+      ),
+      child: Column(
+        children: [
+          CircleAvatar(
+            radius: 40,
+            backgroundColor: theme.colorScheme.primaryContainer,
+            child: Text(avatar, style: const TextStyle(fontSize: 34)),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            fullName.isEmpty ? notProvided : fullName,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 16),
+          _InfoRow(
+            icon: Icons.email_outlined,
+            label: l10n.emailFieldLabel,
+            value: email ?? notProvided,
+          ),
+          _InfoRow(
+            icon: Icons.phone_outlined,
+            label: l10n.phoneFieldLabel,
+            value: _orNotProvided(profile?.phone, notProvided),
+          ),
+          _InfoRow(
+            icon: Icons.location_on_outlined,
+            label: l10n.districtFieldLabel,
+            value: _orNotProvided(profile?.district, notProvided),
+          ),
+          _InfoRow(
+            icon: Icons.child_care_outlined,
+            label: l10n.childrenFieldLabel,
+            value: _orNotProvided(profile?.childrenInfo, notProvided),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: isEditEnabled ? onEdit : null,
+            icon: const Icon(Icons.edit_outlined),
+            label: Text(l10n.profileEditButtonLabel),
           ),
         ],
       ),
     );
-
-    return result ?? false;
   }
 
-  void _saveFirstName(BuildContext context, SessionState session) {
-    final userId = session.userIdOrNull;
-    if (userId == null) return;
+  String _orNotProvided(String? value, String fallback) {
+    final trimmed = value?.trim() ?? '';
+    return trimmed.isEmpty ? fallback : trimmed;
+  }
 
-    FocusScope.of(context).unfocus();
-    context.read<ProfileCubit>().saveFirstName(
-      userId: userId,
-      firstName: _firstNameController.text,
+  String _avatarText({
+    required String firstName,
+    required String lastName,
+    required String emoji,
+  }) {
+    if (emoji.isNotEmpty) return emoji;
+
+    final initials = [firstName, lastName]
+        .where((part) => part.trim().isNotEmpty)
+        .map((part) => part.trim()[0].toUpperCase())
+        .join();
+
+    return initials.isEmpty ? '👤' : initials;
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                Text(value, style: theme.textTheme.bodyMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

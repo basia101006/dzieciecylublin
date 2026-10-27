@@ -309,6 +309,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstNameFieldLabel => 'First name';
 
   @override
+  String get editProfileTitle => 'Edit profile';
+
+  @override
+  String get profileEditButtonLabel => 'Edit profile';
+
+  @override
+  String get personalDataSectionTitle => 'Personal details';
+
+  @override
+  String get lastNameFieldLabel => 'Last name';
+
+  @override
+  String get districtFieldLabel => 'District';
+
+  @override
+  String get phoneFieldLabel => 'Phone';
+
+  @override
+  String get childrenFieldLabel => 'Children';
+
+  @override
+  String get childrenFieldHint => 'E.g. Gabby 1 year, Andy 5 years';
+
+  @override
+  String get avatarFieldLabel => 'Avatar';
+
+  @override
+  String get avatarFieldHint => 'Choose an avatar';
+
+  @override
+  String get saveProfileButtonLabel => 'Save profile';
+
+  @override
+  String get profileNotProvided => 'Not provided';
+
+  @override
+  String get profileEmailReadOnlyHint =>
+      'The email address comes from your account and cannot be changed here.';
+
+  @override
+  String get errorProfileSessionMissing =>
+      'No active session found. Please log in again.';
+
+  @override
   String get languageOptionSystem => 'Automatic';
 
   @override

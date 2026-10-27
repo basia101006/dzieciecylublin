@@ -121,6 +121,7 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'delete_account_failed' => l10n.errorDeleteAccountFailed,
     'shared_users_setup_required' => l10n.errorSharedUsersSetupRequired,
     'delete_account_not_implemented' => l10n.errorDeleteAccountNotImplemented,
+    'profile_session_missing' => l10n.errorProfileSessionMissing,
     'unknown_error' || null => l10n.errorUnknown,
     _ => l10n.errorWithKey(errorKey),
   };

@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart'
@@ -56,10 +57,14 @@ import 'package:myapp/features/profiles/data/datasources/shared_user_apps_data_s
     as _i842;
 import 'package:myapp/features/profiles/data/datasources/shared_user_data_source.dart'
     as _i381;
+import 'package:myapp/features/profiles/data/datasources/user_profile_data_source.dart'
+    as _i843;
 import 'package:myapp/features/profiles/data/repositories/shared_user_apps_repository.dart'
     as _i504;
 import 'package:myapp/features/profiles/data/repositories/shared_user_repository.dart'
     as _i636;
+import 'package:myapp/features/profiles/data/repositories/user_profile_repository.dart'
+    as _i868;
 import 'package:myapp/features/profiles/presentation/cubit/profile_cubit.dart'
     as _i463;
 import 'package:myapp/features/subscription/data/datasources/subscription_data_source.dart'
@@ -92,14 +97,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i842.SharedUserAppsDataSource>(
       () => appModule.sharedUserAppsDataSource,
     );
+    gh.lazySingleton<_i843.UserProfileDataSource>(
+      () => appModule.userProfileDataSource,
+    );
     gh.lazySingleton<_i138.SubscriptionDataSource>(
       () => appModule.subscriptionDataSource,
     );
+    gh.lazySingleton<_i868.UserProfileRepository>(
+      () => _i868.UserProfileRepositoryImpl(gh<_i843.UserProfileDataSource>()),
+    );
     gh.lazySingleton<_i636.SharedUserRepository>(
       () => _i636.SharedUserRepositoryImpl(gh<_i381.SharedUserDataSource>()),
-    );
-    gh.factory<_i463.ProfileCubit>(
-      () => _i463.ProfileCubit(gh<_i636.SharedUserRepository>()),
     );
     gh.lazySingleton<_i894.SubscriptionRepository>(
       () =>
@@ -178,6 +186,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
         gh<_i894.SubscriptionRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i463.ProfileCubit>(
+      () => _i463.ProfileCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i868.UserProfileRepository>(),
+        gh<_i636.SharedUserRepository>(),
       ),
     );
     gh.lazySingleton<_i934.SessionCubit>(

@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileState implements DiagnosticableTreeMixin {
 
- bool get isSaving; String? get errorKey; String? get successKey;
+ bool get isLoading; bool get isSaving; UserProfileModel? get profile; String? get errorKey; String? get successKey;
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,21 +26,21 @@ $ProfileStateCopyWith<ProfileState> get copyWith => _$ProfileStateCopyWithImpl<P
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'ProfileState'))
-    ..add(DiagnosticsProperty('isSaving', isSaving))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('successKey', successKey));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('isSaving', isSaving))..add(DiagnosticsProperty('profile', profile))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('successKey', successKey));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.successKey, successKey) || other.successKey == successKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.successKey, successKey) || other.successKey == successKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSaving,errorKey,successKey);
+int get hashCode => Object.hash(runtimeType,isLoading,isSaving,profile,errorKey,successKey);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ProfileState(isSaving: $isSaving, errorKey: $errorKey, successKey: $successKey)';
+  return 'ProfileState(isLoading: $isLoading, isSaving: $isSaving, profile: $profile, errorKey: $errorKey, successKey: $successKey)';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $ProfileStateCopyWith<$Res>  {
   factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) _then) = _$ProfileStateCopyWithImpl;
 @useResult
 $Res call({
- bool isSaving, String? errorKey, String? successKey
+ bool isLoading, bool isSaving, UserProfileModel? profile, String? errorKey, String? successKey
 });
 
 
-
+$UserProfileModelCopyWith<$Res>? get profile;
 
 }
 /// @nodoc
@@ -68,15 +68,29 @@ class _$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isSaving = null,Object? errorKey = freezed,Object? successKey = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? isSaving = null,Object? profile = freezed,Object? errorKey = freezed,Object? successKey = freezed,}) {
   return _then(_self.copyWith(
-isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
-as bool,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
+isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
+as bool,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
+as UserProfileModel?,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
 as String?,successKey: freezed == successKey ? _self.successKey : successKey // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
+/// Create a copy of ProfileState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserProfileModelCopyWith<$Res>? get profile {
+    if (_self.profile == null) {
+    return null;
+  }
 
+  return $UserProfileModelCopyWith<$Res>(_self.profile!, (value) {
+    return _then(_self.copyWith(profile: value));
+  });
+}
 }
 
 
@@ -158,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSaving,  String? errorKey,  String? successKey)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  bool isSaving,  UserProfileModel? profile,  String? errorKey,  String? successKey)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.isSaving,_that.errorKey,_that.successKey);case _:
+return $default(_that.isLoading,_that.isSaving,_that.profile,_that.errorKey,_that.successKey);case _:
   return orElse();
 
 }
@@ -179,10 +193,10 @@ return $default(_that.isSaving,_that.errorKey,_that.successKey);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSaving,  String? errorKey,  String? successKey)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  bool isSaving,  UserProfileModel? profile,  String? errorKey,  String? successKey)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState():
-return $default(_that.isSaving,_that.errorKey,_that.successKey);case _:
+return $default(_that.isLoading,_that.isSaving,_that.profile,_that.errorKey,_that.successKey);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +213,10 @@ return $default(_that.isSaving,_that.errorKey,_that.successKey);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSaving,  String? errorKey,  String? successKey)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  bool isSaving,  UserProfileModel? profile,  String? errorKey,  String? successKey)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.isSaving,_that.errorKey,_that.successKey);case _:
+return $default(_that.isLoading,_that.isSaving,_that.profile,_that.errorKey,_that.successKey);case _:
   return null;
 
 }
@@ -214,10 +228,12 @@ return $default(_that.isSaving,_that.errorKey,_that.successKey);case _:
 
 
 class _ProfileState with DiagnosticableTreeMixin implements ProfileState {
-  const _ProfileState({this.isSaving = false, this.errorKey, this.successKey});
+  const _ProfileState({this.isLoading = true, this.isSaving = false, this.profile, this.errorKey, this.successKey});
   
 
+@override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  bool isSaving;
+@override final  UserProfileModel? profile;
 @override final  String? errorKey;
 @override final  String? successKey;
 
@@ -232,21 +248,21 @@ _$ProfileStateCopyWith<_ProfileState> get copyWith => __$ProfileStateCopyWithImp
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'ProfileState'))
-    ..add(DiagnosticsProperty('isSaving', isSaving))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('successKey', successKey));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('isSaving', isSaving))..add(DiagnosticsProperty('profile', profile))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('successKey', successKey));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.successKey, successKey) || other.successKey == successKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isSaving, isSaving) || other.isSaving == isSaving)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.successKey, successKey) || other.successKey == successKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSaving,errorKey,successKey);
+int get hashCode => Object.hash(runtimeType,isLoading,isSaving,profile,errorKey,successKey);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ProfileState(isSaving: $isSaving, errorKey: $errorKey, successKey: $successKey)';
+  return 'ProfileState(isLoading: $isLoading, isSaving: $isSaving, profile: $profile, errorKey: $errorKey, successKey: $successKey)';
 }
 
 
@@ -257,11 +273,11 @@ abstract mixin class _$ProfileStateCopyWith<$Res> implements $ProfileStateCopyWi
   factory _$ProfileStateCopyWith(_ProfileState value, $Res Function(_ProfileState) _then) = __$ProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isSaving, String? errorKey, String? successKey
+ bool isLoading, bool isSaving, UserProfileModel? profile, String? errorKey, String? successKey
 });
 
 
-
+@override $UserProfileModelCopyWith<$Res>? get profile;
 
 }
 /// @nodoc
@@ -274,16 +290,30 @@ class __$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isSaving = null,Object? errorKey = freezed,Object? successKey = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? isSaving = null,Object? profile = freezed,Object? errorKey = freezed,Object? successKey = freezed,}) {
   return _then(_ProfileState(
-isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
-as bool,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
+isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as bool,isSaving: null == isSaving ? _self.isSaving : isSaving // ignore: cast_nullable_to_non_nullable
+as bool,profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_to_non_nullable
+as UserProfileModel?,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
 as String?,successKey: freezed == successKey ? _self.successKey : successKey // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
+/// Create a copy of ProfileState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$UserProfileModelCopyWith<$Res>? get profile {
+    if (_self.profile == null) {
+    return null;
+  }
 
+  return $UserProfileModelCopyWith<$Res>(_self.profile!, (value) {
+    return _then(_self.copyWith(profile: value));
+  });
+}
 }
 
 // dart format on
