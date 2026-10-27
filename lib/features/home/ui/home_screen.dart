@@ -20,13 +20,17 @@ class HomeScreen extends StatelessWidget {
           children: [
             const _CategoryCloud(),
             Align(
-              alignment: Alignment.topRight,
+              alignment: Alignment.bottomRight,
               child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: IconButton(
-                  tooltip: context.l10n.homeProfileTooltip,
-                  icon: const Icon(Icons.person_outline),
-                  onPressed: onOpenProfile,
+                padding: const EdgeInsets.all(16),
+                child: Material(
+                  color: Colors.blue,
+                  shape: const CircleBorder(),
+                  child: IconButton(
+                    tooltip: context.l10n.homeProfileTooltip,
+                    icon: const Icon(Icons.person_outline, color: Colors.white),
+                    onPressed: onOpenProfile,
+                  ),
                 ),
               ),
             ),

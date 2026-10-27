@@ -48,7 +48,10 @@ class AppGate extends StatelessWidget {
           // Profile navigation is wired in the app layer so the home feature
           // does not import another feature directly.
           child: HomeScreen(
-            onOpenProfile: () => Navigator.of(context).push<void>(
+            onOpenProfile: () => Navigator.of(
+              context,
+              rootNavigator: true,
+            ).push<void>(
               MaterialPageRoute<void>(
                 builder: (_) => const ProfileScreen(),
               ),
