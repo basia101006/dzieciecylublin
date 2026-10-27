@@ -15,7 +15,7 @@ status:
 - I: done
 - J: done
 chosen: A
-chosen_path: lib/features/home/ui/simple_home_screen.dart
+chosen_path: lib/features/home/ui/home_screen.dart
 titles:
 - A: Category Grid with Priority Tabs
 - B: Category Priority Bottom Tabs
@@ -29,4 +29,4 @@ titles:
 - J: Category-specific Home with Dedicated CTA
 
 ## Notatka
-Wariant A (Category Grid with Priority Tabs) został wdrożony jako finalny, uproszczony ekran kategorii w `lib/features/home/ui/simple_home_screen.dart`. Pliki wariantów A–J oraz katalog `temporary_widgets/` usunięto świadomie na prośbę użytkownika, dlatego `chosen_path` wskazuje rzeczywistą implementację zamiast nieistniejącej ścieżki wariantu.
+Wariant A (Category Grid with Priority Tabs) został wdrożony jako finalny ekran kategorii w `lib/features/home/ui/home_screen.dart`. Pliki wariantów A–J oraz katalog `temporary_widgets/` usunięto świadomie na prośbę użytkownika, dlatego `chosen_path` wskazuje rzeczywistą implementację zamiast nieistniejącej ścieżki wariantu.
