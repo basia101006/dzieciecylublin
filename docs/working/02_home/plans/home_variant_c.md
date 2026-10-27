@@ -124,3 +124,30 @@ lib/features/home/ui/widgets/flip_card_animation.dart (nowy widget animacji flip
 - [ ] Layout dostosowuje się do różnych szerokości ekranu (orientacja landscape/portrait)
 - [ ] Brak błędów flutter analyze
 - [ ] Gest swipe jest intuicyjny dla użytkowników mobilnych
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_c.dart`, klasa `HomeVariantCScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantCScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Indeks aktywnej karty i animacja flip trzymane lokalnie (`StatefulWidget` + `PageController`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: aktywna karta kategorii na środku.
+- Główne CTA: floating button „+ Dodaj rzecz” w prawym dolnym rogu.
+- Drugorzędne: pasek postępu i podgląd kolejnej karty.
+- Do tej samej wagi nie podbijamy: kart w tle ani paska postępu.
+
+## Anti-noise
+- Jedna karta naraz — bez listy i bez siatki wszystkich kategorii.
+- Tekst karty ograniczony do nazwy kategorii i krótkiego opisu.
+- Fokus wspiera pojedyncza karta i stały floating button.
+- Różnica od pozostałych: poziomy deck kart z animacją flip.
+
+## Anty-klon
+- Różni się od pozostałych przewracaniem kart zamiast siatki, listy czy zakładek.
+- Celowo nie robi: pokazywania wszystkich kategorii jednocześnie.
+- Gest, który musi działać po implementacji: swipe lewo/prawo zmieniający kartę.
+
+## Don't make me think
+- Pierwsze, co user widzi: karta Platformy Sprzedażowej i postęp 1/10.
+- Pierwsze, co ma zrobić: przesunąć kartę lub w nią tapnąć.
+- Celowo ukryte poza Home: oferty pozostałych kart, szczegóły, formularz dodawania.

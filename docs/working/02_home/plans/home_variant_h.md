@@ -132,3 +132,30 @@ lib/features/home/ui/widgets/search_results_area.dart (obszar wyników poniżej 
 - [ ] Tekst w placeholderach i filtrach jest czytelny
 - [ ] Brak błędów flutter analyze
 - [ ] Aplikacja nie "zamraża" podczas wpisywania tekstu (live search nie blokuje UI)
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_h.dart`, klasa `HomeVariantHScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantHScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Zapytanie i live results trzymane lokalnie (`StatefulWidget` + `TextEditingController`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: pasek wyszukiwania na samej górze.
+- Główne CTA: pill „+ Dodaj rzecz” na dole, celowo drugoplanowy.
+- Drugorzędne: wyniki wyszukiwania pojawiające się pod polem.
+- Do tej samej wagi nie podbijamy: CTA ani kart wyników.
+
+## Anti-noise
+- Nie ma przycisku „Apply” ani siatki kategorii na starcie.
+- Nie dodajemy długich tekstów — tylko placeholder i krótkie wyniki.
+- Fokus wspiera pole wyszukiwania i natychmiastowe wyniki.
+- Różnica od pozostałych: wyszukiwanie jako pierwsza i główna interakcja.
+
+## Anty-klon
+- Różni się od pozostałych live-searchiem zamiast przeglądania kategorii.
+- Celowo nie robi: pełnego katalogu kategorii na Home.
+- Gest, który musi działać po implementacji: wpisywanie tekstu aktualizujące wyniki.
+
+## Don't make me think
+- Pierwsze, co user widzi: pasek wyszukiwania.
+- Pierwsze, co ma zrobić: wpisać szukaną rzecz.
+- Celowo ukryte poza Home: katalog kategorii, filtry w bottom sheetcie, szczegóły ofert.

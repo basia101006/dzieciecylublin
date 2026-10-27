@@ -132,3 +132,30 @@ lib/features/home/ui/widgets/dedicated_cta.dart (dedykowany CTA po wyborze kateg
 - [ ] Brak błędów flutter analyze
 - [ ] Możliwość powrotu do ekranu początkowego z dedykowanych ekranów kategorii (ikona back arrow)
 - [ ] Każda kategoria ma swój unikalny kolor akcentowy (10 różnych odcieni)
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_j.dart`, klasa `HomeVariantJScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantJScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Wybrana kategoria i stan przejścia trzymane lokalnie (`StatefulWidget` + `setState`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: pytanie „Co szukasz?” na ekranie początkowym.
+- Główne CTA: dedykowany pill dla wybranej kategorii, pojawiający się po wyborze.
+- Drugorzędne: lista 10 kategorii i ikona powrotu na dedykowanym ekranie.
+- Do tej samej wagi nie podbijamy: pojedynczych pozycji listy ani efektu blur.
+
+## Anti-noise
+- Na ekranie startowym nie ma ofert — tylko pytanie i lista kategorii.
+- Nie mieszamy ofert różnych kategorii na jednym ekranie.
+- Fokus wspiera pytanie, lista kategorii i jeden dedykowany CTA.
+- Różnica od pozostałych: wybór kategorii prowadzi do dedykowanego ekranu.
+
+## Anty-klon
+- Różni się od pozostałych personalizacją ekranu po wyborze kategorii.
+- Celowo nie robi: wspólnego feedu wszystkich kategorii na Home.
+- Gest, który musi działać po implementacji: tap w kategorię przełączający na dedykowany ekran.
+
+## Don't make me think
+- Pierwsze, co user widzi: „Co szukasz?” i lista kategorii.
+- Pierwsze, co ma zrobić: wybrać kategorię.
+- Celowo ukryte poza Home: oferty do momentu wyboru kategorii, szczegóły, formularz dodawania.

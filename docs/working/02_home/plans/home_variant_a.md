@@ -117,3 +117,30 @@ lib/features/home/ui/widgets/category_card.dart (nowy widget pojedynczego kafelk
 - [ ] Animacje są płynne (60fps)
 - [ ] Tekst i elementy są czytelne na różnych rozdzielczościach
 - [ ] Brak żadnych błędów flutter analyze
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_a.dart`, klasa `HomeVariantAScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantAScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Brak Cubitów, Repository i backendu; dane fake i stan lokalny w pliku wariantu.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: kafel Platformy Sprzedażowej na pozycji [0,0], wyróżniony kolorem #4A90E2.
+- Główne CTA: pill „+ Dodaj rzecz” na dole ekranu, pełna szerokość, kolor #5D4037.
+- Drugorzędne: pozostałe 9 kafli kategorii oraz nagłówek „Dziecięcy Lublin”.
+- Do tej samej wagi nie podbijamy: nagłówka, pozostałych kafli ani animacji tła.
+
+## Anti-noise
+- Nie dodajemy filtrów, sortowania ani paska wyszukiwania tylko po to, by ekran wyglądał bogato.
+- Tekst ograniczamy do krótkich etykiet kategorii (1–2 słowa).
+- Fokus wspiera jeden wyróżniony kafel i jedno CTA na dole.
+- Różnica od pozostałych: wszystkie kategorie widoczne naraz w siatce, bez przewijania kart.
+
+## Anty-klon
+- Różni się od pozostałych pełną siatką kategorii zamiast decku, listy czy carouselu.
+- Celowo nie robi: swipe'u między kategoriami, wyszukiwarki i filtrów na Home.
+- Gest, który musi działać po implementacji: tap w kafel kategorii otwierający jej oferty.
+
+## Don't make me think
+- Pierwsze, co user widzi: wyróżniony kafel Platformy Sprzedażowej.
+- Pierwsze, co ma zrobić: tap w kategorię.
+- Celowo ukryte poza Home: filtry, szczegóły ofert, formularz dodawania.

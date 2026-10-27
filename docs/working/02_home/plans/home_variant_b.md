@@ -117,3 +117,30 @@ lib/features/home/ui/widgets/category_content_area.dart (obszar treści pod zak�
 - [ ] Tekst i elementy są czytelne
 - [ ] Brak błędów flutter analyze
 - [ ] Stateless początkowo, aktywność po wyborze kategorii
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_b.dart`, klasa `HomeVariantBScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantBScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Stan aktywnej zakładki trzymany lokalnie (`StatefulWidget` + `setState`), bez Cubitów i backendu.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: aktywna zakładka kategorii z treścią pod nią.
+- Główne CTA: pill „+ Dodaj rzecz” pojawiający się po wyborze kategorii.
+- Drugorzędne: pasek pozostałych zakładek oraz nagłówek „Dziecięcy Lublin”.
+- Do tej samej wagi nie podbijamy: nieaktywnych zakładek ani nagłówka.
+
+## Anti-noise
+- Pokazujemy treść tylko jednej, aktywnej kategorii — bez mieszania list.
+- Nie dodajemy opisów marketingowych ani ozdobników do zakładek.
+- Fokus wspiera wyróżniona zakładka i jedno CTA po wyborze.
+- Różnica od pozostałych: nawigacja zakładkami zamiast siatki, decku czy listy.
+
+## Anty-klon
+- Różni się od pozostałych modelem „wybierz zakładkę → zobacz treść”.
+- Celowo nie robi: pełnej siatki kategorii ani swipe-decku na Home.
+- Gest, który musi działać po implementacji: tap w zakładkę zmieniający aktywną kategorię.
+
+## Don't make me think
+- Pierwsze, co user widzi: aktywna zakładka Platformy Sprzedażowej i jej treść.
+- Pierwsze, co ma zrobić: wybrać kategorię.
+- Celowo ukryte poza Home: treści pozostałych kategorii, filtry, szczegóły ofert.

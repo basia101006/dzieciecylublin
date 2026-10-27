@@ -127,3 +127,30 @@ lib/features/home/ui/widgets/filter_results_area.dart (obszar wyników poniżej 
 - [ ] Tekst w placeholderach i filtrach jest czytelny
 - [ ] Brak błędów flutter analyze
 - [ ] Filtrowanie nie blokuje interakcji użytkownika (nie "zamraża" aplikacji)
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_e.dart`, klasa `HomeVariantEScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantEScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Wartości filtrów i live results trzymane lokalnie (`StatefulWidget` + `setState`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: pasek filtrów (dzielnica, kategoria, cena) na górze.
+- Główne CTA: pill „+ Dodaj rzecz” na dole, celowo drugoplanowy.
+- Drugorzędne: wyniki ofert pojawiające się pod filtrami.
+- Do tej samej wagi nie podbijamy: CTA ani pojedynczych kart wyników.
+
+## Anti-noise
+- Nie ma przycisku „Apply” — wyniki aktualizują się na bieżąco.
+- Nie pokazujemy siatki wszystkich kategorii ani tekstów marketingowych.
+- Fokus wspiera pole filtrów i natychmiastowa reakcja wyników.
+- Różnica od pozostałych: filtrowanie jako główna interakcja Home.
+
+## Anty-klon
+- Różni się od pozostałych live-filteringiem zamiast przeglądania kategorii.
+- Celowo nie robi: pełnego katalogu kategorii na starcie.
+- Gest, który musi działać po implementacji: wpisywanie/zmiana filtra aktualizująca wyniki.
+
+## Don't make me think
+- Pierwsze, co user widzi: trzy pola filtrów.
+- Pierwsze, co ma zrobić: wpisać lub wybrać filtr.
+- Celowo ukryte poza Home: pełny katalog, dodatkowe filtry w bottom sheetcie, szczegóły ofert.

@@ -138,3 +138,30 @@ lib/features/home/ui/widgets/hamburger_menu.dart (nowy widget menu hamburgeroweg
 - [ ] Tekst i elementy są czytelne na białym tle
 - [ ] Brak błędów flutter analyze
 - [ ] Menu hamburgerowe otwiera wszystkie 10 kategorii do wyboru
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_g.dart`, klasa `HomeVariantGScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantGScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Stan otwartego drawera trzymany lokalnie (`StatefulWidget` + `setState`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: pierwsza, wyróżniona oferta Platformy Sprzedażowej.
+- Główne CTA: pill „+ Dodaj rzecz” w stałej pozycji na dole.
+- Drugorzędne: pozostałe wiersze listy i menu hamburgerowe.
+- Do tej samej wagi nie podbijamy: nagłówka ani ikony hamburgera.
+
+## Anti-noise
+- Wiersze listy bez ciężkich cieni i bez długich opisów — tylko tytuł, cena, sprzedający.
+- Kategorie schowane w drawerze, nie na ekranie głównym.
+- Fokus wspiera wyróżniony pierwszy wiersz i stałe CTA.
+- Różnica od pozostałych: gęsta lista pionowa zamiast siatki, decku czy carouselu.
+
+## Anty-klon
+- Różni się od pozostałych listą ofert z nawigacją w hamburgerze.
+- Celowo nie robi: kafli kategorii na Home ani poziomego przewijania.
+- Gest, który musi działać po implementacji: tap w wiersz oraz otwarcie drawera.
+
+## Don't make me think
+- Pierwsze, co user widzi: pierwsza oferta Platformy Sprzedażowej.
+- Pierwsze, co ma zrobić: tap w ofertę.
+- Celowo ukryte poza Home: 10 kategorii w drawerze, filtry, szczegóły ofert.

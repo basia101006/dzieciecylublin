@@ -122,3 +122,30 @@ lib/features/home/ui/widgets/quick_category_menu.dart (opcjonalny, bottom sheet 
 - [ ] Tekst jest czytelny na różnych rozdzielczościach
 - [ ] Brak błędów flutter analyze
 - [ ] Żadnych kategorii wizualnych na ekranie startowym (opcjonalnie jako ikony obok CTA)
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_d.dart`, klasa `HomeVariantDScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantDScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Stan otwartego szybkiego menu trzymany lokalnie (`StatefulWidget` + `setState`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: duże CTA „+ Dodaj rzecz” na środku ekranu.
+- Główne CTA: dominujący pill w kolorze #5D4037 z cieniem elevation 8.
+- Drugorzędne: nazwa aplikacji oraz ukryte szybkie menu kategorii.
+- Do tej samej wagi nie podbijamy: ikon kategorii ani nagłówka.
+
+## Anti-noise
+- Na start nie pokazujemy siatki kategorii ani listy ofert — tylko jedno CTA.
+- Nie dodajemy tekstów marketingowych ani wielu akcji o równej wadze.
+- Fokus wspiera kontrast i rozmiar jednego przycisku.
+- Różnica od pozostałych: ekran zbudowany wokół jednej akcji, nie wokół przeglądania.
+
+## Anty-klon
+- Różni się od pozostałych prymatem CTA nad przeglądaniem kategorii.
+- Celowo nie robi: pokazywania ofert przed podjęciem akcji.
+- Gest, który musi działać po implementacji: tap w CTA otwierający dodawanie ogłoszenia.
+
+## Don't make me think
+- Pierwsze, co user widzi: „+ Dodaj rzecz”.
+- Pierwsze, co ma zrobić: tap w CTA.
+- Celowo ukryte poza Home: kategorie w bottom sheetcie, oferty, filtry.

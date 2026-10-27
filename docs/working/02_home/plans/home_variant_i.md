@@ -129,3 +129,30 @@ lib/features/home/ui/widgets/carousel_progress_bar.dart (progress bar numeru kar
 - [ ] Tekst i elementy są czytelne
 - [ ] Brak błędów flutter analyze
 - [ ] Strzałki nawigacyjne pojawiają się przy hovering (opcjonalnie, ale dobrze UX)
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_i.dart`, klasa `HomeVariantIScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantIScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Indeks aktywnej karty i postęp trzymane lokalnie (`StatefulWidget` + `PageController`), bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: aktywna karta kategorii w carouselu.
+- Główne CTA: pill „+ Dodaj rzecz” pojawiający się przy aktywnej karcie.
+- Drugorzędne: pasek postępu, sąsiednie karty i strzałki nawigacyjne.
+- Do tej samej wagi nie podbijamy: kart w tle ani paska postępu.
+
+## Anti-noise
+- Widoczne 3–4 karty naraz — bez gęstej listy wszystkich kategorii.
+- Tekst ograniczamy do nazwy kategorii i krótkiego opisu.
+- Fokus wspiera aktywna karta i jedno CTA.
+- Różnica od pozostałych: poziomy carousel z paskiem postępu.
+
+## Anty-klon
+- Różni się od pozostałych przewijaniem carouselu zamiast siatki, listy czy decku.
+- Celowo nie robi: pokazywania wszystkich kategorii jednocześnie.
+- Gest, który musi działać po implementacji: swipe lewo/prawo zmieniający aktywną kartę.
+
+## Don't make me think
+- Pierwsze, co user widzi: karta Platformy Sprzedażowej i postęp 1/10.
+- Pierwsze, co ma zrobić: przesunąć carousel lub tapnąć kartę.
+- Celowo ukryte poza Home: oferty pozostałych kart, szczegóły, formularz dodawania.

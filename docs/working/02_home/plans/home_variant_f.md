@@ -126,3 +126,30 @@ lib/features/home/ui/widgets/mosaic_category_highlight.dart (wskazanie kategorii
 - [ ] Tekst i elementy są czytelne na różnych kolorach tła kafelków
 - [ ] Brak błędów flutter analyze
 - [ ] Organiczny układ (nie sztywna siatka), ale still organized
+
+## Sposób podpięcia do preview
+- Plik: `lib/features/home/ui/temporary_widgets/variants/home_variant_f.dart`, klasa `HomeVariantFScreen`.
+- Podpięcie: `HomeScreen` → `HomePreviewShell` → `HomeVariantFScreen`; wybór wariantu przez manifest `docs/working/02_home/variant_manifest.md`.
+- Dane mozaiki są fake i lokalne; efekt glow może używać lokalnego stanu, bez Cubitów.
+
+## Hierarchy contract
+- Najważniejsze wizualnie: centralny kafel Platformy Sprzedażowej z efektem glow.
+- Główne CTA: floating button „+ Dodaj rzecz” w prawym dolnym rogu.
+- Drugorzędne: pozostałe kafle mozaiki i nazwa aplikacji.
+- Do tej samej wagi nie podbijamy: zwykłych kafli ani animacji tła.
+
+## Anti-noise
+- Nie dodajemy sztywnej, równej siatki ani długich opisów w kaflach.
+- Tekst kafelka ograniczamy do tytułu (max 2 wiersze) i ceny.
+- Fokus wspiera wyróżniony kafel centralny i jedno CTA.
+- Różnica od pozostałych: organiczna, nieregularna mozaika zamiast listy czy zakładek.
+
+## Anty-klon
+- Różni się od pozostałych asymetrycznym układem kafelków.
+- Celowo nie robi: równego gridu, carouselu ani decku kart.
+- Gest, który musi działać po implementacji: tap w kafel otwierający szczegóły oferty.
+
+## Don't make me think
+- Pierwsze, co user widzi: wyróżniony centralny kafel Platformy Sprzedażowej.
+- Pierwsze, co ma zrobić: tap w kafel.
+- Celowo ukryte poza Home: dane sprzedającego, szczegóły transakcji, formularz dodawania.
