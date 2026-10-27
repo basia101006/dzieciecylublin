@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class SunSmilesWidget extends StatelessWidget {
   final VoidCallback? onTap;
 
-  SunSmilesWidget({
+  const SunSmilesWidget({
     super.key,
     this.onTap,
   });
