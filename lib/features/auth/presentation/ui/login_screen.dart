@@ -6,6 +6,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../cubit/login_cubit.dart';
+import '../cubit/welcome_cubit.dart';
 import 'forgot_password_screen.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -17,6 +18,7 @@ class LoginScreen extends StatelessWidget {
       providers: [
         BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
         BlocProvider<LoginCubit>(create: (_) => getIt<LoginCubit>()),
+        BlocProvider<WelcomeCubit>(create: (_) => getIt<WelcomeCubit>()),
       ],
       child: const _LoginView(),
     );
@@ -160,6 +162,10 @@ class _LoginViewState extends State<_LoginView> {
                                 )
                               : Text(l10n.loginButtonLabel),
                         ),
+                        if (!session.isAuthenticated) ...[
+                          const SizedBox(height: 8),
+                          _ContinueAsGuestButton(loginIsLoading: isLoading),
+                        ],
                       ],
                     );
                   },
@@ -177,6 +183,49 @@ class _LoginViewState extends State<_LoginView> {
     context.read<LoginCubit>().login(
       email: _emailController.text,
       password: _passwordController.text,
+    );
+  }
+}
+
+class _ContinueAsGuestButton extends StatelessWidget {
+  const _ContinueAsGuestButton({required this.loginIsLoading});
+
+  final bool loginIsLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return BlocBuilder<WelcomeCubit, WelcomeState>(
+      builder: (context, state) {
+        final isBusy = loginIsLoading || state.isLoading;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (state.errorKey != null) ...[
+              SelectableText(
+                messageForErrorKey(l10n, state.errorKey!),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              const SizedBox(height: 8),
+            ],
+            TextButton(
+              onPressed: isBusy
+                  ? null
+                  : () => context.read<WelcomeCubit>().continueAsGuest(),
+              child: state.isLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.continueAsGuestButtonLabel),
+            ),
+          ],
+        );
+      },
     );
   }
 }

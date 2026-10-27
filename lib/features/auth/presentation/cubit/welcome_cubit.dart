@@ -29,8 +29,8 @@ class WelcomeCubit extends Cubit<WelcomeState> {
 
     try {
       await _authRepository.continueAsGuest();
-      // Successful guest auth swaps Welcome for Home through AppGate, which can
-      // dispose this cubit before the async call returns.
+      // Successful guest auth swaps the auth screen for Home through AppGate,
+      // which can dispose this cubit before the async call returns.
       if (isClosed) return;
 
       emit(state.copyWith(isLoading: false));

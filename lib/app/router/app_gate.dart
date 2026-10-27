@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../features/auth/presentation/ui/welcome_screen.dart';
+import '../../features/auth/presentation/ui/login_screen.dart';
 import '../../features/home/ui/home_screen.dart';
 import '../../features/profiles/presentation/ui/profile_screen.dart';
 import '../../l10n/l10n.dart';
@@ -24,7 +24,7 @@ class AppGate extends StatelessWidget {
         }
 
         if (session.isUnauthenticated) {
-          return const WelcomeScreen();
+          return const LoginScreen();
         }
 
         if (session.errorKeyOrNull != null) {
