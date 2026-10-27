@@ -619,4 +619,64 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get connectivityOfflineBanner => 'Brak połączenia z internetem';
+
+  @override
+  String get homeCategorySalesPlatform => 'Platforma Sprzedażowa';
+
+  @override
+  String get homeCategoryAttractions => 'Atrakcje';
+
+  @override
+  String get homeCategoryEvents => 'Wydarzenia';
+
+  @override
+  String get homeCategoryEducation => 'Edukacja';
+
+  @override
+  String get homeCategoryStationaryShops => 'Sklepy Stacjonarne';
+
+  @override
+  String get homeCategoryChatter => 'Pogaduchy';
+
+  @override
+  String get homeCategoryHealthcare => 'Opieka Zdrowotna';
+
+  @override
+  String get homeCategoryTutoring => 'Korepetycje';
+
+  @override
+  String get homeCategoryExtracurricular => 'Zajęcia Dodatkowe';
+
+  @override
+  String get homeCategoryNannies => 'Nianie';
+
+  @override
+  String get homeProfileTooltip => 'Profil';
+
+  @override
+  String get homeSellDialogTitle => 'Platforma Sprzedażowa';
+
+  @override
+  String get homeSellDialogChooseOption => 'Wybierz opcję:';
+
+  @override
+  String get homeSellOptionSell => 'Sprzedam';
+
+  @override
+  String get homeSellOptionSellDescription => 'Opublikuj ofertę sprzedaży';
+
+  @override
+  String get homeSellOptionGive => 'Oddam';
+
+  @override
+  String get homeSellOptionGiveDescription => 'Oddaj rzecz za darmo';
+
+  @override
+  String get homeSellOptionBuy => 'Kupię';
+
+  @override
+  String get homeSellOptionBuyDescription => 'Szukam rzeczy do kupienia';
+
+  @override
+  String get homeSellDialogClose => 'Zamknij';
 }

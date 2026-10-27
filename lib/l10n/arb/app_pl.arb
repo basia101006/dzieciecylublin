@@ -233,5 +233,25 @@
   "connectivityOfflineBanner": "Brak połączenia z internetem",
   "@connectivityOfflineBanner": {
     "description": "Persistent banner shown at the top of the screen when the device has no internet access."
-  }
+  },
+  "homeCategorySalesPlatform": "Platforma Sprzedażowa",
+  "homeCategoryAttractions": "Atrakcje",
+  "homeCategoryEvents": "Wydarzenia",
+  "homeCategoryEducation": "Edukacja",
+  "homeCategoryStationaryShops": "Sklepy Stacjonarne",
+  "homeCategoryChatter": "Pogaduchy",
+  "homeCategoryHealthcare": "Opieka Zdrowotna",
+  "homeCategoryTutoring": "Korepetycje",
+  "homeCategoryExtracurricular": "Zajęcia Dodatkowe",
+  "homeCategoryNannies": "Nianie",
+  "homeProfileTooltip": "Profil",
+  "homeSellDialogTitle": "Platforma Sprzedażowa",
+  "homeSellDialogChooseOption": "Wybierz opcję:",
+  "homeSellOptionSell": "Sprzedam",
+  "homeSellOptionSellDescription": "Opublikuj ofertę sprzedaży",
+  "homeSellOptionGive": "Oddam",
+  "homeSellOptionGiveDescription": "Oddaj rzecz za darmo",
+  "homeSellOptionBuy": "Kupię",
+  "homeSellOptionBuyDescription": "Szukam rzeczy do kupienia",
+  "homeSellDialogClose": "Zamknij"
 }

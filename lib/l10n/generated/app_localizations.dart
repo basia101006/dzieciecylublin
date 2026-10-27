@@ -1189,6 +1189,126 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Brak połączenia z internetem'**
   String get connectivityOfflineBanner;
+
+  /// No description provided for @homeCategorySalesPlatform.
+  ///
+  /// In pl, this message translates to:
+  /// **'Platforma Sprzedażowa'**
+  String get homeCategorySalesPlatform;
+
+  /// No description provided for @homeCategoryAttractions.
+  ///
+  /// In pl, this message translates to:
+  /// **'Atrakcje'**
+  String get homeCategoryAttractions;
+
+  /// No description provided for @homeCategoryEvents.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wydarzenia'**
+  String get homeCategoryEvents;
+
+  /// No description provided for @homeCategoryEducation.
+  ///
+  /// In pl, this message translates to:
+  /// **'Edukacja'**
+  String get homeCategoryEducation;
+
+  /// No description provided for @homeCategoryStationaryShops.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sklepy Stacjonarne'**
+  String get homeCategoryStationaryShops;
+
+  /// No description provided for @homeCategoryChatter.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pogaduchy'**
+  String get homeCategoryChatter;
+
+  /// No description provided for @homeCategoryHealthcare.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opieka Zdrowotna'**
+  String get homeCategoryHealthcare;
+
+  /// No description provided for @homeCategoryTutoring.
+  ///
+  /// In pl, this message translates to:
+  /// **'Korepetycje'**
+  String get homeCategoryTutoring;
+
+  /// No description provided for @homeCategoryExtracurricular.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zajęcia Dodatkowe'**
+  String get homeCategoryExtracurricular;
+
+  /// No description provided for @homeCategoryNannies.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nianie'**
+  String get homeCategoryNannies;
+
+  /// No description provided for @homeProfileTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Profil'**
+  String get homeProfileTooltip;
+
+  /// No description provided for @homeSellDialogTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Platforma Sprzedażowa'**
+  String get homeSellDialogTitle;
+
+  /// No description provided for @homeSellDialogChooseOption.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz opcję:'**
+  String get homeSellDialogChooseOption;
+
+  /// No description provided for @homeSellOptionSell.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprzedam'**
+  String get homeSellOptionSell;
+
+  /// No description provided for @homeSellOptionSellDescription.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opublikuj ofertę sprzedaży'**
+  String get homeSellOptionSellDescription;
+
+  /// No description provided for @homeSellOptionGive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oddam'**
+  String get homeSellOptionGive;
+
+  /// No description provided for @homeSellOptionGiveDescription.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oddaj rzecz za darmo'**
+  String get homeSellOptionGiveDescription;
+
+  /// No description provided for @homeSellOptionBuy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupię'**
+  String get homeSellOptionBuy;
+
+  /// No description provided for @homeSellOptionBuyDescription.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukam rzeczy do kupienia'**
+  String get homeSellOptionBuyDescription;
+
+  /// No description provided for @homeSellDialogClose.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zamknij'**
+  String get homeSellDialogClose;
 }
 
 class _AppLocalizationsDelegate

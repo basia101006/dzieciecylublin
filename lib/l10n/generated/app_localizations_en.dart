@@ -617,4 +617,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectivityOfflineBanner => 'No internet connection';
+
+  @override
+  String get homeCategorySalesPlatform => 'Sales Platform';
+
+  @override
+  String get homeCategoryAttractions => 'Attractions';
+
+  @override
+  String get homeCategoryEvents => 'Events';
+
+  @override
+  String get homeCategoryEducation => 'Education';
+
+  @override
+  String get homeCategoryStationaryShops => 'Local Shops';
+
+  @override
+  String get homeCategoryChatter => 'Chatter';
+
+  @override
+  String get homeCategoryHealthcare => 'Healthcare';
+
+  @override
+  String get homeCategoryTutoring => 'Tutoring';
+
+  @override
+  String get homeCategoryExtracurricular => 'Extracurricular Activities';
+
+  @override
+  String get homeCategoryNannies => 'Nannies';
+
+  @override
+  String get homeProfileTooltip => 'Profile';
+
+  @override
+  String get homeSellDialogTitle => 'Sales Platform';
+
+  @override
+  String get homeSellDialogChooseOption => 'Choose an option:';
+
+  @override
+  String get homeSellOptionSell => 'Sell';
+
+  @override
+  String get homeSellOptionSellDescription => 'Publish a sale listing';
+
+  @override
+  String get homeSellOptionGive => 'Give away';
+
+  @override
+  String get homeSellOptionGiveDescription => 'Give an item away for free';
+
+  @override
+  String get homeSellOptionBuy => 'Buy';
+
+  @override
+  String get homeSellOptionBuyDescription => 'Looking for an item to buy';
+
+  @override
+  String get homeSellDialogClose => 'Close';
 }

@@ -233,5 +233,25 @@
   "connectivityOfflineBanner": "No internet connection",
   "@connectivityOfflineBanner": {
     "description": "Persistent banner shown at the top of the screen when the device has no internet access."
-  }
+  },
+  "homeCategorySalesPlatform": "Sales Platform",
+  "homeCategoryAttractions": "Attractions",
+  "homeCategoryEvents": "Events",
+  "homeCategoryEducation": "Education",
+  "homeCategoryStationaryShops": "Local Shops",
+  "homeCategoryChatter": "Chatter",
+  "homeCategoryHealthcare": "Healthcare",
+  "homeCategoryTutoring": "Tutoring",
+  "homeCategoryExtracurricular": "Extracurricular Activities",
+  "homeCategoryNannies": "Nannies",
+  "homeProfileTooltip": "Profile",
+  "homeSellDialogTitle": "Sales Platform",
+  "homeSellDialogChooseOption": "Choose an option:",
+  "homeSellOptionSell": "Sell",
+  "homeSellOptionSellDescription": "Publish a sale listing",
+  "homeSellOptionGive": "Give away",
+  "homeSellOptionGiveDescription": "Give an item away for free",
+  "homeSellOptionBuy": "Buy",
+  "homeSellOptionBuyDescription": "Looking for an item to buy",
+  "homeSellDialogClose": "Close"
 }
