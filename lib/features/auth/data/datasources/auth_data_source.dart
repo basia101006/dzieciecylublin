@@ -291,8 +291,11 @@ class PreviewAuthDataSource implements AuthDataSource {
 
   static const _guestUserId = 'preview-guest-user';
 
+  // Preview starts signed out, mirroring a real first launch without a
+  // persisted session: the app opens on the auth screen and the guest preview
+  // user is only created after "Continue as guest".
   final BehaviorSubject<Map<String, dynamic>?> _principalController =
-      BehaviorSubject<Map<String, dynamic>?>.seeded(_guestPrincipal);
+      BehaviorSubject<Map<String, dynamic>?>.seeded(null);
 
   static Map<String, dynamic> get _guestPrincipal => {
     'user_id': _guestUserId,
