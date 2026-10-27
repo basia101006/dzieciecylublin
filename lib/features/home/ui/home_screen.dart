@@ -6,37 +6,12 @@ import 'sell_screen.dart';
 /// Finalny ekran główny: 10 kategorii z priorytetem Platformy Sprzedażowej.
 /// Brak nagłówka i tekstów wprowadzających — fokus pozostaje na kategoriach.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onOpenProfile});
-
-  /// Otwiera Profil. Przekazywane z warstwy `app`, aby feature `home`
-  /// nie importował bezpośrednio feature `profiles`.
-  final VoidCallback onOpenProfile;
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            const _CategoryCloud(),
-            Align(
-              alignment: Alignment.bottomRight,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Material(
-                  color: Colors.blue,
-                  shape: const CircleBorder(),
-                  child: IconButton(
-                    tooltip: context.l10n.homeProfileTooltip,
-                    icon: const Icon(Icons.person_outline, color: Colors.white),
-                    onPressed: onOpenProfile,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return const Scaffold(
+      body: SafeArea(child: _CategoryCloud()),
     );
   }
 }

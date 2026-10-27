@@ -649,9 +649,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCategoryNannies => 'Nannies';
 
   @override
-  String get homeProfileTooltip => 'Profile';
-
-  @override
   String get homeSellDialogTitle => 'Sales Platform';
 
   @override

@@ -1250,12 +1250,6 @@ abstract class AppLocalizations {
   /// **'Nianie'**
   String get homeCategoryNannies;
 
-  /// No description provided for @homeProfileTooltip.
-  ///
-  /// In pl, this message translates to:
-  /// **'Profil'**
-  String get homeProfileTooltip;
-
   /// No description provided for @homeSellDialogTitle.
   ///
   /// In pl, this message translates to:
