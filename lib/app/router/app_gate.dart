@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../features/auth/presentation/ui/welcome_screen.dart';
 import '../../features/home/ui/home_screen.dart';
+import '../../features/profiles/presentation/ui/profile_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/error_messages.dart';
 import '../session/presentation/cubit/session_cubit.dart';
@@ -44,7 +45,15 @@ class AppGate extends StatelessWidget {
         // user stays exactly where they were.
         return KeyedSubtree(
           key: ValueKey(session.userIdOrNull),
-          child: const HomeScreen(),
+          // Profile navigation is wired in the app layer so the home feature
+          // does not import another feature directly.
+          child: HomeScreen(
+            onOpenProfile: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const ProfileScreen(),
+              ),
+            ),
+          ),
         );
       },
     );
