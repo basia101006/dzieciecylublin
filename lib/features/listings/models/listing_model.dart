@@ -15,5 +15,11 @@ abstract class ListingModel with _$ListingModel {
     @Default(ListingStatus.active) ListingStatus status,
     String? reservedForName,
     DateTime? createdAt,
+    @Default('') String gender,
+    @Default('') String color,
+    @Default('') String size,
+    @Default('') String category,
+    @Default(false) bool isNew,
+    @Default(0) double distanceKm,
   }) = _ListingModel;
 }

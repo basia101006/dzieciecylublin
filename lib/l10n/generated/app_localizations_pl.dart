@@ -790,4 +790,169 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sellNavProfile => 'Profil';
+
+  @override
+  String get sellScreenTitle => 'Platforma Sprzedażowa';
+
+  @override
+  String get sellSearchHint => 'Szukaj po tytule, cenie, dzielnicy...';
+
+  @override
+  String get sellSearchByPhotoTooltip => 'Szukaj po zdjęciu';
+
+  @override
+  String get sellClearSearchTooltip => 'Wyczyść';
+
+  @override
+  String get sellFilterTooltip => 'Filtry';
+
+  @override
+  String get sellViewGalleryTooltip => 'Galeria';
+
+  @override
+  String get sellViewListTooltip => 'Lista';
+
+  @override
+  String get sellViewMosaicTooltip => 'Mozaika';
+
+  @override
+  String get sellNearbyTitle => 'Ogłoszenia z okolicy';
+
+  @override
+  String get sellResultsTitle => 'Wyniki wyszukiwania';
+
+  @override
+  String sellResultsCount(int count) {
+    return 'Znaleziono: $count';
+  }
+
+  @override
+  String get sellNoResultsTitle => 'Brak wyników';
+
+  @override
+  String get sellNoResultsBody => 'Spróbuj zmienić frazę lub filtry.';
+
+  @override
+  String get sellClearFiltersButton => 'Wyczyść filtry';
+
+  @override
+  String get sellNewBadge => 'Nowe';
+
+  @override
+  String sellDistanceLabel(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String get filtersTitle => 'Filtry';
+
+  @override
+  String get filtersApplyButton => 'Zastosuj';
+
+  @override
+  String get filtersResetButton => 'Wyczyść';
+
+  @override
+  String get filtersGenderTitle => 'Płeć';
+
+  @override
+  String get filtersColorTitle => 'Kolor';
+
+  @override
+  String get filtersSizeTitle => 'Rozmiar';
+
+  @override
+  String get filtersCategoryTitle => 'Kategoria';
+
+  @override
+  String get filtersDistrictTitle => 'Dzielnica';
+
+  @override
+  String get filtersPriceTitle => 'Cena';
+
+  @override
+  String get filtersPriceFromLabel => 'Od';
+
+  @override
+  String get filtersPriceToLabel => 'Do';
+
+  @override
+  String get filtersPriceSuffix => 'zł';
+
+  @override
+  String get filtersOnlyNewLabel => 'Tylko nowe';
+
+  @override
+  String filtersActiveCount(int count) {
+    return 'Aktywne filtry: $count';
+  }
+
+  @override
+  String get sortTitle => 'Sortowanie';
+
+  @override
+  String get sortNewest => 'Od najnowszych';
+
+  @override
+  String get sortCheapest => 'Od najtańszych';
+
+  @override
+  String get sortMostExpensive => 'Od najdroższych';
+
+  @override
+  String get sortNearest => 'Najbliżej mnie';
+
+  @override
+  String get genderGirl => 'Dla dziewczynki';
+
+  @override
+  String get genderBoy => 'Dla chłopca';
+
+  @override
+  String get genderUnisex => 'Uniwersalne';
+
+  @override
+  String get colorPink => 'Różowy';
+
+  @override
+  String get colorBlue => 'Niebieski';
+
+  @override
+  String get colorGreen => 'Zielony';
+
+  @override
+  String get colorRed => 'Czerwony';
+
+  @override
+  String get colorYellow => 'Żółty';
+
+  @override
+  String get colorGrey => 'Szary';
+
+  @override
+  String get colorBlack => 'Czarny';
+
+  @override
+  String get colorWhite => 'Biały';
+
+  @override
+  String get categoryStrollers => 'Wózki';
+
+  @override
+  String get categoryCarSeats => 'Foteliki';
+
+  @override
+  String get categoryToys => 'Zabawki';
+
+  @override
+  String get categoryClothes => 'Ubranka';
+
+  @override
+  String get categoryFurniture => 'Meble';
+
+  @override
+  String get categoryBooks => 'Książki';
+
+  @override
+  String get categoryOther => 'Inne';
 }

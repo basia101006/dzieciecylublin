@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ListingModel {
 
- String get id; String get title; int get pricePln; String get district; ListingStatus get status; String? get reservedForName; DateTime? get createdAt;
+ String get id; String get title; int get pricePln; String get district; ListingStatus get status; String? get reservedForName; DateTime? get createdAt; String get gender; String get color; String get size; String get category; bool get isNew; double get distanceKm;
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ListingModelCopyWith<ListingModel> get copyWith => _$ListingModelCopyWithImpl<L
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.color, color) || other.color == color)&&(identical(other.size, size) || other.size == size)&&(identical(other.category, category) || other.category == category)&&(identical(other.isNew, isNew) || other.isNew == isNew)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,pricePln,district,status,reservedForName,createdAt);
+int get hashCode => Object.hash(runtimeType,id,title,pricePln,district,status,reservedForName,createdAt,gender,color,size,category,isNew,distanceKm);
 
 @override
 String toString() {
-  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, status: $status, reservedForName: $reservedForName, createdAt: $createdAt)';
+  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, status: $status, reservedForName: $reservedForName, createdAt: $createdAt, gender: $gender, color: $color, size: $size, category: $category, isNew: $isNew, distanceKm: $distanceKm)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ListingModelCopyWith<$Res>  {
   factory $ListingModelCopyWith(ListingModel value, $Res Function(ListingModel) _then) = _$ListingModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, int pricePln, String district, ListingStatus status, String? reservedForName, DateTime? createdAt
+ String id, String title, int pricePln, String district, ListingStatus status, String? reservedForName, DateTime? createdAt, String gender, String color, String size, String category, bool isNew, double distanceKm
 });
 
 
@@ -62,7 +62,7 @@ class _$ListingModelCopyWithImpl<$Res>
 
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,Object? gender = null,Object? color = null,Object? size = null,Object? category = null,Object? isNew = null,Object? distanceKm = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -71,7 +71,13 @@ as int,district: null == district ? _self.district : district // ignore: cast_nu
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ListingStatus,reservedForName: freezed == reservedForName ? _self.reservedForName : reservedForName // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
+as String,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,isNew: null == isNew ? _self.isNew : isNew // ignore: cast_nullable_to_non_nullable
+as bool,distanceKm: null == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 
@@ -156,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  ListingStatus status,  String? reservedForName,  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  bool isNew,  double distanceKm)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListingModel() when $default != null:
-return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,_that.reservedForName,_that.createdAt);case _:
+return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.isNew,_that.distanceKm);case _:
   return orElse();
 
 }
@@ -177,10 +183,10 @@ return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  ListingStatus status,  String? reservedForName,  DateTime? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  bool isNew,  double distanceKm)  $default,) {final _that = this;
 switch (_that) {
 case _ListingModel():
-return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,_that.reservedForName,_that.createdAt);case _:
+return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.isNew,_that.distanceKm);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +203,10 @@ return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int pricePln,  String district,  ListingStatus status,  String? reservedForName,  DateTime? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int pricePln,  String district,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  bool isNew,  double distanceKm)?  $default,) {final _that = this;
 switch (_that) {
 case _ListingModel() when $default != null:
-return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,_that.reservedForName,_that.createdAt);case _:
+return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.isNew,_that.distanceKm);case _:
   return null;
 
 }
@@ -212,7 +218,7 @@ return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.status,
 
 
 class _ListingModel implements ListingModel {
-  const _ListingModel({required this.id, required this.title, required this.pricePln, required this.district, this.status = ListingStatus.active, this.reservedForName, this.createdAt});
+  const _ListingModel({required this.id, required this.title, required this.pricePln, required this.district, this.status = ListingStatus.active, this.reservedForName, this.createdAt, this.gender = '', this.color = '', this.size = '', this.category = '', this.isNew = false, this.distanceKm = 0});
   
 
 @override final  String id;
@@ -222,6 +228,12 @@ class _ListingModel implements ListingModel {
 @override@JsonKey() final  ListingStatus status;
 @override final  String? reservedForName;
 @override final  DateTime? createdAt;
+@override@JsonKey() final  String gender;
+@override@JsonKey() final  String color;
+@override@JsonKey() final  String size;
+@override@JsonKey() final  String category;
+@override@JsonKey() final  bool isNew;
+@override@JsonKey() final  double distanceKm;
 
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
@@ -233,16 +245,16 @@ _$ListingModelCopyWith<_ListingModel> get copyWith => __$ListingModelCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.color, color) || other.color == color)&&(identical(other.size, size) || other.size == size)&&(identical(other.category, category) || other.category == category)&&(identical(other.isNew, isNew) || other.isNew == isNew)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,title,pricePln,district,status,reservedForName,createdAt);
+int get hashCode => Object.hash(runtimeType,id,title,pricePln,district,status,reservedForName,createdAt,gender,color,size,category,isNew,distanceKm);
 
 @override
 String toString() {
-  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, status: $status, reservedForName: $reservedForName, createdAt: $createdAt)';
+  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, status: $status, reservedForName: $reservedForName, createdAt: $createdAt, gender: $gender, color: $color, size: $size, category: $category, isNew: $isNew, distanceKm: $distanceKm)';
 }
 
 
@@ -253,7 +265,7 @@ abstract mixin class _$ListingModelCopyWith<$Res> implements $ListingModelCopyWi
   factory _$ListingModelCopyWith(_ListingModel value, $Res Function(_ListingModel) _then) = __$ListingModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, int pricePln, String district, ListingStatus status, String? reservedForName, DateTime? createdAt
+ String id, String title, int pricePln, String district, ListingStatus status, String? reservedForName, DateTime? createdAt, String gender, String color, String size, String category, bool isNew, double distanceKm
 });
 
 
@@ -270,7 +282,7 @@ class __$ListingModelCopyWithImpl<$Res>
 
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,Object? gender = null,Object? color = null,Object? size = null,Object? category = null,Object? isNew = null,Object? distanceKm = null,}) {
   return _then(_ListingModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -279,7 +291,13 @@ as int,district: null == district ? _self.district : district // ignore: cast_nu
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ListingStatus,reservedForName: freezed == reservedForName ? _self.reservedForName : reservedForName // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
+as String,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
+as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,isNew: null == isNew ? _self.isNew : isNew // ignore: cast_nullable_to_non_nullable
+as bool,distanceKm: null == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 

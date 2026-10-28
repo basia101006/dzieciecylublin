@@ -5,6 +5,7 @@ import '../../features/auth/presentation/ui/login_screen.dart';
 import '../../features/chat/presentation/ui/chat_screen.dart';
 import '../../features/home/ui/home_screen.dart';
 import '../../features/listings/presentation/ui/my_listings_screen.dart';
+import '../../features/listings/presentation/ui/sell_screen.dart';
 import '../../features/profiles/presentation/ui/profile_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/error_messages.dart';
@@ -48,11 +49,16 @@ class AppGate extends StatelessWidget {
         return KeyedSubtree(
           key: ValueKey(session.userIdOrNull),
           child: HomeScreen(
-            onOpenProfile: () =>
-                _pushScreen(context, const ProfileScreen()),
-            onOpenChat: () => _pushScreen(context, const ChatScreen()),
-            onOpenMyListings: () =>
-                _pushScreen(context, const MyListingsScreen()),
+            onOpenSales: () => _pushScreen(
+              context,
+              SellScreen(
+                onOpenProfile: () =>
+                    _pushScreen(context, const ProfileScreen()),
+                onOpenChat: () => _pushScreen(context, const ChatScreen()),
+                onOpenMyListings: () =>
+                    _pushScreen(context, const MyListingsScreen()),
+              ),
+            ),
           ),
         );
       },

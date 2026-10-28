@@ -5,26 +5,8 @@ import '../../../../app/session/presentation/cubit/session_cubit.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
+import '../../../../shared/lublin_districts.dart';
 import '../cubit/profile_cubit.dart';
-
-const List<String> _lublinDistricts = [
-  'Śródmieście',
-  'Stare Miasto',
-  'Bronowice',
-  'Czechów',
-  'Czuby',
-  'Kalinowszczyzna',
-  'Konstantynów',
-  'LSM',
-  'Ponikwoda',
-  'Rury',
-  'Sławin',
-  'Tatary',
-  'Wrotków',
-  'Zemborzyce',
-  'Głusk',
-  'Abramowice',
-];
 
 const List<String> _avatarEmojis = [
   '🌸',
@@ -358,7 +340,7 @@ class _DistrictDropdown extends StatelessWidget {
       initialValue: value.isEmpty ? null : value,
       decoration: InputDecoration(labelText: l10n.districtFieldLabel),
       items: [
-        for (final district in _lublinDistricts)
+        for (final district in lublinDistricts)
           DropdownMenuItem(value: district, child: Text(district)),
       ],
       onChanged: isEnabled

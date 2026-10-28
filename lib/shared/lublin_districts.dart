@@ -1,0 +1,18 @@
+const List<String> lublinDistricts = [
+  'Śródmieście',
+  'Stare Miasto',
+  'Bronowice',
+  'Czechów',
+  'Czuby',
+  'Kalinowszczyzna',
+  'Konstantynów',
+  'LSM',
+  'Ponikwoda',
+  'Rury',
+  'Sławin',
+  'Tatary',
+  'Wrotków',
+  'Zemborzyce',
+  'Głusk',
+  'Abramowice',
+];

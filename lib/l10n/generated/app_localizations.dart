@@ -1519,6 +1519,324 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Profil'**
   String get sellNavProfile;
+
+  /// No description provided for @sellScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Platforma Sprzedażowa'**
+  String get sellScreenTitle;
+
+  /// No description provided for @sellSearchHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj po tytule, cenie, dzielnicy...'**
+  String get sellSearchHint;
+
+  /// No description provided for @sellSearchByPhotoTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj po zdjęciu'**
+  String get sellSearchByPhotoTooltip;
+
+  /// No description provided for @sellClearSearchTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyczyść'**
+  String get sellClearSearchTooltip;
+
+  /// No description provided for @sellFilterTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Filtry'**
+  String get sellFilterTooltip;
+
+  /// No description provided for @sellViewGalleryTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Galeria'**
+  String get sellViewGalleryTooltip;
+
+  /// No description provided for @sellViewListTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Lista'**
+  String get sellViewListTooltip;
+
+  /// No description provided for @sellViewMosaicTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mozaika'**
+  String get sellViewMosaicTooltip;
+
+  /// No description provided for @sellNearbyTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ogłoszenia z okolicy'**
+  String get sellNearbyTitle;
+
+  /// No description provided for @sellResultsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyniki wyszukiwania'**
+  String get sellResultsTitle;
+
+  /// No description provided for @sellResultsCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Znaleziono: {count}'**
+  String sellResultsCount(int count);
+
+  /// No description provided for @sellNoResultsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak wyników'**
+  String get sellNoResultsTitle;
+
+  /// No description provided for @sellNoResultsBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spróbuj zmienić frazę lub filtry.'**
+  String get sellNoResultsBody;
+
+  /// No description provided for @sellClearFiltersButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyczyść filtry'**
+  String get sellClearFiltersButton;
+
+  /// No description provided for @sellNewBadge.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe'**
+  String get sellNewBadge;
+
+  /// No description provided for @sellDistanceLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'{distance} km'**
+  String sellDistanceLabel(String distance);
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Filtry'**
+  String get filtersTitle;
+
+  /// No description provided for @filtersApplyButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zastosuj'**
+  String get filtersApplyButton;
+
+  /// No description provided for @filtersResetButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyczyść'**
+  String get filtersResetButton;
+
+  /// No description provided for @filtersGenderTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Płeć'**
+  String get filtersGenderTitle;
+
+  /// No description provided for @filtersColorTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kolor'**
+  String get filtersColorTitle;
+
+  /// No description provided for @filtersSizeTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozmiar'**
+  String get filtersSizeTitle;
+
+  /// No description provided for @filtersCategoryTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kategoria'**
+  String get filtersCategoryTitle;
+
+  /// No description provided for @filtersDistrictTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzielnica'**
+  String get filtersDistrictTitle;
+
+  /// No description provided for @filtersPriceTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cena'**
+  String get filtersPriceTitle;
+
+  /// No description provided for @filtersPriceFromLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Od'**
+  String get filtersPriceFromLabel;
+
+  /// No description provided for @filtersPriceToLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Do'**
+  String get filtersPriceToLabel;
+
+  /// No description provided for @filtersPriceSuffix.
+  ///
+  /// In pl, this message translates to:
+  /// **'zł'**
+  String get filtersPriceSuffix;
+
+  /// No description provided for @filtersOnlyNewLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tylko nowe'**
+  String get filtersOnlyNewLabel;
+
+  /// No description provided for @filtersActiveCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktywne filtry: {count}'**
+  String filtersActiveCount(int count);
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sortowanie'**
+  String get sortTitle;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Od najnowszych'**
+  String get sortNewest;
+
+  /// No description provided for @sortCheapest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Od najtańszych'**
+  String get sortCheapest;
+
+  /// No description provided for @sortMostExpensive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Od najdroższych'**
+  String get sortMostExpensive;
+
+  /// No description provided for @sortNearest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najbliżej mnie'**
+  String get sortNearest;
+
+  /// No description provided for @genderGirl.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dla dziewczynki'**
+  String get genderGirl;
+
+  /// No description provided for @genderBoy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dla chłopca'**
+  String get genderBoy;
+
+  /// No description provided for @genderUnisex.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uniwersalne'**
+  String get genderUnisex;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In pl, this message translates to:
+  /// **'Różowy'**
+  String get colorPink;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In pl, this message translates to:
+  /// **'Niebieski'**
+  String get colorBlue;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zielony'**
+  String get colorGreen;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czerwony'**
+  String get colorRed;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In pl, this message translates to:
+  /// **'Żółty'**
+  String get colorYellow;
+
+  /// No description provided for @colorGrey.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szary'**
+  String get colorGrey;
+
+  /// No description provided for @colorBlack.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czarny'**
+  String get colorBlack;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In pl, this message translates to:
+  /// **'Biały'**
+  String get colorWhite;
+
+  /// No description provided for @categoryStrollers.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wózki'**
+  String get categoryStrollers;
+
+  /// No description provided for @categoryCarSeats.
+  ///
+  /// In pl, this message translates to:
+  /// **'Foteliki'**
+  String get categoryCarSeats;
+
+  /// No description provided for @categoryToys.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zabawki'**
+  String get categoryToys;
+
+  /// No description provided for @categoryClothes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ubranka'**
+  String get categoryClothes;
+
+  /// No description provided for @categoryFurniture.
+  ///
+  /// In pl, this message translates to:
+  /// **'Meble'**
+  String get categoryFurniture;
+
+  /// No description provided for @categoryBooks.
+  ///
+  /// In pl, this message translates to:
+  /// **'Książki'**
+  String get categoryBooks;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Inne'**
+  String get categoryOther;
 }
 
 class _AppLocalizationsDelegate

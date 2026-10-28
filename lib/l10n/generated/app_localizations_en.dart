@@ -788,4 +788,169 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellNavProfile => 'Profile';
+
+  @override
+  String get sellScreenTitle => 'Sales Platform';
+
+  @override
+  String get sellSearchHint => 'Search by title, price, district...';
+
+  @override
+  String get sellSearchByPhotoTooltip => 'Search by photo';
+
+  @override
+  String get sellClearSearchTooltip => 'Clear';
+
+  @override
+  String get sellFilterTooltip => 'Filters';
+
+  @override
+  String get sellViewGalleryTooltip => 'Gallery';
+
+  @override
+  String get sellViewListTooltip => 'List';
+
+  @override
+  String get sellViewMosaicTooltip => 'Mosaic';
+
+  @override
+  String get sellNearbyTitle => 'Listings nearby';
+
+  @override
+  String get sellResultsTitle => 'Search results';
+
+  @override
+  String sellResultsCount(int count) {
+    return 'Found: $count';
+  }
+
+  @override
+  String get sellNoResultsTitle => 'No results';
+
+  @override
+  String get sellNoResultsBody => 'Try a different phrase or filters.';
+
+  @override
+  String get sellClearFiltersButton => 'Clear filters';
+
+  @override
+  String get sellNewBadge => 'New';
+
+  @override
+  String sellDistanceLabel(String distance) {
+    return '$distance km';
+  }
+
+  @override
+  String get filtersTitle => 'Filters';
+
+  @override
+  String get filtersApplyButton => 'Apply';
+
+  @override
+  String get filtersResetButton => 'Clear';
+
+  @override
+  String get filtersGenderTitle => 'Gender';
+
+  @override
+  String get filtersColorTitle => 'Color';
+
+  @override
+  String get filtersSizeTitle => 'Size';
+
+  @override
+  String get filtersCategoryTitle => 'Category';
+
+  @override
+  String get filtersDistrictTitle => 'District';
+
+  @override
+  String get filtersPriceTitle => 'Price';
+
+  @override
+  String get filtersPriceFromLabel => 'From';
+
+  @override
+  String get filtersPriceToLabel => 'To';
+
+  @override
+  String get filtersPriceSuffix => 'PLN';
+
+  @override
+  String get filtersOnlyNewLabel => 'Only new';
+
+  @override
+  String filtersActiveCount(int count) {
+    return 'Active filters: $count';
+  }
+
+  @override
+  String get sortTitle => 'Sorting';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get sortCheapest => 'Cheapest first';
+
+  @override
+  String get sortMostExpensive => 'Most expensive first';
+
+  @override
+  String get sortNearest => 'Nearest to me';
+
+  @override
+  String get genderGirl => 'For girls';
+
+  @override
+  String get genderBoy => 'For boys';
+
+  @override
+  String get genderUnisex => 'Unisex';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorGrey => 'Grey';
+
+  @override
+  String get colorBlack => 'Black';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get categoryStrollers => 'Strollers';
+
+  @override
+  String get categoryCarSeats => 'Car seats';
+
+  @override
+  String get categoryToys => 'Toys';
+
+  @override
+  String get categoryClothes => 'Clothes';
+
+  @override
+  String get categoryFurniture => 'Furniture';
+
+  @override
+  String get categoryBooks => 'Books';
+
+  @override
+  String get categoryOther => 'Other';
 }

@@ -1,0 +1,161 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
+
+import '../../../../shared/error_messages.dart';
+import '../../data/repositories/listing_repository.dart';
+import '../../models/listing_filters.dart';
+import '../../models/listing_model.dart';
+import '../../models/listing_sort_option.dart';
+import '../../models/listing_view_mode.dart';
+
+part 'listing_search_cubit.freezed.dart';
+
+@freezed
+abstract class ListingSearchState with _$ListingSearchState {
+  const factory ListingSearchState({
+    @Default(true) bool isLoading,
+    @Default('') String query,
+    @Default(ListingFilters()) ListingFilters filters,
+    @Default(ListingSortOption.nearest) ListingSortOption sort,
+    @Default(ListingViewMode.gallery) ListingViewMode viewMode,
+    @Default(<ListingModel>[]) List<ListingModel> results,
+    String? errorKey,
+  }) = _ListingSearchState;
+}
+
+/// Per-screen cubit for the marketplace feed. Keeps the raw feed in memory and
+/// recomputes the visible results whenever the query, filters or sort change.
+/// Results default to "nearest first", which is the expected order for local
+/// pickup-only listings.
+@injectable
+class ListingSearchCubit extends Cubit<ListingSearchState> {
+  ListingSearchCubit(this._listingRepository)
+    : super(const ListingSearchState()) {
+    _subscribeToFeed();
+  }
+
+  final ListingRepository _listingRepository;
+
+  StreamSubscription<List<ListingModel>>? _feedSubscription;
+  List<ListingModel> _allListings = const [];
+
+  void setQuery(String query) {
+    if (query == state.query) return;
+    _emitResults(state.copyWith(query: query));
+  }
+
+  void setFilters(ListingFilters filters) {
+    _emitResults(state.copyWith(filters: filters));
+  }
+
+  void clearFilters() {
+    if (state.filters.isEmpty) return;
+    _emitResults(state.copyWith(filters: const ListingFilters()));
+  }
+
+  void setSort(ListingSortOption sort) {
+    if (sort == state.sort) return;
+    _emitResults(state.copyWith(sort: sort));
+  }
+
+  void setViewMode(ListingViewMode viewMode) {
+    if (viewMode == state.viewMode) return;
+    emit(state.copyWith(viewMode: viewMode));
+  }
+
+  /// Safe to call repeatedly: cancels the previous subscription first.
+  void retry() => _subscribeToFeed();
+
+  void _subscribeToFeed() {
+    _feedSubscription?.cancel();
+    emit(state.copyWith(isLoading: true, errorKey: null));
+    _feedSubscription = _listingRepository.watchNearbyListings().listen(
+      (listings) {
+        _allListings = listings;
+        _emitResults(state);
+      },
+      onError: (Object error, StackTrace stackTrace) {
+        debugPrint('❌ [ListingSearchCubit] feed stream error: $error');
+        emit(state.copyWith(isLoading: false, errorKey: mapErrorToKey(error)));
+      },
+    );
+  }
+
+  void _emitResults(ListingSearchState next) {
+    final results = _computeResults(next);
+    emit(next.copyWith(isLoading: false, results: results, errorKey: null));
+  }
+
+  List<ListingModel> _computeResults(ListingSearchState next) {
+    final query = next.query.trim().toLowerCase();
+    final filters = next.filters;
+
+    final filtered = _allListings.where((listing) {
+      if (query.isNotEmpty) {
+        final matchesTitle = listing.title.toLowerCase().contains(query);
+        final matchesCategory = listing.category.toLowerCase().contains(query);
+        if (!matchesTitle && !matchesCategory) return false;
+      }
+
+      if (filters.genders.isNotEmpty &&
+          !filters.genders.contains(listing.gender)) {
+        return false;
+      }
+      if (filters.colors.isNotEmpty &&
+          !filters.colors.contains(listing.color)) {
+        return false;
+      }
+      if (filters.sizes.isNotEmpty && !filters.sizes.contains(listing.size)) {
+        return false;
+      }
+      if (filters.categories.isNotEmpty &&
+          !filters.categories.contains(listing.category)) {
+        return false;
+      }
+      if (filters.districts.isNotEmpty &&
+          !filters.districts.contains(listing.district)) {
+        return false;
+      }
+      if (filters.priceFrom != null && listing.pricePln < filters.priceFrom!) {
+        return false;
+      }
+      if (filters.priceTo != null && listing.pricePln > filters.priceTo!) {
+        return false;
+      }
+      if (filters.onlyNew && !listing.isNew) return false;
+
+      return true;
+    }).toList();
+
+    filtered.sort(_comparatorFor(next.sort));
+    return List<ListingModel>.unmodifiable(filtered);
+  }
+
+  int Function(ListingModel, ListingModel) _comparatorFor(
+    ListingSortOption sort,
+  ) {
+    return switch (sort) {
+      ListingSortOption.newest => (a, b) =>
+        _createdAt(b).compareTo(_createdAt(a)),
+      ListingSortOption.cheapest => (a, b) => a.pricePln.compareTo(b.pricePln),
+      ListingSortOption.mostExpensive => (a, b) =>
+        b.pricePln.compareTo(a.pricePln),
+      ListingSortOption.nearest => (a, b) =>
+        a.distanceKm.compareTo(b.distanceKm),
+    };
+  }
+
+  DateTime _createdAt(ListingModel listing) {
+    return listing.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+  }
+
+  @override
+  Future<void> close() {
+    _feedSubscription?.cancel();
+    return super.close();
+  }
+}

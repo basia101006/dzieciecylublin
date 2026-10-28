@@ -62,6 +62,8 @@ import 'package:myapp/features/listings/data/datasources/listing_data_source.dar
     as _i837;
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart'
     as _i413;
+import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart'
+    as _i172;
 import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart'
     as _i270;
 import 'package:myapp/features/profiles/data/datasources/shared_user_apps_data_source.dart'
@@ -171,6 +173,9 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i220.ConnectivityRepositoryImpl(gh<_i895.ConnectivityDataSource>()),
       dispose: (i) => i.dispose(),
+    );
+    gh.factory<_i172.ListingSearchCubit>(
+      () => _i172.ListingSearchCubit(gh<_i413.ListingRepository>()),
     );
     gh.lazySingleton<_i37.AuthRepository>(
       () => _i37.AuthRepositoryImpl(

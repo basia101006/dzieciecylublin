@@ -1,0 +1,650 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/di/injection.dart';
+import '../../../../l10n/l10n.dart';
+import '../../../../shared/error_messages.dart';
+import '../../models/listing_filters.dart';
+import '../../models/listing_model.dart';
+import '../../models/listing_sort_option.dart';
+import '../../models/listing_view_mode.dart';
+import '../cubit/listing_search_cubit.dart';
+import 'listing_filter_labels.dart';
+import 'widgets/listing_filters_sheet.dart';
+import 'widgets/listing_result_card.dart';
+import 'widgets/listing_sort_sheet.dart';
+
+/// Sales platform: search, filters, sorting and three result layouts.
+class SellScreen extends StatelessWidget {
+  const SellScreen({
+    super.key,
+    required this.onOpenProfile,
+    required this.onOpenChat,
+    required this.onOpenMyListings,
+  });
+
+  /// Profile opened from the bottom navigation. Passed from the `app` layer so
+  /// the listings feature does not import the profiles feature directly.
+  final VoidCallback onOpenProfile;
+
+  final VoidCallback onOpenChat;
+  final VoidCallback onOpenMyListings;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<ListingSearchCubit>(
+      create: (_) => getIt<ListingSearchCubit>(),
+      child: _SellView(
+        onOpenProfile: onOpenProfile,
+        onOpenChat: onOpenChat,
+        onOpenMyListings: onOpenMyListings,
+      ),
+    );
+  }
+}
+
+class _SellView extends StatefulWidget {
+  const _SellView({
+    required this.onOpenProfile,
+    required this.onOpenChat,
+    required this.onOpenMyListings,
+  });
+
+  final VoidCallback onOpenProfile;
+  final VoidCallback onOpenChat;
+  final VoidCallback onOpenMyListings;
+
+  @override
+  State<_SellView> createState() => _SellViewState();
+}
+
+class _SellViewState extends State<_SellView> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openFilters(ListingFilters initial) async {
+    final result = await showModalBottomSheet<ListingFilters>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) => Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(sheetContext).bottom,
+        ),
+        child: FractionallySizedBox(
+          heightFactor: 0.9,
+          child: ListingFiltersSheet(initial: initial),
+        ),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+    context.read<ListingSearchCubit>().setFilters(result);
+  }
+
+  Future<void> _openSort(ListingSortOption selected) async {
+    final result = await showModalBottomSheet<ListingSortOption>(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => ListingSortSheet(selected: selected),
+    );
+
+    if (!mounted || result == null) return;
+    context.read<ListingSearchCubit>().setSort(result);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final state = context.watch<ListingSearchCubit>().state;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F8FA),
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        foregroundColor: Colors.black87,
+        title: Text(
+          l10n.sellScreenTitle,
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.inventory_2_outlined),
+            tooltip: l10n.myListingsTitle,
+            onPressed: widget.onOpenMyListings,
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: _SearchRow(
+              controller: _searchController,
+              activeFilterCount: state.filters.activeCount,
+              onChanged: (query) =>
+                  context.read<ListingSearchCubit>().setQuery(query),
+              onOpenFilters: () => _openFilters(state.filters),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: _ResultsToolbar(
+              sort: state.sort,
+              viewMode: state.viewMode,
+              onOpenSort: () => _openSort(state.sort),
+              onViewModeChanged: (mode) =>
+                  context.read<ListingSearchCubit>().setViewMode(mode),
+            ),
+          ),
+          if (state.filters.activeCount > 0)
+            _ActiveFiltersBar(
+              count: state.filters.activeCount,
+              onClear: () => context.read<ListingSearchCubit>().clearFilters(),
+            ),
+          Expanded(
+            child: _ResultsArea(
+              state: state,
+              onRetry: () => context.read<ListingSearchCubit>().retry(),
+              onClearFilters: () =>
+                  context.read<ListingSearchCubit>().clearFilters(),
+            ),
+          ),
+        ],
+      ),
+      bottomNavigationBar: _BottomNav(
+        onOpenProfile: widget.onOpenProfile,
+        onOpenChat: widget.onOpenChat,
+      ),
+    );
+  }
+}
+
+class _SearchRow extends StatelessWidget {
+  const _SearchRow({
+    required this.controller,
+    required this.activeFilterCount,
+    required this.onChanged,
+    required this.onOpenFilters,
+  });
+
+  final TextEditingController controller;
+  final int activeFilterCount;
+  final ValueChanged<String> onChanged;
+  final VoidCallback onOpenFilters;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            onChanged: onChanged,
+            keyboardType: TextInputType.text,
+            textInputAction: TextInputAction.search,
+            textCapitalization: TextCapitalization.sentences,
+            autocorrect: false,
+            enableSuggestions: true,
+            decoration: InputDecoration(
+              hintText: l10n.sellSearchHint,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: controller.text.isEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.camera_alt_outlined),
+                      tooltip: l10n.sellSearchByPhotoTooltip,
+                      onPressed: () {},
+                    )
+                  : IconButton(
+                      icon: const Icon(Icons.close),
+                      tooltip: l10n.sellClearSearchTooltip,
+                      onPressed: () {
+                        controller.clear();
+                        onChanged('');
+                      },
+                    ),
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(28),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        _FilterButton(
+          activeCount: activeFilterCount,
+          onPressed: onOpenFilters,
+        ),
+      ],
+    );
+  }
+}
+
+class _FilterButton extends StatelessWidget {
+  const _FilterButton({required this.activeCount, required this.onPressed});
+
+  final int activeCount;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Material(
+          color: Colors.white,
+          shape: const CircleBorder(),
+          child: IconButton(
+            icon: const Icon(Icons.tune),
+            tooltip: context.l10n.sellFilterTooltip,
+            onPressed: onPressed,
+          ),
+        ),
+        if (activeCount > 0)
+          Positioned(
+            right: -2,
+            top: -2,
+            child: Container(
+              width: 20,
+              height: 20,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: Colors.blue,
+                shape: BoxShape.circle,
+              ),
+              child: Text(
+                '$activeCount',
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ResultsToolbar extends StatelessWidget {
+  const _ResultsToolbar({
+    required this.sort,
+    required this.viewMode,
+    required this.onOpenSort,
+    required this.onViewModeChanged,
+  });
+
+  final ListingSortOption sort;
+  final ListingViewMode viewMode;
+  final VoidCallback onOpenSort;
+  final ValueChanged<ListingViewMode> onViewModeChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Row(
+      children: [
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: onOpenSort,
+              icon: const Icon(Icons.sort, size: 20),
+              label: Text(listingSortLabel(l10n, sort)),
+            ),
+          ),
+        ),
+        SegmentedButton<ListingViewMode>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(
+              value: ListingViewMode.gallery,
+              icon: const Icon(Icons.grid_view, size: 18),
+              tooltip: l10n.sellViewGalleryTooltip,
+            ),
+            ButtonSegment(
+              value: ListingViewMode.list,
+              icon: const Icon(Icons.view_list, size: 18),
+              tooltip: l10n.sellViewListTooltip,
+            ),
+            ButtonSegment(
+              value: ListingViewMode.mosaic,
+              icon: const Icon(Icons.dashboard_outlined, size: 18),
+              tooltip: l10n.sellViewMosaicTooltip,
+            ),
+          ],
+          selected: {viewMode},
+          onSelectionChanged: (selection) => onViewModeChanged(selection.first),
+          style: const ButtonStyle(
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ActiveFiltersBar extends StatelessWidget {
+  const _ActiveFiltersBar({required this.count, required this.onClear});
+
+  final int count;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 8, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              l10n.filtersActiveCount(count),
+              style: const TextStyle(fontSize: 13, color: Colors.black54),
+            ),
+          ),
+          TextButton(
+            onPressed: onClear,
+            child: Text(l10n.filtersResetButton),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResultsArea extends StatelessWidget {
+  const _ResultsArea({
+    required this.state,
+    required this.onRetry,
+    required this.onClearFilters,
+  });
+
+  final ListingSearchState state;
+  final VoidCallback onRetry;
+  final VoidCallback onClearFilters;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    if (state.isLoading && state.results.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (state.errorKey != null && state.results.isEmpty) {
+      return _SearchError(errorKey: state.errorKey!, onRetry: onRetry);
+    }
+
+    if (state.results.isEmpty) {
+      return _EmptyResults(
+        onClearFilters: state.filters.isEmpty ? null : onClearFilters,
+      );
+    }
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  state.query.trim().isEmpty
+                      ? l10n.sellNearbyTitle
+                      : l10n.sellResultsTitle,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black87,
+                  ),
+                ),
+              ),
+              Text(
+                l10n.sellResultsCount(state.results.length),
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: _ResultsGrid(
+            viewMode: state.viewMode,
+            results: state.results,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ResultsGrid extends StatelessWidget {
+  const _ResultsGrid({required this.viewMode, required this.results});
+
+  final ListingViewMode viewMode;
+  final List<ListingModel> results;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth > 600;
+
+        return switch (viewMode) {
+          ListingViewMode.list => _ListResults(results: results),
+          ListingViewMode.gallery => _GridResults(
+            results: results,
+            layout: ListingResultLayout.gallery,
+            crossAxisCount: isWide ? 3 : 2,
+            childAspectRatio: 0.72,
+          ),
+          ListingViewMode.mosaic => _GridResults(
+            results: results,
+            layout: ListingResultLayout.mosaic,
+            crossAxisCount: isWide ? 5 : 3,
+            childAspectRatio: 0.62,
+          ),
+        };
+      },
+    );
+  }
+}
+
+class _ListResults extends StatelessWidget {
+  const _ListResults({required this.results});
+
+  final List<ListingModel> results;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      itemCount: results.length,
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      itemBuilder: (context, index) => ListingResultCard(
+        listing: results[index],
+        layout: ListingResultLayout.list,
+      ),
+    );
+  }
+}
+
+class _GridResults extends StatelessWidget {
+  const _GridResults({
+    required this.results,
+    required this.layout,
+    required this.crossAxisCount,
+    required this.childAspectRatio,
+  });
+
+  final List<ListingModel> results;
+  final ListingResultLayout layout;
+  final int crossAxisCount;
+  final double childAspectRatio;
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: childAspectRatio,
+      ),
+      itemCount: results.length,
+      itemBuilder: (context, index) => ListingResultCard(
+        listing: results[index],
+        layout: layout,
+      ),
+    );
+  }
+}
+
+class _EmptyResults extends StatelessWidget {
+  const _EmptyResults({this.onClearFilters});
+
+  final VoidCallback? onClearFilters;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.search_off, size: 48, color: Colors.grey),
+            const SizedBox(height: 12),
+            Text(
+              l10n.sellNoResultsTitle,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.black87,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.sellNoResultsBody,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 13, color: Colors.black54),
+            ),
+            if (onClearFilters != null) ...[
+              const SizedBox(height: 16),
+              OutlinedButton(
+                onPressed: onClearFilters,
+                child: Text(l10n.sellClearFiltersButton),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SearchError extends StatelessWidget {
+  const _SearchError({required this.errorKey, required this.onRetry});
+
+  final String errorKey;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SelectableText(
+              messageForErrorKey(l10n, errorKey),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: onRetry,
+              child: Text(l10n.retryButtonLabel),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BottomNav extends StatelessWidget {
+  const _BottomNav({
+    required this.onOpenProfile,
+    required this.onOpenChat,
+  });
+
+  final VoidCallback onOpenProfile;
+  final VoidCallback onOpenChat;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return BottomNavigationBar(
+      type: BottomNavigationBarType.fixed,
+      selectedItemColor: Colors.blue,
+      unselectedItemColor: Colors.grey,
+      currentIndex: 0,
+      onTap: (index) {
+        switch (index) {
+          case 2:
+            onOpenChat();
+          case 3:
+            onOpenProfile();
+        }
+      },
+      items: [
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.favorite_border),
+          label: l10n.sellNavWatched,
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.add_circle_outline),
+          label: l10n.sellNavAddListing,
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.chat_bubble_outline),
+          label: l10n.sellNavChat,
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.person_outline),
+          label: l10n.sellNavProfile,
+        ),
+      ],
+    );
+  }
+}

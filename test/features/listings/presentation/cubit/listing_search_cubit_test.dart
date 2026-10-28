@@ -1,0 +1,252 @@
+import 'dart:async';
+
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
+import 'package:myapp/features/listings/models/listing_filters.dart';
+import 'package:myapp/features/listings/models/listing_model.dart';
+import 'package:myapp/features/listings/models/listing_sort_option.dart';
+import 'package:myapp/features/listings/models/listing_view_mode.dart';
+import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart';
+
+class _MockListingRepository extends Mock implements ListingRepository {}
+
+void main() {
+  late ListingRepository listingRepository;
+  late StreamController<List<ListingModel>> feedController;
+
+  final nearest = ListingModel(
+    id: 'listing-1',
+    title: 'Wózek dziecięcy 3w1',
+    pricePln: 350,
+    district: 'Śródmieście',
+    distanceKm: 0.4,
+    createdAt: DateTime(2026, 10, 20),
+    gender: 'unisex',
+    category: 'strollers',
+  );
+
+  final middle = ListingModel(
+    id: 'listing-2',
+    title: 'Sukienka w kwiaty',
+    pricePln: 35,
+    district: 'Bronowice',
+    distanceKm: 2.2,
+    createdAt: DateTime(2026, 10, 25),
+    gender: 'girl',
+    color: 'pink',
+    size: '98-104',
+    category: 'clothes',
+    isNew: true,
+  );
+
+  final far = ListingModel(
+    id: 'listing-3',
+    title: 'Klocki LEGO Duplo',
+    pricePln: 45,
+    district: 'LSM',
+    distanceKm: 1.1,
+    createdAt: DateTime(2026, 10, 28),
+    gender: 'boy',
+    category: 'toys',
+    isNew: true,
+  );
+
+  setUp(() {
+    listingRepository = _MockListingRepository();
+    feedController = StreamController<List<ListingModel>>.broadcast();
+
+    when(
+      () => listingRepository.watchNearbyListings(),
+    ).thenAnswer((_) => feedController.stream);
+  });
+
+  tearDown(() async {
+    await feedController.close();
+  });
+
+  ListingSearchCubit buildCubit() => ListingSearchCubit(listingRepository);
+
+  Future<void> loadFeed(
+    ListingSearchCubit cubit, {
+    List<ListingModel>? listings,
+  }) async {
+    feedController.add(listings ?? [middle, far, nearest]);
+    await Future<void>.delayed(Duration.zero);
+  }
+
+  group('ListingSearchCubit', () {
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'sorts nearby listings by distance by default',
+      build: buildCubit,
+      act: loadFeed,
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'filters results by a case-insensitive query',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setQuery('SUKIENKA');
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          query: 'SUKIENKA',
+          results: [middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'applies gender, price and only-new filters',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setFilters(
+          const ListingFilters(
+            genders: {'girl'},
+            priceFrom: 30,
+            priceTo: 40,
+            onlyNew: true,
+          ),
+        );
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          filters: const ListingFilters(
+            genders: {'girl'},
+            priceFrom: 30,
+            priceTo: 40,
+            onlyNew: true,
+          ),
+          results: [middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'sorts results from cheapest to most expensive',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setSort(ListingSortOption.cheapest);
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          sort: ListingSortOption.cheapest,
+          results: [middle, far, nearest],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'sorts results from newest to oldest',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setSort(ListingSortOption.newest);
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          sort: ListingSortOption.newest,
+          results: [far, middle, nearest],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'clears active filters',
+      build: buildCubit,
+      seed: () => const ListingSearchState(
+        isLoading: false,
+        filters: ListingFilters(genders: {'girl'}),
+      ),
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.clearFilters();
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          filters: const ListingFilters(genders: {'girl'}),
+          results: [middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'changes the result view mode without touching results',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setViewMode(ListingViewMode.list);
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          viewMode: ListingViewMode.list,
+          results: [nearest, far, middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'emits an error when the feed stream fails',
+      build: buildCubit,
+      act: (cubit) async {
+        feedController.addError(Exception('network failed'));
+        await Future<void>.delayed(Duration.zero);
+      },
+      expect: () => const [
+        ListingSearchState(isLoading: false, errorKey: 'network_error'),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'retry re-subscribes to the feed stream',
+      build: buildCubit,
+      act: (cubit) async {
+        cubit.retry();
+        await Future<void>.delayed(Duration.zero);
+      },
+      verify: (_) {
+        verify(() => listingRepository.watchNearbyListings()).called(2);
+      },
+    );
+  });
+}

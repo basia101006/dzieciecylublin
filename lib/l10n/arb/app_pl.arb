@@ -302,5 +302,79 @@
   "sellNavWatched": "Obserwowane",
   "sellNavAddListing": "Dodaj ogłoszenie",
   "sellNavChat": "Czat",
-  "sellNavProfile": "Profil"
+  "sellNavProfile": "Profil",
+  "sellScreenTitle": "Platforma Sprzedażowa",
+  "sellSearchHint": "Szukaj po tytule, cenie, dzielnicy...",
+  "sellSearchByPhotoTooltip": "Szukaj po zdjęciu",
+  "sellClearSearchTooltip": "Wyczyść",
+  "sellFilterTooltip": "Filtry",
+  "sellViewGalleryTooltip": "Galeria",
+  "sellViewListTooltip": "Lista",
+  "sellViewMosaicTooltip": "Mozaika",
+  "sellNearbyTitle": "Ogłoszenia z okolicy",
+  "sellResultsTitle": "Wyniki wyszukiwania",
+  "sellResultsCount": "Znaleziono: {count}",
+  "@sellResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sellNoResultsTitle": "Brak wyników",
+  "sellNoResultsBody": "Spróbuj zmienić frazę lub filtry.",
+  "sellClearFiltersButton": "Wyczyść filtry",
+  "sellNewBadge": "Nowe",
+  "sellDistanceLabel": "{distance} km",
+  "@sellDistanceLabel": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "filtersTitle": "Filtry",
+  "filtersApplyButton": "Zastosuj",
+  "filtersResetButton": "Wyczyść",
+  "filtersGenderTitle": "Płeć",
+  "filtersColorTitle": "Kolor",
+  "filtersSizeTitle": "Rozmiar",
+  "filtersCategoryTitle": "Kategoria",
+  "filtersDistrictTitle": "Dzielnica",
+  "filtersPriceTitle": "Cena",
+  "filtersPriceFromLabel": "Od",
+  "filtersPriceToLabel": "Do",
+  "filtersPriceSuffix": "zł",
+  "filtersOnlyNewLabel": "Tylko nowe",
+  "filtersActiveCount": "Aktywne filtry: {count}",
+  "@filtersActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortTitle": "Sortowanie",
+  "sortNewest": "Od najnowszych",
+  "sortCheapest": "Od najtańszych",
+  "sortMostExpensive": "Od najdroższych",
+  "sortNearest": "Najbliżej mnie",
+  "genderGirl": "Dla dziewczynki",
+  "genderBoy": "Dla chłopca",
+  "genderUnisex": "Uniwersalne",
+  "colorPink": "Różowy",
+  "colorBlue": "Niebieski",
+  "colorGreen": "Zielony",
+  "colorRed": "Czerwony",
+  "colorYellow": "Żółty",
+  "colorGrey": "Szary",
+  "colorBlack": "Czarny",
+  "colorWhite": "Biały",
+  "categoryStrollers": "Wózki",
+  "categoryCarSeats": "Foteliki",
+  "categoryToys": "Zabawki",
+  "categoryClothes": "Ubranka",
+  "categoryFurniture": "Meble",
+  "categoryBooks": "Książki",
+  "categoryOther": "Inne"
 }
