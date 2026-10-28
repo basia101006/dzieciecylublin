@@ -718,4 +718,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSellDialogClose => 'Close';
+
+  @override
+  String get myListingsTitle => 'Your listings';
+
+  @override
+  String get myListingsEntrySubtitle => 'Active, finished and reserved';
+
+  @override
+  String get myListingsTabActive => 'Active';
+
+  @override
+  String get myListingsTabFinished => 'Finished';
+
+  @override
+  String get myListingsTabReserved => 'Reservations';
+
+  @override
+  String get myListingsEmptyActive => 'You have no active listings yet.';
+
+  @override
+  String get myListingsEmptyFinished => 'No finished listings.';
+
+  @override
+  String get myListingsEmptyReserved => 'No reservations.';
+
+  @override
+  String myListingsReservedFor(String name) {
+    return 'Reserved for: $name';
+  }
+
+  @override
+  String get listingStatusActive => 'Active';
+
+  @override
+  String get listingStatusFinished => 'Finished';
+
+  @override
+  String get listingStatusReserved => 'Reserved';
+
+  @override
+  String listingPriceLabel(String price) {
+    return 'PLN $price';
+  }
+
+  @override
+  String get chatTitle => 'Chat';
+
+  @override
+  String get chatTabCurrent => 'Current';
+
+  @override
+  String get chatTabTrash => 'Trash';
+
+  @override
+  String get chatEmptyCurrent => 'No current conversations.';
+
+  @override
+  String get chatEmptyTrash => 'Trash is empty.';
+
+  @override
+  String get sellNavWatched => 'Watched';
+
+  @override
+  String get sellNavAddListing => 'Add listing';
+
+  @override
+  String get sellNavChat => 'Chat';
+
+  @override
+  String get sellNavProfile => 'Profile';
 }

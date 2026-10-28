@@ -266,5 +266,41 @@
   "homeSellOptionGiveDescription": "Oddaj rzecz za darmo",
   "homeSellOptionBuy": "Kupię",
   "homeSellOptionBuyDescription": "Szukam rzeczy do kupienia",
-  "homeSellDialogClose": "Zamknij"
+  "homeSellDialogClose": "Zamknij",
+  "myListingsTitle": "Twoje ogłoszenia",
+  "myListingsEntrySubtitle": "Aktywne, zakończone i rezerwacje",
+  "myListingsTabActive": "Aktywne",
+  "myListingsTabFinished": "Zakończone",
+  "myListingsTabReserved": "Rezerwacje",
+  "myListingsEmptyActive": "Nie masz jeszcze aktywnych ogłoszeń.",
+  "myListingsEmptyFinished": "Brak zakończonych ogłoszeń.",
+  "myListingsEmptyReserved": "Brak rezerwacji.",
+  "myListingsReservedFor": "Zarezerwowane dla: {name}",
+  "@myListingsReservedFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "listingStatusActive": "Aktywne",
+  "listingStatusFinished": "Zakończone",
+  "listingStatusReserved": "Zarezerwowane",
+  "listingPriceLabel": "{price} zł",
+  "@listingPriceLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTitle": "Czat",
+  "chatTabCurrent": "Aktualne",
+  "chatTabTrash": "Kosz",
+  "chatEmptyCurrent": "Brak aktualnych rozmów.",
+  "chatEmptyTrash": "Kosz jest pusty.",
+  "sellNavWatched": "Obserwowane",
+  "sellNavAddListing": "Dodaj ogłoszenie",
+  "sellNavChat": "Czat",
+  "sellNavProfile": "Profil"
 }

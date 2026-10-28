@@ -1387,6 +1387,138 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Zamknij'**
   String get homeSellDialogClose;
+
+  /// No description provided for @myListingsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje ogłoszenia'**
+  String get myListingsTitle;
+
+  /// No description provided for @myListingsEntrySubtitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktywne, zakończone i rezerwacje'**
+  String get myListingsEntrySubtitle;
+
+  /// No description provided for @myListingsTabActive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktywne'**
+  String get myListingsTabActive;
+
+  /// No description provided for @myListingsTabFinished.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończone'**
+  String get myListingsTabFinished;
+
+  /// No description provided for @myListingsTabReserved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacje'**
+  String get myListingsTabReserved;
+
+  /// No description provided for @myListingsEmptyActive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze aktywnych ogłoszeń.'**
+  String get myListingsEmptyActive;
+
+  /// No description provided for @myListingsEmptyFinished.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak zakończonych ogłoszeń.'**
+  String get myListingsEmptyFinished;
+
+  /// No description provided for @myListingsEmptyReserved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak rezerwacji.'**
+  String get myListingsEmptyReserved;
+
+  /// No description provided for @myListingsReservedFor.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zarezerwowane dla: {name}'**
+  String myListingsReservedFor(String name);
+
+  /// No description provided for @listingStatusActive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktywne'**
+  String get listingStatusActive;
+
+  /// No description provided for @listingStatusFinished.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakończone'**
+  String get listingStatusFinished;
+
+  /// No description provided for @listingStatusReserved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zarezerwowane'**
+  String get listingStatusReserved;
+
+  /// No description provided for @listingPriceLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'{price} zł'**
+  String listingPriceLabel(String price);
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czat'**
+  String get chatTitle;
+
+  /// No description provided for @chatTabCurrent.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aktualne'**
+  String get chatTabCurrent;
+
+  /// No description provided for @chatTabTrash.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kosz'**
+  String get chatTabTrash;
+
+  /// No description provided for @chatEmptyCurrent.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak aktualnych rozmów.'**
+  String get chatEmptyCurrent;
+
+  /// No description provided for @chatEmptyTrash.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kosz jest pusty.'**
+  String get chatEmptyTrash;
+
+  /// No description provided for @sellNavWatched.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obserwowane'**
+  String get sellNavWatched;
+
+  /// No description provided for @sellNavAddListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj ogłoszenie'**
+  String get sellNavAddListing;
+
+  /// No description provided for @sellNavChat.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czat'**
+  String get sellNavChat;
+
+  /// No description provided for @sellNavProfile.
+  ///
+  /// In pl, this message translates to:
+  /// **'Profil'**
+  String get sellNavProfile;
 }
 
 class _AppLocalizationsDelegate

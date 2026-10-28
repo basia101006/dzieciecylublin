@@ -720,4 +720,74 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get homeSellDialogClose => 'Zamknij';
+
+  @override
+  String get myListingsTitle => 'Twoje ogłoszenia';
+
+  @override
+  String get myListingsEntrySubtitle => 'Aktywne, zakończone i rezerwacje';
+
+  @override
+  String get myListingsTabActive => 'Aktywne';
+
+  @override
+  String get myListingsTabFinished => 'Zakończone';
+
+  @override
+  String get myListingsTabReserved => 'Rezerwacje';
+
+  @override
+  String get myListingsEmptyActive => 'Nie masz jeszcze aktywnych ogłoszeń.';
+
+  @override
+  String get myListingsEmptyFinished => 'Brak zakończonych ogłoszeń.';
+
+  @override
+  String get myListingsEmptyReserved => 'Brak rezerwacji.';
+
+  @override
+  String myListingsReservedFor(String name) {
+    return 'Zarezerwowane dla: $name';
+  }
+
+  @override
+  String get listingStatusActive => 'Aktywne';
+
+  @override
+  String get listingStatusFinished => 'Zakończone';
+
+  @override
+  String get listingStatusReserved => 'Zarezerwowane';
+
+  @override
+  String listingPriceLabel(String price) {
+    return '$price zł';
+  }
+
+  @override
+  String get chatTitle => 'Czat';
+
+  @override
+  String get chatTabCurrent => 'Aktualne';
+
+  @override
+  String get chatTabTrash => 'Kosz';
+
+  @override
+  String get chatEmptyCurrent => 'Brak aktualnych rozmów.';
+
+  @override
+  String get chatEmptyTrash => 'Kosz jest pusty.';
+
+  @override
+  String get sellNavWatched => 'Obserwowane';
+
+  @override
+  String get sellNavAddListing => 'Dodaj ogłoszenie';
+
+  @override
+  String get sellNavChat => 'Czat';
+
+  @override
+  String get sellNavProfile => 'Profil';
 }

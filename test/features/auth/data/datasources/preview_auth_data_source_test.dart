@@ -3,14 +3,10 @@ import 'package:myapp/features/auth/data/datasources/auth_data_source.dart';
 
 void main() {
   group('PreviewAuthDataSource', () {
-    test('starts as an authenticated guest', () async {
+    test('starts signed out', () async {
       final dataSource = PreviewAuthDataSource();
 
-      expect(dataSource.currentPrincipal, {
-        'user_id': 'preview-guest-user',
-        'email': null,
-        'is_anonymous': true,
-      });
+      expect(dataSource.currentPrincipal, isNull);
     });
 
     test('signOut clears the current principal', () async {

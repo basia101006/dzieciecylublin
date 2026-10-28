@@ -6,17 +6,32 @@ import 'sell_screen.dart';
 /// Finalny ekran główny: 10 kategorii z priorytetem Platformy Sprzedażowej.
 /// Brak nagłówka i tekstów wprowadzających — fokus pozostaje na kategoriach.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onOpenProfile});
+  const HomeScreen({
+    super.key,
+    required this.onOpenProfile,
+    required this.onOpenChat,
+    required this.onOpenMyListings,
+  });
 
   /// Profil otwierany z ekranów kategorii. Przekazywane z warstwy `app`, aby
   /// feature `home` nie importował bezpośrednio feature `profiles`.
   final VoidCallback onOpenProfile;
 
+  /// Czat otwierany z dolnej nawigacji platformy sprzedażowej.
+  final VoidCallback onOpenChat;
+
+  /// Lista ogłoszeń użytkownika otwierana z platformy sprzedażowej.
+  final VoidCallback onOpenMyListings;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: _CategoryCloud(onOpenProfile: onOpenProfile),
+        child: _CategoryCloud(
+          onOpenProfile: onOpenProfile,
+          onOpenChat: onOpenChat,
+          onOpenMyListings: onOpenMyListings,
+        ),
       ),
     );
   }
@@ -71,9 +86,15 @@ const List<_HomeCategory> _homeCategories = [
 ];
 
 class _CategoryCloud extends StatelessWidget {
-  const _CategoryCloud({required this.onOpenProfile});
+  const _CategoryCloud({
+    required this.onOpenProfile,
+    required this.onOpenChat,
+    required this.onOpenMyListings,
+  });
 
   final VoidCallback onOpenProfile;
+  final VoidCallback onOpenChat;
+  final VoidCallback onOpenMyListings;
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +117,8 @@ class _CategoryCloud extends StatelessWidget {
                           context: context,
                           builder: (_) => _SellOptionsDialog(
                             onOpenProfile: onOpenProfile,
+                            onOpenChat: onOpenChat,
+                            onOpenMyListings: onOpenMyListings,
                           ),
                         )
                     : null,
@@ -152,9 +175,15 @@ class _CategoryChip extends StatelessWidget {
 /// Dialog wyboru trybu Platformy Sprzedażowej.
 /// "Sprzedam" otwiera ekran z wyszukiwarką i ogłoszeniami.
 class _SellOptionsDialog extends StatelessWidget {
-  const _SellOptionsDialog({required this.onOpenProfile});
+  const _SellOptionsDialog({
+    required this.onOpenProfile,
+    required this.onOpenChat,
+    required this.onOpenMyListings,
+  });
 
   final VoidCallback onOpenProfile;
+  final VoidCallback onOpenChat;
+  final VoidCallback onOpenMyListings;
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +206,11 @@ class _SellOptionsDialog extends StatelessWidget {
                 navigator.pop();
                 navigator.push(
                   MaterialPageRoute<void>(
-                    builder: (_) => SellScreen(onOpenProfile: onOpenProfile),
+                    builder: (_) => SellScreen(
+                      onOpenProfile: onOpenProfile,
+                      onOpenChat: onOpenChat,
+                      onOpenMyListings: onOpenMyListings,
+                    ),
                   ),
                 );
               },

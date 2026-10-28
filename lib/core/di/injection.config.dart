@@ -47,12 +47,23 @@ import 'package:myapp/features/auth/presentation/cubit/reset_password_cubit.dart
     as _i451;
 import 'package:myapp/features/auth/presentation/cubit/welcome_cubit.dart'
     as _i491;
+import 'package:myapp/features/chat/data/datasources/conversation_data_source.dart'
+    as _i445;
+import 'package:myapp/features/chat/data/repositories/conversation_repository.dart'
+    as _i981;
+import 'package:myapp/features/chat/presentation/cubit/chat_cubit.dart' as _i56;
 import 'package:myapp/features/connectivity/data/datasources/connectivity_data_source.dart'
     as _i895;
 import 'package:myapp/features/connectivity/data/repositories/connectivity_repository.dart'
     as _i220;
 import 'package:myapp/features/connectivity/presentation/cubit/connectivity_cubit.dart'
     as _i165;
+import 'package:myapp/features/listings/data/datasources/listing_data_source.dart'
+    as _i837;
+import 'package:myapp/features/listings/data/repositories/listing_repository.dart'
+    as _i413;
+import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart'
+    as _i270;
 import 'package:myapp/features/profiles/data/datasources/shared_user_apps_data_source.dart'
     as _i842;
 import 'package:myapp/features/profiles/data/datasources/shared_user_data_source.dart'
@@ -100,11 +111,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i843.UserProfileDataSource>(
       () => appModule.userProfileDataSource,
     );
+    gh.lazySingleton<_i837.ListingDataSource>(
+      () => appModule.listingDataSource,
+    );
+    gh.lazySingleton<_i445.ConversationDataSource>(
+      () => appModule.conversationDataSource,
+    );
     gh.lazySingleton<_i138.SubscriptionDataSource>(
       () => appModule.subscriptionDataSource,
     );
     gh.lazySingleton<_i868.UserProfileRepository>(
       () => _i868.UserProfileRepositoryImpl(gh<_i843.UserProfileDataSource>()),
+    );
+    gh.lazySingleton<_i981.ConversationRepository>(
+      () =>
+          _i981.ConversationRepositoryImpl(gh<_i445.ConversationDataSource>()),
     );
     gh.lazySingleton<_i636.SharedUserRepository>(
       () => _i636.SharedUserRepositoryImpl(gh<_i381.SharedUserDataSource>()),
@@ -136,6 +157,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i833.DeleteAccountPreflightCubit(
         gh<_i504.SharedUserAppsRepository>(),
       ),
+    );
+    gh.lazySingleton<_i413.ListingRepository>(
+      () => _i413.ListingRepositoryImpl(gh<_i837.ListingDataSource>()),
     );
     gh.lazySingleton<_i656.AccountBootstrapRepository>(
       () => _i656.AccountBootstrapRepositoryImpl(
@@ -182,10 +206,22 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i491.WelcomeCubit>(
       () => _i491.WelcomeCubit(gh<_i37.AuthRepository>()),
     );
+    gh.factory<_i56.ChatCubit>(
+      () => _i56.ChatCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i981.ConversationRepository>(),
+      ),
+    );
     gh.factory<_i639.AccountActionsCubit>(
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
         gh<_i894.SubscriptionRepository>(),
+      ),
+    );
+    gh.factory<_i270.MyListingsCubit>(
+      () => _i270.MyListingsCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
       ),
     );
     gh.lazySingleton<_i463.ProfileCubit>(

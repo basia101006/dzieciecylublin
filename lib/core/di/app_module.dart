@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../features/auth/data/datasources/auth_data_source.dart';
+import '../../features/chat/data/datasources/conversation_data_source.dart';
+import '../../features/listings/data/datasources/listing_data_source.dart';
 import '../../features/profiles/data/datasources/shared_user_apps_data_source.dart';
 import '../../features/profiles/data/datasources/shared_user_data_source.dart';
 import '../../features/profiles/data/datasources/user_profile_data_source.dart';
@@ -47,6 +49,17 @@ abstract class AppModule {
   UserProfileDataSource get userProfileDataSource => AppConfig.hasSupabaseKeys
       ? SupabaseUserProfileDataSource(supabaseClient)
       : PreviewUserProfileDataSource();
+
+  @lazySingleton
+  ListingDataSource get listingDataSource => AppConfig.hasSupabaseKeys
+      ? SupabaseListingDataSource(supabaseClient)
+      : PreviewListingDataSource();
+
+  @lazySingleton
+  ConversationDataSource get conversationDataSource =>
+      AppConfig.hasSupabaseKeys
+      ? SupabaseConversationDataSource(supabaseClient)
+      : PreviewConversationDataSource();
 
   /// Uses real RevenueCat when API keys are configured, otherwise falls back
   /// to [FakeSubscriptionDataSource] for development.

@@ -1,13 +1,26 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/l10n.dart';
+
 /// Ekran platformy sprzedażowej: wyszukiwarka, ogłoszenia z okolicy
 /// oraz dolna nawigacja (Obserwowane, Dodaj ogłoszenie, Czat, Profil).
 class SellScreen extends StatelessWidget {
-  const SellScreen({super.key, required this.onOpenProfile});
+  const SellScreen({
+    super.key,
+    required this.onOpenProfile,
+    required this.onOpenChat,
+    required this.onOpenMyListings,
+  });
 
   /// Profil otwierany z dolnej nawigacji. Przekazywane z warstwy `app`, aby
   /// feature `home` nie importował bezpośrednio feature `profiles`.
   final VoidCallback onOpenProfile;
+
+  /// Czat otwierany z dolnej nawigacji.
+  final VoidCallback onOpenChat;
+
+  /// Lista ogłoszeń użytkownika otwierana z kafelka nad ogłoszeniami.
+  final VoidCallback onOpenMyListings;
 
   @override
   Widget build(BuildContext context) {
@@ -28,35 +41,37 @@ class SellScreen extends StatelessWidget {
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: const [
-          _SearchBar(),
-          SizedBox(height: 20),
-          _SectionHeader(
+        children: [
+          const _SearchBar(),
+          const SizedBox(height: 16),
+          _MyListingsEntryCard(onTap: onOpenMyListings),
+          const SizedBox(height: 20),
+          const _SectionHeader(
             title: 'Nowe ogłoszenia z okolicy',
             subtitle: '2 km od Ciebie',
           ),
-          SizedBox(height: 12),
-          _DistanceFilters(),
-          SizedBox(height: 16),
-          _ListingCard(
+          const SizedBox(height: 12),
+          const _DistanceFilters(),
+          const SizedBox(height: 16),
+          const _ListingCard(
             title: 'Wózek dziecięcy 3w1',
             price: '350 zł',
             distance: '0,8 km • Śródmieście',
             icon: Icons.child_care,
           ),
-          _ListingCard(
+          const _ListingCard(
             title: 'Klocki LEGO Duplo',
             price: '45 zł',
             distance: '1,2 km • Lublin Północny',
             icon: Icons.toys,
           ),
-          _ListingCard(
+          const _ListingCard(
             title: 'Fotelik samochodowy',
             price: '120 zł',
             distance: '1,7 km • Czuby',
             icon: Icons.event_seat,
           ),
-          _ListingCard(
+          const _ListingCard(
             title: 'Zabawki drewniane',
             price: '60 zł',
             distance: '2,0 km • LSM',
@@ -64,7 +79,74 @@ class SellScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: _BottomNav(onOpenProfile: onOpenProfile),
+      bottomNavigationBar: _BottomNav(
+        onOpenProfile: onOpenProfile,
+        onOpenChat: onOpenChat,
+      ),
+    );
+  }
+}
+
+class _MyListingsEntryCard extends StatelessWidget {
+  const _MyListingsEntryCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.inventory_2_outlined,
+                  color: Colors.blue,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.myListingsTitle,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.myListingsEntrySubtitle,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right, color: Colors.grey),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -260,36 +342,47 @@ class _ListingCard extends StatelessWidget {
 }
 
 class _BottomNav extends StatelessWidget {
-  const _BottomNav({required this.onOpenProfile});
+  const _BottomNav({
+    required this.onOpenProfile,
+    required this.onOpenChat,
+  });
 
   final VoidCallback onOpenProfile;
+  final VoidCallback onOpenChat;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
       selectedItemColor: Colors.blue,
       unselectedItemColor: Colors.grey,
       currentIndex: 0,
       onTap: (index) {
-        if (index == 3) onOpenProfile();
+        switch (index) {
+          case 2:
+            onOpenChat();
+          case 3:
+            onOpenProfile();
+        }
       },
-      items: const [
+      items: [
         BottomNavigationBarItem(
-          icon: Icon(Icons.favorite_border),
-          label: 'Obserwowane',
+          icon: const Icon(Icons.favorite_border),
+          label: l10n.sellNavWatched,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.add_circle_outline),
-          label: 'Dodaj ogłoszenie',
+          icon: const Icon(Icons.add_circle_outline),
+          label: l10n.sellNavAddListing,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.chat_bubble_outline),
-          label: 'Czat',
+          icon: const Icon(Icons.chat_bubble_outline),
+          label: l10n.sellNavChat,
         ),
         BottomNavigationBarItem(
-          icon: Icon(Icons.person_outline),
-          label: 'Profil',
+          icon: const Icon(Icons.person_outline),
+          label: l10n.sellNavProfile,
         ),
       ],
     );
