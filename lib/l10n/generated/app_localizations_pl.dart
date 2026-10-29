@@ -795,7 +795,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellScreenTitle => 'Platforma Sprzedażowa';
 
   @override
-  String get sellSearchHint => 'Szukaj po tytule, cenie, dzielnicy...';
+  String get sellSearchHint => 'Szukaj po tytule lub dzielnicy...';
 
   @override
   String get sellSearchByPhotoTooltip => 'Szukaj po zdjęciu';
@@ -866,18 +866,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get filtersDistrictTitle => 'Dzielnica';
-
-  @override
-  String get filtersPriceTitle => 'Cena';
-
-  @override
-  String get filtersPriceFromLabel => 'Od';
-
-  @override
-  String get filtersPriceToLabel => 'Do';
-
-  @override
-  String get filtersPriceSuffix => 'zł';
 
   @override
   String get filtersOnlyNewLabel => 'Tylko nowe';

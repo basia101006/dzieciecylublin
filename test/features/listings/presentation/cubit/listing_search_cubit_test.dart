@@ -110,15 +110,34 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
-      'applies gender, price and only-new filters',
+      'matches the query against the district as well as the title',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setQuery('LSM');
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          query: 'LSM',
+          results: [far],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'applies gender, district and only-new filters',
       build: buildCubit,
       act: (cubit) async {
         await loadFeed(cubit);
         cubit.setFilters(
           const ListingFilters(
             genders: {'girl'},
-            priceFrom: 30,
-            priceTo: 40,
+            districts: {'Bronowice'},
             onlyNew: true,
           ),
         );
@@ -132,8 +151,7 @@ void main() {
           isLoading: false,
           filters: const ListingFilters(
             genders: {'girl'},
-            priceFrom: 30,
-            priceTo: 40,
+            districts: {'Bronowice'},
             onlyNew: true,
           ),
           results: [middle],

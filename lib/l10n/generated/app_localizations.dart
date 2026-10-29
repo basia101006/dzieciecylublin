@@ -1529,7 +1529,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellSearchHint.
   ///
   /// In pl, this message translates to:
-  /// **'Szukaj po tytule, cenie, dzielnicy...'**
+  /// **'Szukaj po tytule lub dzielnicy...'**
   String get sellSearchHint;
 
   /// No description provided for @sellSearchByPhotoTooltip.
@@ -1663,30 +1663,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Dzielnica'**
   String get filtersDistrictTitle;
-
-  /// No description provided for @filtersPriceTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'Cena'**
-  String get filtersPriceTitle;
-
-  /// No description provided for @filtersPriceFromLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Od'**
-  String get filtersPriceFromLabel;
-
-  /// No description provided for @filtersPriceToLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Do'**
-  String get filtersPriceToLabel;
-
-  /// No description provided for @filtersPriceSuffix.
-  ///
-  /// In pl, this message translates to:
-  /// **'zł'**
-  String get filtersPriceSuffix;
 
   /// No description provided for @filtersOnlyNewLabel.
   ///

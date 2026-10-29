@@ -97,8 +97,8 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     final filtered = _allListings.where((listing) {
       if (query.isNotEmpty) {
         final matchesTitle = listing.title.toLowerCase().contains(query);
-        final matchesCategory = listing.category.toLowerCase().contains(query);
-        if (!matchesTitle && !matchesCategory) return false;
+        final matchesDistrict = listing.district.toLowerCase().contains(query);
+        if (!matchesTitle && !matchesDistrict) return false;
       }
 
       if (filters.genders.isNotEmpty &&
@@ -118,12 +118,6 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
       }
       if (filters.districts.isNotEmpty &&
           !filters.districts.contains(listing.district)) {
-        return false;
-      }
-      if (filters.priceFrom != null && listing.pricePln < filters.priceFrom!) {
-        return false;
-      }
-      if (filters.priceTo != null && listing.pricePln > filters.priceTo!) {
         return false;
       }
       if (filters.onlyNew && !listing.isNew) return false;
