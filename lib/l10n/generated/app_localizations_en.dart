@@ -799,6 +799,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellSearchByPhotoTooltip => 'Search by photo';
 
   @override
+  String get sellPhotoSourceTitle => 'Search by photo';
+
+  @override
+  String get sellPhotoTakePhoto => 'Take a photo';
+
+  @override
+  String get sellPhotoChooseGallery => 'Choose from gallery';
+
+  @override
+  String get sellPhotoSearchActive => 'Searching by photo';
+
+  @override
+  String get sellPhotoSearchError => 'Could not load the photo. Try again.';
+
+  @override
   String get sellClearSearchTooltip => 'Clear';
 
   @override

@@ -1538,6 +1538,36 @@ abstract class AppLocalizations {
   /// **'Szukaj po zdjęciu'**
   String get sellSearchByPhotoTooltip;
 
+  /// No description provided for @sellPhotoSourceTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj po zdjęciu'**
+  String get sellPhotoSourceTitle;
+
+  /// No description provided for @sellPhotoTakePhoto.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zrób zdjęcie'**
+  String get sellPhotoTakePhoto;
+
+  /// No description provided for @sellPhotoChooseGallery.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz z galerii'**
+  String get sellPhotoChooseGallery;
+
+  /// No description provided for @sellPhotoSearchActive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukanie po zdjęciu'**
+  String get sellPhotoSearchActive;
+
+  /// No description provided for @sellPhotoSearchError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać zdjęcia. Spróbuj ponownie.'**
+  String get sellPhotoSearchError;
+
   /// No description provided for @sellClearSearchTooltip.
   ///
   /// In pl, this message translates to:

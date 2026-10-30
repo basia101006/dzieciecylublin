@@ -23,6 +23,7 @@ abstract class ListingSearchState with _$ListingSearchState {
     @Default(ListingSortOption.nearest) ListingSortOption sort,
     @Default(ListingViewMode.gallery) ListingViewMode viewMode,
     @Default(<ListingModel>[]) List<ListingModel> results,
+    Uint8List? photoBytes,
     String? errorKey,
   }) = _ListingSearchState;
 }
@@ -49,12 +50,37 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   }
 
   void setFilters(ListingFilters filters) {
-    _emitResults(state.copyWith(filters: filters));
+    // Manual filters replace the photo search, so its thumbnail must go away.
+    _emitResults(state.copyWith(filters: filters, photoBytes: null));
   }
 
   void clearFilters() {
-    if (state.filters.isEmpty) return;
-    _emitResults(state.copyWith(filters: const ListingFilters()));
+    if (state.filters.isEmpty && state.photoBytes == null) return;
+    _emitResults(
+      state.copyWith(filters: const ListingFilters(), photoBytes: null),
+    );
+  }
+
+  /// Preview photo search: filters by the dominant color of the picked photo.
+  /// The thumbnail is kept in the state so the UI can show what was searched.
+  void searchByPhoto(Uint8List bytes, String colorKey) {
+    _emitResults(
+      state.copyWith(
+        photoBytes: bytes,
+        filters: state.filters.copyWith(colors: {colorKey}),
+        errorKey: null,
+      ),
+    );
+  }
+
+  void clearPhotoSearch() {
+    if (state.photoBytes == null) return;
+    _emitResults(
+      state.copyWith(
+        photoBytes: null,
+        filters: state.filters.copyWith(colors: const <String>{}),
+      ),
+    );
   }
 
   void setSort(ListingSortOption sort) {

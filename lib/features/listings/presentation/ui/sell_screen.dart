@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
@@ -10,6 +13,7 @@ import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
 import '../cubit/listing_search_cubit.dart';
 import 'listing_filter_labels.dart';
+import 'photo_search.dart';
 import 'widgets/listing_filters_sheet.dart';
 import 'widgets/listing_result_card.dart';
 import 'widgets/listing_sort_sheet.dart';
@@ -60,11 +64,47 @@ class _SellView extends StatefulWidget {
 
 class _SellViewState extends State<_SellView> {
   final _searchController = TextEditingController();
+  bool _isPickingPhoto = false;
+  bool _photoError = false;
 
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  Future<void> _openPhotoSearch() async {
+    final source = await showPhotoSourceSheet(context);
+    if (!mounted || source == null) return;
+
+    setState(() {
+      _isPickingPhoto = true;
+      _photoError = false;
+    });
+
+    try {
+      final file = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: 1600,
+        imageQuality: 85,
+      );
+      if (file == null) return;
+
+      final bytes = await file.readAsBytes();
+      final colorKey = await photoDominantColorKey(bytes);
+      if (!mounted) return;
+      if (colorKey == null) {
+        setState(() => _photoError = true);
+        return;
+      }
+
+      context.read<ListingSearchCubit>().searchByPhoto(bytes, colorKey);
+    } on Exception catch (error, stackTrace) {
+      debugPrint('❌ [SellScreen] photo search failed: $error\n$stackTrace');
+      if (mounted) setState(() => _photoError = true);
+    } finally {
+      if (mounted) setState(() => _isPickingPhoto = false);
+    }
   }
 
   Future<void> _openFilters(ListingFilters initial) async {
@@ -135,11 +175,27 @@ class _SellViewState extends State<_SellView> {
             child: _SearchRow(
               controller: _searchController,
               activeFilterCount: state.filters.activeCount,
+              isPickingPhoto: _isPickingPhoto,
               onChanged: (query) =>
                   context.read<ListingSearchCubit>().setQuery(query),
               onOpenFilters: () => _openFilters(state.filters),
+              onSearchByPhoto: _openPhotoSearch,
             ),
           ),
+          if (_photoError)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+              child: SelectableText(
+                l10n.sellPhotoSearchError,
+                style: const TextStyle(fontSize: 12, color: Colors.red),
+              ),
+            ),
+          if (state.photoBytes != null)
+            _PhotoSearchChip(
+              bytes: state.photoBytes!,
+              onClear: () =>
+                  context.read<ListingSearchCubit>().clearPhotoSearch(),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: _ResultsToolbar(
@@ -177,14 +233,18 @@ class _SearchRow extends StatelessWidget {
   const _SearchRow({
     required this.controller,
     required this.activeFilterCount,
+    required this.isPickingPhoto,
     required this.onChanged,
     required this.onOpenFilters,
+    required this.onSearchByPhoto,
   });
 
   final TextEditingController controller;
   final int activeFilterCount;
+  final bool isPickingPhoto;
   final ValueChanged<String> onChanged;
   final VoidCallback onOpenFilters;
+  final VoidCallback onSearchByPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -206,9 +266,15 @@ class _SearchRow extends StatelessWidget {
               prefixIcon: const Icon(Icons.search),
               suffixIcon: controller.text.isEmpty
                   ? IconButton(
-                      icon: const Icon(Icons.camera_alt_outlined),
+                      icon: isPickingPhoto
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.camera_alt_outlined),
                       tooltip: l10n.sellSearchByPhotoTooltip,
-                      onPressed: () {},
+                      onPressed: isPickingPhoto ? null : onSearchByPhoto,
                     )
                   : IconButton(
                       icon: const Icon(Icons.close),
@@ -234,6 +300,40 @@ class _SearchRow extends StatelessWidget {
           onPressed: onOpenFilters,
         ),
       ],
+    );
+  }
+}
+
+class _PhotoSearchChip extends StatelessWidget {
+  const _PhotoSearchChip({required this.bytes, required this.onClear});
+
+  final Uint8List bytes;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: InputChip(
+          avatar: ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: Image.memory(
+              bytes,
+              width: 24,
+              height: 24,
+              fit: BoxFit.cover,
+            ),
+          ),
+          label: Text(l10n.sellPhotoSearchActive),
+          onDeleted: onClear,
+          deleteIcon: const Icon(Icons.close, size: 18),
+          deleteButtonTooltipMessage: l10n.sellClearSearchTooltip,
+        ),
+      ),
     );
   }
 }
@@ -411,7 +511,7 @@ class _ResultsArea extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  state.query.trim().isEmpty
+                  state.query.trim().isEmpty && state.photoBytes == null
                       ? l10n.sellNearbyTitle
                       : l10n.sellResultsTitle,
                   style: const TextStyle(

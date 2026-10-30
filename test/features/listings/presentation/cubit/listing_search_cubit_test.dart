@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -258,6 +259,55 @@ void main() {
         ListingSearchState(
           isLoading: false,
           viewMode: ListingViewMode.list,
+          results: [nearest, far, middle],
+        ),
+      ],
+    );
+
+    final photoBytes = Uint8List.fromList([1, 2, 3]);
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'filters listings by the dominant color of a photo',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.searchByPhoto(photoBytes, 'pink');
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          filters: const ListingFilters(colors: {'pink'}),
+          photoBytes: photoBytes,
+          results: [middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'clears the photo search together with its color filter',
+      build: buildCubit,
+      seed: () => ListingSearchState(
+        isLoading: false,
+        filters: const ListingFilters(colors: {'pink'}),
+        photoBytes: photoBytes,
+      ),
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.clearPhotoSearch();
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          filters: const ListingFilters(colors: {'pink'}),
+          photoBytes: photoBytes,
+          results: [middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
           results: [nearest, far, middle],
         ),
       ],

@@ -801,6 +801,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellSearchByPhotoTooltip => 'Szukaj po zdjęciu';
 
   @override
+  String get sellPhotoSourceTitle => 'Szukaj po zdjęciu';
+
+  @override
+  String get sellPhotoTakePhoto => 'Zrób zdjęcie';
+
+  @override
+  String get sellPhotoChooseGallery => 'Wybierz z galerii';
+
+  @override
+  String get sellPhotoSearchActive => 'Szukanie po zdjęciu';
+
+  @override
+  String get sellPhotoSearchError =>
+      'Nie udało się wczytać zdjęcia. Spróbuj ponownie.';
+
+  @override
   String get sellClearSearchTooltip => 'Wyczyść';
 
   @override
