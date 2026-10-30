@@ -314,6 +314,81 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
+      'reserves a listing for eight hours',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.reserveListing('listing-1');
+      },
+      verify: (cubit) {
+        final endsAt = cubit.state.reservations['listing-1'];
+        expect(endsAt, isNotNull);
+        final remaining = endsAt!.difference(DateTime.now());
+        expect(remaining, greaterThan(const Duration(hours: 7, minutes: 59)));
+        expect(remaining, lessThanOrEqualTo(const Duration(hours: 8)));
+        expect(cubit.state.results, [nearest, far, middle]);
+      },
+    );
+
+    final reservedUntil = DateTime.now().add(const Duration(hours: 5));
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'cancels a reservation',
+      build: buildCubit,
+      seed: () => ListingSearchState(
+        isLoading: false,
+        reservations: {'listing-1': reservedUntil},
+      ),
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.cancelReservation('listing-1');
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          reservations: {'listing-1': reservedUntil},
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'toggles watched listings',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.toggleWatched('listing-1');
+        cubit.toggleWatched('listing-2');
+        cubit.toggleWatched('listing-1');
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          watchedIds: {'listing-1'},
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          watchedIds: {'listing-1', 'listing-2'},
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          watchedIds: {'listing-2'},
+          results: [nearest, far, middle],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
       'emits an error when the feed stream fails',
       build: buildCubit,
       act: (cubit) async {

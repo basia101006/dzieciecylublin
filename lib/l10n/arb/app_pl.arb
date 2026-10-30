@@ -330,6 +330,10 @@
   "sellNoResultsBody": "Spróbuj zmienić frazę lub filtry.",
   "sellClearFiltersButton": "Wyczyść filtry",
   "sellNewBadge": "Nowe",
+  "sellReserveTooltip": "Zarezerwuj na 8 h",
+  "sellCancelReservationTooltip": "Anuluj rezerwację",
+  "sellWatchTooltip": "Dodaj do obserwowanych",
+  "sellUnwatchTooltip": "Usuń z obserwowanych",
   "sellDistanceLabel": "{distance} km",
   "@sellDistanceLabel": {
     "placeholders": {

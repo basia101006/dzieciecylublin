@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -6,30 +8,58 @@ import '../../../models/listing_model.dart';
 
 enum ListingResultLayout { gallery, list, mosaic }
 
+class ListingCardActions {
+  const ListingCardActions({
+    required this.isWatched,
+    required this.reservationEndsAt,
+    required this.onToggleWatched,
+    required this.onReserve,
+    required this.onCancelReservation,
+  });
+
+  final bool isWatched;
+  final DateTime? reservationEndsAt;
+  final VoidCallback onToggleWatched;
+  final VoidCallback onReserve;
+  final VoidCallback onCancelReservation;
+}
+
 class ListingResultCard extends StatelessWidget {
   const ListingResultCard({
     super.key,
     required this.listing,
     required this.layout,
+    required this.actions,
   });
 
   final ListingModel listing;
   final ListingResultLayout layout;
+  final ListingCardActions actions;
 
   @override
   Widget build(BuildContext context) {
     return switch (layout) {
-      ListingResultLayout.gallery => _GalleryCard(listing: listing),
-      ListingResultLayout.list => _ListCard(listing: listing),
-      ListingResultLayout.mosaic => _MosaicCard(listing: listing),
+      ListingResultLayout.gallery => _GalleryCard(
+        listing: listing,
+        actions: actions,
+      ),
+      ListingResultLayout.list => _ListCard(
+        listing: listing,
+        actions: actions,
+      ),
+      ListingResultLayout.mosaic => _MosaicCard(
+        listing: listing,
+        actions: actions,
+      ),
     };
   }
 }
 
 class _GalleryCard extends StatelessWidget {
-  const _GalleryCard({required this.listing});
+  const _GalleryCard({required this.listing, required this.actions});
 
   final ListingModel listing;
+  final ListingCardActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +71,7 @@ class _GalleryCard extends StatelessWidget {
             child: _Thumbnail(
               category: listing.category,
               isNew: listing.isNew,
+              actions: actions,
             ),
           ),
           Padding(
@@ -72,9 +103,10 @@ class _GalleryCard extends StatelessWidget {
 }
 
 class _ListCard extends StatelessWidget {
-  const _ListCard({required this.listing});
+  const _ListCard({required this.listing, required this.actions});
 
   final ListingModel listing;
+  final ListingCardActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +121,7 @@ class _ListCard extends StatelessWidget {
               child: _Thumbnail(
                 category: listing.category,
                 isNew: false,
+                actions: actions,
                 iconSize: 34,
               ),
             ),
@@ -123,9 +156,10 @@ class _ListCard extends StatelessWidget {
 }
 
 class _MosaicCard extends StatelessWidget {
-  const _MosaicCard({required this.listing});
+  const _MosaicCard({required this.listing, required this.actions});
 
   final ListingModel listing;
+  final ListingCardActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +171,7 @@ class _MosaicCard extends StatelessWidget {
             child: _Thumbnail(
               category: listing.category,
               isNew: false,
+              actions: actions,
               iconSize: 28,
             ),
           ),
@@ -197,11 +232,13 @@ class _Thumbnail extends StatelessWidget {
   const _Thumbnail({
     required this.category,
     required this.isNew,
+    required this.actions,
     this.iconSize = 44,
   });
 
   final String category;
   final bool isNew;
+  final ListingCardActions actions;
   final double iconSize;
 
   @override
@@ -219,6 +256,8 @@ class _Thumbnail extends StatelessWidget {
           ),
           if (isNew)
             const Positioned(top: 8, left: 8, child: _NewBadge()),
+          Positioned(top: 6, right: 6, child: _ReserveBadge(actions: actions)),
+          Positioned(bottom: 6, right: 6, child: _WatchButton(actions: actions)),
         ],
       ),
     );
@@ -234,6 +273,161 @@ class _Thumbnail extends StatelessWidget {
       'books' => Icons.menu_book,
       _ => Icons.shopping_bag_outlined,
     };
+  }
+}
+
+class _ReserveBadge extends StatefulWidget {
+  const _ReserveBadge({required this.actions});
+
+  final ListingCardActions actions;
+
+  @override
+  State<_ReserveBadge> createState() => _ReserveBadgeState();
+}
+
+class _ReserveBadgeState extends State<_ReserveBadge> {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncTimer();
+  }
+
+  @override
+  void didUpdateWidget(covariant _ReserveBadge oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.actions.reservationEndsAt !=
+        widget.actions.reservationEndsAt) {
+      _syncTimer();
+    }
+  }
+
+  void _syncTimer() {
+    _timer?.cancel();
+    _timer = null;
+
+    final endsAt = widget.actions.reservationEndsAt;
+    if (endsAt == null || !endsAt.isAfter(DateTime.now())) return;
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      final current = widget.actions.reservationEndsAt;
+      if (current == null || !current.isAfter(DateTime.now())) {
+        timer.cancel();
+        _timer = null;
+      }
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final remaining = widget.actions.reservationEndsAt?.difference(
+      DateTime.now(),
+    );
+
+    if (remaining == null || remaining <= Duration.zero) {
+      return _RoundOverlayButton(
+        tooltip: l10n.sellReserveTooltip,
+        onTap: widget.actions.onReserve,
+        child: const Text(
+          'R',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w800,
+            color: Colors.blue,
+          ),
+        ),
+      );
+    }
+
+    return Tooltip(
+      message: l10n.sellCancelReservationTooltip,
+      child: Material(
+        color: Colors.black.withValues(alpha: 0.65),
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: widget.actions.onCancelReservation,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Text(
+              _formatRemaining(remaining),
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _formatRemaining(Duration remaining) {
+    final hours = remaining.inHours;
+    final minutes = remaining.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final seconds = remaining.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$hours:$minutes:$seconds';
+  }
+}
+
+class _WatchButton extends StatelessWidget {
+  const _WatchButton({required this.actions});
+
+  final ListingCardActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return _RoundOverlayButton(
+      tooltip: actions.isWatched
+          ? l10n.sellUnwatchTooltip
+          : l10n.sellWatchTooltip,
+      onTap: actions.onToggleWatched,
+      child: Icon(
+        actions.isWatched ? Icons.favorite : Icons.favorite_border,
+        size: 16,
+        color: actions.isWatched ? Colors.red : Colors.grey.shade700,
+      ),
+    );
+  }
+}
+
+class _RoundOverlayButton extends StatelessWidget {
+  const _RoundOverlayButton({
+    required this.tooltip,
+    required this.onTap,
+    required this.child,
+  });
+
+  final String tooltip;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.92),
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox(width: 28, height: 28, child: Center(child: child)),
+        ),
+      ),
+    );
   }
 }
 

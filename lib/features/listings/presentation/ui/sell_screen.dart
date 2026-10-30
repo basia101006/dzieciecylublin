@@ -503,6 +503,18 @@ class _ResultsArea extends StatelessWidget {
       );
     }
 
+    final cubit = context.read<ListingSearchCubit>();
+
+    ListingCardActions actionsFor(ListingModel listing) {
+      return ListingCardActions(
+        isWatched: state.watchedIds.contains(listing.id),
+        reservationEndsAt: state.reservations[listing.id],
+        onToggleWatched: () => cubit.toggleWatched(listing.id),
+        onReserve: () => cubit.reserveListing(listing.id),
+        onCancelReservation: () => cubit.cancelReservation(listing.id),
+      );
+    }
+
     return Column(
       children: [
         Padding(
@@ -532,6 +544,7 @@ class _ResultsArea extends StatelessWidget {
           child: _ResultsGrid(
             viewMode: state.viewMode,
             results: state.results,
+            actionsFor: actionsFor,
           ),
         ),
       ],
@@ -540,10 +553,15 @@ class _ResultsArea extends StatelessWidget {
 }
 
 class _ResultsGrid extends StatelessWidget {
-  const _ResultsGrid({required this.viewMode, required this.results});
+  const _ResultsGrid({
+    required this.viewMode,
+    required this.results,
+    required this.actionsFor,
+  });
 
   final ListingViewMode viewMode;
   final List<ListingModel> results;
+  final ListingCardActions Function(ListingModel) actionsFor;
 
   @override
   Widget build(BuildContext context) {
@@ -552,15 +570,20 @@ class _ResultsGrid extends StatelessWidget {
         final isWide = constraints.maxWidth > 600;
 
         return switch (viewMode) {
-          ListingViewMode.list => _ListResults(results: results),
+          ListingViewMode.list => _ListResults(
+            results: results,
+            actionsFor: actionsFor,
+          ),
           ListingViewMode.gallery => _GridResults(
             results: results,
+            actionsFor: actionsFor,
             layout: ListingResultLayout.gallery,
             crossAxisCount: isWide ? 3 : 2,
             childAspectRatio: 0.72,
           ),
           ListingViewMode.mosaic => _GridResults(
             results: results,
+            actionsFor: actionsFor,
             layout: ListingResultLayout.mosaic,
             crossAxisCount: isWide ? 5 : 3,
             childAspectRatio: 0.62,
@@ -572,9 +595,10 @@ class _ResultsGrid extends StatelessWidget {
 }
 
 class _ListResults extends StatelessWidget {
-  const _ListResults({required this.results});
+  const _ListResults({required this.results, required this.actionsFor});
 
   final List<ListingModel> results;
+  final ListingCardActions Function(ListingModel) actionsFor;
 
   @override
   Widget build(BuildContext context) {
@@ -586,6 +610,7 @@ class _ListResults extends StatelessWidget {
       itemBuilder: (context, index) => ListingResultCard(
         listing: results[index],
         layout: ListingResultLayout.list,
+        actions: actionsFor(results[index]),
       ),
     );
   }
@@ -594,12 +619,14 @@ class _ListResults extends StatelessWidget {
 class _GridResults extends StatelessWidget {
   const _GridResults({
     required this.results,
+    required this.actionsFor,
     required this.layout,
     required this.crossAxisCount,
     required this.childAspectRatio,
   });
 
   final List<ListingModel> results;
+  final ListingCardActions Function(ListingModel) actionsFor;
   final ListingResultLayout layout;
   final int crossAxisCount;
   final double childAspectRatio;
@@ -619,6 +646,7 @@ class _GridResults extends StatelessWidget {
       itemBuilder: (context, index) => ListingResultCard(
         listing: results[index],
         layout: layout,
+        actions: actionsFor(results[index]),
       ),
     );
   }

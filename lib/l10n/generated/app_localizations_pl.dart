@@ -855,6 +855,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellNewBadge => 'Nowe';
 
   @override
+  String get sellReserveTooltip => 'Zarezerwuj na 8 h';
+
+  @override
+  String get sellCancelReservationTooltip => 'Anuluj rezerwację';
+
+  @override
+  String get sellWatchTooltip => 'Dodaj do obserwowanych';
+
+  @override
+  String get sellUnwatchTooltip => 'Usuń z obserwowanych';
+
+  @override
   String sellDistanceLabel(String distance) {
     return '$distance km';
   }

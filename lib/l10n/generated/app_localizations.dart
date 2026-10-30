@@ -1640,6 +1640,30 @@ abstract class AppLocalizations {
   /// **'Nowe'**
   String get sellNewBadge;
 
+  /// No description provided for @sellReserveTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zarezerwuj na 8 h'**
+  String get sellReserveTooltip;
+
+  /// No description provided for @sellCancelReservationTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Anuluj rezerwację'**
+  String get sellCancelReservationTooltip;
+
+  /// No description provided for @sellWatchTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj do obserwowanych'**
+  String get sellWatchTooltip;
+
+  /// No description provided for @sellUnwatchTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń z obserwowanych'**
+  String get sellUnwatchTooltip;
+
   /// No description provided for @sellDistanceLabel.
   ///
   /// In pl, this message translates to:

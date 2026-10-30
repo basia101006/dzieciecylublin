@@ -24,6 +24,8 @@ abstract class ListingSearchState with _$ListingSearchState {
     @Default(ListingViewMode.gallery) ListingViewMode viewMode,
     @Default(<ListingModel>[]) List<ListingModel> results,
     Uint8List? photoBytes,
+    @Default(<String, DateTime>{}) Map<String, DateTime> reservations,
+    @Default(<String>{}) Set<String> watchedIds,
     String? errorKey,
   }) = _ListingSearchState;
 }
@@ -91,6 +93,36 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   void setViewMode(ListingViewMode viewMode) {
     if (viewMode == state.viewMode) return;
     emit(state.copyWith(viewMode: viewMode));
+  }
+
+  /// Listings can be held for pickup for 8 hours, which is enough time to
+  /// arrange a meeting in the same district.
+  static const reservationDuration = Duration(hours: 8);
+
+  void reserveListing(String id) {
+    _emitResults(
+      state.copyWith(
+        reservations: {
+          ...state.reservations,
+          id: DateTime.now().add(reservationDuration),
+        },
+      ),
+    );
+  }
+
+  void cancelReservation(String id) {
+    if (!state.reservations.containsKey(id)) return;
+    _emitResults(
+      state.copyWith(
+        reservations: {...state.reservations}..remove(id),
+      ),
+    );
+  }
+
+  void toggleWatched(String id) {
+    final watchedIds = {...state.watchedIds};
+    if (!watchedIds.remove(id)) watchedIds.add(id);
+    _emitResults(state.copyWith(watchedIds: watchedIds));
   }
 
   /// Safe to call repeatedly: cancels the previous subscription first.
