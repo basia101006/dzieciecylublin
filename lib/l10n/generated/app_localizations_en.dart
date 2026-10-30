@@ -799,6 +799,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reservationsEmpty => 'No active reservations.';
 
   @override
+  String get watchedTitle => 'Watched';
+
+  @override
+  String get watchedEmpty => 'No watched items.';
+
+  @override
   String get sellScreenTitle => 'Sales Platform';
 
   @override

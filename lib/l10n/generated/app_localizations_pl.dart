@@ -801,6 +801,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get reservationsEmpty => 'Brak aktywnych rezerwacji.';
 
   @override
+  String get watchedTitle => 'Obserwowane';
+
+  @override
+  String get watchedEmpty => 'Brak obserwowanych przedmiotów.';
+
+  @override
   String get sellScreenTitle => 'Platforma Sprzedażowa';
 
   @override

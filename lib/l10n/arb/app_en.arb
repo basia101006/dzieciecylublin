@@ -292,6 +292,8 @@
   "sellNavProfile": "Profile",
   "reservationsTitle": "Reservations",
   "reservationsEmpty": "No active reservations.",
+  "watchedTitle": "Watched",
+  "watchedEmpty": "No watched items.",
   "sellScreenTitle": "Sales Platform",
   "sellSearchHint": "Search by title or district...",
   "sellSearchByPhotoTooltip": "Search by photo",

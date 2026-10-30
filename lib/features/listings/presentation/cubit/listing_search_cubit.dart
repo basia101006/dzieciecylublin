@@ -137,6 +137,14 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
         .toList();
   }
 
+  /// Watched listings from the full feed, including ones hidden by the current
+  /// search query or filters.
+  List<ListingModel> get watchedListings {
+    return _allListings
+        .where((listing) => state.watchedIds.contains(listing.id))
+        .toList();
+  }
+
   /// Safe to call repeatedly: cancels the previous subscription first.
   void retry() => _subscribeToFeed();
 

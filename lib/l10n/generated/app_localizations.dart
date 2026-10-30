@@ -1538,6 +1538,18 @@ abstract class AppLocalizations {
   /// **'Brak aktywnych rezerwacji.'**
   String get reservationsEmpty;
 
+  /// No description provided for @watchedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obserwowane'**
+  String get watchedTitle;
+
+  /// No description provided for @watchedEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak obserwowanych przedmiotów.'**
+  String get watchedEmpty;
+
   /// No description provided for @sellScreenTitle.
   ///
   /// In pl, this message translates to:

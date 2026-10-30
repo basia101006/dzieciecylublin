@@ -306,6 +306,8 @@
   "sellNavProfile": "Profil",
   "reservationsTitle": "Rezerwacje",
   "reservationsEmpty": "Brak aktywnych rezerwacji.",
+  "watchedTitle": "Obserwowane",
+  "watchedEmpty": "Brak obserwowanych przedmiotów.",
   "sellScreenTitle": "Platforma Sprzedażowa",
   "sellSearchHint": "Szukaj po tytule lub dzielnicy...",
   "sellSearchByPhotoTooltip": "Szukaj po zdjęciu",
