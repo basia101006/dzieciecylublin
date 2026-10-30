@@ -120,6 +120,12 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
           !filters.districts.contains(listing.district)) {
         return false;
       }
+      if (filters.priceFrom != null && listing.pricePln < filters.priceFrom!) {
+        return false;
+      }
+      if (filters.priceTo != null && listing.pricePln > filters.priceTo!) {
+        return false;
+      }
       if (filters.onlyNew && !listing.isNew) return false;
 
       return true;

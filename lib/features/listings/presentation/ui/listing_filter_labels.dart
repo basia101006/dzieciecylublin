@@ -12,13 +12,19 @@ String listingGenderLabel(AppLocalizations l10n, String key) {
 String listingColorLabel(AppLocalizations l10n, String key) {
   return switch (key) {
     'pink' => l10n.colorPink,
-    'blue' => l10n.colorBlue,
-    'green' => l10n.colorGreen,
     'red' => l10n.colorRed,
+    'orange' => l10n.colorOrange,
     'yellow' => l10n.colorYellow,
+    'green' => l10n.colorGreen,
+    'blue' => l10n.colorBlue,
+    'navy' => l10n.colorNavy,
+    'purple' => l10n.colorPurple,
+    'brown' => l10n.colorBrown,
+    'beige' => l10n.colorBeige,
     'grey' => l10n.colorGrey,
     'black' => l10n.colorBlack,
     'white' => l10n.colorWhite,
+    'multicolor' => l10n.colorMulticolor,
     _ => key,
   };
 }

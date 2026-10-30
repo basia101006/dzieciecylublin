@@ -12,6 +12,8 @@ abstract class ListingFilters with _$ListingFilters {
     @Default(<String>{}) Set<String> sizes,
     @Default(<String>{}) Set<String> categories,
     @Default(<String>{}) Set<String> districts,
+    int? priceFrom,
+    int? priceTo,
     @Default(false) bool onlyNew,
   }) = _ListingFilters;
 
@@ -21,6 +23,8 @@ abstract class ListingFilters with _$ListingFilters {
       sizes.isEmpty &&
       categories.isEmpty &&
       districts.isEmpty &&
+      priceFrom == null &&
+      priceTo == null &&
       !onlyNew;
 
   /// Number of filter groups that are active, shown on the filter button.
@@ -31,6 +35,7 @@ abstract class ListingFilters with _$ListingFilters {
     if (sizes.isNotEmpty) count++;
     if (categories.isNotEmpty) count++;
     if (districts.isNotEmpty) count++;
+    if (priceFrom != null || priceTo != null) count++;
     if (onlyNew) count++;
     return count;
   }

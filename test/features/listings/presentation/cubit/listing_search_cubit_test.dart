@@ -160,6 +160,26 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
+      'filters results by a price range',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setFilters(const ListingFilters(priceFrom: 40, priceTo: 50));
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          filters: const ListingFilters(priceFrom: 40, priceTo: 50),
+          results: [far],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
       'sorts results from cheapest to most expensive',
       build: buildCubit,
       act: (cubit) async {

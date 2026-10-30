@@ -868,6 +868,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get filtersDistrictTitle => 'Dzielnica';
 
   @override
+  String get filtersPriceTitle => 'Cena';
+
+  @override
+  String get filtersPriceFromLabel => 'Od';
+
+  @override
+  String get filtersPriceToLabel => 'Do';
+
+  @override
+  String get filtersPriceSuffix => 'zł';
+
+  @override
   String get filtersOnlyNewLabel => 'Tylko nowe';
 
   @override
@@ -922,6 +934,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get colorWhite => 'Biały';
+
+  @override
+  String get colorOrange => 'Pomarańczowy';
+
+  @override
+  String get colorNavy => 'Granatowy';
+
+  @override
+  String get colorPurple => 'Fioletowy';
+
+  @override
+  String get colorBrown => 'Brązowy';
+
+  @override
+  String get colorBeige => 'Beżowy';
+
+  @override
+  String get colorMulticolor => 'Wielokolorowy';
 
   @override
   String get categoryStrollers => 'Wózki';

@@ -1664,6 +1664,30 @@ abstract class AppLocalizations {
   /// **'Dzielnica'**
   String get filtersDistrictTitle;
 
+  /// No description provided for @filtersPriceTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cena'**
+  String get filtersPriceTitle;
+
+  /// No description provided for @filtersPriceFromLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Od'**
+  String get filtersPriceFromLabel;
+
+  /// No description provided for @filtersPriceToLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Do'**
+  String get filtersPriceToLabel;
+
+  /// No description provided for @filtersPriceSuffix.
+  ///
+  /// In pl, this message translates to:
+  /// **'zł'**
+  String get filtersPriceSuffix;
+
   /// No description provided for @filtersOnlyNewLabel.
   ///
   /// In pl, this message translates to:
@@ -1771,6 +1795,42 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Biały'**
   String get colorWhite;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomarańczowy'**
+  String get colorOrange;
+
+  /// No description provided for @colorNavy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Granatowy'**
+  String get colorNavy;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In pl, this message translates to:
+  /// **'Fioletowy'**
+  String get colorPurple;
+
+  /// No description provided for @colorBrown.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brązowy'**
+  String get colorBrown;
+
+  /// No description provided for @colorBeige.
+  ///
+  /// In pl, this message translates to:
+  /// **'Beżowy'**
+  String get colorBeige;
+
+  /// No description provided for @colorMulticolor.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wielokolorowy'**
+  String get colorMulticolor;
 
   /// No description provided for @categoryStrollers.
   ///

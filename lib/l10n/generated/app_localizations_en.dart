@@ -866,6 +866,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filtersDistrictTitle => 'District';
 
   @override
+  String get filtersPriceTitle => 'Price';
+
+  @override
+  String get filtersPriceFromLabel => 'From';
+
+  @override
+  String get filtersPriceToLabel => 'To';
+
+  @override
+  String get filtersPriceSuffix => 'PLN';
+
+  @override
   String get filtersOnlyNewLabel => 'Only new';
 
   @override
@@ -920,6 +932,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colorWhite => 'White';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorNavy => 'Navy';
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorBrown => 'Brown';
+
+  @override
+  String get colorBeige => 'Beige';
+
+  @override
+  String get colorMulticolor => 'Multicolor';
 
   @override
   String get categoryStrollers => 'Strollers';

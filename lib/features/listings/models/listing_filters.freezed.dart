@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ListingFilters {
 
- Set<String> get genders; Set<String> get colors; Set<String> get sizes; Set<String> get categories; Set<String> get districts; bool get onlyNew;
+ Set<String> get genders; Set<String> get colors; Set<String> get sizes; Set<String> get categories; Set<String> get districts; int? get priceFrom; int? get priceTo; bool get onlyNew;
 /// Create a copy of ListingFilters
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ListingFiltersCopyWith<ListingFilters> get copyWith => _$ListingFiltersCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingFilters&&const DeepCollectionEquality().equals(other.genders, genders)&&const DeepCollectionEquality().equals(other.colors, colors)&&const DeepCollectionEquality().equals(other.sizes, sizes)&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.districts, districts)&&(identical(other.onlyNew, onlyNew) || other.onlyNew == onlyNew));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingFilters&&const DeepCollectionEquality().equals(other.genders, genders)&&const DeepCollectionEquality().equals(other.colors, colors)&&const DeepCollectionEquality().equals(other.sizes, sizes)&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.districts, districts)&&(identical(other.priceFrom, priceFrom) || other.priceFrom == priceFrom)&&(identical(other.priceTo, priceTo) || other.priceTo == priceTo)&&(identical(other.onlyNew, onlyNew) || other.onlyNew == onlyNew));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(genders),const DeepCollectionEquality().hash(colors),const DeepCollectionEquality().hash(sizes),const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(districts),onlyNew);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(genders),const DeepCollectionEquality().hash(colors),const DeepCollectionEquality().hash(sizes),const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(districts),priceFrom,priceTo,onlyNew);
 
 @override
 String toString() {
-  return 'ListingFilters(genders: $genders, colors: $colors, sizes: $sizes, categories: $categories, districts: $districts, onlyNew: $onlyNew)';
+  return 'ListingFilters(genders: $genders, colors: $colors, sizes: $sizes, categories: $categories, districts: $districts, priceFrom: $priceFrom, priceTo: $priceTo, onlyNew: $onlyNew)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ListingFiltersCopyWith<$Res>  {
   factory $ListingFiltersCopyWith(ListingFilters value, $Res Function(ListingFilters) _then) = _$ListingFiltersCopyWithImpl;
 @useResult
 $Res call({
- Set<String> genders, Set<String> colors, Set<String> sizes, Set<String> categories, Set<String> districts, bool onlyNew
+ Set<String> genders, Set<String> colors, Set<String> sizes, Set<String> categories, Set<String> districts, int? priceFrom, int? priceTo, bool onlyNew
 });
 
 
@@ -62,14 +62,16 @@ class _$ListingFiltersCopyWithImpl<$Res>
 
 /// Create a copy of ListingFilters
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? genders = null,Object? colors = null,Object? sizes = null,Object? categories = null,Object? districts = null,Object? onlyNew = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? genders = null,Object? colors = null,Object? sizes = null,Object? categories = null,Object? districts = null,Object? priceFrom = freezed,Object? priceTo = freezed,Object? onlyNew = null,}) {
   return _then(_self.copyWith(
 genders: null == genders ? _self.genders : genders // ignore: cast_nullable_to_non_nullable
 as Set<String>,colors: null == colors ? _self.colors : colors // ignore: cast_nullable_to_non_nullable
 as Set<String>,sizes: null == sizes ? _self.sizes : sizes // ignore: cast_nullable_to_non_nullable
 as Set<String>,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
 as Set<String>,districts: null == districts ? _self.districts : districts // ignore: cast_nullable_to_non_nullable
-as Set<String>,onlyNew: null == onlyNew ? _self.onlyNew : onlyNew // ignore: cast_nullable_to_non_nullable
+as Set<String>,priceFrom: freezed == priceFrom ? _self.priceFrom : priceFrom // ignore: cast_nullable_to_non_nullable
+as int?,priceTo: freezed == priceTo ? _self.priceTo : priceTo // ignore: cast_nullable_to_non_nullable
+as int?,onlyNew: null == onlyNew ? _self.onlyNew : onlyNew // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -155,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Set<String> genders,  Set<String> colors,  Set<String> sizes,  Set<String> categories,  Set<String> districts,  bool onlyNew)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Set<String> genders,  Set<String> colors,  Set<String> sizes,  Set<String> categories,  Set<String> districts,  int? priceFrom,  int? priceTo,  bool onlyNew)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListingFilters() when $default != null:
-return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.districts,_that.onlyNew);case _:
+return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.districts,_that.priceFrom,_that.priceTo,_that.onlyNew);case _:
   return orElse();
 
 }
@@ -176,10 +178,10 @@ return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.di
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Set<String> genders,  Set<String> colors,  Set<String> sizes,  Set<String> categories,  Set<String> districts,  bool onlyNew)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Set<String> genders,  Set<String> colors,  Set<String> sizes,  Set<String> categories,  Set<String> districts,  int? priceFrom,  int? priceTo,  bool onlyNew)  $default,) {final _that = this;
 switch (_that) {
 case _ListingFilters():
-return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.districts,_that.onlyNew);case _:
+return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.districts,_that.priceFrom,_that.priceTo,_that.onlyNew);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +198,10 @@ return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.di
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Set<String> genders,  Set<String> colors,  Set<String> sizes,  Set<String> categories,  Set<String> districts,  bool onlyNew)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Set<String> genders,  Set<String> colors,  Set<String> sizes,  Set<String> categories,  Set<String> districts,  int? priceFrom,  int? priceTo,  bool onlyNew)?  $default,) {final _that = this;
 switch (_that) {
 case _ListingFilters() when $default != null:
-return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.districts,_that.onlyNew);case _:
+return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.districts,_that.priceFrom,_that.priceTo,_that.onlyNew);case _:
   return null;
 
 }
@@ -211,7 +213,7 @@ return $default(_that.genders,_that.colors,_that.sizes,_that.categories,_that.di
 
 
 class _ListingFilters extends ListingFilters {
-  const _ListingFilters({final  Set<String> genders = const <String>{}, final  Set<String> colors = const <String>{}, final  Set<String> sizes = const <String>{}, final  Set<String> categories = const <String>{}, final  Set<String> districts = const <String>{}, this.onlyNew = false}): _genders = genders,_colors = colors,_sizes = sizes,_categories = categories,_districts = districts,super._();
+  const _ListingFilters({final  Set<String> genders = const <String>{}, final  Set<String> colors = const <String>{}, final  Set<String> sizes = const <String>{}, final  Set<String> categories = const <String>{}, final  Set<String> districts = const <String>{}, this.priceFrom, this.priceTo, this.onlyNew = false}): _genders = genders,_colors = colors,_sizes = sizes,_categories = categories,_districts = districts,super._();
   
 
  final  Set<String> _genders;
@@ -249,6 +251,8 @@ class _ListingFilters extends ListingFilters {
   return EqualUnmodifiableSetView(_districts);
 }
 
+@override final  int? priceFrom;
+@override final  int? priceTo;
 @override@JsonKey() final  bool onlyNew;
 
 /// Create a copy of ListingFilters
@@ -261,16 +265,16 @@ _$ListingFiltersCopyWith<_ListingFilters> get copyWith => __$ListingFiltersCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingFilters&&const DeepCollectionEquality().equals(other._genders, _genders)&&const DeepCollectionEquality().equals(other._colors, _colors)&&const DeepCollectionEquality().equals(other._sizes, _sizes)&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._districts, _districts)&&(identical(other.onlyNew, onlyNew) || other.onlyNew == onlyNew));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingFilters&&const DeepCollectionEquality().equals(other._genders, _genders)&&const DeepCollectionEquality().equals(other._colors, _colors)&&const DeepCollectionEquality().equals(other._sizes, _sizes)&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._districts, _districts)&&(identical(other.priceFrom, priceFrom) || other.priceFrom == priceFrom)&&(identical(other.priceTo, priceTo) || other.priceTo == priceTo)&&(identical(other.onlyNew, onlyNew) || other.onlyNew == onlyNew));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_genders),const DeepCollectionEquality().hash(_colors),const DeepCollectionEquality().hash(_sizes),const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_districts),onlyNew);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_genders),const DeepCollectionEquality().hash(_colors),const DeepCollectionEquality().hash(_sizes),const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_districts),priceFrom,priceTo,onlyNew);
 
 @override
 String toString() {
-  return 'ListingFilters(genders: $genders, colors: $colors, sizes: $sizes, categories: $categories, districts: $districts, onlyNew: $onlyNew)';
+  return 'ListingFilters(genders: $genders, colors: $colors, sizes: $sizes, categories: $categories, districts: $districts, priceFrom: $priceFrom, priceTo: $priceTo, onlyNew: $onlyNew)';
 }
 
 
@@ -281,7 +285,7 @@ abstract mixin class _$ListingFiltersCopyWith<$Res> implements $ListingFiltersCo
   factory _$ListingFiltersCopyWith(_ListingFilters value, $Res Function(_ListingFilters) _then) = __$ListingFiltersCopyWithImpl;
 @override @useResult
 $Res call({
- Set<String> genders, Set<String> colors, Set<String> sizes, Set<String> categories, Set<String> districts, bool onlyNew
+ Set<String> genders, Set<String> colors, Set<String> sizes, Set<String> categories, Set<String> districts, int? priceFrom, int? priceTo, bool onlyNew
 });
 
 
@@ -298,14 +302,16 @@ class __$ListingFiltersCopyWithImpl<$Res>
 
 /// Create a copy of ListingFilters
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? genders = null,Object? colors = null,Object? sizes = null,Object? categories = null,Object? districts = null,Object? onlyNew = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? genders = null,Object? colors = null,Object? sizes = null,Object? categories = null,Object? districts = null,Object? priceFrom = freezed,Object? priceTo = freezed,Object? onlyNew = null,}) {
   return _then(_ListingFilters(
 genders: null == genders ? _self._genders : genders // ignore: cast_nullable_to_non_nullable
 as Set<String>,colors: null == colors ? _self._colors : colors // ignore: cast_nullable_to_non_nullable
 as Set<String>,sizes: null == sizes ? _self._sizes : sizes // ignore: cast_nullable_to_non_nullable
 as Set<String>,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
 as Set<String>,districts: null == districts ? _self._districts : districts // ignore: cast_nullable_to_non_nullable
-as Set<String>,onlyNew: null == onlyNew ? _self.onlyNew : onlyNew // ignore: cast_nullable_to_non_nullable
+as Set<String>,priceFrom: freezed == priceFrom ? _self.priceFrom : priceFrom // ignore: cast_nullable_to_non_nullable
+as int?,priceTo: freezed == priceTo ? _self.priceTo : priceTo // ignore: cast_nullable_to_non_nullable
+as int?,onlyNew: null == onlyNew ? _self.onlyNew : onlyNew // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

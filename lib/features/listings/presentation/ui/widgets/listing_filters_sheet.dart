@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../../l10n/l10n.dart';
 import '../../../../../shared/lublin_districts.dart';
@@ -21,7 +22,20 @@ class _ListingFiltersSheetState extends State<ListingFiltersSheet> {
   late final Set<String> _sizes = {...widget.initial.sizes};
   late final Set<String> _categories = {...widget.initial.categories};
   late final Set<String> _districts = {...widget.initial.districts};
+  late final TextEditingController _priceFromController = TextEditingController(
+    text: widget.initial.priceFrom?.toString() ?? '',
+  );
+  late final TextEditingController _priceToController = TextEditingController(
+    text: widget.initial.priceTo?.toString() ?? '',
+  );
   late bool _onlyNew = widget.initial.onlyNew;
+
+  @override
+  void dispose() {
+    _priceFromController.dispose();
+    _priceToController.dispose();
+    super.dispose();
+  }
 
   void _toggle(Set<String> selection, String key, bool isSelected) {
     setState(() {
@@ -40,11 +54,23 @@ class _ListingFiltersSheetState extends State<ListingFiltersSheet> {
       _sizes.clear();
       _categories.clear();
       _districts.clear();
+      _priceFromController.clear();
+      _priceToController.clear();
       _onlyNew = false;
     });
   }
 
   void _apply() {
+    var priceFrom = int.tryParse(_priceFromController.text);
+    var priceTo = int.tryParse(_priceToController.text);
+
+    // Keep the range valid instead of silently returning zero results.
+    if (priceFrom != null && priceTo != null && priceFrom > priceTo) {
+      final swap = priceFrom;
+      priceFrom = priceTo;
+      priceTo = swap;
+    }
+
     Navigator.of(context).pop(
       ListingFilters(
         genders: {..._genders},
@@ -52,6 +78,8 @@ class _ListingFiltersSheetState extends State<ListingFiltersSheet> {
         sizes: {..._sizes},
         categories: {..._categories},
         districts: {..._districts},
+        priceFrom: priceFrom,
+        priceTo: priceTo,
         onlyNew: _onlyNew,
       ),
     );
@@ -134,6 +162,37 @@ class _ListingFiltersSheetState extends State<ListingFiltersSheet> {
                   onToggle: (key, isSelected) =>
                       _toggle(_districts, key, isSelected),
                 ),
+                Text(
+                  l10n.filtersPriceTitle,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _PriceField(
+                        controller: _priceFromController,
+                        label: l10n.filtersPriceFromLabel,
+                        suffix: l10n.filtersPriceSuffix,
+                        textInputAction: TextInputAction.next,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _PriceField(
+                        controller: _priceToController,
+                        label: l10n.filtersPriceToLabel,
+                        suffix: l10n.filtersPriceSuffix,
+                        textInputAction: TextInputAction.done,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   title: Text(l10n.filtersOnlyNewLabel),
@@ -215,6 +274,37 @@ class _FilterSection extends StatelessWidget {
         ),
         const SizedBox(height: 20),
       ],
+    );
+  }
+}
+
+class _PriceField extends StatelessWidget {
+  const _PriceField({
+    required this.controller,
+    required this.label,
+    required this.suffix,
+    required this.textInputAction,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final String suffix;
+  final TextInputAction textInputAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      keyboardType: TextInputType.number,
+      textInputAction: textInputAction,
+      autocorrect: false,
+      enableSuggestions: false,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      decoration: InputDecoration(
+        labelText: label,
+        suffixText: suffix,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      ),
     );
   }
 }
