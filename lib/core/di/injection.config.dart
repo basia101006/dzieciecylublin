@@ -62,6 +62,8 @@ import 'package:myapp/features/listings/data/datasources/listing_data_source.dar
     as _i837;
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart'
     as _i413;
+import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart'
+    as _i430;
 import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart'
     as _i172;
 import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart'
@@ -221,6 +223,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
         gh<_i894.SubscriptionRepository>(),
+      ),
+    );
+    gh.factory<_i430.ListingFormCubit>(
+      () => _i430.ListingFormCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
       ),
     );
     gh.factory<_i270.MyListingsCubit>(

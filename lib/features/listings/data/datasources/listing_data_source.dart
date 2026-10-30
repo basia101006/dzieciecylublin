@@ -8,6 +8,20 @@ abstract class ListingDataSource {
   Stream<List<Map<String, dynamic>>> watchUserListings(String userId);
 
   Stream<List<Map<String, dynamic>>> watchNearbyListings();
+
+  Future<Map<String, dynamic>> createListing(
+    String sellerId,
+    Map<String, dynamic> fields,
+  );
+
+  Future<Map<String, dynamic>> updateListing(
+    String listingId,
+    Map<String, dynamic> fields,
+  );
+
+  Future<void> endListing(String listingId);
+
+  Future<void> refreshListing(String listingId);
 }
 
 class SupabaseListingDataSource implements ListingDataSource {
@@ -39,37 +53,194 @@ class SupabaseListingDataSource implements ListingDataSource {
         .map(_mapRows);
   }
 
+  @override
+  Future<Map<String, dynamic>> createListing(
+    String sellerId,
+    Map<String, dynamic> fields,
+  ) async {
+    try {
+      final row = await _supabaseClient
+          .from(_table)
+          .insert({
+            'seller_id': sellerId,
+            'status': 'active',
+            'is_new': true,
+            'views': 0,
+            'watched_count': 0,
+            'created_at': DateTime.now().toUtc().toIso8601String(),
+            ...fields,
+          })
+          .select()
+          .single();
+      return Map<String, dynamic>.from(row);
+    } catch (error) {
+      debugPrint('❌ [ListingDataSource] createListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> updateListing(
+    String listingId,
+    Map<String, dynamic> fields,
+  ) async {
+    try {
+      final row = await _supabaseClient
+          .from(_table)
+          .update(fields)
+          .eq('id', listingId)
+          .select()
+          .single();
+      return Map<String, dynamic>.from(row);
+    } catch (error) {
+      debugPrint('❌ [ListingDataSource] updateListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> endListing(String listingId) async {
+    try {
+      await _supabaseClient
+          .from(_table)
+          .update({'status': 'finished'})
+          .eq('id', listingId);
+    } catch (error) {
+      debugPrint('❌ [ListingDataSource] endListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> refreshListing(String listingId) async {
+    try {
+      await _supabaseClient
+          .from(_table)
+          .update({
+            'created_at': DateTime.now().toUtc().toIso8601String(),
+            'is_new': true,
+          })
+          .eq('id', listingId);
+    } catch (error) {
+      debugPrint('❌ [ListingDataSource] refreshListing error: $error');
+      rethrow;
+    }
+  }
+
   List<Map<String, dynamic>> _mapRows(List<Map<String, dynamic>> rows) {
     return rows.map(Map<String, dynamic>.from).toList(growable: false);
   }
 }
 
 class PreviewListingDataSource implements ListingDataSource {
-  final _controllers =
-      <String, BehaviorSubject<List<Map<String, dynamic>>>>{};
+  PreviewListingDataSource() {
+    _rows.addAll(_initialNearbyListings());
+    _rowsSubject = BehaviorSubject<List<Map<String, dynamic>>>.seeded(
+      _snapshot(),
+    );
+  }
 
-  final BehaviorSubject<List<Map<String, dynamic>>> _nearbyController =
-      BehaviorSubject<List<Map<String, dynamic>>>.seeded(_initialNearbyListings());
+  final List<Map<String, dynamic>> _rows = [];
+  final Set<String> _seededUsers = {};
+  late final BehaviorSubject<List<Map<String, dynamic>>> _rowsSubject;
 
   @override
   Stream<List<Map<String, dynamic>>> watchUserListings(String userId) {
     debugPrint('ℹ️ [PreviewListingDataSource] watchUserListings userId=$userId');
-    return _controllerFor(userId).stream;
+    _seedUser(userId);
+    return _rowsSubject.stream.map(
+      (rows) => rows
+          .where((row) => row['seller_id'] == userId)
+          .toList(growable: false),
+    );
   }
 
   @override
   Stream<List<Map<String, dynamic>>> watchNearbyListings() {
     debugPrint('ℹ️ [PreviewListingDataSource] watchNearbyListings');
-    return _nearbyController.stream;
+    return _rowsSubject.stream.map((rows) {
+      final active = rows
+          .where((row) => row['status'] == 'active')
+          .toList(growable: false);
+      return [...active]..sort(
+        (a, b) => (b['created_at'] as String).compareTo(
+          a['created_at'] as String,
+        ),
+      );
+    });
   }
 
-  BehaviorSubject<List<Map<String, dynamic>>> _controllerFor(String userId) {
-    return _controllers.putIfAbsent(
-      userId,
-      () => BehaviorSubject<List<Map<String, dynamic>>>.seeded(
-        _initialListings(userId),
-      ),
-    );
+  @override
+  Future<Map<String, dynamic>> createListing(
+    String sellerId,
+    Map<String, dynamic> fields,
+  ) async {
+    final now = DateTime.now();
+    final row = <String, dynamic>{
+      'id': 'preview-${now.microsecondsSinceEpoch}',
+      'seller_id': sellerId,
+      'status': 'active',
+      'is_new': true,
+      'views': 0,
+      'watched_count': 0,
+      'distance_km': 0.2,
+      'created_at': now.toIso8601String(),
+      ...fields,
+    };
+    _rows.add(row);
+    _emit();
+    return Map<String, dynamic>.from(row);
+  }
+
+  @override
+  Future<Map<String, dynamic>> updateListing(
+    String listingId,
+    Map<String, dynamic> fields,
+  ) async {
+    final index = _indexOf(listingId);
+    _rows[index] = {..._rows[index], ...fields};
+    _emit();
+    return Map<String, dynamic>.from(_rows[index]);
+  }
+
+  @override
+  Future<void> endListing(String listingId) async {
+    final index = _indexOf(listingId);
+    _rows[index] = {..._rows[index], 'status': 'finished'};
+    _emit();
+  }
+
+  @override
+  Future<void> refreshListing(String listingId) async {
+    final index = _indexOf(listingId);
+    _rows[index] = {
+      ..._rows[index],
+      'created_at': DateTime.now().toIso8601String(),
+      'is_new': true,
+    };
+    _emit();
+  }
+
+  int _indexOf(String listingId) {
+    final index = _rows.indexWhere((row) => row['id'] == listingId);
+    if (index == -1) {
+      throw StateError('Listing $listingId not found');
+    }
+    return index;
+  }
+
+  void _emit() {
+    _rowsSubject.add(_snapshot());
+  }
+
+  List<Map<String, dynamic>> _snapshot() {
+    return List.unmodifiable(_rows.map(Map<String, dynamic>.from));
+  }
+
+  void _seedUser(String userId) {
+    if (!_seededUsers.add(userId)) return;
+    _rows.addAll(_initialListings(userId));
+    _emit();
   }
 
   List<Map<String, dynamic>> _initialListings(String userId) {
@@ -84,8 +255,15 @@ class PreviewListingDataSource implements ListingDataSource {
         'district': 'Śródmieście',
         'status': 'active',
         'category': 'strollers',
+        'condition': 'good',
+        'brand': 'Kinderkraft',
+        'description': 'Wózek w dobrym stanie, gotowy do dalszej jazdy.',
+        'phone': '512 345 678',
         'is_new': false,
         'distance_km': 0.4,
+        'views': 128,
+        'watched_count': 14,
+        'photo_count': 4,
         'created_at': now
             .subtract(const Duration(days: 2))
             .toIso8601String(),
@@ -98,8 +276,15 @@ class PreviewListingDataSource implements ListingDataSource {
         'district': 'LSM',
         'status': 'active',
         'category': 'toys',
+        'condition': 'likeNew',
+        'brand': 'LEGO',
+        'description': 'Komplet klocków LEGO Duplo, brakujące elementy: brak.',
+        'phone': '512 345 678',
         'is_new': true,
         'distance_km': 0.8,
+        'views': 54,
+        'watched_count': 6,
+        'photo_count': 3,
         'created_at': now
             .subtract(const Duration(days: 5))
             .toIso8601String(),
@@ -112,8 +297,15 @@ class PreviewListingDataSource implements ListingDataSource {
         'district': 'Czuby',
         'status': 'finished',
         'category': 'carSeats',
+        'condition': 'good',
+        'brand': 'Cybex',
+        'description': 'Fotelik sprzedany, dziękuję za zainteresowanie.',
+        'phone': '512 345 678',
         'is_new': false,
         'distance_km': 1.7,
+        'views': 210,
+        'watched_count': 3,
+        'photo_count': 2,
         'created_at': now
             .subtract(const Duration(days: 20))
             .toIso8601String(),
@@ -127,10 +319,38 @@ class PreviewListingDataSource implements ListingDataSource {
         'status': 'reserved',
         'reserved_for_name': 'Marta',
         'category': 'toys',
+        'condition': 'veryGood',
+        'brand': 'other',
+        'description': 'Zestaw zabawek drewnianych, zarezerwowany dla Marty.',
+        'phone': '512 345 678',
         'is_new': false,
         'distance_km': 1.1,
+        'views': 76,
+        'watched_count': 9,
+        'photo_count': 5,
         'created_at': now
             .subtract(const Duration(days: 1))
+            .toIso8601String(),
+      },
+      {
+        'id': '$userId-listing-5',
+        'seller_id': userId,
+        'title': 'Rower dziecięcy 16 cali',
+        'price_pln': 150,
+        'district': 'Bronowice',
+        'status': 'active',
+        'category': 'toys',
+        'condition': 'used',
+        'brand': 'other',
+        'description': 'Rower dziecięcy z bocznymi kółkami, stan dobry.',
+        'phone': '512 345 678',
+        'is_new': false,
+        'distance_km': 2.0,
+        'views': 12,
+        'watched_count': 1,
+        'photo_count': 2,
+        'created_at': now
+            .subtract(const Duration(days: 16))
             .toIso8601String(),
       },
     ];

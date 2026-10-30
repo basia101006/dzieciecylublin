@@ -284,7 +284,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerLoginInsteadHint =>
-      'You can log in to that account instead. Logging in will switch you away from the current guest account — guest data and Pro access are not merged automatically.';
+      'You can log in to that account instead. Logging in will switch you away from the current guest account â€” guest data and Pro access are not merged automatically.';
 
   @override
   String get registerLoginInsteadButtonLabel => 'Log in to this account';
@@ -784,7 +784,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellNavReservations => 'Reservations';
 
   @override
-  String get sellNavAddListing => 'Add';
+  String get sellNavAddListing => 'Add listing';
 
   @override
   String get sellNavChat => 'Chat';
@@ -1013,4 +1013,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryOther => 'Other';
+
+  @override
+  String get cancelButtonLabel => 'Cancel';
+
+  @override
+  String get listingFormAddTitle => 'Add listing';
+
+  @override
+  String get listingFormEditTitle => 'Edit listing';
+
+  @override
+  String get listingFormPhotosLabel => 'Photos';
+
+  @override
+  String get listingFormPhotosHint =>
+      'Add up to 5 photos. The first one becomes the cover.';
+
+  @override
+  String get listingFormAddPhoto => 'Add';
+
+  @override
+  String get listingFormPhotoSourceTitle => 'Add photo';
+
+  @override
+  String get listingFormTitleLabel => 'Listing title';
+
+  @override
+  String get listingFormTitleHint => 'e.g. 3-in-1 stroller';
+
+  @override
+  String get listingFormCategoryLabel => 'Category';
+
+  @override
+  String get listingFormDescriptionLabel => 'Description';
+
+  @override
+  String get listingFormDescriptionHint =>
+      'Describe the item, its condition and pickup details...';
+
+  @override
+  String get listingFormGenerateDescription => 'Generate AI description';
+
+  @override
+  String get listingFormGeneratingDescription => 'Generating description...';
+
+  @override
+  String get listingFormAiHint =>
+      'The description is created from the title, photos and item details. You can edit it afterwards.';
+
+  @override
+  String get listingFormDistrictLabel => 'District';
+
+  @override
+  String get listingFormPhoneLabel => 'Phone';
+
+  @override
+  String get listingFormPhoneHint => 'e.g. 512 345 678';
+
+  @override
+  String get listingFormPriceLabel => 'Price (PLN)';
+
+  @override
+  String get listingFormConditionLabel => 'Condition';
+
+  @override
+  String get listingFormBrandLabel => 'Brand';
+
+  @override
+  String get listingFormSave => 'Save listing';
+
+  @override
+  String get listingFormCreated => 'Listing added.';
+
+  @override
+  String get listingFormUpdated => 'Listing updated.';
+
+  @override
+  String get listingFormErrorTitleRequired => 'Enter a listing title.';
+
+  @override
+  String get listingFormErrorCategoryRequired => 'Choose a category.';
+
+  @override
+  String get listingFormErrorConditionRequired => 'Choose the item condition.';
+
+  @override
+  String get listingFormErrorBrandRequired => 'Choose a brand.';
+
+  @override
+  String get listingFormErrorDistrictRequired => 'Choose a district.';
+
+  @override
+  String get listingFormErrorPhoneRequired => 'Enter a phone number.';
+
+  @override
+  String get listingFormErrorPriceRequired => 'Enter a price.';
+
+  @override
+  String get listingFormErrorPriceInvalid => 'The price must be a number.';
+
+  @override
+  String get listingFormPhotosLimit => 'MoĹĽesz dodaÄ‡ maksymalnie 5 zdjÄ™Ä‡.';
+
+  @override
+  String get listingBrandOther => 'Other brand';
+
+  @override
+  String get conditionNew => 'New';
+
+  @override
+  String get conditionLikeNew => 'Like new';
+
+  @override
+  String get conditionVeryGood => 'Very good';
+
+  @override
+  String get conditionGood => 'Good';
+
+  @override
+  String get conditionUsed => 'Used';
+
+  @override
+  String get conditionForRepair => 'For repair';
+
+  @override
+  String get myListingsActionsTooltip => 'Listing options';
+
+  @override
+  String get myListingsEdit => 'Edit';
+
+  @override
+  String get myListingsEnd => 'End listing';
+
+  @override
+  String get myListingsRefresh => 'Refresh listing';
+
+  @override
+  String get myListingsShare => 'Share';
+
+  @override
+  String get myListingsStats => 'Statistics';
+
+  @override
+  String get myListingsEndConfirmTitle => 'End listing?';
+
+  @override
+  String get myListingsEndConfirmBody =>
+      'The listing will disappear from search results. This cannot be undone.';
+
+  @override
+  String get myListingsEnded => 'Listing ended.';
+
+  @override
+  String get myListingsRefreshed => 'Listing refreshed.';
+
+  @override
+  String get myListingsRefreshHint =>
+      'Refresh is available 14 days after publishing.';
+
+  @override
+  String get myListingsStatsTitle => 'Listing statistics';
+
+  @override
+  String get myListingsStatsViews => 'Views';
+
+  @override
+  String get myListingsStatsWatched => 'Watched';
+
+  @override
+  String get myListingsStatsReserved => 'Reservation';
+
+  @override
+  String get myListingsStatsReservedYes => 'Yes';
+
+  @override
+  String get myListingsStatsReservedNo => 'No';
+
+  @override
+  String myListingsShareText(String title, String price, String district) {
+    return '$title â€” $price PLN, $district. See it on DzieciÄ™cy Lublin!';
+  }
+
+  @override
+  String get myListingsShareError => 'Could not share the listing. Try again.';
 }

@@ -5,8 +5,13 @@ part 'listing_model.freezed.dart';
 /// Lifecycle of a marketplace listing owned by the current user.
 enum ListingStatus { active, finished, reserved }
 
+/// A listing can be bumped back to the top of the feed after this period.
+const Duration listingRefreshInterval = Duration(days: 14);
+
 @freezed
 abstract class ListingModel with _$ListingModel {
+  const ListingModel._();
+
   const factory ListingModel({
     required String id,
     required String title,
@@ -21,5 +26,19 @@ abstract class ListingModel with _$ListingModel {
     @Default('') String category,
     @Default(false) bool isNew,
     @Default(0) double distanceKm,
+    @Default('') String description,
+    @Default('') String phone,
+    @Default('') String brand,
+    @Default('') String condition,
+    @Default(0) int photoCount,
+    @Default(0) int views,
+    @Default(0) int watchedCount,
   }) = _ListingModel;
+
+  /// Refresh is only offered for active listings older than two weeks.
+  bool get canBeRefreshed {
+    final created = createdAt;
+    if (created == null || status != ListingStatus.active) return false;
+    return DateTime.now().difference(created) >= listingRefreshInterval;
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../models/listing_draft.dart';
 import '../../models/listing_model.dart';
 import '../datasources/listing_data_source.dart';
 
@@ -8,6 +9,14 @@ abstract class ListingRepository {
   Stream<List<ListingModel>> watchUserListings(String userId);
 
   Stream<List<ListingModel>> watchNearbyListings();
+
+  Future<ListingModel> createListing(String sellerId, ListingDraft draft);
+
+  Future<ListingModel> updateListing(String listingId, ListingDraft draft);
+
+  Future<void> endListing(String listingId);
+
+  Future<void> refreshListing(String listingId);
 }
 
 @LazySingleton(as: ListingRepository)
@@ -40,6 +49,48 @@ class ListingRepositoryImpl implements ListingRepository {
     }
   }
 
+  @override
+  Future<ListingModel> createListing(String sellerId, ListingDraft draft) async {
+    try {
+      final row = await _dataSource.createListing(sellerId, draft.toRow());
+      return _mapListing(row);
+    } catch (error) {
+      debugPrint('❌ [ListingRepository] createListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<ListingModel> updateListing(String listingId, ListingDraft draft) async {
+    try {
+      final row = await _dataSource.updateListing(listingId, draft.toRow());
+      return _mapListing(row);
+    } catch (error) {
+      debugPrint('❌ [ListingRepository] updateListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> endListing(String listingId) async {
+    try {
+      await _dataSource.endListing(listingId);
+    } catch (error) {
+      debugPrint('❌ [ListingRepository] endListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> refreshListing(String listingId) async {
+    try {
+      await _dataSource.refreshListing(listingId);
+    } catch (error) {
+      debugPrint('❌ [ListingRepository] refreshListing error: $error');
+      rethrow;
+    }
+  }
+
   ListingModel _mapListing(Map<String, dynamic> raw) {
     return ListingModel(
       id: raw['id'] as String? ?? '',
@@ -55,6 +106,13 @@ class ListingRepositoryImpl implements ListingRepository {
       category: raw['category'] as String? ?? '',
       isNew: raw['is_new'] as bool? ?? false,
       distanceKm: (raw['distance_km'] as num?)?.toDouble() ?? 0,
+      description: raw['description'] as String? ?? '',
+      phone: raw['phone'] as String? ?? '',
+      brand: raw['brand'] as String? ?? '',
+      condition: raw['condition'] as String? ?? '',
+      photoCount: (raw['photo_count'] as num?)?.toInt() ?? 0,
+      views: (raw['views'] as num?)?.toInt() ?? 0,
+      watchedCount: (raw['watched_count'] as num?)?.toInt() ?? 0,
     );
   }
 

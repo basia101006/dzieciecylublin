@@ -125,5 +125,56 @@ void main() {
         ).called(2);
       },
     );
+
+    blocTest<MyListingsCubit, MyListingsState>(
+      'ends a listing through the repository',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.endListing('listing-1'),
+        ).thenAnswer((_) async {});
+      },
+      act: (cubit) => cubit.endListing('listing-1'),
+      expect: () => const [
+        MyListingsState(isLoading: true, isMutating: true),
+        MyListingsState(isLoading: true),
+      ],
+      verify: (_) {
+        verify(() => listingRepository.endListing('listing-1')).called(1);
+      },
+    );
+
+    blocTest<MyListingsCubit, MyListingsState>(
+      'refreshes a listing through the repository',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.refreshListing('listing-1'),
+        ).thenAnswer((_) async {});
+      },
+      act: (cubit) => cubit.refreshListing('listing-1'),
+      expect: () => const [
+        MyListingsState(isLoading: true, isMutating: true),
+        MyListingsState(isLoading: true),
+      ],
+      verify: (_) {
+        verify(() => listingRepository.refreshListing('listing-1')).called(1);
+      },
+    );
+
+    blocTest<MyListingsCubit, MyListingsState>(
+      'exposes an action error when ending fails',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.endListing('listing-1'),
+        ).thenAnswer((_) async => throw Exception('network failed'));
+      },
+      act: (cubit) => cubit.endListing('listing-1'),
+      expect: () => const [
+        MyListingsState(isLoading: true, isMutating: true),
+        MyListingsState(isLoading: true, actionErrorKey: 'network_error'),
+      ],
+    );
   });
 }

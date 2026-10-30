@@ -19,6 +19,8 @@ abstract class MyListingsState with _$MyListingsState {
     @Default(true) bool isLoading,
     @Default(<ListingModel>[]) List<ListingModel> listings,
     String? errorKey,
+    @Default(false) bool isMutating,
+    String? actionErrorKey,
   }) = _MyListingsState;
 }
 
@@ -97,6 +99,40 @@ class MyListingsCubit extends Cubit<MyListingsState> {
     _listingsSubscription?.cancel();
     _listingsSubscription = null;
     _subscribeToUserListings(userId);
+  }
+
+  Future<void> endListing(String listingId) {
+    return _mutate(() => _listingRepository.endListing(listingId));
+  }
+
+  Future<void> refreshListing(String listingId) {
+    return _mutate(() => _listingRepository.refreshListing(listingId));
+  }
+
+  void clearActionError() {
+    if (state.actionErrorKey == null) return;
+    emit(state.copyWith(actionErrorKey: null));
+  }
+
+  Future<void> _mutate(Future<void> Function() action) async {
+    if (state.isMutating) return;
+
+    emit(state.copyWith(isMutating: true, actionErrorKey: null));
+    try {
+      await action();
+      if (!isClosed) emit(state.copyWith(isMutating: false));
+    } catch (error, stackTrace) {
+      debugPrint('❌ [MyListingsCubit] action error: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isMutating: false,
+            actionErrorKey: mapErrorToKey(error),
+          ),
+        );
+      }
+    }
   }
 
   @override

@@ -15,6 +15,7 @@ class ListingCardActions {
     required this.onToggleWatched,
     required this.onReserve,
     required this.onCancelReservation,
+    required this.onSendMessage,
   });
 
   final bool isWatched;
@@ -22,6 +23,7 @@ class ListingCardActions {
   final VoidCallback onToggleWatched;
   final VoidCallback onReserve;
   final VoidCallback onCancelReservation;
+  final VoidCallback onSendMessage;
 }
 
 class ListingResultCard extends StatelessWidget {
@@ -257,6 +259,7 @@ class _Thumbnail extends StatelessWidget {
           if (isNew)
             const Positioned(top: 8, left: 8, child: _NewBadge()),
           Positioned(top: 6, right: 6, child: _ReserveBadge(actions: actions)),
+          Positioned(bottom: 6, left: 6, child: _MessageButton(actions: actions)),
           Positioned(bottom: 6, right: 6, child: _WatchButton(actions: actions)),
         ],
       ),
@@ -398,6 +401,27 @@ class _WatchButton extends StatelessWidget {
         actions.isWatched ? Icons.favorite : Icons.favorite_border,
         size: 16,
         color: actions.isWatched ? Colors.red : Colors.grey.shade700,
+      ),
+    );
+  }
+}
+
+class _MessageButton extends StatelessWidget {
+  const _MessageButton({required this.actions});
+
+  final ListingCardActions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return _RoundOverlayButton(
+      tooltip: l10n.sellWatchTooltip,
+      onTap: () => actions.onSendMessage(),
+      child: Icon(
+        Icons.chat_outlined,
+        size: 16,
+        color: Colors.grey.shade700,
       ),
     );
   }

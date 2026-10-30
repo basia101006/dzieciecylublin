@@ -1,0 +1,41 @@
+/// User-provided listing fields sent to the repository on create or update.
+class ListingDraft {
+  const ListingDraft({
+    required this.title,
+    required this.description,
+    required this.pricePln,
+    required this.district,
+    required this.category,
+    required this.condition,
+    required this.brand,
+    required this.phone,
+    required this.color,
+    required this.photoCount,
+  });
+
+  final String title;
+  final String description;
+  final int pricePln;
+  final String district;
+  final String category;
+  final String condition;
+  final String brand;
+  final String phone;
+  final String color;
+  final int photoCount;
+
+  Map<String, dynamic> toRow() {
+    return {
+      'title': title,
+      'description': description,
+      'price_pln': pricePln,
+      'district': district,
+      'category': category,
+      'condition': condition,
+      'brand': brand,
+      'phone': phone,
+      'color': color,
+      'photo_count': photoCount,
+    };
+  }
+}

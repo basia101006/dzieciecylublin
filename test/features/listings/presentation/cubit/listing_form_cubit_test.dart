@@ -1,0 +1,201 @@
+import 'dart:typed_data';
+
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:myapp/app/session/data/repositories/session_repository.dart';
+import 'package:myapp/app/session/models/session_status_model.dart';
+import 'package:myapp/app/session/models/user_session_model.dart';
+import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
+import 'package:myapp/features/listings/models/listing_draft.dart';
+import 'package:myapp/features/listings/models/listing_model.dart';
+import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart';
+
+class _MockSessionRepository extends Mock implements SessionRepository {}
+
+class _MockListingRepository extends Mock implements ListingRepository {}
+
+const _authenticatedStatus = SessionStatusModel.authenticated(
+  session: UserSessionModel(
+    userId: 'user-1',
+    email: 'anna@example.com',
+    isAnonymous: false,
+    sharedUser: null,
+    isPro: false,
+  ),
+);
+
+const _listing = ListingModel(
+  id: 'listing-1',
+  title: 'Wózek dziecięcy 3w1',
+  pricePln: 350,
+  district: 'Śródmieście',
+  category: 'strollers',
+  condition: 'good',
+  brand: 'Kinderkraft',
+  phone: '512 345 678',
+  description: 'Wózek w dobrym stanie.',
+);
+
+void main() {
+  late SessionRepository sessionRepository;
+  late ListingRepository listingRepository;
+
+  setUpAll(() {
+    registerFallbackValue(
+      const ListingDraft(
+        title: 'title',
+        description: '',
+        pricePln: 0,
+        district: 'LSM',
+        category: 'toys',
+        condition: 'good',
+        brand: 'LEGO',
+        phone: '512 345 678',
+        color: '',
+        photoCount: 0,
+      ),
+    );
+  });
+
+  setUp(() {
+    sessionRepository = _MockSessionRepository();
+    listingRepository = _MockListingRepository();
+
+    when(() => sessionRepository.current).thenReturn(_authenticatedStatus);
+  });
+
+  ListingFormCubit buildCubit() =>
+      ListingFormCubit(sessionRepository, listingRepository);
+
+  void fillRequiredFields(ListingFormCubit cubit) {
+    cubit.titleChanged('Wózek dziecięcy');
+    cubit.categoryChanged('strollers');
+    cubit.conditionChanged('good');
+    cubit.brandChanged('Kinderkraft');
+    cubit.districtChanged('LSM');
+    cubit.phoneChanged('512 345 678');
+    cubit.priceChanged('250');
+  }
+
+  group('ListingFormCubit', () {
+    test('initialize prefills the form for editing', () {
+      final cubit = buildCubit();
+      cubit.initialize(_listing);
+
+      expect(cubit.state.isEditing, isTrue);
+      expect(cubit.state.title, 'Wózek dziecięcy 3w1');
+      expect(cubit.state.category, 'strollers');
+      expect(cubit.state.condition, 'good');
+      expect(cubit.state.brand, 'Kinderkraft');
+      expect(cubit.state.district, 'Śródmieście');
+      expect(cubit.state.phone, '512 345 678');
+      expect(cubit.state.price, '350');
+      expect(cubit.state.description, 'Wózek w dobrym stanie.');
+    });
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'generateDescription fills the description from the form fields',
+      build: buildCubit,
+      act: (cubit) async {
+        cubit.titleChanged('Wózek dziecięcy');
+        cubit.categoryChanged('strollers');
+        cubit.conditionChanged('good');
+        cubit.brandChanged('Kinderkraft');
+        cubit.districtChanged('LSM');
+        cubit.priceChanged('250');
+        await cubit.generateDescription();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isGeneratingDescription, isFalse);
+        expect(cubit.state.description, contains('Wózek dziecięcy'));
+        expect(cubit.state.description, contains('250 zł'));
+        expect(cubit.state.description, contains('LSM'));
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'addPhotos keeps at most five photos',
+      build: buildCubit,
+      act: (cubit) {
+        cubit.addPhotos(
+          List.generate(6, (index) => Uint8List.fromList([index])),
+        );
+      },
+      verify: (cubit) => expect(cubit.state.photos, hasLength(5)),
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save creates a listing for the authenticated user',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        fillRequiredFields(cubit);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isTrue);
+        expect(cubit.state.isSaving, isFalse);
+        expect(cubit.state.errorKey, isNull);
+        verify(
+          () => listingRepository.createListing('user-1', any()),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save updates an existing listing',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.updateListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        cubit.initialize(_listing);
+        cubit.titleChanged('Nowy tytuł');
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isTrue);
+        verify(
+          () => listingRepository.updateListing('listing-1', any()),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save reports missing required fields',
+      build: buildCubit,
+      act: (cubit) => cubit.save(),
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isFalse);
+        expect(cubit.state.errorKey, 'listing_form_title_required');
+        verifyNever(() => listingRepository.createListing(any(), any()));
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save surfaces repository errors',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => throw Exception('network failed'));
+      },
+      act: (cubit) async {
+        fillRequiredFields(cubit);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isFalse);
+        expect(cubit.state.isSaving, isFalse);
+        expect(cubit.state.errorKey, 'network_error');
+      },
+    );
+  });
+}

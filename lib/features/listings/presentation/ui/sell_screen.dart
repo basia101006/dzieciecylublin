@@ -6,6 +6,21 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
+import '../../models/listing_filters.dart';
+import '../../models/listing_model.dart';
+import '../../models/listing_sort_option.dart';
+import '../../models/listing_view_mode.dart';
+import '../cubit/listing_search_cubit.dart';
+import 'listing_filter_labels.dart';
+import 'listing_form_screen.dart';
+import 'photo_search.dart';
+import 'widgets/listing_filters_sheet.dart';
+import 'widgets/listing_result_card.dart';
+import 'widgets/listing_sort_sheet.dart';
+import 'widgets/reservations_sheet.dart';
+import 'widgets/watched_sheet.dart';
+import '../../../../../features/chat/presentation/ui/chat_screen.dart';
+import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../models/listing_filters.dart';
 import '../../models/listing_model.dart';
@@ -13,6 +28,7 @@ import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
 import '../cubit/listing_search_cubit.dart';
 import 'listing_filter_labels.dart';
+import 'listing_form_screen.dart';
 import 'photo_search.dart';
 import 'widgets/listing_filters_sheet.dart';
 import 'widgets/listing_result_card.dart';
@@ -107,6 +123,12 @@ class _SellViewState extends State<_SellView> {
     } finally {
       if (mounted) setState(() => _isPickingPhoto = false);
     }
+  }
+
+  void _openAddListing() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const ListingFormScreen()),
+    );
   }
 
   Future<void> _openFilters(ListingFilters initial) async {
@@ -226,6 +248,7 @@ class _SellViewState extends State<_SellView> {
       bottomNavigationBar: _BottomNav(
         onOpenWatched: () => showWatchedSheet(context),
         onOpenReservations: () => showReservationsSheet(context),
+        onAddListing: _openAddListing,
         onOpenProfile: widget.onOpenProfile,
         onOpenChat: widget.onOpenChat,
       ),
@@ -516,6 +539,11 @@ class _ResultsArea extends StatelessWidget {
         onToggleWatched: () => cubit.toggleWatched(listing.id),
         onReserve: () => cubit.reserveListing(listing.id),
         onCancelReservation: () => cubit.cancelReservation(listing.id),
+        onSendMessage: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const ChatScreen()),
+          );
+        },
       );
     }
 
@@ -737,12 +765,14 @@ class _BottomNav extends StatelessWidget {
   const _BottomNav({
     required this.onOpenWatched,
     required this.onOpenReservations,
+    required this.onAddListing,
     required this.onOpenProfile,
     required this.onOpenChat,
   });
 
   final VoidCallback onOpenWatched;
   final VoidCallback onOpenReservations;
+  final VoidCallback onAddListing;
   final VoidCallback onOpenProfile;
   final VoidCallback onOpenChat;
 
@@ -754,6 +784,8 @@ class _BottomNav extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       selectedItemColor: Colors.blue,
       unselectedItemColor: Colors.grey,
+      selectedFontSize: 11,
+      unselectedFontSize: 10,
       currentIndex: 0,
       onTap: (index) {
         switch (index) {
@@ -761,6 +793,8 @@ class _BottomNav extends StatelessWidget {
             onOpenWatched();
           case 1:
             onOpenReservations();
+          case 2:
+            onAddListing();
           case 3:
             onOpenChat();
           case 4:

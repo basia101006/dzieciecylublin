@@ -13,94 +13,94 @@ class AppLocalizationsPl extends AppLocalizations {
       'Lokalizacja aplikacji jest skonfigurowana.';
 
   @override
-  String get errorInvalidCredentials => 'Nieprawidłowy email lub hasło.';
+  String get errorInvalidCredentials => 'NieprawidĹ‚owy email lub hasĹ‚o.';
 
   @override
   String get errorAnonymousAuthDisabled =>
-      'Logowanie jako gość jest obecnie wyłączone.';
+      'Logowanie jako goĹ›Ä‡ jest obecnie wyĹ‚Ä…czone.';
 
   @override
   String get errorEmailAlreadyRegistered =>
-      'Ten adres e-mail jest już zarejestrowany.';
+      'Ten adres e-mail jest juĹĽ zarejestrowany.';
 
   @override
-  String get errorEmail => 'Sprawdź adres email i spróbuj ponownie.';
+  String get errorEmail => 'SprawdĹş adres email i sprĂłbuj ponownie.';
 
   @override
-  String get errorPassword => 'Sprawdź hasło i spróbuj ponownie.';
+  String get errorPassword => 'SprawdĹş hasĹ‚o i sprĂłbuj ponownie.';
 
   @override
   String get errorPasswordResetCodeRequired =>
-      'Wpisz kod resetu z wiadomości email.';
+      'Wpisz kod resetu z wiadomoĹ›ci email.';
 
   @override
   String get errorPasswordResetCodeInvalid =>
-      'Kod resetu jest nieprawidłowy. Sprawdź go i spróbuj ponownie.';
+      'Kod resetu jest nieprawidĹ‚owy. SprawdĹş go i sprĂłbuj ponownie.';
 
   @override
   String get errorPasswordResetCodeExpired =>
-      'Kod resetu wygasł. Poproś o nowy i spróbuj ponownie.';
+      'Kod resetu wygasĹ‚. PoproĹ› o nowy i sprĂłbuj ponownie.';
 
   @override
   String get errorPasswordTooShort =>
-      'Użyj hasła o długości co najmniej 6 znaków.';
+      'UĹĽyj hasĹ‚a o dĹ‚ugoĹ›ci co najmniej 6 znakĂłw.';
 
   @override
-  String get errorPasswordsDoNotMatch => 'Hasła nie są takie same.';
+  String get errorPasswordsDoNotMatch => 'HasĹ‚a nie sÄ… takie same.';
 
   @override
-  String get errorNetwork => 'Problem z połączeniem. Spróbuj ponownie.';
+  String get errorNetwork => 'Problem z poĹ‚Ä…czeniem. SprĂłbuj ponownie.';
 
   @override
   String get errorPurchase =>
-      'Nie udało się dokończyć zakupu. Spróbuj ponownie.';
+      'Nie udaĹ‚o siÄ™ dokoĹ„czyÄ‡ zakupu. SprĂłbuj ponownie.';
 
   @override
   String get errorPurchaseRestoreFailed =>
-      'Nie udało się przywrócić zakupów. Spróbuj ponownie.';
+      'Nie udaĹ‚o siÄ™ przywrĂłciÄ‡ zakupĂłw. SprĂłbuj ponownie.';
 
   @override
   String get errorPurchaseIdentityNotReady =>
-      'Nie udało się zweryfikować Twojego konta do zakupów. Spróbuj ponownie.';
+      'Nie udaĹ‚o siÄ™ zweryfikowaÄ‡ Twojego konta do zakupĂłw. SprĂłbuj ponownie.';
 
   @override
   String get errorDeleteAccountSetupRequired =>
-      'Delete account wymaga jeszcze dokończenia setupu w Supabase.';
+      'Delete account wymaga jeszcze dokoĹ„czenia setupu w Supabase.';
 
   @override
   String get errorDeleteAccountFailed =>
-      'Nie udało się usunąć konta. Spróbuj ponownie.';
+      'Nie udaĹ‚o siÄ™ usunÄ…Ä‡ konta. SprĂłbuj ponownie.';
 
   @override
   String get errorSharedUsersSetupRequired =>
-      'Brakuje tabeli shared_users albo jej schema nie zgadza się z template.';
+      'Brakuje tabeli shared_users albo jej schema nie zgadza siÄ™ z template.';
 
   @override
   String get errorDeleteAccountNotImplemented =>
       'Usuwanie konta nie jest jeszcze gotowe.';
 
   @override
-  String get errorUnknown => 'Wystąpił nieoczekiwany błąd.';
+  String get errorUnknown => 'WystÄ…piĹ‚ nieoczekiwany bĹ‚Ä…d.';
 
   @override
   String errorWithKey(Object errorKey) {
-    return 'Wystąpił błąd: $errorKey';
+    return 'WystÄ…piĹ‚ bĹ‚Ä…d: $errorKey';
   }
 
   @override
-  String get guestDisplayName => 'Gość';
+  String get guestDisplayName => 'GoĹ›Ä‡';
 
   @override
-  String get registeredUserDisplayName => 'Użytkownik';
+  String get registeredUserDisplayName => 'UĹĽytkownik';
 
   @override
-  String get loadingLabel => 'Ładowanie...';
+  String get loadingLabel => 'Ĺadowanie...';
 
   @override
-  String get sessionErrorTitle => 'Błąd sesji';
+  String get sessionErrorTitle => 'BĹ‚Ä…d sesji';
 
   @override
-  String get accountTypeGuest => 'gość';
+  String get accountTypeGuest => 'goĹ›Ä‡';
 
   @override
   String get accountTypeRegistered => 'zalogowany';
@@ -112,7 +112,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get commonNo => 'nie';
 
   @override
-  String get limitAccessGuest => 'gość';
+  String get limitAccessGuest => 'goĹ›Ä‡';
 
   @override
   String get limitAccessRegistered => 'zarejestrowany';
@@ -130,7 +130,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homePlaceholderTitle => 'Home Screen';
 
   @override
-  String get homePlaceholderBody => 'Tutaj będziesz pracować w kroku home.';
+  String get homePlaceholderBody => 'Tutaj bÄ™dziesz pracowaÄ‡ w kroku home.';
 
   @override
   String homePlaceholderStatus(Object value) {
@@ -148,14 +148,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get homeRevenueCatKeysMissingBody =>
-      'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikację ponownie, zanim przetestujesz paywall.';
+      'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikacjÄ™ ponownie, zanim przetestujesz paywall.';
 
   @override
   String get currentSessionTitle => 'Aktualna sesja';
 
   @override
   String sessionUserId(Object value) {
-    return 'ID użytkownika: $value';
+    return 'ID uĹĽytkownika: $value';
   }
 
   @override
@@ -175,121 +175,121 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String sessionDisplayNameValue(Object value) {
-    return 'Nazwa wyświetlana: $value';
+    return 'Nazwa wyĹ›wietlana: $value';
   }
 
   @override
   String sessionFirstName(Object value) {
-    return 'Imię: $value';
+    return 'ImiÄ™: $value';
   }
 
   @override
-  String get developerToolsTitle => 'Narzędzia deweloperskie';
+  String get developerToolsTitle => 'NarzÄ™dzia deweloperskie';
 
   @override
-  String get retryButtonLabel => 'Spróbuj ponownie';
+  String get retryButtonLabel => 'SprĂłbuj ponownie';
 
   @override
   String get welcomeTitle => 'Witaj';
 
   @override
   String get welcomeBody =>
-      'Kontynuuj jako gość albo zaloguj się na istniejące konto.';
+      'Kontynuuj jako goĹ›Ä‡ albo zaloguj siÄ™ na istniejÄ…ce konto.';
 
   @override
-  String get continueAsGuestButtonLabel => 'Kontynuuj jako gość';
+  String get continueAsGuestButtonLabel => 'Kontynuuj jako goĹ›Ä‡';
 
   @override
-  String get loginButtonLabel => 'Zaloguj się';
+  String get loginButtonLabel => 'Zaloguj siÄ™';
 
   @override
   String get loginScreenTitle => 'Logowanie';
 
   @override
-  String get loginExistingAccountTitle => 'Zaloguj się na istniejące konto';
+  String get loginExistingAccountTitle => 'Zaloguj siÄ™ na istniejÄ…ce konto';
 
   @override
   String get loginExistingAccountBody =>
-      'Użyj adresu e-mail i hasła, aby przełączyć się na istniejące konto.';
+      'UĹĽyj adresu e-mail i hasĹ‚a, aby przeĹ‚Ä…czyÄ‡ siÄ™ na istniejÄ…ce konto.';
 
   @override
   String get emailFieldLabel => 'E-mail';
 
   @override
-  String get passwordFieldLabel => 'Hasło';
+  String get passwordFieldLabel => 'HasĹ‚o';
 
   @override
-  String get forgotPasswordButtonLabel => 'Nie pamiętasz hasła?';
+  String get forgotPasswordButtonLabel => 'Nie pamiÄ™tasz hasĹ‚a?';
 
   @override
-  String get forgotPasswordScreenTitle => 'Reset hasła';
+  String get forgotPasswordScreenTitle => 'Reset hasĹ‚a';
 
   @override
-  String get forgotPasswordTitle => 'Zresetuj hasło';
+  String get forgotPasswordTitle => 'Zresetuj hasĹ‚o';
 
   @override
   String get forgotPasswordBody =>
-      'Wpisz adres e-mail, a wyślemy Ci kod resetu hasła.';
+      'Wpisz adres e-mail, a wyĹ›lemy Ci kod resetu hasĹ‚a.';
 
   @override
-  String get sendResetCodeButtonLabel => 'Wyślij kod';
+  String get sendResetCodeButtonLabel => 'WyĹ›lij kod';
 
   @override
-  String get resetPasswordScreenTitle => 'Ustaw nowe hasło';
+  String get resetPasswordScreenTitle => 'Ustaw nowe hasĹ‚o';
 
   @override
   String get resetPasswordTitle => 'Wpisz kod resetu';
 
   @override
   String resetPasswordBody(Object email) {
-    return 'Wysłaliśmy kod resetu na adres $email. Wpisz go poniżej i ustaw nowe hasło.';
+    return 'WysĹ‚aliĹ›my kod resetu na adres $email. Wpisz go poniĹĽej i ustaw nowe hasĹ‚o.';
   }
 
   @override
   String get resetCodeFieldLabel => 'Kod resetu';
 
   @override
-  String get confirmPasswordFieldLabel => 'Potwierdź nowe hasło';
+  String get confirmPasswordFieldLabel => 'PotwierdĹş nowe hasĹ‚o';
 
   @override
-  String get resetPasswordButtonLabel => 'Zmień hasło';
+  String get resetPasswordButtonLabel => 'ZmieĹ„ hasĹ‚o';
 
   @override
-  String get passwordResetSuccessSnackbar => 'Hasło zostało zmienione';
+  String get passwordResetSuccessSnackbar => 'HasĹ‚o zostaĹ‚o zmienione';
 
   @override
-  String get switchAccountWarningTitle => 'Przełączasz konto';
+  String get switchAccountWarningTitle => 'PrzeĹ‚Ä…czasz konto';
 
   @override
   String get switchAccountWarningBody =>
-      'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa i Pro nie łączą się automatycznie.';
+      'Logowanie w tym miejscu przeĹ‚Ä…czy CiÄ™ z obecnego konta goĹ›cia na inne konto. Dane goĹ›cia i Pro nie Ĺ‚Ä…czÄ… siÄ™ automatycznie.';
 
   @override
-  String get passwordResetGuestWarningTitle => 'Przełączasz konto';
+  String get passwordResetGuestWarningTitle => 'PrzeĹ‚Ä…czasz konto';
 
   @override
   String get passwordResetGuestWarningBody =>
-      'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa i Pro nie łączą się automatycznie.';
+      'DokoĹ„czenie resetu hasĹ‚a przeĹ‚Ä…czy CiÄ™ z obecnego konta goĹ›cia na konto powiÄ…zane z tym adresem e-mail. Dane goĹ›cia i Pro nie Ĺ‚Ä…czÄ… siÄ™ automatycznie.';
 
   @override
   String get registerScreenTitle => 'Rejestracja';
 
   @override
-  String get secureGuestAccountTitle => 'Zabezpiecz to konto gościa';
+  String get secureGuestAccountTitle => 'Zabezpiecz to konto goĹ›cia';
 
   @override
   String get secureGuestAccountBody =>
-      'To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.';
+      'To zachowa Twoje obecne dane i poĹ‚Ä…czy to konto goĹ›cia z adresem e-mail oraz hasĹ‚em.';
 
   @override
-  String get registerButtonLabel => 'Zarejestruj się';
+  String get registerButtonLabel => 'Zarejestruj siÄ™';
 
   @override
   String get registerLoginInsteadHint =>
-      'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.';
+      'MoĹĽesz zamiast tego zalogowaÄ‡ siÄ™ na to konto. Logowanie przeĹ‚Ä…czy CiÄ™ z obecnego konta goĹ›cia â€” dane goĹ›cia i Pro nie Ĺ‚Ä…czÄ… siÄ™ automatycznie.';
 
   @override
-  String get registerLoginInsteadButtonLabel => 'Zaloguj się na to konto';
+  String get registerLoginInsteadButtonLabel => 'Zaloguj siÄ™ na to konto';
 
   @override
   String get profileSavedSnackbar => 'Profil zapisany';
@@ -301,14 +301,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profileTitle => 'Profil';
 
   @override
-  String get profileLanguageSectionTitle => 'Język aplikacji';
+  String get profileLanguageSectionTitle => 'JÄ™zyk aplikacji';
 
   @override
   String get profileLanguageSectionDescription =>
-      'Wybierz, czy aplikacja ma używać języka urządzenia, polskiego czy angielskiego.';
+      'Wybierz, czy aplikacja ma uĹĽywaÄ‡ jÄ™zyka urzÄ…dzenia, polskiego czy angielskiego.';
 
   @override
-  String get firstNameFieldLabel => 'Imię';
+  String get firstNameFieldLabel => 'ImiÄ™';
 
   @override
   String get editProfileTitle => 'Edytuj profil';
@@ -332,7 +332,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get childrenFieldLabel => 'Dzieci';
 
   @override
-  String get childrenFieldHint => 'Np. Gabrysia 1 rok, Antoś 5 lat';
+  String get childrenFieldHint => 'Np. Gabrysia 1 rok, AntoĹ› 5 lat';
 
   @override
   String get avatarFieldLabel => 'Avatar';
@@ -348,18 +348,18 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profileEmailReadOnlyHint =>
-      'Adres e-mail pochodzi z konta i nie można go tutaj zmienić.';
+      'Adres e-mail pochodzi z konta i nie moĹĽna go tutaj zmieniÄ‡.';
 
   @override
   String get errorProfileSessionMissing =>
-      'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.';
+      'Nie znaleziono aktywnej sesji. Zaloguj siÄ™ ponownie.';
 
   @override
   String get languageOptionSystem => 'Automatyczny';
 
   @override
   String get languageOptionSystemDescription =>
-      'Używa języka urządzenia. Dla nieobsługiwanych języków aplikacja wraca do English.';
+      'UĹĽywa jÄ™zyka urzÄ…dzenia. Dla nieobsĹ‚ugiwanych jÄ™zykĂłw aplikacja wraca do English.';
 
   @override
   String get languageOptionPolish => 'Polski';
@@ -368,69 +368,69 @@ class AppLocalizationsPl extends AppLocalizations {
   String get languageOptionEnglish => 'English';
 
   @override
-  String get saveFirstNameButtonLabel => 'Zapisz imię';
+  String get saveFirstNameButtonLabel => 'Zapisz imiÄ™';
 
   @override
   String get accountSecuredSnackbar => 'Konto zabezpieczone';
 
   @override
-  String get logoutButtonLabel => 'Wyloguj się';
+  String get logoutButtonLabel => 'Wyloguj siÄ™';
 
   @override
   String get buyProButtonLabel => 'Kup Pro';
 
   @override
-  String get restorePurchasesButtonLabel => 'Przywróć zakupy';
+  String get restorePurchasesButtonLabel => 'PrzywrĂłÄ‡ zakupy';
 
   @override
-  String get purchasesRestoredSnackbar => 'Zakupy przywrócone';
+  String get purchasesRestoredSnackbar => 'Zakupy przywrĂłcone';
 
   @override
-  String get proPlaceholderTitle => 'Zakupy Pro nie są jeszcze podłączone';
+  String get proPlaceholderTitle => 'Zakupy Pro nie sÄ… jeszcze podĹ‚Ä…czone';
 
   @override
   String get proPlaceholderBodyProfile =>
-      'Template ma już przygotowany flow upgrade do Pro w UI, ale prawdziwy paywall RevenueCat trzeba jeszcze podłączyć w etapie konfiguracji RevenueCat.';
+      'Template ma juĹĽ przygotowany flow upgrade do Pro w UI, ale prawdziwy paywall RevenueCat trzeba jeszcze podĹ‚Ä…czyÄ‡ w etapie konfiguracji RevenueCat.';
 
   @override
-  String get deleteAccountButtonLabel => 'Usuń konto';
+  String get deleteAccountButtonLabel => 'UsuĹ„ konto';
 
   @override
-  String get discardChangesTitle => 'Odrzucić zmiany?';
+  String get discardChangesTitle => 'OdrzuciÄ‡ zmiany?';
 
   @override
   String get discardChangesBody =>
-      'Masz niezapisane zmiany. Jeśli wyjdziesz teraz, zostaną utracone.';
+      'Masz niezapisane zmiany. JeĹ›li wyjdziesz teraz, zostanÄ… utracone.';
 
   @override
-  String get stayButtonLabel => 'Zostań';
+  String get stayButtonLabel => 'ZostaĹ„';
 
   @override
-  String get discardButtonLabel => 'Odrzuć';
+  String get discardButtonLabel => 'OdrzuÄ‡';
 
   @override
   String get closeButtonLabel => 'Zamknij';
 
   @override
-  String get protectProBannerTitle => 'Zabezpiecz dostęp do Pro';
+  String get protectProBannerTitle => 'Zabezpiecz dostÄ™p do Pro';
 
   @override
   String get protectProBannerBody =>
-      'To konto gościa ma już Pro. Zarejestruj to konto, aby nie stracić dostępu w przyszłości.';
+      'To konto goĹ›cia ma juĹĽ Pro. Zarejestruj to konto, aby nie straciÄ‡ dostÄ™pu w przyszĹ‚oĹ›ci.';
 
   @override
   String get developerDiagnosticsTitle => 'Diagnostyka tylko dla debug';
 
   @override
   String get developerDiagnosticsBody =>
-      'Użyj tego ekranu, aby sprawdzić lokalną konfigurację aplikacji i status integracji.';
+      'UĹĽyj tego ekranu, aby sprawdziÄ‡ lokalnÄ… konfiguracjÄ™ aplikacji i status integracji.';
 
   @override
-  String get revenueCatDisconnectedTitle => 'RevenueCat nie jest podłączony';
+  String get revenueCatDisconnectedTitle => 'RevenueCat nie jest podĹ‚Ä…czony';
 
   @override
   String get revenueCatDisconnectedBody =>
-      'Dodaj klucze RevenueCat do config/api-keys.json, gdy będziesz gotowy testować subskrypcje.';
+      'Dodaj klucze RevenueCat do config/api-keys.json, gdy bÄ™dziesz gotowy testowaÄ‡ subskrypcje.';
 
   @override
   String get revenueCatDebugMissingTestStoreTitle =>
@@ -438,7 +438,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get revenueCatDebugMissingTestStoreBody =>
-      'Buildy debug używają klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikację ponownie.';
+      'Buildy debug uĹĽywajÄ… klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikacjÄ™ ponownie.';
 
   @override
   String get sessionSectionTitle => 'Sesja';
@@ -450,19 +450,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get anonymousLabel => 'Anonimowy';
 
   @override
-  String get limitAccessLabel => 'Dostęp do limitów';
+  String get limitAccessLabel => 'DostÄ™p do limitĂłw';
 
   @override
   String get proLabel => 'Pro';
 
   @override
-  String get userIdLabel => 'ID użytkownika';
+  String get userIdLabel => 'ID uĹĽytkownika';
 
   @override
   String get emailLabel => 'E-mail';
 
   @override
-  String get displayNameLabel => 'Nazwa wyświetlana';
+  String get displayNameLabel => 'Nazwa wyĹ›wietlana';
 
   @override
   String get supabaseSectionTitle => 'Supabase';
@@ -507,7 +507,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get activeKeyTypeGooglePlay => 'Google Play';
 
   @override
-  String get proSourceLabel => 'Źródło Pro';
+  String get proSourceLabel => 'ĹąrĂłdĹ‚o Pro';
 
   @override
   String get proSourceRevenueCat => 'RevenueCat';
@@ -519,11 +519,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get missingValueLabel => 'brak';
 
   @override
-  String get debugForceProTitle => 'Debug: wymuś status Pro';
+  String get debugForceProTitle => 'Debug: wymuĹ› status Pro';
 
   @override
   String get debugForceProSubtitle =>
-      'Działa tylko bez aktywnego RevenueCat i tylko w debugowym narzędziu.';
+      'DziaĹ‚a tylko bez aktywnego RevenueCat i tylko w debugowym narzÄ™dziu.';
 
   @override
   String get storeScreenshotsSectionTitle => 'Store screenshots';
@@ -545,17 +545,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get missingSupabaseAgentPrompt =>
-      'Połącz `Supabase MCP` z moim projektem Supabase i uzupełnij `config/api-keys.json` wartościami `SUPABASE_URL` oraz `SUPABASE_PUBLISHABLE_KEY`.';
+      'PoĹ‚Ä…cz `Supabase MCP` z moim projektem Supabase i uzupeĹ‚nij `config/api-keys.json` wartoĹ›ciami `SUPABASE_URL` oraz `SUPABASE_PUBLISHABLE_KEY`.';
 
   @override
   String get missingSupabaseTitle => 'Brakuje kluczy Supabase';
 
   @override
   String get missingSupabaseBody =>
-      'Dodaj klucze Supabase do pliku konfiguracyjnego i uruchom aplikację ponownie.';
+      'Dodaj klucze Supabase do pliku konfiguracyjnego i uruchom aplikacjÄ™ ponownie.';
 
   @override
-  String get missingSupabaseFileLabel => 'Uzupełnij ten plik';
+  String get missingSupabaseFileLabel => 'UzupeĹ‚nij ten plik';
 
   @override
   String get missingSupabaseFilePath => 'config/api-keys.json';
@@ -578,15 +578,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get missingSupabaseStep3Title =>
-      'Krok 3: zamknij i otwórz aplikację ponownie';
+      'Krok 3: zamknij i otwĂłrz aplikacjÄ™ ponownie';
 
   @override
   String get missingSupabaseStep3Body =>
-      'Gdy agent uzupełni plik z kluczami, zamknij aplikację i uruchom ją jeszcze raz.';
+      'Gdy agent uzupeĹ‚ni plik z kluczami, zamknij aplikacjÄ™ i uruchom jÄ… jeszcze raz.';
 
   @override
   String get sharedUsersAgentPrompt =>
-      'Uruchom plik komendy `docs/commands/04_supabase/08_supabase-shared-users-setup.md` i doprowadź tabelę `shared_users` do minimalnej zgodności z tym projektem używając `Supabase MCP`.';
+      'Uruchom plik komendy `docs/commands/04_supabase/08_supabase-shared-users-setup.md` i doprowadĹş tabelÄ™ `shared_users` do minimalnej zgodnoĹ›ci z tym projektem uĹĽywajÄ…c `Supabase MCP`.';
 
   @override
   String get sharedUsersSetupTitle =>
@@ -594,7 +594,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sharedUsersSetupBody =>
-      'Aplikacja nie może wczytać dodatkowych danych użytkowników (takich jak np. imię), bo tabela `shared_users` nie istnieje albo jej struktura nie zgadza się z założeniami minimalnymi.';
+      'Aplikacja nie moĹĽe wczytaÄ‡ dodatkowych danych uĹĽytkownikĂłw (takich jak np. imiÄ™), bo tabela `shared_users` nie istnieje albo jej struktura nie zgadza siÄ™ z zaĹ‚oĹĽeniami minimalnymi.';
 
   @override
   String get sharedUsersGuideLabel => 'Skorzystaj z gotowej instrukcji:';
@@ -608,43 +608,43 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sharedUsersAiHelpBody =>
-      'Jeżeli Twój agent AI ma dostęp do Supabase MCP, ustawi wszystko wg. przygotowanej instrukcji za Ciebie autmatycznie.';
+      'JeĹĽeli TwĂłj agent AI ma dostÄ™p do Supabase MCP, ustawi wszystko wg. przygotowanej instrukcji za Ciebie autmatycznie.';
 
   @override
-  String get deleteAccountConfirmationTitle => 'Usuń konto';
+  String get deleteAccountConfirmationTitle => 'UsuĹ„ konto';
 
   @override
   String get deleteAccountPermanentWarning =>
-      'Twoje konto zostanie trwale usunięte wraz ze wszystkimi danymi. Tej operacji nie można cofnąć.';
+      'Twoje konto zostanie trwale usuniÄ™te wraz ze wszystkimi danymi. Tej operacji nie moĹĽna cofnÄ…Ä‡.';
 
   @override
   String get deleteAccountOtherAppsWarning =>
-      'Stracisz również dostęp do następujących aplikacji:';
+      'Stracisz rĂłwnieĹĽ dostÄ™p do nastÄ™pujÄ…cych aplikacji:';
 
   @override
   String get deleteAccountAppsCheckFailed =>
-      'Nie udało się sprawdzić, które inne aplikacje używają tego konta. Usunięcie nadal skasuje wspólne konto Supabase i może wpłynąć na inne aplikacje tego developera.';
+      'Nie udaĹ‚o siÄ™ sprawdziÄ‡, ktĂłre inne aplikacje uĹĽywajÄ… tego konta. UsuniÄ™cie nadal skasuje wspĂłlne konto Supabase i moĹĽe wpĹ‚ynÄ…Ä‡ na inne aplikacje tego developera.';
 
   @override
   String get deleteAccountCheckboxLabel =>
-      'Rozumiem, że dane we wszystkich aplikacjach zostaną usunięte';
+      'Rozumiem, ĹĽe dane we wszystkich aplikacjach zostanÄ… usuniÄ™te';
 
   @override
   String get deleteAccountCheckboxLabelSimple =>
-      'Rozumiem, że ta operacja jest nieodwracalna';
+      'Rozumiem, ĹĽe ta operacja jest nieodwracalna';
 
   @override
-  String get deleteAccountSuccessSnackbar => 'Konto usunięte';
+  String get deleteAccountSuccessSnackbar => 'Konto usuniÄ™te';
 
   @override
-  String get deleteAccountConfirmButton => 'Usuń moje konto';
+  String get deleteAccountConfirmButton => 'UsuĹ„ moje konto';
 
   @override
-  String get reviewDebugDialogTitle => 'Debug: prośba o ocenę';
+  String get reviewDebugDialogTitle => 'Debug: proĹ›ba o ocenÄ™';
 
   @override
   String get reviewDebugDialogBody =>
-      'Build produkcyjny spróbowałby teraz pokazać natywną prośbę o ocenę aplikacji.';
+      'Build produkcyjny sprĂłbowaĹ‚by teraz pokazaÄ‡ natywnÄ… proĹ›bÄ™ o ocenÄ™ aplikacji.';
 
   @override
   String get reviewDebugDialogOkButtonLabel => 'OK';
@@ -653,19 +653,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get connectivityLabel => 'Internet';
 
   @override
-  String get connectivityStatusConnected => 'połączony';
+  String get connectivityStatusConnected => 'poĹ‚Ä…czony';
 
   @override
-  String get connectivityStatusDisconnected => 'brak połączenia';
+  String get connectivityStatusDisconnected => 'brak poĹ‚Ä…czenia';
 
   @override
   String get connectivityStatusChecking => 'sprawdzanie...';
 
   @override
-  String get connectivityOfflineBanner => 'Brak połączenia z internetem';
+  String get connectivityOfflineBanner => 'Brak poĹ‚Ä…czenia z internetem';
 
   @override
-  String get homeCategorySalesPlatform => 'Platforma Sprzedażowa';
+  String get homeCategorySalesPlatform => 'Platforma SprzedaĹĽowa';
 
   @override
   String get homeCategoryAttractions => 'Atrakcje';
@@ -689,22 +689,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeCategoryTutoring => 'Korepetycje';
 
   @override
-  String get homeCategoryExtracurricular => 'Zajęcia Dodatkowe';
+  String get homeCategoryExtracurricular => 'ZajÄ™cia Dodatkowe';
 
   @override
   String get homeCategoryNannies => 'Nianie';
 
   @override
-  String get homeSellDialogTitle => 'Platforma Sprzedażowa';
+  String get homeSellDialogTitle => 'Platforma SprzedaĹĽowa';
 
   @override
-  String get homeSellDialogChooseOption => 'Wybierz opcję:';
+  String get homeSellDialogChooseOption => 'Wybierz opcjÄ™:';
 
   @override
   String get homeSellOptionSell => 'Sprzedam';
 
   @override
-  String get homeSellOptionSellDescription => 'Opublikuj ofertę sprzedaży';
+  String get homeSellOptionSellDescription => 'Opublikuj ofertÄ™ sprzedaĹĽy';
 
   @override
   String get homeSellOptionGive => 'Oddam';
@@ -713,7 +713,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeSellOptionGiveDescription => 'Oddaj rzecz za darmo';
 
   @override
-  String get homeSellOptionBuy => 'Kupię';
+  String get homeSellOptionBuy => 'KupiÄ™';
 
   @override
   String get homeSellOptionBuyDescription => 'Szukam rzeczy do kupienia';
@@ -722,25 +722,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeSellDialogClose => 'Zamknij';
 
   @override
-  String get myListingsTitle => 'Twoje ogłoszenia';
+  String get myListingsTitle => 'Twoje ogĹ‚oszenia';
 
   @override
-  String get myListingsEntrySubtitle => 'Aktywne, zakończone i rezerwacje';
+  String get myListingsEntrySubtitle => 'Aktywne, zakoĹ„czone i rezerwacje';
 
   @override
   String get myListingsTabActive => 'Aktywne';
 
   @override
-  String get myListingsTabFinished => 'Zakończone';
+  String get myListingsTabFinished => 'ZakoĹ„czone';
 
   @override
   String get myListingsTabReserved => 'Rezerwacje';
 
   @override
-  String get myListingsEmptyActive => 'Nie masz jeszcze aktywnych ogłoszeń.';
+  String get myListingsEmptyActive => 'Nie masz jeszcze aktywnych ogĹ‚oszeĹ„.';
 
   @override
-  String get myListingsEmptyFinished => 'Brak zakończonych ogłoszeń.';
+  String get myListingsEmptyFinished => 'Brak zakoĹ„czonych ogĹ‚oszeĹ„.';
 
   @override
   String get myListingsEmptyReserved => 'Brak rezerwacji.';
@@ -754,14 +754,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get listingStatusActive => 'Aktywne';
 
   @override
-  String get listingStatusFinished => 'Zakończone';
+  String get listingStatusFinished => 'ZakoĹ„czone';
 
   @override
   String get listingStatusReserved => 'Zarezerwowane';
 
   @override
   String listingPriceLabel(String price) {
-    return '$price zł';
+    return '$price zĹ‚';
   }
 
   @override
@@ -774,7 +774,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chatTabTrash => 'Kosz';
 
   @override
-  String get chatEmptyCurrent => 'Brak aktualnych rozmów.';
+  String get chatEmptyCurrent => 'Brak aktualnych rozmĂłw.';
 
   @override
   String get chatEmptyTrash => 'Kosz jest pusty.';
@@ -786,7 +786,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellNavReservations => 'Rezerwacje';
 
   @override
-  String get sellNavAddListing => 'Dodaj';
+  String get sellNavAddListing => 'Dodaj ogĹ‚oszenie';
 
   @override
   String get sellNavChat => 'Czat';
@@ -804,35 +804,35 @@ class AppLocalizationsPl extends AppLocalizations {
   String get watchedTitle => 'Obserwowane';
 
   @override
-  String get watchedEmpty => 'Brak obserwowanych przedmiotów.';
+  String get watchedEmpty => 'Brak obserwowanych przedmiotĂłw.';
 
   @override
-  String get sellScreenTitle => 'Platforma Sprzedażowa';
+  String get sellScreenTitle => 'Platforma SprzedaĹĽowa';
 
   @override
   String get sellSearchHint => 'Szukaj po tytule lub dzielnicy...';
 
   @override
-  String get sellSearchByPhotoTooltip => 'Szukaj po zdjęciu';
+  String get sellSearchByPhotoTooltip => 'Szukaj po zdjÄ™ciu';
 
   @override
-  String get sellPhotoSourceTitle => 'Szukaj po zdjęciu';
+  String get sellPhotoSourceTitle => 'Szukaj po zdjÄ™ciu';
 
   @override
-  String get sellPhotoTakePhoto => 'Zrób zdjęcie';
+  String get sellPhotoTakePhoto => 'ZrĂłb zdjÄ™cie';
 
   @override
   String get sellPhotoChooseGallery => 'Wybierz z galerii';
 
   @override
-  String get sellPhotoSearchActive => 'Szukanie po zdjęciu';
+  String get sellPhotoSearchActive => 'Szukanie po zdjÄ™ciu';
 
   @override
   String get sellPhotoSearchError =>
-      'Nie udało się wczytać zdjęcia. Spróbuj ponownie.';
+      'Nie udaĹ‚o siÄ™ wczytaÄ‡ zdjÄ™cia. SprĂłbuj ponownie.';
 
   @override
-  String get sellClearSearchTooltip => 'Wyczyść';
+  String get sellClearSearchTooltip => 'WyczyĹ›Ä‡';
 
   @override
   String get sellFilterTooltip => 'Filtry';
@@ -847,7 +847,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellViewMosaicTooltip => 'Mozaika';
 
   @override
-  String get sellNearbyTitle => 'Ogłoszenia z okolicy';
+  String get sellNearbyTitle => 'OgĹ‚oszenia z okolicy';
 
   @override
   String get sellResultsTitle => 'Wyniki wyszukiwania';
@@ -858,13 +858,13 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get sellNoResultsTitle => 'Brak wyników';
+  String get sellNoResultsTitle => 'Brak wynikĂłw';
 
   @override
-  String get sellNoResultsBody => 'Spróbuj zmienić frazę lub filtry.';
+  String get sellNoResultsBody => 'SprĂłbuj zmieniÄ‡ frazÄ™ lub filtry.';
 
   @override
-  String get sellClearFiltersButton => 'Wyczyść filtry';
+  String get sellClearFiltersButton => 'WyczyĹ›Ä‡ filtry';
 
   @override
   String get sellNewBadge => 'Nowe';
@@ -873,13 +873,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellReserveTooltip => 'Zarezerwuj na 8 h';
 
   @override
-  String get sellCancelReservationTooltip => 'Anuluj rezerwację';
+  String get sellCancelReservationTooltip => 'Anuluj rezerwacjÄ™';
 
   @override
   String get sellWatchTooltip => 'Dodaj do obserwowanych';
 
   @override
-  String get sellUnwatchTooltip => 'Usuń z obserwowanych';
+  String get sellUnwatchTooltip => 'UsuĹ„ z obserwowanych';
 
   @override
   String sellDistanceLabel(String distance) {
@@ -893,10 +893,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get filtersApplyButton => 'Zastosuj';
 
   @override
-  String get filtersResetButton => 'Wyczyść';
+  String get filtersResetButton => 'WyczyĹ›Ä‡';
 
   @override
-  String get filtersGenderTitle => 'Płeć';
+  String get filtersGenderTitle => 'PĹ‚eÄ‡';
 
   @override
   String get filtersColorTitle => 'Kolor';
@@ -920,7 +920,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get filtersPriceToLabel => 'Do';
 
   @override
-  String get filtersPriceSuffix => 'zł';
+  String get filtersPriceSuffix => 'zĹ‚';
 
   @override
   String get filtersOnlyNewLabel => 'Tylko nowe';
@@ -937,25 +937,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sortNewest => 'Od najnowszych';
 
   @override
-  String get sortCheapest => 'Od najtańszych';
+  String get sortCheapest => 'Od najtaĹ„szych';
 
   @override
-  String get sortMostExpensive => 'Od najdroższych';
+  String get sortMostExpensive => 'Od najdroĹĽszych';
 
   @override
-  String get sortNearest => 'Najbliżej mnie';
+  String get sortNearest => 'NajbliĹĽej mnie';
 
   @override
   String get genderGirl => 'Dla dziewczynki';
 
   @override
-  String get genderBoy => 'Dla chłopca';
+  String get genderBoy => 'Dla chĹ‚opca';
 
   @override
   String get genderUnisex => 'Uniwersalne';
 
   @override
-  String get colorPink => 'Różowy';
+  String get colorPink => 'RĂłĹĽowy';
 
   @override
   String get colorBlue => 'Niebieski';
@@ -967,7 +967,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get colorRed => 'Czerwony';
 
   @override
-  String get colorYellow => 'Żółty';
+  String get colorYellow => 'Ĺ»ĂłĹ‚ty';
 
   @override
   String get colorGrey => 'Szary';
@@ -976,10 +976,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get colorBlack => 'Czarny';
 
   @override
-  String get colorWhite => 'Biały';
+  String get colorWhite => 'BiaĹ‚y';
 
   @override
-  String get colorOrange => 'Pomarańczowy';
+  String get colorOrange => 'PomaraĹ„czowy';
 
   @override
   String get colorNavy => 'Granatowy';
@@ -988,16 +988,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get colorPurple => 'Fioletowy';
 
   @override
-  String get colorBrown => 'Brązowy';
+  String get colorBrown => 'BrÄ…zowy';
 
   @override
-  String get colorBeige => 'Beżowy';
+  String get colorBeige => 'BeĹĽowy';
 
   @override
   String get colorMulticolor => 'Wielokolorowy';
 
   @override
-  String get categoryStrollers => 'Wózki';
+  String get categoryStrollers => 'WĂłzki';
 
   @override
   String get categoryCarSeats => 'Foteliki';
@@ -1012,8 +1012,193 @@ class AppLocalizationsPl extends AppLocalizations {
   String get categoryFurniture => 'Meble';
 
   @override
-  String get categoryBooks => 'Książki';
+  String get categoryBooks => 'KsiÄ…ĹĽki';
 
   @override
   String get categoryOther => 'Inne';
+
+  @override
+  String get cancelButtonLabel => 'Anuluj';
+
+  @override
+  String get listingFormAddTitle => 'Dodaj ogĹ‚oszenie';
+
+  @override
+  String get listingFormEditTitle => 'Edytuj ogĹ‚oszenie';
+
+  @override
+  String get listingFormPhotosLabel => 'ZdjÄ™cia';
+
+  @override
+  String get listingFormPhotosHint =>
+      'Dodaj do 5 zdjÄ™Ä‡. Pierwsze bÄ™dzie zdjÄ™ciem gĹ‚Ăłwnym.';
+
+  @override
+  String get listingFormAddPhoto => 'Dodaj';
+
+  @override
+  String get listingFormPhotoSourceTitle => 'Dodaj zdjÄ™cie';
+
+  @override
+  String get listingFormTitleLabel => 'TytuĹ‚ ogĹ‚oszenia';
+
+  @override
+  String get listingFormTitleHint => 'np. WĂłzek dzieciÄ™cy 3w1';
+
+  @override
+  String get listingFormCategoryLabel => 'Kategoria';
+
+  @override
+  String get listingFormDescriptionLabel => 'Opis';
+
+  @override
+  String get listingFormDescriptionHint =>
+      'Opisz przedmiot, jego stan i sposĂłb odbioru...';
+
+  @override
+  String get listingFormGenerateDescription => 'Wygeneruj opis AI';
+
+  @override
+  String get listingFormGeneratingDescription => 'Generowanie opisu...';
+
+  @override
+  String get listingFormAiHint =>
+      'Opis powstanie na podstawie tytuĹ‚u, zdjÄ™Ä‡ i informacji o przedmiocie. MoĹĽesz go pĂłĹşniej edytowaÄ‡.';
+
+  @override
+  String get listingFormDistrictLabel => 'Dzielnica';
+
+  @override
+  String get listingFormPhoneLabel => 'Telefon';
+
+  @override
+  String get listingFormPhoneHint => 'np. 512 345 678';
+
+  @override
+  String get listingFormPriceLabel => 'Cena (zĹ‚)';
+
+  @override
+  String get listingFormConditionLabel => 'Stan';
+
+  @override
+  String get listingFormBrandLabel => 'Marka';
+
+  @override
+  String get listingFormSave => 'Zapisz ogĹ‚oszenie';
+
+  @override
+  String get listingFormCreated => 'OgĹ‚oszenie zostaĹ‚o dodane.';
+
+  @override
+  String get listingFormUpdated => 'OgĹ‚oszenie zostaĹ‚o zaktualizowane.';
+
+  @override
+  String get listingFormErrorTitleRequired => 'Podaj tytuĹ‚ ogĹ‚oszenia.';
+
+  @override
+  String get listingFormErrorCategoryRequired => 'Wybierz kategoriÄ™.';
+
+  @override
+  String get listingFormErrorConditionRequired => 'Wybierz stan przedmiotu.';
+
+  @override
+  String get listingFormErrorBrandRequired => 'Wybierz markÄ™.';
+
+  @override
+  String get listingFormErrorDistrictRequired => 'Wybierz dzielnicÄ™.';
+
+  @override
+  String get listingFormErrorPhoneRequired => 'Podaj numer telefonu.';
+
+  @override
+  String get listingFormErrorPriceRequired => 'Podaj cenÄ™.';
+
+  @override
+  String get listingFormErrorPriceInvalid => 'Cena musi byÄ‡ liczbÄ….';
+
+  @override
+  String get listingFormPhotosLimit => 'MoĹĽesz dodaÄ‡ maksymalnie 5 zdjÄ™Ä‡.';
+
+  @override
+  String get listingBrandOther => 'Inna marka';
+
+  @override
+  String get conditionNew => 'Nowy';
+
+  @override
+  String get conditionLikeNew => 'Jak nowy';
+
+  @override
+  String get conditionVeryGood => 'Bardzo dobry';
+
+  @override
+  String get conditionGood => 'Dobry';
+
+  @override
+  String get conditionUsed => 'UĹĽywany';
+
+  @override
+  String get conditionForRepair => 'Do naprawy';
+
+  @override
+  String get myListingsActionsTooltip => 'Opcje ogĹ‚oszenia';
+
+  @override
+  String get myListingsEdit => 'Edytuj';
+
+  @override
+  String get myListingsEnd => 'ZakoĹ„cz ogĹ‚oszenie';
+
+  @override
+  String get myListingsRefresh => 'OdĹ›wieĹĽ ogĹ‚oszenie';
+
+  @override
+  String get myListingsShare => 'UdostÄ™pnij';
+
+  @override
+  String get myListingsStats => 'Statystyki';
+
+  @override
+  String get myListingsEndConfirmTitle => 'ZakoĹ„czyÄ‡ ogĹ‚oszenie?';
+
+  @override
+  String get myListingsEndConfirmBody =>
+      'OgĹ‚oszenie zniknie z wynikĂłw wyszukiwania. Tej operacji nie moĹĽna cofnÄ…Ä‡.';
+
+  @override
+  String get myListingsEnded => 'OgĹ‚oszenie zostaĹ‚o zakoĹ„czone.';
+
+  @override
+  String get myListingsRefreshed => 'OgĹ‚oszenie zostaĹ‚o odĹ›wieĹĽone.';
+
+  @override
+  String get myListingsRefreshHint =>
+      'OdĹ›wieĹĽenie jest dostÄ™pne po 14 dniach od publikacji.';
+
+  @override
+  String get myListingsStatsTitle => 'Statystyki ogĹ‚oszenia';
+
+  @override
+  String get myListingsStatsViews => 'WyĹ›wietlenia';
+
+  @override
+  String get myListingsStatsWatched => 'ObserwujÄ…cy';
+
+  @override
+  String get myListingsStatsReserved => 'Rezerwacja';
+
+  @override
+  String get myListingsStatsReservedYes => 'Tak';
+
+  @override
+  String get myListingsStatsReservedNo => 'Nie';
+
+  @override
+  String myListingsShareText(String title, String price, String district) {
+    return '$title â€” $price zĹ‚, $district. Zobacz w DzieciÄ™cy Lublin!';
+  }
+
+  @override
+  String get myListingsShareError =>
+      'Nie udaĹ‚o siÄ™ udostÄ™pniÄ‡ ogĹ‚oszenia. SprĂłbuj ponownie.';
 }

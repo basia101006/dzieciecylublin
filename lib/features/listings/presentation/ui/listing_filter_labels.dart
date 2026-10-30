@@ -42,6 +42,22 @@ String listingCategoryLabel(AppLocalizations l10n, String key) {
   };
 }
 
+String listingConditionLabel(AppLocalizations l10n, String key) {
+  return switch (key) {
+    'new' => l10n.conditionNew,
+    'likeNew' => l10n.conditionLikeNew,
+    'veryGood' => l10n.conditionVeryGood,
+    'good' => l10n.conditionGood,
+    'used' => l10n.conditionUsed,
+    'forRepair' => l10n.conditionForRepair,
+    _ => key,
+  };
+}
+
+String listingBrandLabel(AppLocalizations l10n, String key) {
+  return key == 'other' ? l10n.listingBrandOther : key;
+}
+
 String listingSortLabel(AppLocalizations l10n, ListingSortOption option) {
   return switch (option) {
     ListingSortOption.newest => l10n.sortNewest,

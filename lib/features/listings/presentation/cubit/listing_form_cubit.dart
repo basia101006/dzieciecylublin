@@ -1,0 +1,207 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
+
+import '../../../../app/session/data/repositories/session_repository.dart';
+import '../../../../app/session/models/session_status_model.dart';
+import '../../../../shared/error_messages.dart';
+import '../../data/repositories/listing_repository.dart';
+import '../../models/listing_description_generator.dart';
+import '../../models/listing_draft.dart';
+import '../../models/listing_model.dart';
+
+part 'listing_form_cubit.freezed.dart';
+
+@freezed
+abstract class ListingFormState with _$ListingFormState {
+  const factory ListingFormState({
+    @Default('') String title,
+    @Default('') String description,
+    @Default('') String district,
+    @Default('') String phone,
+    @Default('') String price,
+    @Default('') String category,
+    @Default('') String condition,
+    @Default('') String brand,
+    @Default(<Uint8List>[]) List<Uint8List> photos,
+    @Default(false) bool isEditing,
+    @Default(false) bool isGeneratingDescription,
+    @Default(false) bool isSaving,
+    @Default(false) bool isSaved,
+    String? errorKey,
+  }) = _ListingFormState;
+}
+
+/// Create/edit form for a marketplace listing. The screen owns the text
+/// controllers and mirrors every change here so validation and saving stay
+/// testable.
+@injectable
+class ListingFormCubit extends Cubit<ListingFormState> {
+  ListingFormCubit(this._sessionRepository, this._listingRepository)
+    : super(const ListingFormState());
+
+  final SessionRepository _sessionRepository;
+  final ListingRepository _listingRepository;
+
+  String? _editingId;
+
+  /// Prefills the form when editing. Safe to call with null for a new listing.
+  void initialize(ListingModel? listing) {
+    if (listing == null) return;
+    _editingId = listing.id;
+    emit(
+      state.copyWith(
+        isEditing: true,
+        title: listing.title,
+        description: listing.description,
+        district: listing.district,
+        phone: listing.phone,
+        price: listing.pricePln.toString(),
+        category: listing.category,
+        condition: listing.condition,
+        brand: listing.brand,
+      ),
+    );
+  }
+
+  void titleChanged(String value) =>
+      emit(state.copyWith(title: value, errorKey: null));
+
+  void descriptionChanged(String value) =>
+      emit(state.copyWith(description: value, errorKey: null));
+
+  void districtChanged(String value) =>
+      emit(state.copyWith(district: value, errorKey: null));
+
+  void phoneChanged(String value) =>
+      emit(state.copyWith(phone: value, errorKey: null));
+
+  void priceChanged(String value) =>
+      emit(state.copyWith(price: value, errorKey: null));
+
+  void categoryChanged(String value) =>
+      emit(state.copyWith(category: value, errorKey: null));
+
+  void conditionChanged(String value) =>
+      emit(state.copyWith(condition: value, errorKey: null));
+
+  void brandChanged(String value) =>
+      emit(state.copyWith(brand: value, errorKey: null));
+
+  void addPhotos(List<Uint8List> photos) {
+    if (photos.isEmpty) return;
+    final merged = [...state.photos, ...photos].take(5).toList(growable: false);
+    emit(state.copyWith(photos: merged, errorKey: null));
+  }
+
+  void removePhoto(int index) {
+    if (index < 0 || index >= state.photos.length) return;
+    final photos = [...state.photos]..removeAt(index);
+    emit(state.copyWith(photos: photos));
+  }
+
+  /// Preview stand-in for the AI backend: composes a description from the
+  /// fields already entered and a short simulated latency.
+  Future<void> generateDescription() async {
+    if (state.isGeneratingDescription || state.isSaving) return;
+
+    emit(state.copyWith(isGeneratingDescription: true, errorKey: null));
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      if (isClosed) return;
+
+      final description = buildAiListingDescription(
+        title: state.title,
+        category: state.category,
+        condition: state.condition,
+        brand: state.brand,
+        district: state.district,
+        pricePln: int.tryParse(state.price.trim()) ?? 0,
+        photoCount: state.photos.length,
+      );
+      emit(
+        state.copyWith(
+          description: description,
+          isGeneratingDescription: false,
+        ),
+      );
+    } catch (error, stackTrace) {
+      debugPrint('❌ [ListingFormCubit] generateDescription error: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isGeneratingDescription: false,
+            errorKey: mapErrorToKey(error),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> save() async {
+    if (state.isSaving) return;
+
+    final validationKey = _validate();
+    if (validationKey != null) {
+      emit(state.copyWith(errorKey: validationKey));
+      return;
+    }
+
+    final userId = _sessionRepository.current.sessionOrNull?.userId;
+    if (userId == null) {
+      emit(state.copyWith(errorKey: 'profile_session_missing'));
+      return;
+    }
+
+    emit(state.copyWith(isSaving: true, errorKey: null));
+    try {
+      final draft = ListingDraft(
+        title: state.title.trim(),
+        description: state.description.trim(),
+        pricePln: int.parse(state.price.trim()),
+        district: state.district,
+        category: state.category,
+        condition: state.condition,
+        brand: state.brand,
+        phone: state.phone.trim(),
+        color: '',
+        photoCount: state.photos.length,
+      );
+
+      final editingId = _editingId;
+      if (editingId != null) {
+        await _listingRepository.updateListing(editingId, draft);
+      } else {
+        await _listingRepository.createListing(userId, draft);
+      }
+
+      if (!isClosed) {
+        emit(state.copyWith(isSaving: false, isSaved: true));
+      }
+    } catch (error, stackTrace) {
+      debugPrint('❌ [ListingFormCubit] save error: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(
+          state.copyWith(isSaving: false, errorKey: mapErrorToKey(error)),
+        );
+      }
+    }
+  }
+
+  String? _validate() {
+    if (state.title.trim().isEmpty) return 'listing_form_title_required';
+    if (state.category.isEmpty) return 'listing_form_category_required';
+    if (state.condition.isEmpty) return 'listing_form_condition_required';
+    if (state.brand.isEmpty) return 'listing_form_brand_required';
+    if (state.district.isEmpty) return 'listing_form_district_required';
+    if (state.phone.trim().isEmpty) return 'listing_form_phone_required';
+    if (state.price.trim().isEmpty) return 'listing_form_price_required';
+    if (int.tryParse(state.price.trim()) == null) {
+      return 'listing_form_price_invalid';
+    }
+    return null;
+  }
+}

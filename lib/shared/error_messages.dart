@@ -122,6 +122,15 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'shared_users_setup_required' => l10n.errorSharedUsersSetupRequired,
     'delete_account_not_implemented' => l10n.errorDeleteAccountNotImplemented,
     'profile_session_missing' => l10n.errorProfileSessionMissing,
+    'listing_form_title_required' => l10n.listingFormErrorTitleRequired,
+    'listing_form_category_required' => l10n.listingFormErrorCategoryRequired,
+    'listing_form_condition_required' =>
+      l10n.listingFormErrorConditionRequired,
+    'listing_form_brand_required' => l10n.listingFormErrorBrandRequired,
+    'listing_form_district_required' => l10n.listingFormErrorDistrictRequired,
+    'listing_form_phone_required' => l10n.listingFormErrorPhoneRequired,
+    'listing_form_price_required' => l10n.listingFormErrorPriceRequired,
+    'listing_form_price_invalid' => l10n.listingFormErrorPriceInvalid,
     'unknown_error' || null => l10n.errorUnknown,
     _ => l10n.errorWithKey(errorKey),
   };
