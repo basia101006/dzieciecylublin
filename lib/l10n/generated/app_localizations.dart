@@ -1502,10 +1502,16 @@ abstract class AppLocalizations {
   /// **'Obserwowane'**
   String get sellNavWatched;
 
+  /// No description provided for @sellNavReservations.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacje'**
+  String get sellNavReservations;
+
   /// No description provided for @sellNavAddListing.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj ogłoszenie'**
+  /// **'Dodaj'**
   String get sellNavAddListing;
 
   /// No description provided for @sellNavChat.
@@ -1519,6 +1525,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Profil'**
   String get sellNavProfile;
+
+  /// No description provided for @reservationsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacje'**
+  String get reservationsTitle;
+
+  /// No description provided for @reservationsEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak aktywnych rezerwacji.'**
+  String get reservationsEmpty;
 
   /// No description provided for @sellScreenTitle.
   ///

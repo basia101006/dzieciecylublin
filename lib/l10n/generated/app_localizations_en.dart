@@ -781,13 +781,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellNavWatched => 'Watched';
 
   @override
-  String get sellNavAddListing => 'Add listing';
+  String get sellNavReservations => 'Reservations';
+
+  @override
+  String get sellNavAddListing => 'Add';
 
   @override
   String get sellNavChat => 'Chat';
 
   @override
   String get sellNavProfile => 'Profile';
+
+  @override
+  String get reservationsTitle => 'Reservations';
+
+  @override
+  String get reservationsEmpty => 'No active reservations.';
 
   @override
   String get sellScreenTitle => 'Sales Platform';

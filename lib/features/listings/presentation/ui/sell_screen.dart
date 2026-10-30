@@ -17,6 +17,7 @@ import 'photo_search.dart';
 import 'widgets/listing_filters_sheet.dart';
 import 'widgets/listing_result_card.dart';
 import 'widgets/listing_sort_sheet.dart';
+import 'widgets/reservations_sheet.dart';
 
 /// Sales platform: search, filters, sorting and three result layouts.
 class SellScreen extends StatelessWidget {
@@ -222,6 +223,7 @@ class _SellViewState extends State<_SellView> {
         ],
       ),
       bottomNavigationBar: _BottomNav(
+        onOpenReservations: () => showReservationsSheet(context),
         onOpenProfile: widget.onOpenProfile,
         onOpenChat: widget.onOpenChat,
       ),
@@ -731,10 +733,12 @@ class _SearchError extends StatelessWidget {
 
 class _BottomNav extends StatelessWidget {
   const _BottomNav({
+    required this.onOpenReservations,
     required this.onOpenProfile,
     required this.onOpenChat,
   });
 
+  final VoidCallback onOpenReservations;
   final VoidCallback onOpenProfile;
   final VoidCallback onOpenChat;
 
@@ -749,9 +753,11 @@ class _BottomNav extends StatelessWidget {
       currentIndex: 0,
       onTap: (index) {
         switch (index) {
-          case 2:
-            onOpenChat();
+          case 1:
+            onOpenReservations();
           case 3:
+            onOpenChat();
+          case 4:
             onOpenProfile();
         }
       },
@@ -759,6 +765,10 @@ class _BottomNav extends StatelessWidget {
         BottomNavigationBarItem(
           icon: const Icon(Icons.favorite_border),
           label: l10n.sellNavWatched,
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.event_available_outlined),
+          label: l10n.sellNavReservations,
         ),
         BottomNavigationBarItem(
           icon: const Icon(Icons.add_circle_outline),

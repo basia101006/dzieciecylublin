@@ -389,6 +389,22 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
+      'lists active reservations even when filters hide them',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.reserveListing('listing-1');
+        cubit.setQuery('LSM');
+      },
+      verify: (cubit) {
+        expect(cubit.state.results.map((listing) => listing.id), ['listing-3']);
+        expect(cubit.reservedListings.map((listing) => listing.id), [
+          'listing-1',
+        ]);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
       'emits an error when the feed stream fails',
       build: buildCubit,
       act: (cubit) async {

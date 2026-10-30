@@ -783,13 +783,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellNavWatched => 'Obserwowane';
 
   @override
-  String get sellNavAddListing => 'Dodaj ogłoszenie';
+  String get sellNavReservations => 'Rezerwacje';
+
+  @override
+  String get sellNavAddListing => 'Dodaj';
 
   @override
   String get sellNavChat => 'Czat';
 
   @override
   String get sellNavProfile => 'Profil';
+
+  @override
+  String get reservationsTitle => 'Rezerwacje';
+
+  @override
+  String get reservationsEmpty => 'Brak aktywnych rezerwacji.';
 
   @override
   String get sellScreenTitle => 'Platforma Sprzedażowa';

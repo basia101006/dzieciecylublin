@@ -125,6 +125,18 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     _emitResults(state.copyWith(watchedIds: watchedIds));
   }
 
+  /// Reserved listings from the full feed, including ones hidden by the
+  /// current search query or filters.
+  List<ListingModel> get reservedListings {
+    final now = DateTime.now();
+    return _allListings
+        .where(
+          (listing) =>
+              state.reservations[listing.id]?.isAfter(now) ?? false,
+        )
+        .toList();
+  }
+
   /// Safe to call repeatedly: cancels the previous subscription first.
   void retry() => _subscribeToFeed();
 
