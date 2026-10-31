@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import '../../../../shared/error_messages.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../models/listing_filters.dart';
+import '../../models/listing_matcher.dart';
 import '../../models/listing_model.dart';
 import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
@@ -169,50 +170,12 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   }
 
   List<ListingModel> _computeResults(ListingSearchState next) {
-    final query = next.query.trim().toLowerCase();
-    final filters = next.filters;
-
-    final filtered = _allListings.where((listing) {
-      if (query.isNotEmpty) {
-        final matchesTitle = listing.title.toLowerCase().contains(query);
-        final matchesDescription = listing.description
-            .toLowerCase()
-            .contains(query);
-        final matchesDistrict = listing.district.toLowerCase().contains(query);
-        if (!matchesTitle && !matchesDescription && !matchesDistrict) {
-          return false;
-        }
-      }
-
-      if (filters.genders.isNotEmpty &&
-          !filters.genders.contains(listing.gender)) {
-        return false;
-      }
-      if (filters.colors.isNotEmpty &&
-          !filters.colors.contains(listing.color)) {
-        return false;
-      }
-      if (filters.sizes.isNotEmpty && !filters.sizes.contains(listing.size)) {
-        return false;
-      }
-      if (filters.categories.isNotEmpty &&
-          !filters.categories.contains(listing.category)) {
-        return false;
-      }
-      if (filters.districts.isNotEmpty &&
-          !filters.districts.contains(listing.district)) {
-        return false;
-      }
-      if (filters.priceFrom != null && listing.pricePln < filters.priceFrom!) {
-        return false;
-      }
-      if (filters.priceTo != null && listing.pricePln > filters.priceTo!) {
-        return false;
-      }
-      if (filters.onlyNew && !listing.isNew) return false;
-
-      return true;
-    }).toList();
+    final filtered = _allListings
+        .where(
+          (listing) =>
+              listingMatchesSearch(listing, next.query, next.filters),
+        )
+        .toList();
 
     filtered.sort(_comparatorFor(next.sort));
     return List<ListingModel>.unmodifiable(filtered);

@@ -7,6 +7,7 @@ import '../features/connectivity/presentation/widgets/connectivity_banner.dart';
 import '../l10n/l10n.dart';
 import 'locale/presentation/cubit/app_locale_cubit.dart';
 import 'navigation/session_navigation_observer.dart';
+import 'notifications/presentation/cubit/notifications_cubit.dart';
 import 'router/app_gate.dart';
 import 'session/presentation/cubit/session_cubit.dart';
 
@@ -23,6 +24,11 @@ class App extends StatelessWidget {
         BlocProvider<AppLocaleCubit>.value(value: GetIt.I<AppLocaleCubit>()),
         BlocProvider<ConnectivityCubit>.value(
           value: GetIt.I<ConnectivityCubit>(),
+        ),
+        // Global and session-scoped: starts listening for new messages and
+        // matched listings as soon as the app boots.
+        BlocProvider<NotificationsCubit>.value(
+          value: GetIt.I<NotificationsCubit>(),
         ),
       ],
       child: BlocBuilder<AppLocaleCubit, AppLocaleState>(

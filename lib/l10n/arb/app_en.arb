@@ -442,5 +442,52 @@
   "profileHelp": "Help",
   "profileTerms": "Terms",
   "profileAbout": "About",
-  "profileLogout": "Logout"
+  "profileLogout": "Logout",
+  "savedSearchesTitle": "Watched searches",
+  "savedSearchesSaveCurrent": "Save current search",
+  "savedSearchesEmpty": "You are not watching any searches yet.",
+  "savedSearchesAllListings": "All listings",
+  "savedSearchesDeleteTooltip": "Delete search",
+  "savedSearchesSavedSnackbar": "Search saved.",
+  "savedSearchesRemovedSnackbar": "Search removed.",
+  "savedSearchesFiltersCount": "{count, plural, one{# filter} other{# filters}}",
+  "@savedSearchesFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "You have no notifications yet.",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsNewMessageTitle": "New message",
+  "notificationsNewMessageBody": "New message about “{listing}”.",
+  "@notificationsNewMessageBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsListingMatchTitle": "New listing for you",
+  "notificationsListingMatchBody": "“{listing}” matches your watched search “{search}”.",
+  "@notificationsListingMatchBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      },
+      "search": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsSettingsTitle": "Notifications",
+  "notificationsSettingsDescription": "Choose how you want to be notified.",
+  "notificationsMessagesLabel": "New messages",
+  "notificationsListingsLabel": "New listings from watched searches",
+  "notificationChannelInApp": "In app",
+  "notificationChannelEmail": "Email",
+  "notificationChannelBoth": "In app and email",
+  "notificationChannelOff": "Off"
 }

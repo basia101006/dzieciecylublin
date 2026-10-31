@@ -20,6 +20,8 @@ import 'package:myapp/app/locale/data/repositories/app_locale_repository.dart'
     as _i910;
 import 'package:myapp/app/locale/presentation/cubit/app_locale_cubit.dart'
     as _i686;
+import 'package:myapp/app/notifications/presentation/cubit/notifications_cubit.dart'
+    as _i463;
 import 'package:myapp/app/paywall/presentation/paywall_presenter.dart' as _i300;
 import 'package:myapp/app/profile/presentation/cubit/account_actions_cubit.dart'
     as _i639;
@@ -60,14 +62,30 @@ import 'package:myapp/features/connectivity/presentation/cubit/connectivity_cubi
     as _i165;
 import 'package:myapp/features/listings/data/datasources/listing_data_source.dart'
     as _i837;
+import 'package:myapp/features/listings/data/datasources/saved_search_data_source.dart'
+    as _i731;
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart'
     as _i413;
+import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart'
+    as _i460;
 import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart'
     as _i430;
 import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart'
     as _i172;
 import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart'
     as _i270;
+import 'package:myapp/features/listings/presentation/cubit/saved_searches_cubit.dart'
+    as _i11;
+import 'package:myapp/features/notifications/data/datasources/notification_data_source.dart'
+    as _i363;
+import 'package:myapp/features/notifications/data/datasources/notification_preferences_data_source.dart'
+    as _i716;
+import 'package:myapp/features/notifications/data/repositories/notification_preferences_repository.dart'
+    as _i801;
+import 'package:myapp/features/notifications/data/repositories/notification_repository.dart'
+    as _i45;
+import 'package:myapp/features/notifications/presentation/cubit/notification_preferences_cubit.dart'
+    as _i101;
 import 'package:myapp/features/profiles/data/datasources/shared_user_apps_data_source.dart'
     as _i842;
 import 'package:myapp/features/profiles/data/datasources/shared_user_data_source.dart'
@@ -118,6 +136,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i837.ListingDataSource>(
       () => appModule.listingDataSource,
     );
+    gh.lazySingleton<_i731.SavedSearchDataSource>(
+      () => appModule.savedSearchDataSource,
+    );
+    gh.lazySingleton<_i363.NotificationDataSource>(
+      () => appModule.notificationDataSource,
+    );
+    gh.lazySingleton<_i716.NotificationPreferencesDataSource>(
+      () => appModule.notificationPreferencesDataSource,
+    );
     gh.lazySingleton<_i445.ConversationDataSource>(
       () => appModule.conversationDataSource,
     );
@@ -131,12 +158,18 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i981.ConversationRepositoryImpl(gh<_i445.ConversationDataSource>()),
     );
+    gh.lazySingleton<_i460.SavedSearchRepository>(
+      () => _i460.SavedSearchRepositoryImpl(gh<_i731.SavedSearchDataSource>()),
+    );
     gh.lazySingleton<_i636.SharedUserRepository>(
       () => _i636.SharedUserRepositoryImpl(gh<_i381.SharedUserDataSource>()),
     );
     gh.lazySingleton<_i894.SubscriptionRepository>(
       () =>
           _i894.SubscriptionRepositoryImpl(gh<_i138.SubscriptionDataSource>()),
+    );
+    gh.lazySingleton<_i45.NotificationRepository>(
+      () => _i45.NotificationRepositoryImpl(gh<_i363.NotificationDataSource>()),
     );
     gh.lazySingleton<_i634.AppLocaleDataSource>(
       () => _i634.SharedPreferencesAppLocaleDataSource(
@@ -150,6 +183,11 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i895.ConnectivityDataSource>(
       () => _i895.InternetConnectionDataSource(gh<_i161.InternetConnection>()),
+    );
+    gh.lazySingleton<_i801.NotificationPreferencesRepository>(
+      () => _i801.NotificationPreferencesRepositoryImpl(
+        gh<_i716.NotificationPreferencesDataSource>(),
+      ),
     );
     gh.lazySingleton<_i910.AppLocaleRepository>(
       () => _i910.AppLocaleRepositoryImpl(gh<_i634.AppLocaleDataSource>()),
@@ -213,6 +251,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i491.WelcomeCubit>(
       () => _i491.WelcomeCubit(gh<_i37.AuthRepository>()),
     );
+    gh.factory<_i101.NotificationPreferencesCubit>(
+      () => _i101.NotificationPreferencesCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i801.NotificationPreferencesRepository>(),
+      ),
+    );
     gh.factory<_i56.ChatCubit>(
       () => _i56.ChatCubit(
         gh<_i526.SessionRepository>(),
@@ -246,6 +290,22 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i934.SessionCubit>(
       () => _i934.SessionCubit(gh<_i526.SessionRepository>()),
+    );
+    gh.lazySingleton<_i463.NotificationsCubit>(
+      () => _i463.NotificationsCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i45.NotificationRepository>(),
+        gh<_i801.NotificationPreferencesRepository>(),
+        gh<_i460.SavedSearchRepository>(),
+        gh<_i413.ListingRepository>(),
+        gh<_i981.ConversationRepository>(),
+      ),
+    );
+    gh.factory<_i11.SavedSearchesCubit>(
+      () => _i11.SavedSearchesCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i460.SavedSearchRepository>(),
+      ),
     );
     gh.lazySingleton<_i300.PaywallPresenter>(
       () => _i300.AppPaywallPresenter(

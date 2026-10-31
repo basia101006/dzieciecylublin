@@ -13,6 +13,7 @@ import '../../models/listing_model.dart';
 import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
 import '../cubit/listing_search_cubit.dart';
+import '../cubit/saved_searches_cubit.dart';
 import 'listing_filter_labels.dart';
 import 'listing_form_screen.dart';
 import 'photo_search.dart';
@@ -20,6 +21,7 @@ import 'widgets/listing_filters_sheet.dart';
 import 'widgets/listing_result_card.dart';
 import 'widgets/listing_sort_sheet.dart';
 import 'widgets/reservations_sheet.dart';
+import 'widgets/saved_searches_sheet.dart';
 import 'widgets/watched_sheet.dart';
 
 /// Sales platform: search, filters, sorting and three result layouts.
@@ -29,6 +31,8 @@ class SellScreen extends StatelessWidget {
     required this.onOpenProfile,
     required this.onOpenChat,
     required this.onOpenMyListings,
+    required this.onOpenNotifications,
+    required this.unreadNotifications,
   });
 
   /// Profile opened from the bottom navigation. Passed from the `app` layer so
@@ -37,15 +41,26 @@ class SellScreen extends StatelessWidget {
 
   final VoidCallback onOpenChat;
   final VoidCallback onOpenMyListings;
+  final VoidCallback onOpenNotifications;
+  final int unreadNotifications;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ListingSearchCubit>(
-      create: (_) => getIt<ListingSearchCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ListingSearchCubit>(
+          create: (_) => getIt<ListingSearchCubit>(),
+        ),
+        BlocProvider<SavedSearchesCubit>(
+          create: (_) => getIt<SavedSearchesCubit>(),
+        ),
+      ],
       child: _SellView(
         onOpenProfile: onOpenProfile,
         onOpenChat: onOpenChat,
         onOpenMyListings: onOpenMyListings,
+        onOpenNotifications: onOpenNotifications,
+        unreadNotifications: unreadNotifications,
       ),
     );
   }
@@ -56,11 +71,15 @@ class _SellView extends StatefulWidget {
     required this.onOpenProfile,
     required this.onOpenChat,
     required this.onOpenMyListings,
+    required this.onOpenNotifications,
+    required this.unreadNotifications,
   });
 
   final VoidCallback onOpenProfile;
   final VoidCallback onOpenChat;
   final VoidCallback onOpenMyListings;
+  final VoidCallback onOpenNotifications;
+  final int unreadNotifications;
 
   @override
   State<_SellView> createState() => _SellViewState();
@@ -155,6 +174,31 @@ class _SellViewState extends State<_SellView> {
     context.read<ListingSearchCubit>().setSort(result);
   }
 
+  Future<void> _openSavedSearches() async {
+    final state = context.read<ListingSearchCubit>().state;
+    final cubit = context.read<SavedSearchesCubit>();
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => BlocProvider<SavedSearchesCubit>.value(
+        value: cubit,
+        child: FractionallySizedBox(
+          heightFactor: 0.75,
+          child: SavedSearchesSheet(
+            currentQuery: state.query,
+            currentFilters: state.filters,
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -171,6 +215,20 @@ class _SellViewState extends State<_SellView> {
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.bookmark_border),
+            tooltip: l10n.savedSearchesTitle,
+            onPressed: _openSavedSearches,
+          ),
+          IconButton(
+            tooltip: l10n.notificationsTitle,
+            onPressed: widget.onOpenNotifications,
+            icon: Badge(
+              isLabelVisible: widget.unreadNotifications > 0,
+              label: Text('${widget.unreadNotifications}'),
+              child: const Icon(Icons.notifications_none),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.inventory_2_outlined),
             tooltip: l10n.myListingsTitle,

@@ -477,5 +477,52 @@
   "profileHelp": "Pomoc",
   "profileTerms": "Regulamin",
   "profileAbout": "O aplikacji",
-  "profileLogout": "Wyloguj"
+  "profileLogout": "Wyloguj",
+  "savedSearchesTitle": "Obserwowane wyszukiwania",
+  "savedSearchesSaveCurrent": "Zapisz bieżące wyszukiwanie",
+  "savedSearchesEmpty": "Nie obserwujesz jeszcze żadnych wyszukiwań.",
+  "savedSearchesAllListings": "Wszystkie ogłoszenia",
+  "savedSearchesDeleteTooltip": "Usuń wyszukiwanie",
+  "savedSearchesSavedSnackbar": "Wyszukiwanie zostało zapisane.",
+  "savedSearchesRemovedSnackbar": "Wyszukiwanie zostało usunięte.",
+  "savedSearchesFiltersCount": "{count, plural, one{# filtr} few{# filtry} many{# filtrów} other{# filtra}}",
+  "@savedSearchesFiltersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsTitle": "Powiadomienia",
+  "notificationsEmpty": "Nie masz jeszcze powiadomień.",
+  "notificationsMarkAllRead": "Oznacz wszystkie jako przeczytane",
+  "notificationsNewMessageTitle": "Nowa wiadomość",
+  "notificationsNewMessageBody": "Nowa wiadomość w sprawie „{listing}”.",
+  "@notificationsNewMessageBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsListingMatchTitle": "Nowe ogłoszenie dla Ciebie",
+  "notificationsListingMatchBody": "„{listing}” pasuje do obserwowanego wyszukiwania „{search}”.",
+  "@notificationsListingMatchBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      },
+      "search": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsSettingsTitle": "Powiadomienia",
+  "notificationsSettingsDescription": "Wybierz, jak chcesz otrzymywać powiadomienia.",
+  "notificationsMessagesLabel": "Nowe wiadomości",
+  "notificationsListingsLabel": "Nowe ogłoszenia z obserwowanych wyszukiwań",
+  "notificationChannelInApp": "W aplikacji",
+  "notificationChannelEmail": "E-mail",
+  "notificationChannelBoth": "W aplikacji i e-mail",
+  "notificationChannelOff": "Wyłączone"
 }

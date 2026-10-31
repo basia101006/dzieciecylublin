@@ -1228,4 +1228,90 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profileLogout => 'Wyloguj';
+
+  @override
+  String get savedSearchesTitle => 'Obserwowane wyszukiwania';
+
+  @override
+  String get savedSearchesSaveCurrent => 'Zapisz bieżące wyszukiwanie';
+
+  @override
+  String get savedSearchesEmpty =>
+      'Nie obserwujesz jeszcze żadnych wyszukiwań.';
+
+  @override
+  String get savedSearchesAllListings => 'Wszystkie ogłoszenia';
+
+  @override
+  String get savedSearchesDeleteTooltip => 'Usuń wyszukiwanie';
+
+  @override
+  String get savedSearchesSavedSnackbar => 'Wyszukiwanie zostało zapisane.';
+
+  @override
+  String get savedSearchesRemovedSnackbar => 'Wyszukiwanie zostało usunięte.';
+
+  @override
+  String savedSearchesFiltersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# filtra',
+      many: '# filtrów',
+      few: '# filtry',
+      one: '# filtr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsTitle => 'Powiadomienia';
+
+  @override
+  String get notificationsEmpty => 'Nie masz jeszcze powiadomień.';
+
+  @override
+  String get notificationsMarkAllRead => 'Oznacz wszystkie jako przeczytane';
+
+  @override
+  String get notificationsNewMessageTitle => 'Nowa wiadomość';
+
+  @override
+  String notificationsNewMessageBody(String listing) {
+    return 'Nowa wiadomość w sprawie „$listing”.';
+  }
+
+  @override
+  String get notificationsListingMatchTitle => 'Nowe ogłoszenie dla Ciebie';
+
+  @override
+  String notificationsListingMatchBody(String listing, String search) {
+    return '„$listing” pasuje do obserwowanego wyszukiwania „$search”.';
+  }
+
+  @override
+  String get notificationsSettingsTitle => 'Powiadomienia';
+
+  @override
+  String get notificationsSettingsDescription =>
+      'Wybierz, jak chcesz otrzymywać powiadomienia.';
+
+  @override
+  String get notificationsMessagesLabel => 'Nowe wiadomości';
+
+  @override
+  String get notificationsListingsLabel =>
+      'Nowe ogłoszenia z obserwowanych wyszukiwań';
+
+  @override
+  String get notificationChannelInApp => 'W aplikacji';
+
+  @override
+  String get notificationChannelEmail => 'E-mail';
+
+  @override
+  String get notificationChannelBoth => 'W aplikacji i e-mail';
+
+  @override
+  String get notificationChannelOff => 'Wyłączone';
 }

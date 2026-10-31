@@ -1224,4 +1224,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileLogout => 'Logout';
+
+  @override
+  String get savedSearchesTitle => 'Watched searches';
+
+  @override
+  String get savedSearchesSaveCurrent => 'Save current search';
+
+  @override
+  String get savedSearchesEmpty => 'You are not watching any searches yet.';
+
+  @override
+  String get savedSearchesAllListings => 'All listings';
+
+  @override
+  String get savedSearchesDeleteTooltip => 'Delete search';
+
+  @override
+  String get savedSearchesSavedSnackbar => 'Search saved.';
+
+  @override
+  String get savedSearchesRemovedSnackbar => 'Search removed.';
+
+  @override
+  String savedSearchesFiltersCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# filters',
+      one: '# filter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'You have no notifications yet.';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsNewMessageTitle => 'New message';
+
+  @override
+  String notificationsNewMessageBody(String listing) {
+    return 'New message about “$listing”.';
+  }
+
+  @override
+  String get notificationsListingMatchTitle => 'New listing for you';
+
+  @override
+  String notificationsListingMatchBody(String listing, String search) {
+    return '“$listing” matches your watched search “$search”.';
+  }
+
+  @override
+  String get notificationsSettingsTitle => 'Notifications';
+
+  @override
+  String get notificationsSettingsDescription =>
+      'Choose how you want to be notified.';
+
+  @override
+  String get notificationsMessagesLabel => 'New messages';
+
+  @override
+  String get notificationsListingsLabel => 'New listings from watched searches';
+
+  @override
+  String get notificationChannelInApp => 'In app';
+
+  @override
+  String get notificationChannelEmail => 'Email';
+
+  @override
+  String get notificationChannelBoth => 'In app and email';
+
+  @override
+  String get notificationChannelOff => 'Off';
 }

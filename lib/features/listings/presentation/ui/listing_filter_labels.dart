@@ -38,6 +38,11 @@ String listingCategoryLabel(AppLocalizations l10n, String key) {
     'furniture' => l10n.categoryFurniture,
     'books' => l10n.categoryBooks,
     'other' => l10n.categoryOther,
+    'pregnancy' => l10n.categoryPregnancy,
+    'baby-registry' => l10n.categoryBabyRegistry,
+    'infants' => l10n.categoryInfants,
+    'children' => l10n.categoryChildren,
+    'home' => l10n.categoryHome,
     _ => key,
   };
 }

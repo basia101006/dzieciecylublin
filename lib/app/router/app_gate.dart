@@ -9,6 +9,8 @@ import '../../features/listings/presentation/ui/sell_screen.dart';
 import '../../features/profiles/presentation/ui/profile_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/error_messages.dart';
+import '../notifications/presentation/cubit/notifications_cubit.dart';
+import '../notifications/ui/notifications_screen.dart';
 import '../session/presentation/cubit/session_cubit.dart';
 import '../ui/shared_users_setup_required_screen.dart';
 
@@ -49,17 +51,31 @@ class AppGate extends StatelessWidget {
         return KeyedSubtree(
           key: ValueKey(session.userIdOrNull),
           child: HomeScreen(
-            onOpenSales: () => _pushScreen(
-              context,
-              SellScreen(
-                onOpenProfile: () =>
-                    _pushScreen(context, const ProfileScreen()),
-                onOpenChat: () => _pushScreen(context, const ChatScreen()),
-                onOpenMyListings: () =>
-                    _pushScreen(context, const MyListingsScreen()),
-              ),
-            ),
+            onOpenSales: () => _pushScreen(context, const _SalesScreen()),
           ),
+        );
+      },
+    );
+  }
+}
+
+/// Wraps the sales screen so the app layer can feed it the global unread
+/// notification count without the listings feature importing notifications.
+class _SalesScreen extends StatelessWidget {
+  const _SalesScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<NotificationsCubit, NotificationsState>(
+      builder: (context, notifications) {
+        return SellScreen(
+          unreadNotifications: notifications.unreadCount,
+          onOpenNotifications: () =>
+              _pushScreen(context, const NotificationsScreen()),
+          onOpenProfile: () => _pushScreen(context, const ProfileScreen()),
+          onOpenChat: () => _pushScreen(context, const ChatScreen()),
+          onOpenMyListings: () =>
+              _pushScreen(context, const MyListingsScreen()),
         );
       },
     );

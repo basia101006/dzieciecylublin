@@ -2365,6 +2365,144 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Wyloguj'**
   String get profileLogout;
+
+  /// No description provided for @savedSearchesTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obserwowane wyszukiwania'**
+  String get savedSearchesTitle;
+
+  /// No description provided for @savedSearchesSaveCurrent.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz bieżące wyszukiwanie'**
+  String get savedSearchesSaveCurrent;
+
+  /// No description provided for @savedSearchesEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie obserwujesz jeszcze żadnych wyszukiwań.'**
+  String get savedSearchesEmpty;
+
+  /// No description provided for @savedSearchesAllListings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie ogłoszenia'**
+  String get savedSearchesAllListings;
+
+  /// No description provided for @savedSearchesDeleteTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń wyszukiwanie'**
+  String get savedSearchesDeleteTooltip;
+
+  /// No description provided for @savedSearchesSavedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyszukiwanie zostało zapisane.'**
+  String get savedSearchesSavedSnackbar;
+
+  /// No description provided for @savedSearchesRemovedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyszukiwanie zostało usunięte.'**
+  String get savedSearchesRemovedSnackbar;
+
+  /// No description provided for @savedSearchesFiltersCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'{count, plural, one{# filtr} few{# filtry} many{# filtrów} other{# filtra}}'**
+  String savedSearchesFiltersCount(int count);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Powiadomienia'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze powiadomień.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oznacz wszystkie jako przeczytane'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsNewMessageTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowa wiadomość'**
+  String get notificationsNewMessageTitle;
+
+  /// No description provided for @notificationsNewMessageBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowa wiadomość w sprawie „{listing}”.'**
+  String notificationsNewMessageBody(String listing);
+
+  /// No description provided for @notificationsListingMatchTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe ogłoszenie dla Ciebie'**
+  String get notificationsListingMatchTitle;
+
+  /// No description provided for @notificationsListingMatchBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'„{listing}” pasuje do obserwowanego wyszukiwania „{search}”.'**
+  String notificationsListingMatchBody(String listing, String search);
+
+  /// No description provided for @notificationsSettingsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Powiadomienia'**
+  String get notificationsSettingsTitle;
+
+  /// No description provided for @notificationsSettingsDescription.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz, jak chcesz otrzymywać powiadomienia.'**
+  String get notificationsSettingsDescription;
+
+  /// No description provided for @notificationsMessagesLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe wiadomości'**
+  String get notificationsMessagesLabel;
+
+  /// No description provided for @notificationsListingsLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe ogłoszenia z obserwowanych wyszukiwań'**
+  String get notificationsListingsLabel;
+
+  /// No description provided for @notificationChannelInApp.
+  ///
+  /// In pl, this message translates to:
+  /// **'W aplikacji'**
+  String get notificationChannelInApp;
+
+  /// No description provided for @notificationChannelEmail.
+  ///
+  /// In pl, this message translates to:
+  /// **'E-mail'**
+  String get notificationChannelEmail;
+
+  /// No description provided for @notificationChannelBoth.
+  ///
+  /// In pl, this message translates to:
+  /// **'W aplikacji i e-mail'**
+  String get notificationChannelBoth;
+
+  /// No description provided for @notificationChannelOff.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyłączone'**
+  String get notificationChannelOff;
 }
 
 class _AppLocalizationsDelegate
