@@ -808,7 +808,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellScreenTitle => 'Sales Platform';
 
   @override
-  String get sellSearchHint => 'Search by title or district...';
+  String get sellSearchHint => 'Search by title, description or district...';
 
   @override
   String get sellSearchByPhotoTooltip => 'Search by photo';

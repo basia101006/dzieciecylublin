@@ -810,7 +810,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellScreenTitle => 'Platforma Sprzedażowa';
 
   @override
-  String get sellSearchHint => 'Szukaj po tytule lub dzielnicy...';
+  String get sellSearchHint => 'Szukaj po tytule, opisie lub dzielnicy...';
 
   @override
   String get sellSearchByPhotoTooltip => 'Szukaj po zdjęciu';

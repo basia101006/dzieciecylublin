@@ -295,7 +295,7 @@
   "watchedTitle": "Watched",
   "watchedEmpty": "No watched items.",
   "sellScreenTitle": "Sales Platform",
-  "sellSearchHint": "Search by title or district...",
+  "sellSearchHint": "Search by title, description or district...",
   "sellSearchByPhotoTooltip": "Search by photo",
   "sellPhotoSourceTitle": "Search by photo",
   "sellPhotoTakePhoto": "Take a photo",

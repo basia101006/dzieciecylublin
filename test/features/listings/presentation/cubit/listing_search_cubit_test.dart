@@ -45,6 +45,7 @@ void main() {
   final far = ListingModel(
     id: 'listing-3',
     title: 'Klocki LEGO Duplo',
+    description: 'Duży zestaw klocków dla chłopca',
     pricePln: 45,
     district: 'LSM',
     distanceKm: 1.1,
@@ -125,6 +126,26 @@ void main() {
         ListingSearchState(
           isLoading: false,
           query: 'LSM',
+          results: [far],
+        ),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'matches the query against the description as well',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.setQuery('KLOCKÓW');
+      },
+      expect: () => [
+        ListingSearchState(
+          isLoading: false,
+          results: [nearest, far, middle],
+        ),
+        ListingSearchState(
+          isLoading: false,
+          query: 'KLOCKÓW',
           results: [far],
         ),
       ],

@@ -175,8 +175,13 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     final filtered = _allListings.where((listing) {
       if (query.isNotEmpty) {
         final matchesTitle = listing.title.toLowerCase().contains(query);
+        final matchesDescription = listing.description
+            .toLowerCase()
+            .contains(query);
         final matchesDistrict = listing.district.toLowerCase().contains(query);
-        if (!matchesTitle && !matchesDistrict) return false;
+        if (!matchesTitle && !matchesDescription && !matchesDistrict) {
+          return false;
+        }
       }
 
       if (filters.genders.isNotEmpty &&

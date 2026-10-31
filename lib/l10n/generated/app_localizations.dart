@@ -1559,7 +1559,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellSearchHint.
   ///
   /// In pl, this message translates to:
-  /// **'Szukaj po tytule lub dzielnicy...'**
+  /// **'Szukaj po tytule, opisie lub dzielnicy...'**
   String get sellSearchHint;
 
   /// No description provided for @sellSearchByPhotoTooltip.
