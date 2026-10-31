@@ -12,8 +12,8 @@ import '../../../../app/session/presentation/cubit/session_cubit.dart';
 import '../../../../app/session/presentation/session_localizations.dart';
 import '../../../../core/config/revenuecat_config.dart';
 import '../../../../core/di/injection.dart';
-import '../../../../features/auth/presentation/ui/login_screen.dart';
-import '../../../../features/auth/presentation/ui/register_screen.dart';
+import '../../../../features/notifications/models/notification_channel.dart';
+import '../../../../features/notifications/presentation/cubit/notification_preferences_cubit.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../models/user_profile_model.dart';
@@ -32,6 +32,9 @@ class ProfileScreen extends StatelessWidget {
         BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
         BlocProvider<AccountActionsCubit>(
           create: (_) => getIt<AccountActionsCubit>(),
+        ),
+        BlocProvider<NotificationPreferencesCubit>(
+          create: (_) => getIt<NotificationPreferencesCubit>(),
         ),
       ],
       child: const _ProfileView(),
@@ -112,279 +115,228 @@ class _ProfileViewState extends State<_ProfileView> {
         ),
       ],
       child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          child: Scaffold(
-            appBar: AppBar(
-  backgroundColor: Theme.of(context).colorScheme.surface,
-  foregroundColor: Theme.of(context).colorScheme.onSurface,
-  title: Text(
-    l10n.profileTitle,
-    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-      color: Theme.of(context).colorScheme.onSurface,
-    ),
-  ),
-),
-            body: SafeArea(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 520),
-                    child: BlocBuilder<ProfileCubit, ProfileState>(
-                      builder: (context, profileState) {
-                        return BlocBuilder<
-                          AccountActionsCubit,
-                          AccountActionsState
-                        >(
-                          builder: (context, accountState) {
-                            final isSavingName = profileState.isSaving;
-                            final activeAccountAction =
-                                accountState.activeAction;
-                            final isInteractionLocked =
-                                isSavingName || activeAccountAction != null;
-                            // Free-tier CTA gates on a RESOLVED `false` — the
-                            // undetermined (`null`) window right after sign-in
-                            // must show neither "Buy Pro" nor Pro-only UI.
-                            final canBuyPro =
-                                RevenueCatConfig.isEnabled &&
-                                session.isProOrNull == false &&
-                                session.userIdOrNull != null;
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                if (session.shouldShowProtectProBanner) ...[
-                                  const _ProtectProBanner(),
-                                  const SizedBox(height: 24),
-                                ],
-                                _ProfileHeader(
-                                  firstName: firstName,
-                                  profile: profileState.profile,
-                                  email: session.emailOrNull,
-                                  isEditEnabled:
-                                      !profileState.isLoading &&
-                                      !isInteractionLocked,
-                                  onEdit: () =>
-                                      Navigator.of(context).push<void>(
-                                        MaterialPageRoute<void>(
-                                          builder: (_) =>
-                                              const EditProfileScreen(),
-                                        ),
-                                      ),
-                                ),
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
+            title: Text(
+              l10n.profileTitle,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+          ),
+          body: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: BlocBuilder<ProfileCubit, ProfileState>(
+                    builder: (context, profileState) {
+                      return BlocBuilder<
+                        AccountActionsCubit,
+                        AccountActionsState
+                      >(
+                        builder: (context, accountState) {
+                          final isSavingName = profileState.isSaving;
+                          final activeAccountAction = accountState.activeAction;
+                          final isInteractionLocked =
+                              isSavingName || activeAccountAction != null;
+                          // Free-tier CTA gates on a RESOLVED `false` — the
+                          // undetermined (`null`) window right after sign-in
+                          // must show neither "Buy Pro" nor Pro-only UI.
+                          final canBuyPro =
+                              RevenueCatConfig.isEnabled &&
+                              session.isProOrNull == false &&
+                              session.userIdOrNull != null;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (session.shouldShowProtectProBanner) ...[
+                                const _ProtectProBanner(),
                                 const SizedBox(height: 24),
-                                if (profileState.errorKey != null) ...[
-                                  SelectableText(
-                                    messageForErrorKey(
-                                      l10n,
-                                      profileState.errorKey,
-                                    ),
-                                    style: TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.error,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                ],
-                                if (accountState.errorKey != null) ...[
-                                  const SizedBox(height: 16),
-                                  SelectableText(
-                                    messageForErrorKey(
-                                      l10n,
-                                      accountState.errorKey,
-                                    ),
-                                    style: TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.error,
-                                    ),
-                                  ),
-                                ],
-                                const SizedBox(height: 24),
-                                _ProfileSectionCard(
-                                  title: l10n.profileLanguageSectionTitle,
-                                  child: _AppLanguageDropdown(
-                                    isEnabled: !isInteractionLocked,
+                              ],
+                              _ProfileHeader(
+                                firstName: firstName,
+                                profile: profileState.profile,
+                                email: session.emailOrNull,
+                                isEditEnabled:
+                                    !profileState.isLoading &&
+                                    !isInteractionLocked,
+                                onEdit: () => Navigator.of(context).push<void>(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => const EditProfileScreen(),
                                   ),
                                 ),
-                                const SizedBox(height: 32),
-                                if (session.isAnonymousUser) ...[
-                                  FilledButton(
+                              ),
+                              const SizedBox(height: 24),
+                              if (profileState.errorKey != null) ...[
+                                SelectableText(
+                                  messageForErrorKey(
+                                    l10n,
+                                    profileState.errorKey,
+                                  ),
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.error,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                              ],
+                              if (accountState.errorKey != null) ...[
+                                const SizedBox(height: 16),
+                                SelectableText(
+                                  messageForErrorKey(
+                                    l10n,
+                                    accountState.errorKey,
+                                  ),
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.error,
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(height: 24),
+                              _ProfileSectionCard(
+                                title: l10n.profileLanguageSectionTitle,
+                                child: _AppLanguageDropdown(
+                                  isEnabled: !isInteractionLocked,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              _ProfileSectionCard(
+                                title: l10n.notificationsSettingsTitle,
+                                child: _NotificationSettings(
+                                  isEnabled: !isInteractionLocked,
+                                ),
+                              ),
+                              const SizedBox(height: 32),
+                              if (session.isAnonymousUser && canBuyPro) ...[
+                                TextButton.icon(
+                                  style: TextButton.styleFrom(
+                                    minimumSize: const Size.fromHeight(56),
+                                  ),
+                                  onPressed: !isInteractionLocked
+                                      ? () => context
+                                            .read<AccountActionsCubit>()
+                                            .requestProPurchase()
+                                      : null,
+                                  icon: const Icon(
+                                    Icons.workspace_premium_outlined,
+                                  ),
+                                  label: Text(l10n.buyProButtonLabel),
+                                ),
+                                const SizedBox(height: 12),
+                              ],
+                              if (!session.isAnonymousUser) ...[
+                                if (canBuyPro) ...[
+                                  FilledButton.icon(
                                     style: FilledButton.styleFrom(
                                       minimumSize: const Size.fromHeight(60),
                                     ),
                                     onPressed: !isInteractionLocked
-                                        ? () async {
-                                            final result =
-                                                await Navigator.of(
-                                                  context,
-                                                ).push<bool>(
-                                                  MaterialPageRoute<bool>(
-                                                    builder: (_) =>
-                                                        const RegisterScreen(),
-                                                  ),
-                                                );
-                                            if (!context.mounted) return;
-                                            if (result == true) {
-                                              ScaffoldMessenger.of(
-                                                context,
-                                              ).showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    l10n.accountSecuredSnackbar,
-                                                  ),
-                                                ),
-                                              );
-                                            }
-                                          }
-                                        : null,
-                                    child: Text(l10n.registerButtonLabel),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  OutlinedButton(
-                                    onPressed: !isInteractionLocked
-                                        ? () =>
-                                              Navigator.of(context).push<void>(
-                                                MaterialPageRoute<void>(
-                                                  builder: (_) =>
-                                                      const LoginScreen(),
-                                                ),
-                                              )
-                                        : null,
-                                    child: Text(l10n.loginButtonLabel),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  if (canBuyPro) ...[
-                                    TextButton.icon(
-                                      style: TextButton.styleFrom(
-                                        minimumSize: const Size.fromHeight(56),
-                                      ),
-                                      onPressed: !isInteractionLocked
-                                          ? () => context
-                                                .read<AccountActionsCubit>()
-                                                .requestProPurchase()
-                                          : null,
-                                      icon: const Icon(
-                                        Icons.workspace_premium_outlined,
-                                      ),
-                                      label: Text(l10n.buyProButtonLabel),
-                                    ),
-                                    const SizedBox(height: 12),
-                                  ],
-                                ],
-                                if (!session.isAnonymousUser) ...[
-                                  if (canBuyPro) ...[
-                                    FilledButton.icon(
-                                      style: FilledButton.styleFrom(
-                                        minimumSize: const Size.fromHeight(60),
-                                      ),
-                                      onPressed: !isInteractionLocked
-                                          ? () => context
-                                                .read<AccountActionsCubit>()
-                                                .requestProPurchase()
-                                          : null,
-                                      icon: const Icon(
-                                        Icons.workspace_premium_outlined,
-                                      ),
-                                      label: Text(l10n.buyProButtonLabel),
-                                    ),
-                                    const SizedBox(height: 12),
-                                  ],
-                                  OutlinedButton(
-                                    onPressed: !isInteractionLocked
                                         ? () => context
                                               .read<AccountActionsCubit>()
-                                              .signOut()
+                                              .requestProPurchase()
                                         : null,
-                                    child:
-                                        activeAccountAction ==
-                                            AccountAction.signOut
-                                        ? const SizedBox(
-                                            width: 20,
-                                            height: 20,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                            ),
-                                          )
-                                        : Text(l10n.logoutButtonLabel),
-                                  ),
-                                  const SizedBox(height: 12),
-                                ],
-                                // Explicit restore mechanism (App Store
-                                // Guideline 3.1.1) for users who reinstall and
-                                // never open the paywall. Available to guests
-                                // and registered users alike.
-                                if (RevenueCatConfig.isEnabled) ...[
-                                  OutlinedButton.icon(
-                                    onPressed: !isInteractionLocked
-                                        ? () => context
-                                              .read<AccountActionsCubit>()
-                                              .restorePurchases(
-                                                session.userIdOrNull,
-                                              )
-                                        : null,
-                                    icon:
-                                        activeAccountAction ==
-                                            AccountAction.restorePurchases
-                                        ? const SizedBox(
-                                            width: 20,
-                                            height: 20,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                            ),
-                                          )
-                                        : const Icon(Icons.restore),
-                                    label: Text(
-                                      l10n.restorePurchasesButtonLabel,
+                                    icon: const Icon(
+                                      Icons.workspace_premium_outlined,
                                     ),
+                                    label: Text(l10n.buyProButtonLabel),
                                   ),
                                   const SizedBox(height: 12),
                                 ],
-                                const SizedBox(height: 8),
-                                TextButton(
+                                OutlinedButton(
+                                  onPressed: !isInteractionLocked
+                                      ? () => context
+                                            .read<AccountActionsCubit>()
+                                            .signOut()
+                                      : null,
+                                  child:
+                                      activeAccountAction ==
+                                          AccountAction.signOut
+                                      ? const SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : Text(l10n.logoutButtonLabel),
+                                ),
+                                const SizedBox(height: 12),
+                              ],
+                              // Explicit restore mechanism (App Store
+                              // Guideline 3.1.1) for users who reinstall and
+                              // never open the paywall. Available to guests
+                              // and registered users alike.
+                              if (RevenueCatConfig.isEnabled) ...[
+                                OutlinedButton.icon(
+                                  onPressed: !isInteractionLocked
+                                      ? () => context
+                                            .read<AccountActionsCubit>()
+                                            .restorePurchases(
+                                              session.userIdOrNull,
+                                            )
+                                      : null,
+                                  icon:
+                                      activeAccountAction ==
+                                          AccountAction.restorePurchases
+                                      ? const SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : const Icon(Icons.restore),
+                                  label: Text(l10n.restorePurchasesButtonLabel),
+                                ),
+                                const SizedBox(height: 12),
+                              ],
+                              const SizedBox(height: 8),
+                              TextButton(
+                                onPressed: !isInteractionLocked
+                                    ? () => Navigator.of(context).push<void>(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) =>
+                                              const DeleteAccountConfirmationScreen(),
+                                        ),
+                                      )
+                                    : null,
+                                child: Text(l10n.deleteAccountButtonLabel),
+                              ),
+                              if (kDebugMode) ...[
+                                const Divider(height: 48),
+                                _ProfileSummary(session: session),
+                                const SizedBox(height: 12),
+                                OutlinedButton.icon(
                                   onPressed: !isInteractionLocked
                                       ? () => Navigator.of(context).push<void>(
                                           MaterialPageRoute<void>(
                                             builder: (_) =>
-                                                const DeleteAccountConfirmationScreen(),
+                                                const DeveloperScreen(),
                                           ),
                                         )
                                       : null,
-                                  child: Text(l10n.deleteAccountButtonLabel),
+                                  icon: const Icon(Icons.developer_mode),
+                                  label: Text(l10n.developerToolsTitle),
                                 ),
-                                if (kDebugMode) ...[
-                                  const Divider(height: 48),
-                                  _ProfileSummary(session: session),
-                                  const SizedBox(height: 12),
-                                  OutlinedButton.icon(
-                                    onPressed: !isInteractionLocked
-                                        ? () =>
-                                              Navigator.of(context).push<void>(
-                                                MaterialPageRoute<void>(
-                                                  builder: (_) =>
-                                                      const DeveloperScreen(),
-                                                ),
-                                              )
-                                        : null,
-                                    icon: const Icon(Icons.developer_mode),
-                                    label: Text(l10n.developerToolsTitle),
-                                  ),
-                                ],
                               ],
-                            );
-                          },
-                        );
-                      },
-                    ),
+                            ],
+                          );
+                        },
+                      );
+                    },
                   ),
                 ),
               ),
             ),
           ),
         ),
+      ),
     );
   }
-
 }
 
 class _ProfileHeader extends StatelessWidget {
@@ -407,9 +359,10 @@ class _ProfileHeader extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final lastName = profile?.lastName ?? '';
-    final fullName = [firstName, lastName]
-        .where((part) => part.trim().isNotEmpty)
-        .join(' ');
+    final fullName = [
+      firstName,
+      lastName,
+    ].where((part) => part.trim().isNotEmpty).join(' ');
     final avatar = _avatarText(
       firstName: firstName,
       lastName: lastName,
@@ -556,19 +509,21 @@ class _AppLanguageDropdown extends StatelessWidget {
           children: [
             DropdownButtonFormField<AppLocaleOptionModel>(
               initialValue: state.selectedOption,
-decoration: InputDecoration(
-  helperText: l10n.profileLanguageSectionDescription,
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(20),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(20),
-    borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
-  ),
-  labelStyle: TextStyle(
-    color: Theme.of(context).colorScheme.onSurface,
-  ),
-),
+              decoration: InputDecoration(
+                helperText: l10n.profileLanguageSectionDescription,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                ),
+                labelStyle: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
               items: [
                 DropdownMenuItem(
                   value: AppLocaleOptionModel.system,
@@ -608,6 +563,111 @@ decoration: InputDecoration(
         );
       },
     );
+  }
+}
+
+class _NotificationSettings extends StatelessWidget {
+  const _NotificationSettings({required this.isEnabled});
+
+  final bool isEnabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return BlocBuilder<
+      NotificationPreferencesCubit,
+      NotificationPreferencesState
+    >(
+      builder: (context, state) {
+        final canEdit = isEnabled && !state.isLoading && !state.isSaving;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.notificationsSettingsDescription,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<NotificationChannel>(
+              initialValue: state.preferences.messages,
+              decoration: _dropdownDecoration(
+                context,
+                l10n.notificationsMessagesLabel,
+              ),
+              items: _channelItems(l10n),
+              onChanged: canEdit
+                  ? (channel) {
+                      if (channel == null) return;
+                      context.read<NotificationPreferencesCubit>().setMessages(
+                        channel,
+                      );
+                    }
+                  : null,
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<NotificationChannel>(
+              initialValue: state.preferences.listings,
+              decoration: _dropdownDecoration(
+                context,
+                l10n.notificationsListingsLabel,
+              ),
+              items: _channelItems(l10n),
+              onChanged: canEdit
+                  ? (channel) {
+                      if (channel == null) return;
+                      context.read<NotificationPreferencesCubit>().setListings(
+                        channel,
+                      );
+                    }
+                  : null,
+            ),
+            if (state.errorKey != null) ...[
+              const SizedBox(height: 8),
+              SelectableText(
+                messageForErrorKey(l10n, state.errorKey!),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
+  InputDecoration _dropdownDecoration(BuildContext context, String label) {
+    return InputDecoration(
+      labelText: label,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(20),
+        borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+      ),
+    );
+  }
+
+  List<DropdownMenuItem<NotificationChannel>> _channelItems(
+    AppLocalizations l10n,
+  ) {
+    return [
+      DropdownMenuItem(
+        value: NotificationChannel.inApp,
+        child: Text(l10n.notificationChannelInApp),
+      ),
+      DropdownMenuItem(
+        value: NotificationChannel.email,
+        child: Text(l10n.notificationChannelEmail),
+      ),
+      DropdownMenuItem(
+        value: NotificationChannel.both,
+        child: Text(l10n.notificationChannelBoth),
+      ),
+      DropdownMenuItem(
+        value: NotificationChannel.off,
+        child: Text(l10n.notificationChannelOff),
+      ),
+    ];
   }
 }
 
