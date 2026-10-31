@@ -467,5 +467,15 @@
       }
     }
   },
-  "myListingsShareError": "Nie udało się udostępnić ogłoszenia. Spróbuj ponownie."
+"myListingsShareError": "Nie udało się udostępnić ogłoszenia. Spróbuj ponownie.",
+  "categoryPregnancy": "Ciąża",
+  "categoryBabyRegistry": "Wyprawka",
+  "categoryInfants": "Niemowlęta",
+  "categoryChildren": "Dzieci",
+  "categoryHome": "Dom",
+  "profileSettings": "Ustawienia",
+  "profileHelp": "Pomoc",
+  "profileTerms": "Regulamin",
+  "profileAbout": "O aplikacji",
+  "profileLogout": "Wyloguj"
 }

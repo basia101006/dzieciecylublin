@@ -107,103 +107,103 @@ abstract class AppLocalizations {
   /// No description provided for @errorInvalidCredentials.
   ///
   /// In pl, this message translates to:
-  /// **'NieprawidĹ‚owy email lub hasĹ‚o.'**
+  /// **'Nieprawidłowy email lub hasło.'**
   String get errorInvalidCredentials;
 
   /// No description provided for @errorAnonymousAuthDisabled.
   ///
   /// In pl, this message translates to:
-  /// **'Logowanie jako goĹ›Ä‡ jest obecnie wyĹ‚Ä…czone.'**
+  /// **'Logowanie jako gość jest obecnie wyłączone.'**
   String get errorAnonymousAuthDisabled;
 
   /// No description provided for @errorEmailAlreadyRegistered.
   ///
   /// In pl, this message translates to:
-  /// **'Ten adres e-mail jest juĹĽ zarejestrowany.'**
+  /// **'Ten adres e-mail jest już zarejestrowany.'**
   String get errorEmailAlreadyRegistered;
 
   /// No description provided for @errorEmail.
   ///
   /// In pl, this message translates to:
-  /// **'SprawdĹş adres email i sprĂłbuj ponownie.'**
+  /// **'Sprawdź adres email i spróbuj ponownie.'**
   String get errorEmail;
 
   /// No description provided for @errorPassword.
   ///
   /// In pl, this message translates to:
-  /// **'SprawdĹş hasĹ‚o i sprĂłbuj ponownie.'**
+  /// **'Sprawdź hasło i spróbuj ponownie.'**
   String get errorPassword;
 
   /// No description provided for @errorPasswordResetCodeRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Wpisz kod resetu z wiadomoĹ›ci email.'**
+  /// **'Wpisz kod resetu z wiadomości email.'**
   String get errorPasswordResetCodeRequired;
 
   /// No description provided for @errorPasswordResetCodeInvalid.
   ///
   /// In pl, this message translates to:
-  /// **'Kod resetu jest nieprawidĹ‚owy. SprawdĹş go i sprĂłbuj ponownie.'**
+  /// **'Kod resetu jest nieprawidłowy. Sprawdź go i spróbuj ponownie.'**
   String get errorPasswordResetCodeInvalid;
 
   /// No description provided for @errorPasswordResetCodeExpired.
   ///
   /// In pl, this message translates to:
-  /// **'Kod resetu wygasĹ‚. PoproĹ› o nowy i sprĂłbuj ponownie.'**
+  /// **'Kod resetu wygasł. Poproś o nowy i spróbuj ponownie.'**
   String get errorPasswordResetCodeExpired;
 
   /// No description provided for @errorPasswordTooShort.
   ///
   /// In pl, this message translates to:
-  /// **'UĹĽyj hasĹ‚a o dĹ‚ugoĹ›ci co najmniej 6 znakĂłw.'**
+  /// **'Użyj hasła o długości co najmniej 6 znaków.'**
   String get errorPasswordTooShort;
 
   /// No description provided for @errorPasswordsDoNotMatch.
   ///
   /// In pl, this message translates to:
-  /// **'HasĹ‚a nie sÄ… takie same.'**
+  /// **'Hasła nie są takie same.'**
   String get errorPasswordsDoNotMatch;
 
   /// No description provided for @errorNetwork.
   ///
   /// In pl, this message translates to:
-  /// **'Problem z poĹ‚Ä…czeniem. SprĂłbuj ponownie.'**
+  /// **'Problem z połączeniem. Spróbuj ponownie.'**
   String get errorNetwork;
 
   /// No description provided for @errorPurchase.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ dokoĹ„czyÄ‡ zakupu. SprĂłbuj ponownie.'**
+  /// **'Nie udało się dokończyć zakupu. Spróbuj ponownie.'**
   String get errorPurchase;
 
   /// No description provided for @errorPurchaseRestoreFailed.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ przywrĂłciÄ‡ zakupĂłw. SprĂłbuj ponownie.'**
+  /// **'Nie udało się przywrócić zakupów. Spróbuj ponownie.'**
   String get errorPurchaseRestoreFailed;
 
   /// No description provided for @errorPurchaseIdentityNotReady.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ zweryfikowaÄ‡ Twojego konta do zakupĂłw. SprĂłbuj ponownie.'**
+  /// **'Nie udało się zweryfikować Twojego konta do zakupów. Spróbuj ponownie.'**
   String get errorPurchaseIdentityNotReady;
 
   /// No description provided for @errorDeleteAccountSetupRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Delete account wymaga jeszcze dokoĹ„czenia setupu w Supabase.'**
+  /// **'Delete account wymaga jeszcze dokończenia setupu w Supabase.'**
   String get errorDeleteAccountSetupRequired;
 
   /// No description provided for @errorDeleteAccountFailed.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ usunÄ…Ä‡ konta. SprĂłbuj ponownie.'**
+  /// **'Nie udało się usunąć konta. Spróbuj ponownie.'**
   String get errorDeleteAccountFailed;
 
   /// No description provided for @errorSharedUsersSetupRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Brakuje tabeli shared_users albo jej schema nie zgadza siÄ™ z template.'**
+  /// **'Brakuje tabeli shared_users albo jej schema nie zgadza się z template.'**
   String get errorSharedUsersSetupRequired;
 
   /// No description provided for @errorDeleteAccountNotImplemented.
@@ -215,43 +215,43 @@ abstract class AppLocalizations {
   /// No description provided for @errorUnknown.
   ///
   /// In pl, this message translates to:
-  /// **'WystÄ…piĹ‚ nieoczekiwany bĹ‚Ä…d.'**
+  /// **'Wystąpił nieoczekiwany błąd.'**
   String get errorUnknown;
 
   /// Fallback error message for unknown error keys.
   ///
   /// In pl, this message translates to:
-  /// **'WystÄ…piĹ‚ bĹ‚Ä…d: {errorKey}'**
+  /// **'Wystąpił błąd: {errorKey}'**
   String errorWithKey(Object errorKey);
 
   /// No description provided for @guestDisplayName.
   ///
   /// In pl, this message translates to:
-  /// **'GoĹ›Ä‡'**
+  /// **'Gość'**
   String get guestDisplayName;
 
   /// No description provided for @registeredUserDisplayName.
   ///
   /// In pl, this message translates to:
-  /// **'UĹĽytkownik'**
+  /// **'Użytkownik'**
   String get registeredUserDisplayName;
 
   /// No description provided for @loadingLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Ĺadowanie...'**
+  /// **'Ładowanie...'**
   String get loadingLabel;
 
   /// No description provided for @sessionErrorTitle.
   ///
   /// In pl, this message translates to:
-  /// **'BĹ‚Ä…d sesji'**
+  /// **'Błąd sesji'**
   String get sessionErrorTitle;
 
   /// No description provided for @accountTypeGuest.
   ///
   /// In pl, this message translates to:
-  /// **'goĹ›Ä‡'**
+  /// **'gość'**
   String get accountTypeGuest;
 
   /// No description provided for @accountTypeRegistered.
@@ -275,7 +275,7 @@ abstract class AppLocalizations {
   /// No description provided for @limitAccessGuest.
   ///
   /// In pl, this message translates to:
-  /// **'goĹ›Ä‡'**
+  /// **'gość'**
   String get limitAccessGuest;
 
   /// No description provided for @limitAccessRegistered.
@@ -311,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @homePlaceholderBody.
   ///
   /// In pl, this message translates to:
-  /// **'Tutaj bÄ™dziesz pracowaÄ‡ w kroku home.'**
+  /// **'Tutaj będziesz pracować w kroku home.'**
   String get homePlaceholderBody;
 
   /// No description provided for @homePlaceholderStatus.
@@ -341,7 +341,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeRevenueCatKeysMissingBody.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikacjÄ™ ponownie, zanim przetestujesz paywall.'**
+  /// **'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikację ponownie, zanim przetestujesz paywall.'**
   String get homeRevenueCatKeysMissingBody;
 
   /// No description provided for @currentSessionTitle.
@@ -353,7 +353,7 @@ abstract class AppLocalizations {
   /// No description provided for @sessionUserId.
   ///
   /// In pl, this message translates to:
-  /// **'ID uĹĽytkownika: {value}'**
+  /// **'ID użytkownika: {value}'**
   String sessionUserId(Object value);
 
   /// No description provided for @sessionAccountType.
@@ -377,25 +377,25 @@ abstract class AppLocalizations {
   /// No description provided for @sessionDisplayNameValue.
   ///
   /// In pl, this message translates to:
-  /// **'Nazwa wyĹ›wietlana: {value}'**
+  /// **'Nazwa wyświetlana: {value}'**
   String sessionDisplayNameValue(Object value);
 
   /// No description provided for @sessionFirstName.
   ///
   /// In pl, this message translates to:
-  /// **'ImiÄ™: {value}'**
+  /// **'Imię: {value}'**
   String sessionFirstName(Object value);
 
   /// No description provided for @developerToolsTitle.
   ///
   /// In pl, this message translates to:
-  /// **'NarzÄ™dzia deweloperskie'**
+  /// **'Narzędzia deweloperskie'**
   String get developerToolsTitle;
 
   /// No description provided for @retryButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'SprĂłbuj ponownie'**
+  /// **'Spróbuj ponownie'**
   String get retryButtonLabel;
 
   /// No description provided for @welcomeTitle.
@@ -407,19 +407,19 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeBody.
   ///
   /// In pl, this message translates to:
-  /// **'Kontynuuj jako goĹ›Ä‡ albo zaloguj siÄ™ na istniejÄ…ce konto.'**
+  /// **'Kontynuuj jako gość albo zaloguj się na istniejące konto.'**
   String get welcomeBody;
 
   /// No description provided for @continueAsGuestButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Kontynuuj jako goĹ›Ä‡'**
+  /// **'Kontynuuj jako gość'**
   String get continueAsGuestButtonLabel;
 
   /// No description provided for @loginButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Zaloguj siÄ™'**
+  /// **'Zaloguj się'**
   String get loginButtonLabel;
 
   /// No description provided for @loginScreenTitle.
@@ -431,13 +431,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginExistingAccountTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Zaloguj siÄ™ na istniejÄ…ce konto'**
+  /// **'Zaloguj się na istniejące konto'**
   String get loginExistingAccountTitle;
 
   /// No description provided for @loginExistingAccountBody.
   ///
   /// In pl, this message translates to:
-  /// **'UĹĽyj adresu e-mail i hasĹ‚a, aby przeĹ‚Ä…czyÄ‡ siÄ™ na istniejÄ…ce konto.'**
+  /// **'Użyj adresu e-mail i hasła, aby przełączyć się na istniejące konto.'**
   String get loginExistingAccountBody;
 
   /// No description provided for @emailFieldLabel.
@@ -449,43 +449,43 @@ abstract class AppLocalizations {
   /// No description provided for @passwordFieldLabel.
   ///
   /// In pl, this message translates to:
-  /// **'HasĹ‚o'**
+  /// **'Hasło'**
   String get passwordFieldLabel;
 
   /// No description provided for @forgotPasswordButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Nie pamiÄ™tasz hasĹ‚a?'**
+  /// **'Nie pamiętasz hasła?'**
   String get forgotPasswordButtonLabel;
 
   /// No description provided for @forgotPasswordScreenTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Reset hasĹ‚a'**
+  /// **'Reset hasła'**
   String get forgotPasswordScreenTitle;
 
   /// No description provided for @forgotPasswordTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Zresetuj hasĹ‚o'**
+  /// **'Zresetuj hasło'**
   String get forgotPasswordTitle;
 
   /// No description provided for @forgotPasswordBody.
   ///
   /// In pl, this message translates to:
-  /// **'Wpisz adres e-mail, a wyĹ›lemy Ci kod resetu hasĹ‚a.'**
+  /// **'Wpisz adres e-mail, a wyślemy Ci kod resetu hasła.'**
   String get forgotPasswordBody;
 
   /// No description provided for @sendResetCodeButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'WyĹ›lij kod'**
+  /// **'Wyślij kod'**
   String get sendResetCodeButtonLabel;
 
   /// No description provided for @resetPasswordScreenTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Ustaw nowe hasĹ‚o'**
+  /// **'Ustaw nowe hasło'**
   String get resetPasswordScreenTitle;
 
   /// No description provided for @resetPasswordTitle.
@@ -497,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetPasswordBody.
   ///
   /// In pl, this message translates to:
-  /// **'WysĹ‚aliĹ›my kod resetu na adres {email}. Wpisz go poniĹĽej i ustaw nowe hasĹ‚o.'**
+  /// **'Wysłaliśmy kod resetu na adres {email}. Wpisz go poniżej i ustaw nowe hasło.'**
   String resetPasswordBody(Object email);
 
   /// No description provided for @resetCodeFieldLabel.
@@ -509,43 +509,43 @@ abstract class AppLocalizations {
   /// No description provided for @confirmPasswordFieldLabel.
   ///
   /// In pl, this message translates to:
-  /// **'PotwierdĹş nowe hasĹ‚o'**
+  /// **'Potwierdź nowe hasło'**
   String get confirmPasswordFieldLabel;
 
   /// No description provided for @resetPasswordButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'ZmieĹ„ hasĹ‚o'**
+  /// **'Zmień hasło'**
   String get resetPasswordButtonLabel;
 
   /// No description provided for @passwordResetSuccessSnackbar.
   ///
   /// In pl, this message translates to:
-  /// **'HasĹ‚o zostaĹ‚o zmienione'**
+  /// **'Hasło zostało zmienione'**
   String get passwordResetSuccessSnackbar;
 
   /// No description provided for @switchAccountWarningTitle.
   ///
   /// In pl, this message translates to:
-  /// **'PrzeĹ‚Ä…czasz konto'**
+  /// **'Przełączasz konto'**
   String get switchAccountWarningTitle;
 
   /// No description provided for @switchAccountWarningBody.
   ///
   /// In pl, this message translates to:
-  /// **'Logowanie w tym miejscu przeĹ‚Ä…czy CiÄ™ z obecnego konta goĹ›cia na inne konto. Dane goĹ›cia i Pro nie Ĺ‚Ä…czÄ… siÄ™ automatycznie.'**
+  /// **'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa i Pro nie łączą się automatycznie.'**
   String get switchAccountWarningBody;
 
   /// No description provided for @passwordResetGuestWarningTitle.
   ///
   /// In pl, this message translates to:
-  /// **'PrzeĹ‚Ä…czasz konto'**
+  /// **'Przełączasz konto'**
   String get passwordResetGuestWarningTitle;
 
   /// No description provided for @passwordResetGuestWarningBody.
   ///
   /// In pl, this message translates to:
-  /// **'DokoĹ„czenie resetu hasĹ‚a przeĹ‚Ä…czy CiÄ™ z obecnego konta goĹ›cia na konto powiÄ…zane z tym adresem e-mail. Dane goĹ›cia i Pro nie Ĺ‚Ä…czÄ… siÄ™ automatycznie.'**
+  /// **'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa i Pro nie łączą się automatycznie.'**
   String get passwordResetGuestWarningBody;
 
   /// No description provided for @registerScreenTitle.
@@ -557,31 +557,31 @@ abstract class AppLocalizations {
   /// No description provided for @secureGuestAccountTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Zabezpiecz to konto goĹ›cia'**
+  /// **'Zabezpiecz to konto gościa'**
   String get secureGuestAccountTitle;
 
   /// No description provided for @secureGuestAccountBody.
   ///
   /// In pl, this message translates to:
-  /// **'To zachowa Twoje obecne dane i poĹ‚Ä…czy to konto goĹ›cia z adresem e-mail oraz hasĹ‚em.'**
+  /// **'To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.'**
   String get secureGuestAccountBody;
 
   /// No description provided for @registerButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Zarejestruj siÄ™'**
+  /// **'Zarejestruj się'**
   String get registerButtonLabel;
 
   /// No description provided for @registerLoginInsteadHint.
   ///
   /// In pl, this message translates to:
-  /// **'MoĹĽesz zamiast tego zalogowaÄ‡ siÄ™ na to konto. Logowanie przeĹ‚Ä…czy CiÄ™ z obecnego konta goĹ›cia â€” dane goĹ›cia i Pro nie Ĺ‚Ä…czÄ… siÄ™ automatycznie.'**
+  /// **'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.'**
   String get registerLoginInsteadHint;
 
   /// No description provided for @registerLoginInsteadButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Zaloguj siÄ™ na to konto'**
+  /// **'Zaloguj się na to konto'**
   String get registerLoginInsteadButtonLabel;
 
   /// No description provided for @profileSavedSnackbar.
@@ -605,19 +605,19 @@ abstract class AppLocalizations {
   /// No description provided for @profileLanguageSectionTitle.
   ///
   /// In pl, this message translates to:
-  /// **'JÄ™zyk aplikacji'**
+  /// **'Język aplikacji'**
   String get profileLanguageSectionTitle;
 
   /// No description provided for @profileLanguageSectionDescription.
   ///
   /// In pl, this message translates to:
-  /// **'Wybierz, czy aplikacja ma uĹĽywaÄ‡ jÄ™zyka urzÄ…dzenia, polskiego czy angielskiego.'**
+  /// **'Wybierz, czy aplikacja ma używać języka urządzenia, polskiego czy angielskiego.'**
   String get profileLanguageSectionDescription;
 
   /// No description provided for @firstNameFieldLabel.
   ///
   /// In pl, this message translates to:
-  /// **'ImiÄ™'**
+  /// **'Imię'**
   String get firstNameFieldLabel;
 
   /// No description provided for @editProfileTitle.
@@ -665,7 +665,7 @@ abstract class AppLocalizations {
   /// No description provided for @childrenFieldHint.
   ///
   /// In pl, this message translates to:
-  /// **'Np. Gabrysia 1 rok, AntoĹ› 5 lat'**
+  /// **'Np. Gabrysia 1 rok, Antoś 5 lat'**
   String get childrenFieldHint;
 
   /// No description provided for @avatarFieldLabel.
@@ -695,13 +695,13 @@ abstract class AppLocalizations {
   /// No description provided for @profileEmailReadOnlyHint.
   ///
   /// In pl, this message translates to:
-  /// **'Adres e-mail pochodzi z konta i nie moĹĽna go tutaj zmieniÄ‡.'**
+  /// **'Adres e-mail pochodzi z konta i nie można go tutaj zmienić.'**
   String get profileEmailReadOnlyHint;
 
   /// No description provided for @errorProfileSessionMissing.
   ///
   /// In pl, this message translates to:
-  /// **'Nie znaleziono aktywnej sesji. Zaloguj siÄ™ ponownie.'**
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
   String get errorProfileSessionMissing;
 
   /// No description provided for @languageOptionSystem.
@@ -713,7 +713,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageOptionSystemDescription.
   ///
   /// In pl, this message translates to:
-  /// **'UĹĽywa jÄ™zyka urzÄ…dzenia. Dla nieobsĹ‚ugiwanych jÄ™zykĂłw aplikacja wraca do English.'**
+  /// **'Używa języka urządzenia. Dla nieobsługiwanych języków aplikacja wraca do English.'**
   String get languageOptionSystemDescription;
 
   /// No description provided for @languageOptionPolish.
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveFirstNameButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Zapisz imiÄ™'**
+  /// **'Zapisz imię'**
   String get saveFirstNameButtonLabel;
 
   /// No description provided for @accountSecuredSnackbar.
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoutButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Wyloguj siÄ™'**
+  /// **'Wyloguj się'**
   String get logoutButtonLabel;
 
   /// No description provided for @buyProButtonLabel.
@@ -755,55 +755,55 @@ abstract class AppLocalizations {
   /// No description provided for @restorePurchasesButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'PrzywrĂłÄ‡ zakupy'**
+  /// **'Przywróć zakupy'**
   String get restorePurchasesButtonLabel;
 
   /// No description provided for @purchasesRestoredSnackbar.
   ///
   /// In pl, this message translates to:
-  /// **'Zakupy przywrĂłcone'**
+  /// **'Zakupy przywrócone'**
   String get purchasesRestoredSnackbar;
 
   /// No description provided for @proPlaceholderTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Zakupy Pro nie sÄ… jeszcze podĹ‚Ä…czone'**
+  /// **'Zakupy Pro nie są jeszcze podłączone'**
   String get proPlaceholderTitle;
 
   /// No description provided for @proPlaceholderBodyProfile.
   ///
   /// In pl, this message translates to:
-  /// **'Template ma juĹĽ przygotowany flow upgrade do Pro w UI, ale prawdziwy paywall RevenueCat trzeba jeszcze podĹ‚Ä…czyÄ‡ w etapie konfiguracji RevenueCat.'**
+  /// **'Template ma już przygotowany flow upgrade do Pro w UI, ale prawdziwy paywall RevenueCat trzeba jeszcze podłączyć w etapie konfiguracji RevenueCat.'**
   String get proPlaceholderBodyProfile;
 
   /// No description provided for @deleteAccountButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'UsuĹ„ konto'**
+  /// **'Usuń konto'**
   String get deleteAccountButtonLabel;
 
   /// No description provided for @discardChangesTitle.
   ///
   /// In pl, this message translates to:
-  /// **'OdrzuciÄ‡ zmiany?'**
+  /// **'Odrzucić zmiany?'**
   String get discardChangesTitle;
 
   /// No description provided for @discardChangesBody.
   ///
   /// In pl, this message translates to:
-  /// **'Masz niezapisane zmiany. JeĹ›li wyjdziesz teraz, zostanÄ… utracone.'**
+  /// **'Masz niezapisane zmiany. Jeśli wyjdziesz teraz, zostaną utracone.'**
   String get discardChangesBody;
 
   /// No description provided for @stayButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'ZostaĹ„'**
+  /// **'Zostań'**
   String get stayButtonLabel;
 
   /// No description provided for @discardButtonLabel.
   ///
   /// In pl, this message translates to:
-  /// **'OdrzuÄ‡'**
+  /// **'Odrzuć'**
   String get discardButtonLabel;
 
   /// No description provided for @closeButtonLabel.
@@ -815,13 +815,13 @@ abstract class AppLocalizations {
   /// No description provided for @protectProBannerTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Zabezpiecz dostÄ™p do Pro'**
+  /// **'Zabezpiecz dostęp do Pro'**
   String get protectProBannerTitle;
 
   /// No description provided for @protectProBannerBody.
   ///
   /// In pl, this message translates to:
-  /// **'To konto goĹ›cia ma juĹĽ Pro. Zarejestruj to konto, aby nie straciÄ‡ dostÄ™pu w przyszĹ‚oĹ›ci.'**
+  /// **'To konto gościa ma już Pro. Zarejestruj to konto, aby nie stracić dostępu w przyszłości.'**
   String get protectProBannerBody;
 
   /// No description provided for @developerDiagnosticsTitle.
@@ -833,19 +833,19 @@ abstract class AppLocalizations {
   /// No description provided for @developerDiagnosticsBody.
   ///
   /// In pl, this message translates to:
-  /// **'UĹĽyj tego ekranu, aby sprawdziÄ‡ lokalnÄ… konfiguracjÄ™ aplikacji i status integracji.'**
+  /// **'Użyj tego ekranu, aby sprawdzić lokalną konfigurację aplikacji i status integracji.'**
   String get developerDiagnosticsBody;
 
   /// No description provided for @revenueCatDisconnectedTitle.
   ///
   /// In pl, this message translates to:
-  /// **'RevenueCat nie jest podĹ‚Ä…czony'**
+  /// **'RevenueCat nie jest podłączony'**
   String get revenueCatDisconnectedTitle;
 
   /// No description provided for @revenueCatDisconnectedBody.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj klucze RevenueCat do config/api-keys.json, gdy bÄ™dziesz gotowy testowaÄ‡ subskrypcje.'**
+  /// **'Dodaj klucze RevenueCat do config/api-keys.json, gdy będziesz gotowy testować subskrypcje.'**
   String get revenueCatDisconnectedBody;
 
   /// No description provided for @revenueCatDebugMissingTestStoreTitle.
@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @revenueCatDebugMissingTestStoreBody.
   ///
   /// In pl, this message translates to:
-  /// **'Buildy debug uĹĽywajÄ… klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikacjÄ™ ponownie.'**
+  /// **'Buildy debug używają klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikację ponownie.'**
   String get revenueCatDebugMissingTestStoreBody;
 
   /// No description provided for @sessionSectionTitle.
@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// No description provided for @limitAccessLabel.
   ///
   /// In pl, this message translates to:
-  /// **'DostÄ™p do limitĂłw'**
+  /// **'Dostęp do limitów'**
   String get limitAccessLabel;
 
   /// No description provided for @proLabel.
@@ -893,7 +893,7 @@ abstract class AppLocalizations {
   /// No description provided for @userIdLabel.
   ///
   /// In pl, this message translates to:
-  /// **'ID uĹĽytkownika'**
+  /// **'ID użytkownika'**
   String get userIdLabel;
 
   /// No description provided for @emailLabel.
@@ -905,7 +905,7 @@ abstract class AppLocalizations {
   /// No description provided for @displayNameLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Nazwa wyĹ›wietlana'**
+  /// **'Nazwa wyświetlana'**
   String get displayNameLabel;
 
   /// No description provided for @supabaseSectionTitle.
@@ -995,7 +995,7 @@ abstract class AppLocalizations {
   /// No description provided for @proSourceLabel.
   ///
   /// In pl, this message translates to:
-  /// **'ĹąrĂłdĹ‚o Pro'**
+  /// **'Źródło Pro'**
   String get proSourceLabel;
 
   /// No description provided for @proSourceRevenueCat.
@@ -1019,13 +1019,13 @@ abstract class AppLocalizations {
   /// No description provided for @debugForceProTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Debug: wymuĹ› status Pro'**
+  /// **'Debug: wymuś status Pro'**
   String get debugForceProTitle;
 
   /// No description provided for @debugForceProSubtitle.
   ///
   /// In pl, this message translates to:
-  /// **'DziaĹ‚a tylko bez aktywnego RevenueCat i tylko w debugowym narzÄ™dziu.'**
+  /// **'Działa tylko bez aktywnego RevenueCat i tylko w debugowym narzędziu.'**
   String get debugForceProSubtitle;
 
   /// No description provided for @storeScreenshotsSectionTitle.
@@ -1067,7 +1067,7 @@ abstract class AppLocalizations {
   /// No description provided for @missingSupabaseAgentPrompt.
   ///
   /// In pl, this message translates to:
-  /// **'PoĹ‚Ä…cz `Supabase MCP` z moim projektem Supabase i uzupeĹ‚nij `config/api-keys.json` wartoĹ›ciami `SUPABASE_URL` oraz `SUPABASE_PUBLISHABLE_KEY`.'**
+  /// **'Połącz `Supabase MCP` z moim projektem Supabase i uzupełnij `config/api-keys.json` wartościami `SUPABASE_URL` oraz `SUPABASE_PUBLISHABLE_KEY`.'**
   String get missingSupabaseAgentPrompt;
 
   /// No description provided for @missingSupabaseTitle.
@@ -1079,13 +1079,13 @@ abstract class AppLocalizations {
   /// No description provided for @missingSupabaseBody.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj klucze Supabase do pliku konfiguracyjnego i uruchom aplikacjÄ™ ponownie.'**
+  /// **'Dodaj klucze Supabase do pliku konfiguracyjnego i uruchom aplikację ponownie.'**
   String get missingSupabaseBody;
 
   /// No description provided for @missingSupabaseFileLabel.
   ///
   /// In pl, this message translates to:
-  /// **'UzupeĹ‚nij ten plik'**
+  /// **'Uzupełnij ten plik'**
   String get missingSupabaseFileLabel;
 
   /// No description provided for @missingSupabaseFilePath.
@@ -1127,19 +1127,19 @@ abstract class AppLocalizations {
   /// No description provided for @missingSupabaseStep3Title.
   ///
   /// In pl, this message translates to:
-  /// **'Krok 3: zamknij i otwĂłrz aplikacjÄ™ ponownie'**
+  /// **'Krok 3: zamknij i otwórz aplikację ponownie'**
   String get missingSupabaseStep3Title;
 
   /// No description provided for @missingSupabaseStep3Body.
   ///
   /// In pl, this message translates to:
-  /// **'Gdy agent uzupeĹ‚ni plik z kluczami, zamknij aplikacjÄ™ i uruchom jÄ… jeszcze raz.'**
+  /// **'Gdy agent uzupełni plik z kluczami, zamknij aplikację i uruchom ją jeszcze raz.'**
   String get missingSupabaseStep3Body;
 
   /// No description provided for @sharedUsersAgentPrompt.
   ///
   /// In pl, this message translates to:
-  /// **'Uruchom plik komendy `docs/commands/04_supabase/08_supabase-shared-users-setup.md` i doprowadĹş tabelÄ™ `shared_users` do minimalnej zgodnoĹ›ci z tym projektem uĹĽywajÄ…c `Supabase MCP`.'**
+  /// **'Uruchom plik komendy `docs/commands/04_supabase/08_supabase-shared-users-setup.md` i doprowadź tabelę `shared_users` do minimalnej zgodności z tym projektem używając `Supabase MCP`.'**
   String get sharedUsersAgentPrompt;
 
   /// No description provided for @sharedUsersSetupTitle.
@@ -1151,7 +1151,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharedUsersSetupBody.
   ///
   /// In pl, this message translates to:
-  /// **'Aplikacja nie moĹĽe wczytaÄ‡ dodatkowych danych uĹĽytkownikĂłw (takich jak np. imiÄ™), bo tabela `shared_users` nie istnieje albo jej struktura nie zgadza siÄ™ z zaĹ‚oĹĽeniami minimalnymi.'**
+  /// **'Aplikacja nie może wczytać dodatkowych danych użytkowników (takich jak np. imię), bo tabela `shared_users` nie istnieje albo jej struktura nie zgadza się z założeniami minimalnymi.'**
   String get sharedUsersSetupBody;
 
   /// No description provided for @sharedUsersGuideLabel.
@@ -1175,67 +1175,67 @@ abstract class AppLocalizations {
   /// No description provided for @sharedUsersAiHelpBody.
   ///
   /// In pl, this message translates to:
-  /// **'JeĹĽeli TwĂłj agent AI ma dostÄ™p do Supabase MCP, ustawi wszystko wg. przygotowanej instrukcji za Ciebie autmatycznie.'**
+  /// **'Jeżeli Twój agent AI ma dostęp do Supabase MCP, ustawi wszystko wg. przygotowanej instrukcji za Ciebie autmatycznie.'**
   String get sharedUsersAiHelpBody;
 
   /// No description provided for @deleteAccountConfirmationTitle.
   ///
   /// In pl, this message translates to:
-  /// **'UsuĹ„ konto'**
+  /// **'Usuń konto'**
   String get deleteAccountConfirmationTitle;
 
   /// No description provided for @deleteAccountPermanentWarning.
   ///
   /// In pl, this message translates to:
-  /// **'Twoje konto zostanie trwale usuniÄ™te wraz ze wszystkimi danymi. Tej operacji nie moĹĽna cofnÄ…Ä‡.'**
+  /// **'Twoje konto zostanie trwale usunięte wraz ze wszystkimi danymi. Tej operacji nie można cofnąć.'**
   String get deleteAccountPermanentWarning;
 
   /// No description provided for @deleteAccountOtherAppsWarning.
   ///
   /// In pl, this message translates to:
-  /// **'Stracisz rĂłwnieĹĽ dostÄ™p do nastÄ™pujÄ…cych aplikacji:'**
+  /// **'Stracisz również dostęp do następujących aplikacji:'**
   String get deleteAccountOtherAppsWarning;
 
   /// No description provided for @deleteAccountAppsCheckFailed.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ sprawdziÄ‡, ktĂłre inne aplikacje uĹĽywajÄ… tego konta. UsuniÄ™cie nadal skasuje wspĂłlne konto Supabase i moĹĽe wpĹ‚ynÄ…Ä‡ na inne aplikacje tego developera.'**
+  /// **'Nie udało się sprawdzić, które inne aplikacje używają tego konta. Usunięcie nadal skasuje wspólne konto Supabase i może wpłynąć na inne aplikacje tego developera.'**
   String get deleteAccountAppsCheckFailed;
 
   /// No description provided for @deleteAccountCheckboxLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Rozumiem, ĹĽe dane we wszystkich aplikacjach zostanÄ… usuniÄ™te'**
+  /// **'Rozumiem, że dane we wszystkich aplikacjach zostaną usunięte'**
   String get deleteAccountCheckboxLabel;
 
   /// No description provided for @deleteAccountCheckboxLabelSimple.
   ///
   /// In pl, this message translates to:
-  /// **'Rozumiem, ĹĽe ta operacja jest nieodwracalna'**
+  /// **'Rozumiem, że ta operacja jest nieodwracalna'**
   String get deleteAccountCheckboxLabelSimple;
 
   /// No description provided for @deleteAccountSuccessSnackbar.
   ///
   /// In pl, this message translates to:
-  /// **'Konto usuniÄ™te'**
+  /// **'Konto usunięte'**
   String get deleteAccountSuccessSnackbar;
 
   /// No description provided for @deleteAccountConfirmButton.
   ///
   /// In pl, this message translates to:
-  /// **'UsuĹ„ moje konto'**
+  /// **'Usuń moje konto'**
   String get deleteAccountConfirmButton;
 
   /// No description provided for @reviewDebugDialogTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Debug: proĹ›ba o ocenÄ™'**
+  /// **'Debug: prośba o ocenę'**
   String get reviewDebugDialogTitle;
 
   /// No description provided for @reviewDebugDialogBody.
   ///
   /// In pl, this message translates to:
-  /// **'Build produkcyjny sprĂłbowaĹ‚by teraz pokazaÄ‡ natywnÄ… proĹ›bÄ™ o ocenÄ™ aplikacji.'**
+  /// **'Build produkcyjny spróbowałby teraz pokazać natywną prośbę o ocenę aplikacji.'**
   String get reviewDebugDialogBody;
 
   /// No description provided for @reviewDebugDialogOkButtonLabel.
@@ -1253,13 +1253,13 @@ abstract class AppLocalizations {
   /// No description provided for @connectivityStatusConnected.
   ///
   /// In pl, this message translates to:
-  /// **'poĹ‚Ä…czony'**
+  /// **'połączony'**
   String get connectivityStatusConnected;
 
   /// No description provided for @connectivityStatusDisconnected.
   ///
   /// In pl, this message translates to:
-  /// **'brak poĹ‚Ä…czenia'**
+  /// **'brak połączenia'**
   String get connectivityStatusDisconnected;
 
   /// No description provided for @connectivityStatusChecking.
@@ -1271,13 +1271,13 @@ abstract class AppLocalizations {
   /// Persistent banner shown at the top of the screen when the device has no internet access.
   ///
   /// In pl, this message translates to:
-  /// **'Brak poĹ‚Ä…czenia z internetem'**
+  /// **'Brak połączenia z internetem'**
   String get connectivityOfflineBanner;
 
   /// No description provided for @homeCategorySalesPlatform.
   ///
   /// In pl, this message translates to:
-  /// **'Platforma SprzedaĹĽowa'**
+  /// **'Platforma Sprzedażowa'**
   String get homeCategorySalesPlatform;
 
   /// No description provided for @homeCategoryAttractions.
@@ -1325,7 +1325,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeCategoryExtracurricular.
   ///
   /// In pl, this message translates to:
-  /// **'ZajÄ™cia Dodatkowe'**
+  /// **'Zajęcia Dodatkowe'**
   String get homeCategoryExtracurricular;
 
   /// No description provided for @homeCategoryNannies.
@@ -1337,13 +1337,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeSellDialogTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Platforma SprzedaĹĽowa'**
+  /// **'Platforma Sprzedażowa'**
   String get homeSellDialogTitle;
 
   /// No description provided for @homeSellDialogChooseOption.
   ///
   /// In pl, this message translates to:
-  /// **'Wybierz opcjÄ™:'**
+  /// **'Wybierz opcję:'**
   String get homeSellDialogChooseOption;
 
   /// No description provided for @homeSellOptionSell.
@@ -1355,7 +1355,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSellOptionSellDescription.
   ///
   /// In pl, this message translates to:
-  /// **'Opublikuj ofertÄ™ sprzedaĹĽy'**
+  /// **'Opublikuj ofertę sprzedaży'**
   String get homeSellOptionSellDescription;
 
   /// No description provided for @homeSellOptionGive.
@@ -1373,7 +1373,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSellOptionBuy.
   ///
   /// In pl, this message translates to:
-  /// **'KupiÄ™'**
+  /// **'Kupię'**
   String get homeSellOptionBuy;
 
   /// No description provided for @homeSellOptionBuyDescription.
@@ -1391,13 +1391,13 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Twoje ogĹ‚oszenia'**
+  /// **'Twoje ogłoszenia'**
   String get myListingsTitle;
 
   /// No description provided for @myListingsEntrySubtitle.
   ///
   /// In pl, this message translates to:
-  /// **'Aktywne, zakoĹ„czone i rezerwacje'**
+  /// **'Aktywne, zakończone i rezerwacje'**
   String get myListingsEntrySubtitle;
 
   /// No description provided for @myListingsTabActive.
@@ -1409,7 +1409,7 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsTabFinished.
   ///
   /// In pl, this message translates to:
-  /// **'ZakoĹ„czone'**
+  /// **'Zakończone'**
   String get myListingsTabFinished;
 
   /// No description provided for @myListingsTabReserved.
@@ -1421,13 +1421,13 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsEmptyActive.
   ///
   /// In pl, this message translates to:
-  /// **'Nie masz jeszcze aktywnych ogĹ‚oszeĹ„.'**
+  /// **'Nie masz jeszcze aktywnych ogłoszeń.'**
   String get myListingsEmptyActive;
 
   /// No description provided for @myListingsEmptyFinished.
   ///
   /// In pl, this message translates to:
-  /// **'Brak zakoĹ„czonych ogĹ‚oszeĹ„.'**
+  /// **'Brak zakończonych ogłoszeń.'**
   String get myListingsEmptyFinished;
 
   /// No description provided for @myListingsEmptyReserved.
@@ -1451,7 +1451,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingStatusFinished.
   ///
   /// In pl, this message translates to:
-  /// **'ZakoĹ„czone'**
+  /// **'Zakończone'**
   String get listingStatusFinished;
 
   /// No description provided for @listingStatusReserved.
@@ -1463,7 +1463,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingPriceLabel.
   ///
   /// In pl, this message translates to:
-  /// **'{price} zĹ‚'**
+  /// **'{price} zł'**
   String listingPriceLabel(String price);
 
   /// No description provided for @chatTitle.
@@ -1487,7 +1487,7 @@ abstract class AppLocalizations {
   /// No description provided for @chatEmptyCurrent.
   ///
   /// In pl, this message translates to:
-  /// **'Brak aktualnych rozmĂłw.'**
+  /// **'Brak aktualnych rozmów.'**
   String get chatEmptyCurrent;
 
   /// No description provided for @chatEmptyTrash.
@@ -1511,7 +1511,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellNavAddListing.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj ogĹ‚oszenie'**
+  /// **'Dodaj ogłoszenie'**
   String get sellNavAddListing;
 
   /// No description provided for @sellNavChat.
@@ -1547,13 +1547,13 @@ abstract class AppLocalizations {
   /// No description provided for @watchedEmpty.
   ///
   /// In pl, this message translates to:
-  /// **'Brak obserwowanych przedmiotĂłw.'**
+  /// **'Brak obserwowanych przedmiotów.'**
   String get watchedEmpty;
 
   /// No description provided for @sellScreenTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Platforma SprzedaĹĽowa'**
+  /// **'Platforma Sprzedażowa'**
   String get sellScreenTitle;
 
   /// No description provided for @sellSearchHint.
@@ -1565,19 +1565,19 @@ abstract class AppLocalizations {
   /// No description provided for @sellSearchByPhotoTooltip.
   ///
   /// In pl, this message translates to:
-  /// **'Szukaj po zdjÄ™ciu'**
+  /// **'Szukaj po zdjęciu'**
   String get sellSearchByPhotoTooltip;
 
   /// No description provided for @sellPhotoSourceTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Szukaj po zdjÄ™ciu'**
+  /// **'Szukaj po zdjęciu'**
   String get sellPhotoSourceTitle;
 
   /// No description provided for @sellPhotoTakePhoto.
   ///
   /// In pl, this message translates to:
-  /// **'ZrĂłb zdjÄ™cie'**
+  /// **'Zrób zdjęcie'**
   String get sellPhotoTakePhoto;
 
   /// No description provided for @sellPhotoChooseGallery.
@@ -1589,19 +1589,19 @@ abstract class AppLocalizations {
   /// No description provided for @sellPhotoSearchActive.
   ///
   /// In pl, this message translates to:
-  /// **'Szukanie po zdjÄ™ciu'**
+  /// **'Szukanie po zdjęciu'**
   String get sellPhotoSearchActive;
 
   /// No description provided for @sellPhotoSearchError.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ wczytaÄ‡ zdjÄ™cia. SprĂłbuj ponownie.'**
+  /// **'Nie udało się wczytać zdjęcia. Spróbuj ponownie.'**
   String get sellPhotoSearchError;
 
   /// No description provided for @sellClearSearchTooltip.
   ///
   /// In pl, this message translates to:
-  /// **'WyczyĹ›Ä‡'**
+  /// **'Wyczyść'**
   String get sellClearSearchTooltip;
 
   /// No description provided for @sellFilterTooltip.
@@ -1631,7 +1631,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellNearbyTitle.
   ///
   /// In pl, this message translates to:
-  /// **'OgĹ‚oszenia z okolicy'**
+  /// **'Ogłoszenia z okolicy'**
   String get sellNearbyTitle;
 
   /// No description provided for @sellResultsTitle.
@@ -1649,19 +1649,19 @@ abstract class AppLocalizations {
   /// No description provided for @sellNoResultsTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Brak wynikĂłw'**
+  /// **'Brak wyników'**
   String get sellNoResultsTitle;
 
   /// No description provided for @sellNoResultsBody.
   ///
   /// In pl, this message translates to:
-  /// **'SprĂłbuj zmieniÄ‡ frazÄ™ lub filtry.'**
+  /// **'Spróbuj zmienić frazę lub filtry.'**
   String get sellNoResultsBody;
 
   /// No description provided for @sellClearFiltersButton.
   ///
   /// In pl, this message translates to:
-  /// **'WyczyĹ›Ä‡ filtry'**
+  /// **'Wyczyść filtry'**
   String get sellClearFiltersButton;
 
   /// No description provided for @sellNewBadge.
@@ -1679,7 +1679,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellCancelReservationTooltip.
   ///
   /// In pl, this message translates to:
-  /// **'Anuluj rezerwacjÄ™'**
+  /// **'Anuluj rezerwację'**
   String get sellCancelReservationTooltip;
 
   /// No description provided for @sellWatchTooltip.
@@ -1691,7 +1691,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellUnwatchTooltip.
   ///
   /// In pl, this message translates to:
-  /// **'UsuĹ„ z obserwowanych'**
+  /// **'Usuń z obserwowanych'**
   String get sellUnwatchTooltip;
 
   /// No description provided for @sellDistanceLabel.
@@ -1715,13 +1715,13 @@ abstract class AppLocalizations {
   /// No description provided for @filtersResetButton.
   ///
   /// In pl, this message translates to:
-  /// **'WyczyĹ›Ä‡'**
+  /// **'Wyczyść'**
   String get filtersResetButton;
 
   /// No description provided for @filtersGenderTitle.
   ///
   /// In pl, this message translates to:
-  /// **'PĹ‚eÄ‡'**
+  /// **'Płeć'**
   String get filtersGenderTitle;
 
   /// No description provided for @filtersColorTitle.
@@ -1769,7 +1769,7 @@ abstract class AppLocalizations {
   /// No description provided for @filtersPriceSuffix.
   ///
   /// In pl, this message translates to:
-  /// **'zĹ‚'**
+  /// **'zł'**
   String get filtersPriceSuffix;
 
   /// No description provided for @filtersOnlyNewLabel.
@@ -1799,19 +1799,19 @@ abstract class AppLocalizations {
   /// No description provided for @sortCheapest.
   ///
   /// In pl, this message translates to:
-  /// **'Od najtaĹ„szych'**
+  /// **'Od najtańszych'**
   String get sortCheapest;
 
   /// No description provided for @sortMostExpensive.
   ///
   /// In pl, this message translates to:
-  /// **'Od najdroĹĽszych'**
+  /// **'Od najdroższych'**
   String get sortMostExpensive;
 
   /// No description provided for @sortNearest.
   ///
   /// In pl, this message translates to:
-  /// **'NajbliĹĽej mnie'**
+  /// **'Najbliżej mnie'**
   String get sortNearest;
 
   /// No description provided for @genderGirl.
@@ -1823,7 +1823,7 @@ abstract class AppLocalizations {
   /// No description provided for @genderBoy.
   ///
   /// In pl, this message translates to:
-  /// **'Dla chĹ‚opca'**
+  /// **'Dla chłopca'**
   String get genderBoy;
 
   /// No description provided for @genderUnisex.
@@ -1835,7 +1835,7 @@ abstract class AppLocalizations {
   /// No description provided for @colorPink.
   ///
   /// In pl, this message translates to:
-  /// **'RĂłĹĽowy'**
+  /// **'Różowy'**
   String get colorPink;
 
   /// No description provided for @colorBlue.
@@ -1859,7 +1859,7 @@ abstract class AppLocalizations {
   /// No description provided for @colorYellow.
   ///
   /// In pl, this message translates to:
-  /// **'Ĺ»ĂłĹ‚ty'**
+  /// **'Żółty'**
   String get colorYellow;
 
   /// No description provided for @colorGrey.
@@ -1877,13 +1877,13 @@ abstract class AppLocalizations {
   /// No description provided for @colorWhite.
   ///
   /// In pl, this message translates to:
-  /// **'BiaĹ‚y'**
+  /// **'Biały'**
   String get colorWhite;
 
   /// No description provided for @colorOrange.
   ///
   /// In pl, this message translates to:
-  /// **'PomaraĹ„czowy'**
+  /// **'Pomarańczowy'**
   String get colorOrange;
 
   /// No description provided for @colorNavy.
@@ -1901,13 +1901,13 @@ abstract class AppLocalizations {
   /// No description provided for @colorBrown.
   ///
   /// In pl, this message translates to:
-  /// **'BrÄ…zowy'**
+  /// **'Brązowy'**
   String get colorBrown;
 
   /// No description provided for @colorBeige.
   ///
   /// In pl, this message translates to:
-  /// **'BeĹĽowy'**
+  /// **'Beżowy'**
   String get colorBeige;
 
   /// No description provided for @colorMulticolor.
@@ -1919,7 +1919,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryStrollers.
   ///
   /// In pl, this message translates to:
-  /// **'WĂłzki'**
+  /// **'Wózki'**
   String get categoryStrollers;
 
   /// No description provided for @categoryCarSeats.
@@ -1949,7 +1949,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryBooks.
   ///
   /// In pl, this message translates to:
-  /// **'KsiÄ…ĹĽki'**
+  /// **'Książki'**
   String get categoryBooks;
 
   /// No description provided for @categoryOther.
@@ -1967,25 +1967,25 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormAddTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj ogĹ‚oszenie'**
+  /// **'Dodaj ogłoszenie'**
   String get listingFormAddTitle;
 
   /// No description provided for @listingFormEditTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Edytuj ogĹ‚oszenie'**
+  /// **'Edytuj ogłoszenie'**
   String get listingFormEditTitle;
 
   /// No description provided for @listingFormPhotosLabel.
   ///
   /// In pl, this message translates to:
-  /// **'ZdjÄ™cia'**
+  /// **'Zdjęcia'**
   String get listingFormPhotosLabel;
 
   /// No description provided for @listingFormPhotosHint.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj do 5 zdjÄ™Ä‡. Pierwsze bÄ™dzie zdjÄ™ciem gĹ‚Ăłwnym.'**
+  /// **'Dodaj do 5 zdjęć. Pierwsze będzie zdjęciem głównym.'**
   String get listingFormPhotosHint;
 
   /// No description provided for @listingFormAddPhoto.
@@ -1997,19 +1997,19 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormPhotoSourceTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Dodaj zdjÄ™cie'**
+  /// **'Dodaj zdjęcie'**
   String get listingFormPhotoSourceTitle;
 
   /// No description provided for @listingFormTitleLabel.
   ///
   /// In pl, this message translates to:
-  /// **'TytuĹ‚ ogĹ‚oszenia'**
+  /// **'Tytuł ogłoszenia'**
   String get listingFormTitleLabel;
 
   /// No description provided for @listingFormTitleHint.
   ///
   /// In pl, this message translates to:
-  /// **'np. WĂłzek dzieciÄ™cy 3w1'**
+  /// **'np. Wózek dziecięcy 3w1'**
   String get listingFormTitleHint;
 
   /// No description provided for @listingFormCategoryLabel.
@@ -2027,7 +2027,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormDescriptionHint.
   ///
   /// In pl, this message translates to:
-  /// **'Opisz przedmiot, jego stan i sposĂłb odbioru...'**
+  /// **'Opisz przedmiot, jego stan i sposób odbioru...'**
   String get listingFormDescriptionHint;
 
   /// No description provided for @listingFormGenerateDescription.
@@ -2045,7 +2045,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormAiHint.
   ///
   /// In pl, this message translates to:
-  /// **'Opis powstanie na podstawie tytuĹ‚u, zdjÄ™Ä‡ i informacji o przedmiocie. MoĹĽesz go pĂłĹşniej edytowaÄ‡.'**
+  /// **'Opis powstanie na podstawie tytułu, zdjęć i informacji o przedmiocie. Możesz go później edytować.'**
   String get listingFormAiHint;
 
   /// No description provided for @listingFormDistrictLabel.
@@ -2069,7 +2069,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormPriceLabel.
   ///
   /// In pl, this message translates to:
-  /// **'Cena (zĹ‚)'**
+  /// **'Cena (zł)'**
   String get listingFormPriceLabel;
 
   /// No description provided for @listingFormConditionLabel.
@@ -2087,31 +2087,31 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormSave.
   ///
   /// In pl, this message translates to:
-  /// **'Zapisz ogĹ‚oszenie'**
+  /// **'Zapisz ogłoszenie'**
   String get listingFormSave;
 
   /// No description provided for @listingFormCreated.
   ///
   /// In pl, this message translates to:
-  /// **'OgĹ‚oszenie zostaĹ‚o dodane.'**
+  /// **'Ogłoszenie zostało dodane.'**
   String get listingFormCreated;
 
   /// No description provided for @listingFormUpdated.
   ///
   /// In pl, this message translates to:
-  /// **'OgĹ‚oszenie zostaĹ‚o zaktualizowane.'**
+  /// **'Ogłoszenie zostało zaktualizowane.'**
   String get listingFormUpdated;
 
   /// No description provided for @listingFormErrorTitleRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Podaj tytuĹ‚ ogĹ‚oszenia.'**
+  /// **'Podaj tytuł ogłoszenia.'**
   String get listingFormErrorTitleRequired;
 
   /// No description provided for @listingFormErrorCategoryRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Wybierz kategoriÄ™.'**
+  /// **'Wybierz kategorię.'**
   String get listingFormErrorCategoryRequired;
 
   /// No description provided for @listingFormErrorConditionRequired.
@@ -2123,13 +2123,13 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormErrorBrandRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Wybierz markÄ™.'**
+  /// **'Wybierz markę.'**
   String get listingFormErrorBrandRequired;
 
   /// No description provided for @listingFormErrorDistrictRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Wybierz dzielnicÄ™.'**
+  /// **'Wybierz dzielnicę.'**
   String get listingFormErrorDistrictRequired;
 
   /// No description provided for @listingFormErrorPhoneRequired.
@@ -2141,20 +2141,14 @@ abstract class AppLocalizations {
   /// No description provided for @listingFormErrorPriceRequired.
   ///
   /// In pl, this message translates to:
-  /// **'Podaj cenÄ™.'**
+  /// **'Podaj cenę.'**
   String get listingFormErrorPriceRequired;
 
   /// No description provided for @listingFormErrorPriceInvalid.
   ///
   /// In pl, this message translates to:
-  /// **'Cena musi byÄ‡ liczbÄ….'**
+  /// **'Cena musi być liczbą.'**
   String get listingFormErrorPriceInvalid;
-
-  /// No description provided for @listingFormPhotosLimit.
-  ///
-  /// In pl, this message translates to:
-  /// **'MoĹĽesz dodaÄ‡ maksymalnie 5 zdjÄ™Ä‡.'**
-  String get listingFormPhotosLimit;
 
   /// No description provided for @listingBrandOther.
   ///
@@ -2189,7 +2183,7 @@ abstract class AppLocalizations {
   /// No description provided for @conditionUsed.
   ///
   /// In pl, this message translates to:
-  /// **'UĹĽywany'**
+  /// **'Używany'**
   String get conditionUsed;
 
   /// No description provided for @conditionForRepair.
@@ -2201,7 +2195,7 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsActionsTooltip.
   ///
   /// In pl, this message translates to:
-  /// **'Opcje ogĹ‚oszenia'**
+  /// **'Opcje ogłoszenia'**
   String get myListingsActionsTooltip;
 
   /// No description provided for @myListingsEdit.
@@ -2213,19 +2207,19 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsEnd.
   ///
   /// In pl, this message translates to:
-  /// **'ZakoĹ„cz ogĹ‚oszenie'**
+  /// **'Zakończ ogłoszenie'**
   String get myListingsEnd;
 
   /// No description provided for @myListingsRefresh.
   ///
   /// In pl, this message translates to:
-  /// **'OdĹ›wieĹĽ ogĹ‚oszenie'**
+  /// **'Odśwież ogłoszenie'**
   String get myListingsRefresh;
 
   /// No description provided for @myListingsShare.
   ///
   /// In pl, this message translates to:
-  /// **'UdostÄ™pnij'**
+  /// **'Udostępnij'**
   String get myListingsShare;
 
   /// No description provided for @myListingsStats.
@@ -2237,49 +2231,49 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsEndConfirmTitle.
   ///
   /// In pl, this message translates to:
-  /// **'ZakoĹ„czyÄ‡ ogĹ‚oszenie?'**
+  /// **'Zakończyć ogłoszenie?'**
   String get myListingsEndConfirmTitle;
 
   /// No description provided for @myListingsEndConfirmBody.
   ///
   /// In pl, this message translates to:
-  /// **'OgĹ‚oszenie zniknie z wynikĂłw wyszukiwania. Tej operacji nie moĹĽna cofnÄ…Ä‡.'**
+  /// **'Ogłoszenie zniknie z wyników wyszukiwania. Tej operacji nie można cofnąć.'**
   String get myListingsEndConfirmBody;
 
   /// No description provided for @myListingsEnded.
   ///
   /// In pl, this message translates to:
-  /// **'OgĹ‚oszenie zostaĹ‚o zakoĹ„czone.'**
+  /// **'Ogłoszenie zostało zakończone.'**
   String get myListingsEnded;
 
   /// No description provided for @myListingsRefreshed.
   ///
   /// In pl, this message translates to:
-  /// **'OgĹ‚oszenie zostaĹ‚o odĹ›wieĹĽone.'**
+  /// **'Ogłoszenie zostało odświeżone.'**
   String get myListingsRefreshed;
 
   /// No description provided for @myListingsRefreshHint.
   ///
   /// In pl, this message translates to:
-  /// **'OdĹ›wieĹĽenie jest dostÄ™pne po 14 dniach od publikacji.'**
+  /// **'Odświeżenie jest dostępne po 14 dniach od publikacji.'**
   String get myListingsRefreshHint;
 
   /// No description provided for @myListingsStatsTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Statystyki ogĹ‚oszenia'**
+  /// **'Statystyki ogłoszenia'**
   String get myListingsStatsTitle;
 
   /// No description provided for @myListingsStatsViews.
   ///
   /// In pl, this message translates to:
-  /// **'WyĹ›wietlenia'**
+  /// **'Wyświetlenia'**
   String get myListingsStatsViews;
 
   /// No description provided for @myListingsStatsWatched.
   ///
   /// In pl, this message translates to:
-  /// **'ObserwujÄ…cy'**
+  /// **'Obserwujący'**
   String get myListingsStatsWatched;
 
   /// No description provided for @myListingsStatsReserved.
@@ -2303,14 +2297,74 @@ abstract class AppLocalizations {
   /// No description provided for @myListingsShareText.
   ///
   /// In pl, this message translates to:
-  /// **'{title} â€” {price} zĹ‚, {district}. Zobacz w DzieciÄ™cy Lublin!'**
+  /// **'{title} — {price} zł, {district}. Zobacz w Dziecięcy Lublin!'**
   String myListingsShareText(String title, String price, String district);
 
   /// No description provided for @myListingsShareError.
   ///
   /// In pl, this message translates to:
-  /// **'Nie udaĹ‚o siÄ™ udostÄ™pniÄ‡ ogĹ‚oszenia. SprĂłbuj ponownie.'**
+  /// **'Nie udało się udostępnić ogłoszenia. Spróbuj ponownie.'**
   String get myListingsShareError;
+
+  /// No description provided for @categoryPregnancy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciąża'**
+  String get categoryPregnancy;
+
+  /// No description provided for @categoryBabyRegistry.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyprawka'**
+  String get categoryBabyRegistry;
+
+  /// No description provided for @categoryInfants.
+  ///
+  /// In pl, this message translates to:
+  /// **'Niemowlęta'**
+  String get categoryInfants;
+
+  /// No description provided for @categoryChildren.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzieci'**
+  String get categoryChildren;
+
+  /// No description provided for @categoryHome.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dom'**
+  String get categoryHome;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ustawienia'**
+  String get profileSettings;
+
+  /// No description provided for @profileHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomoc'**
+  String get profileHelp;
+
+  /// No description provided for @profileTerms.
+  ///
+  /// In pl, this message translates to:
+  /// **'Regulamin'**
+  String get profileTerms;
+
+  /// No description provided for @profileAbout.
+  ///
+  /// In pl, this message translates to:
+  /// **'O aplikacji'**
+  String get profileAbout;
+
+  /// No description provided for @profileLogout.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyloguj'**
+  String get profileLogout;
 }
 
 class _AppLocalizationsDelegate

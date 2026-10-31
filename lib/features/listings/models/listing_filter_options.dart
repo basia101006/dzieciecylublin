@@ -50,6 +50,11 @@ const List<String> listingCategoryOptions = [
   'furniture',
   'books',
   'other',
+  'pregnancy',
+  'baby-registry',
+  'infants',
+  'children',
+  'home',
 ];
 
 const List<String> listingConditionOptions = [

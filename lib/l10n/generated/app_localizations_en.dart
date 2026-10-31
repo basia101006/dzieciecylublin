@@ -284,7 +284,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerLoginInsteadHint =>
-      'You can log in to that account instead. Logging in will switch you away from the current guest account â€” guest data and Pro access are not merged automatically.';
+      'You can log in to that account instead. Logging in will switch you away from the current guest account — guest data and Pro access are not merged automatically.';
 
   @override
   String get registerLoginInsteadButtonLabel => 'Log in to this account';
@@ -1114,9 +1114,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingFormErrorPriceInvalid => 'The price must be a number.';
 
   @override
-  String get listingFormPhotosLimit => 'MoĹĽesz dodaÄ‡ maksymalnie 5 zdjÄ™Ä‡.';
-
-  @override
   String get listingBrandOther => 'Other brand';
 
   @override
@@ -1192,9 +1189,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myListingsShareText(String title, String price, String district) {
-    return '$title â€” $price PLN, $district. See it on DzieciÄ™cy Lublin!';
+    return '$title — $price PLN, $district. See it on Dziecięcy Lublin!';
   }
 
   @override
   String get myListingsShareError => 'Could not share the listing. Try again.';
+
+  @override
+  String get categoryPregnancy => 'Pregnancy';
+
+  @override
+  String get categoryBabyRegistry => 'Baby registry';
+
+  @override
+  String get categoryInfants => 'Infants';
+
+  @override
+  String get categoryChildren => 'Children';
+
+  @override
+  String get categoryHome => 'Home';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profileHelp => 'Help';
+
+  @override
+  String get profileTerms => 'Terms';
+
+  @override
+  String get profileAbout => 'About';
+
+  @override
+  String get profileLogout => 'Logout';
 }

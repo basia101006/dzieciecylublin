@@ -432,5 +432,15 @@
       }
     }
   },
-  "myListingsShareError": "Could not share the listing. Try again."
+"myListingsShareError": "Could not share the listing. Try again.",
+  "categoryPregnancy": "Pregnancy",
+  "categoryBabyRegistry": "Baby registry",
+  "categoryInfants": "Infants",
+  "categoryChildren": "Children",
+  "categoryHome": "Home",
+  "profileSettings": "Settings",
+  "profileHelp": "Help",
+  "profileTerms": "Terms",
+  "profileAbout": "About",
+  "profileLogout": "Logout"
 }
