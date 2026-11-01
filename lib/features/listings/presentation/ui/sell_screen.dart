@@ -224,7 +224,11 @@ class _SellViewState extends State<_SellView> {
         elevation: 0,
         foregroundColor: Colors.black87,
         title: Text(
-          widget.mode.isGiveAway ? l10n.giveScreenTitle : l10n.sellScreenTitle,
+          switch (widget.mode) {
+            ListingMode.sell => l10n.sellScreenTitle,
+            ListingMode.give => l10n.giveScreenTitle,
+            ListingMode.buy => l10n.buyScreenTitle,
+          },
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         actions: [

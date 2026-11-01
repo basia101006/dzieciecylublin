@@ -90,6 +90,18 @@ void main() {
     category: 'clothes',
   );
 
+  final wanted = ListingModel(
+    id: 'wanted-1',
+    title: 'Kupię wózek spacerowy',
+    pricePln: 300,
+    district: 'LSM',
+    distanceKm: 1.3,
+    createdAt: DateTime(2026, 10, 29),
+    gender: 'unisex',
+    category: 'strollers',
+    isWanted: true,
+  );
+
   setUp(() {
     sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
@@ -127,6 +139,13 @@ void main() {
 
   ListingSearchCubit buildGiveAwayCubit() => ListingSearchCubit(
     ListingMode.give,
+    sessionRepository,
+    listingRepository,
+    listingViewRepository,
+  );
+
+  ListingSearchCubit buildBuyCubit() => ListingSearchCubit(
+    ListingMode.buy,
     sessionRepository,
     listingRepository,
     listingViewRepository,
@@ -170,6 +189,24 @@ void main() {
       act: (cubit) => loadFeed(cubit, listings: [middle, free]),
       expect: () => [
         ListingSearchState(isLoading: false, results: [free, middle]),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'buy mode keeps only wanted listings',
+      build: buildBuyCubit,
+      act: (cubit) => loadFeed(cubit, listings: [middle, free, wanted]),
+      expect: () => [
+        ListingSearchState(isLoading: false, results: [wanted]),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'sell mode hides wanted listings',
+      build: buildCubit,
+      act: (cubit) => loadFeed(cubit, listings: [middle, wanted]),
+      expect: () => [
+        ListingSearchState(isLoading: false, results: [middle]),
       ],
     );
 

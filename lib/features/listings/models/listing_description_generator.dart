@@ -1,3 +1,5 @@
+import 'listing_mode.dart';
+
 /// Builds a ready-to-publish Polish description from the fields the seller
 /// already provided. The real AI backend arrives with the `supabase` stage;
 /// until then this deterministic template keeps the flow usable in preview.
@@ -9,6 +11,7 @@ String buildAiListingDescription({
   required String district,
   required int pricePln,
   required int photoCount,
+  ListingMode mode = ListingMode.sell,
 }) {
   final cleanTitle = title.trim().isEmpty ? 'przedmiot' : title.trim();
   final categoryName = _categoryNames[category] ?? 'rzecz dla dzieci';
@@ -17,12 +20,28 @@ String buildAiListingDescription({
   final photoPart = photoCount > 0
       ? ' W ogłoszeniu jest $photoCount ${_photoWord(photoCount)}.'
       : '';
-  final action = pricePln > 0 ? 'Sprzedam' : 'Oddam za darmo';
-  final pricePart = pricePln > 0 ? ' Cena: $pricePln zł.' : '';
+  final action = switch (mode) {
+    ListingMode.give => 'Oddam za darmo',
+    ListingMode.buy => 'Kupię',
+    ListingMode.sell => pricePln > 0 ? 'Sprzedam' : 'Oddam za darmo',
+  };
+  final pricePart = switch (mode) {
+    ListingMode.give => '',
+    ListingMode.buy => pricePln > 0 ? ' Budżet: $pricePln zł.' : '',
+    ListingMode.sell => pricePln > 0 ? ' Cena: $pricePln zł.' : '',
+  };
 
-  return '$action $cleanTitle. Kategoria: $categoryName. Stan: $conditionName.'
-      '$brandPart$pricePart Odbiór osobisty w Lublinie, dzielnica $district.'
-      '$photoPart Chętnie odpowiem na pytania i umówię się na odbiór.';
+  final conditionPart = mode.isWanted ? '' : ' Stan: $conditionName.';
+  final locationPart = mode.isWanted
+      ? ' Zakup w Lublinie, dzielnica $district.'
+      : ' Odbiór osobisty w Lublinie, dzielnica $district.';
+  final closing = mode.isWanted
+      ? 'Chętnie odpowiem na pytania i umówię się na zakup.'
+      : 'Chętnie odpowiem na pytania i umówię się na odbiór.';
+
+  return '$action $cleanTitle. Kategoria: $categoryName.$conditionPart'
+      '$brandPart$pricePart$locationPart'
+      '$photoPart $closing';
 }
 
 String _photoWord(int count) {

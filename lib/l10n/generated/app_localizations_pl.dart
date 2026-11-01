@@ -830,6 +830,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get giveScreenTitle => 'Oddam';
 
   @override
+  String get buyScreenTitle => 'Kupię';
+
+  @override
   String get sellSearchHint => 'Szukaj po tytule, opisie lub dzielnicy...';
 
   @override
@@ -1045,6 +1048,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get listingFormGiveTitle => 'Oddaj rzecz';
+
+  @override
+  String get listingFormBuyTitle => 'Kupię — dodaj ogłoszenie';
+
+  @override
+  String get listingFormBudgetLabel => 'Budżet (zł)';
 
   @override
   String get listingFormEditTitle => 'Edytuj ogłoszenie';

@@ -118,11 +118,14 @@ class _ListingFormViewState extends State<_ListingFormView> {
                   elevation: 0,
                   foregroundColor: Colors.black87,
                   title: Text(
-                    state.isGiveAway
-                        ? l10n.listingFormGiveTitle
-                        : state.isEditing
-                        ? l10n.listingFormEditTitle
-                        : l10n.listingFormAddTitle,
+                    switch (state.mode) {
+                      ListingMode.give => l10n.listingFormGiveTitle,
+                      ListingMode.buy => l10n.listingFormBuyTitle,
+                      ListingMode.sell =>
+                        state.isEditing
+                            ? l10n.listingFormEditTitle
+                            : l10n.listingFormAddTitle,
+                    },
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -643,14 +646,18 @@ class _DetailsFieldsSection extends StatelessWidget {
           onChanged: cubit.phoneChanged,
         ),
         const SizedBox(height: 16),
-        if (!state.isGiveAway) ...[
+        if (!state.mode.isGiveAway) ...[
           TextField(
             controller: priceController,
             enabled: !isBusy,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.next,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: InputDecoration(labelText: l10n.listingFormPriceLabel),
+            decoration: InputDecoration(
+              labelText: state.mode.isWanted
+                  ? l10n.listingFormBudgetLabel
+                  : l10n.listingFormPriceLabel,
+            ),
             onChanged: cubit.priceChanged,
           ),
           const SizedBox(height: 16),

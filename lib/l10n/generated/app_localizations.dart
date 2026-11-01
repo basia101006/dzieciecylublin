@@ -1592,6 +1592,12 @@ abstract class AppLocalizations {
   /// **'Oddam'**
   String get giveScreenTitle;
 
+  /// No description provided for @buyScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupię'**
+  String get buyScreenTitle;
+
   /// No description provided for @sellSearchHint.
   ///
   /// In pl, this message translates to:
@@ -2011,6 +2017,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Oddaj rzecz'**
   String get listingFormGiveTitle;
+
+  /// No description provided for @listingFormBuyTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupię — dodaj ogłoszenie'**
+  String get listingFormBuyTitle;
+
+  /// No description provided for @listingFormBudgetLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Budżet (zł)'**
+  String get listingFormBudgetLabel;
 
   /// No description provided for @listingFormEditTitle.
   ///

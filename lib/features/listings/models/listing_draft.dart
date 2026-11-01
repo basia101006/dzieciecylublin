@@ -11,6 +11,7 @@ class ListingDraft {
     required this.phone,
     required this.color,
     required this.photoCount,
+    this.isWanted = false,
   });
 
   final String title;
@@ -24,6 +25,9 @@ class ListingDraft {
   final String color;
   final int photoCount;
 
+  /// Wanted ads live in the "Kupię" section instead of the sales feed.
+  final bool isWanted;
+
   Map<String, dynamic> toRow() {
     return {
       'title': title,
@@ -36,6 +40,7 @@ class ListingDraft {
       'phone': phone,
       'color': color,
       'photo_count': photoCount,
+      'is_wanted': isWanted,
     };
   }
 }

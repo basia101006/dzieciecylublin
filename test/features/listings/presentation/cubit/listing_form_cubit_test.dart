@@ -167,7 +167,7 @@ void main() {
         await cubit.save();
       },
       verify: (cubit) {
-        expect(cubit.state.isGiveAway, isTrue);
+        expect(cubit.state.mode.isGiveAway, isTrue);
         expect(cubit.state.isSaved, isTrue);
         expect(cubit.state.errorKey, isNull);
         final draft =
@@ -176,6 +176,38 @@ void main() {
                 ).captured.single
                 as ListingDraft;
         expect(draft.pricePln, 0);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save creates a wanted ad in buy mode without a budget',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        cubit.initialize(null, mode: ListingMode.buy);
+        cubit.titleChanged('Kupię wózek spacerowy');
+        cubit.categoryChanged('strollers');
+        cubit.conditionChanged('good');
+        cubit.brandChanged('other');
+        cubit.districtChanged('LSM');
+        cubit.phoneChanged('512 345 678');
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.mode.isWanted, isTrue);
+        expect(cubit.state.isSaved, isTrue);
+        expect(cubit.state.errorKey, isNull);
+        final draft =
+            verify(
+                  () => listingRepository.createListing('user-1', captureAny()),
+                ).captured.single
+                as ListingDraft;
+        expect(draft.pricePln, 0);
+        expect(draft.isWanted, isTrue);
       },
     );
 
@@ -195,8 +227,30 @@ void main() {
         ),
       ),
       verify: (cubit) {
-        expect(cubit.state.isGiveAway, isTrue);
+        expect(cubit.state.mode.isGiveAway, isTrue);
         expect(cubit.state.price, '');
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'initialize derives buy mode from a wanted listing',
+      build: buildCubit,
+      act: (cubit) => cubit.initialize(
+        const ListingModel(
+          id: 'wanted-1',
+          title: 'Kupię wózek spacerowy',
+          pricePln: 300,
+          district: 'LSM',
+          category: 'strollers',
+          condition: 'good',
+          brand: 'other',
+          phone: '512 345 678',
+          isWanted: true,
+        ),
+      ),
+      verify: (cubit) {
+        expect(cubit.state.mode.isWanted, isTrue);
+        expect(cubit.state.price, '300');
       },
     );
 

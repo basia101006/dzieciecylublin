@@ -25,6 +25,7 @@ abstract class ListingModel with _$ListingModel {
     @Default('') String size,
     @Default('') String category,
     @Default(false) bool isNew,
+    @Default(false) bool isWanted,
     @Default(0) double distanceKm,
     @Default('') String description,
     @Default('') String phone,

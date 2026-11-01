@@ -62,6 +62,8 @@ class AppGate extends StatelessWidget {
               context,
               const _SalesScreen(mode: ListingMode.give),
             ),
+            onOpenBuy: () =>
+                _pushScreen(context, const _SalesScreen(mode: ListingMode.buy)),
             onOpenPaidModule: (module) => _openPaidModule(context, module),
           ),
         );

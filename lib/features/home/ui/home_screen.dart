@@ -11,6 +11,7 @@ class HomeScreen extends StatelessWidget {
     super.key,
     required this.onOpenSales,
     required this.onOpenGive,
+    required this.onOpenBuy,
     required this.onOpenPaidModule,
     required this.isPro,
   });
@@ -22,6 +23,9 @@ class HomeScreen extends StatelessWidget {
   /// Sekcja „Oddam” korzysta z tej samej platformy co sprzedaż, ale pokazuje
   /// tylko darmowe ogłoszenia.
   final VoidCallback onOpenGive;
+
+  /// Sekcja „Kupię” pokazuje ogłoszenia osób szukających rzeczy.
+  final VoidCallback onOpenBuy;
 
   /// Płatne moduły są obsługiwane przez warstwę `app` (bramka Pro + paywall).
   final ValueChanged<HomeModule> onOpenPaidModule;
@@ -35,6 +39,7 @@ class HomeScreen extends StatelessWidget {
         child: _CategoryCloud(
           onOpenSales: onOpenSales,
           onOpenGive: onOpenGive,
+          onOpenBuy: onOpenBuy,
           onOpenPaidModule: onOpenPaidModule,
           isPro: isPro,
         ),
@@ -60,12 +65,14 @@ class _CategoryCloud extends StatelessWidget {
   const _CategoryCloud({
     required this.onOpenSales,
     required this.onOpenGive,
+    required this.onOpenBuy,
     required this.onOpenPaidModule,
     required this.isPro,
   });
 
   final VoidCallback onOpenSales;
   final VoidCallback onOpenGive;
+  final VoidCallback onOpenBuy;
   final ValueChanged<HomeModule> onOpenPaidModule;
   final bool isPro;
 
@@ -92,6 +99,7 @@ class _CategoryCloud extends StatelessWidget {
                         builder: (_) => _SellOptionsDialog(
                           onOpenSales: onOpenSales,
                           onOpenGive: onOpenGive,
+                          onOpenBuy: onOpenBuy,
                         ),
                       )
                     : () => onOpenPaidModule(module),
@@ -155,10 +163,12 @@ class _SellOptionsDialog extends StatelessWidget {
   const _SellOptionsDialog({
     required this.onOpenSales,
     required this.onOpenGive,
+    required this.onOpenBuy,
   });
 
   final VoidCallback onOpenSales;
   final VoidCallback onOpenGive;
+  final VoidCallback onOpenBuy;
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +202,10 @@ class _SellOptionsDialog extends StatelessWidget {
             _DialogOption(
               label: l10n.homeSellOptionBuy,
               description: l10n.homeSellOptionBuyDescription,
-              onTap: () => Navigator.of(context).pop(),
+              onTap: () {
+                Navigator.of(context).pop();
+                onOpenBuy();
+              },
             ),
           ],
         ),

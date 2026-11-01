@@ -105,6 +105,7 @@ class ListingRepositoryImpl implements ListingRepository {
       size: raw['size'] as String? ?? '',
       category: raw['category'] as String? ?? '',
       isNew: raw['is_new'] as bool? ?? false,
+      isWanted: raw['is_wanted'] as bool? ?? false,
       distanceKm: (raw['distance_km'] as num?)?.toDouble() ?? 0,
       description: raw['description'] as String? ?? '',
       phone: raw['phone'] as String? ?? '',

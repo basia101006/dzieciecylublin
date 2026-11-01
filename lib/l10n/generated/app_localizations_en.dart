@@ -828,6 +828,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveScreenTitle => 'Give away';
 
   @override
+  String get buyScreenTitle => 'Wanted';
+
+  @override
   String get sellSearchHint => 'Search by title, description or district...';
 
   @override
@@ -1042,6 +1045,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingFormGiveTitle => 'Give item away';
+
+  @override
+  String get listingFormBuyTitle => 'Wanted — add listing';
+
+  @override
+  String get listingFormBudgetLabel => 'Budget (PLN)';
 
   @override
   String get listingFormEditTitle => 'Edit listing';
