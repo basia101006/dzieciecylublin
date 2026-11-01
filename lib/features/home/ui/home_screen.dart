@@ -10,6 +10,7 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.onOpenSales,
+    required this.onOpenGive,
     required this.onOpenPaidModule,
     required this.isPro,
   });
@@ -17,6 +18,10 @@ class HomeScreen extends StatelessWidget {
   /// Ekran sprzedaży otwierany z kategorii. Przekazywany z warstwy `app`, aby
   /// feature `home` nie importował bezpośrednio feature `listings`.
   final VoidCallback onOpenSales;
+
+  /// Sekcja „Oddam” korzysta z tej samej platformy co sprzedaż, ale pokazuje
+  /// tylko darmowe ogłoszenia.
+  final VoidCallback onOpenGive;
 
   /// Płatne moduły są obsługiwane przez warstwę `app` (bramka Pro + paywall).
   final ValueChanged<HomeModule> onOpenPaidModule;
@@ -29,6 +34,7 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: _CategoryCloud(
           onOpenSales: onOpenSales,
+          onOpenGive: onOpenGive,
           onOpenPaidModule: onOpenPaidModule,
           isPro: isPro,
         ),
@@ -53,11 +59,13 @@ const List<HomeModule> _homeModules = [
 class _CategoryCloud extends StatelessWidget {
   const _CategoryCloud({
     required this.onOpenSales,
+    required this.onOpenGive,
     required this.onOpenPaidModule,
     required this.isPro,
   });
 
   final VoidCallback onOpenSales;
+  final VoidCallback onOpenGive;
   final ValueChanged<HomeModule> onOpenPaidModule;
   final bool isPro;
 
@@ -81,8 +89,10 @@ class _CategoryCloud extends StatelessWidget {
                 onTap: module == HomeModule.salesPlatform
                     ? () => showDialog<void>(
                         context: context,
-                        builder: (_) =>
-                            _SellOptionsDialog(onOpenSales: onOpenSales),
+                        builder: (_) => _SellOptionsDialog(
+                          onOpenSales: onOpenSales,
+                          onOpenGive: onOpenGive,
+                        ),
                       )
                     : () => onOpenPaidModule(module),
               ),
@@ -142,9 +152,13 @@ class _CategoryChip extends StatelessWidget {
 /// Dialog wyboru trybu Platformy Sprzedażowej.
 /// "Sprzedam" otwiera ekran z wyszukiwarką i ogłoszeniami.
 class _SellOptionsDialog extends StatelessWidget {
-  const _SellOptionsDialog({required this.onOpenSales});
+  const _SellOptionsDialog({
+    required this.onOpenSales,
+    required this.onOpenGive,
+  });
 
   final VoidCallback onOpenSales;
+  final VoidCallback onOpenGive;
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +184,10 @@ class _SellOptionsDialog extends StatelessWidget {
             _DialogOption(
               label: l10n.homeSellOptionGive,
               description: l10n.homeSellOptionGiveDescription,
-              onTap: () => Navigator.of(context).pop(),
+              onTap: () {
+                Navigator.of(context).pop();
+                onOpenGive();
+              },
             ),
             _DialogOption(
               label: l10n.homeSellOptionBuy,

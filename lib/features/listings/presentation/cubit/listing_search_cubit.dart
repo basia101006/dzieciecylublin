@@ -12,6 +12,7 @@ import '../../data/repositories/listing_repository.dart';
 import '../../data/repositories/listing_view_repository.dart';
 import '../../models/listing_filters.dart';
 import '../../models/listing_matcher.dart';
+import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
 import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
@@ -42,6 +43,7 @@ abstract class ListingSearchState with _$ListingSearchState {
 @injectable
 class ListingSearchCubit extends Cubit<ListingSearchState> {
   ListingSearchCubit(
+    @factoryParam this.mode,
     this._sessionRepository,
     this._listingRepository,
     this._listingViewRepository,
@@ -55,6 +57,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     );
   }
 
+  final ListingMode mode;
   final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
   final ListingViewRepository _listingViewRepository;
@@ -231,12 +234,21 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   List<ListingModel> _computeResults(ListingSearchState next) {
     final filtered = _allListings
         .where(
-          (listing) => listingMatchesSearch(listing, next.query, next.filters),
+          (listing) =>
+              _matchesMode(listing) &&
+              listingMatchesSearch(listing, next.query, next.filters),
         )
         .toList();
 
     filtered.sort(_comparatorFor(next.sort));
     return List<ListingModel>.unmodifiable(filtered);
+  }
+
+  /// The give-away section shows only free listings; selling keeps the full
+  /// feed, free items included, so nothing disappears from the main screen.
+  bool _matchesMode(ListingModel listing) {
+    if (!mode.isGiveAway) return true;
+    return listing.pricePln == 0;
   }
 
   int Function(ListingModel, ListingModel) _comparatorFor(

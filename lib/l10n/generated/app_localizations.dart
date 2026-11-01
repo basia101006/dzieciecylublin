@@ -1586,6 +1586,12 @@ abstract class AppLocalizations {
   /// **'Platforma Sprzedażowa'**
   String get sellScreenTitle;
 
+  /// No description provided for @giveScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oddam'**
+  String get giveScreenTitle;
+
   /// No description provided for @sellSearchHint.
   ///
   /// In pl, this message translates to:
@@ -1999,6 +2005,12 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Dodaj ogłoszenie'**
   String get listingFormAddTitle;
+
+  /// No description provided for @listingFormGiveTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oddaj rzecz'**
+  String get listingFormGiveTitle;
 
   /// No description provided for @listingFormEditTitle.
   ///

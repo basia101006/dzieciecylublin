@@ -825,6 +825,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellScreenTitle => 'Sales Platform';
 
   @override
+  String get giveScreenTitle => 'Give away';
+
+  @override
   String get sellSearchHint => 'Search by title, description or district...';
 
   @override
@@ -1036,6 +1039,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingFormAddTitle => 'Add listing';
+
+  @override
+  String get listingFormGiveTitle => 'Give item away';
 
   @override
   String get listingFormEditTitle => 'Edit listing';

@@ -8,6 +8,7 @@ import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/models/listing_draft.dart';
+import 'package:myapp/features/listings/models/listing_mode.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
 import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart';
 
@@ -144,6 +145,58 @@ void main() {
         verify(
           () => listingRepository.createListing('user-1', any()),
         ).called(1);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save creates a free listing in give-away mode without a price',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        cubit.initialize(null, mode: ListingMode.give);
+        cubit.titleChanged('Śpioszki');
+        cubit.categoryChanged('clothes');
+        cubit.conditionChanged('good');
+        cubit.brandChanged('H&M');
+        cubit.districtChanged('LSM');
+        cubit.phoneChanged('512 345 678');
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isGiveAway, isTrue);
+        expect(cubit.state.isSaved, isTrue);
+        expect(cubit.state.errorKey, isNull);
+        final draft =
+            verify(
+                  () => listingRepository.createListing('user-1', captureAny()),
+                ).captured.single
+                as ListingDraft;
+        expect(draft.pricePln, 0);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'initialize derives give-away mode from a free listing',
+      build: buildCubit,
+      act: (cubit) => cubit.initialize(
+        const ListingModel(
+          id: 'free-1',
+          title: 'Książki',
+          pricePln: 0,
+          district: 'LSM',
+          category: 'books',
+          condition: 'good',
+          brand: 'other',
+          phone: '512 345 678',
+        ),
+      ),
+      verify: (cubit) {
+        expect(cubit.state.isGiveAway, isTrue);
+        expect(cubit.state.price, '');
       },
     );
 

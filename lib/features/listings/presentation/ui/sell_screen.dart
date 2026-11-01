@@ -10,6 +10,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../models/listing_filters.dart';
+import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
 import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
@@ -35,6 +36,7 @@ class SellScreen extends StatelessWidget {
     required this.onOpenMyListings,
     required this.onOpenNotifications,
     required this.unreadNotifications,
+    this.mode = ListingMode.sell,
   });
 
   /// Profile opened from the bottom navigation. Passed from the `app` layer so
@@ -46,12 +48,16 @@ class SellScreen extends StatelessWidget {
   final VoidCallback onOpenNotifications;
   final int unreadNotifications;
 
+  /// The give-away section reuses the whole sales platform; only the feed
+  /// filter and the form price rule differ.
+  final ListingMode mode;
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
         BlocProvider<ListingSearchCubit>(
-          create: (_) => getIt<ListingSearchCubit>(),
+          create: (_) => getIt<ListingSearchCubit>(param1: mode),
         ),
         BlocProvider<SavedSearchesCubit>(
           create: (_) => getIt<SavedSearchesCubit>(),
@@ -63,6 +69,7 @@ class SellScreen extends StatelessWidget {
         onOpenMyListings: onOpenMyListings,
         onOpenNotifications: onOpenNotifications,
         unreadNotifications: unreadNotifications,
+        mode: mode,
       ),
     );
   }
@@ -75,6 +82,7 @@ class _SellView extends StatefulWidget {
     required this.onOpenMyListings,
     required this.onOpenNotifications,
     required this.unreadNotifications,
+    required this.mode,
   });
 
   final VoidCallback onOpenProfile;
@@ -82,6 +90,7 @@ class _SellView extends StatefulWidget {
   final VoidCallback onOpenMyListings;
   final VoidCallback onOpenNotifications;
   final int unreadNotifications;
+  final ListingMode mode;
 
   @override
   State<_SellView> createState() => _SellViewState();
@@ -133,9 +142,11 @@ class _SellViewState extends State<_SellView> {
   }
 
   void _openAddListing() {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => const ListingFormScreen()));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ListingFormScreen(mode: widget.mode),
+      ),
+    );
   }
 
   Future<void> _openFilters(ListingFilters initial) async {
@@ -213,7 +224,7 @@ class _SellViewState extends State<_SellView> {
         elevation: 0,
         foregroundColor: Colors.black87,
         title: Text(
-          l10n.sellScreenTitle,
+          widget.mode.isGiveAway ? l10n.giveScreenTitle : l10n.sellScreenTitle,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
         actions: [

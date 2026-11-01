@@ -9,6 +9,7 @@ import '../../../../shared/error_messages.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../models/listing_description_generator.dart';
 import '../../models/listing_draft.dart';
+import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
 
 part 'listing_form_cubit.freezed.dart';
@@ -26,6 +27,7 @@ abstract class ListingFormState with _$ListingFormState {
     @Default('') String brand,
     @Default(<Uint8List>[]) List<Uint8List> photos,
     @Default(false) bool isEditing,
+    @Default(false) bool isGiveAway,
     @Default(false) bool isGeneratingDescription,
     @Default(false) bool isSaving,
     @Default(false) bool isSaved,
@@ -47,17 +49,24 @@ class ListingFormCubit extends Cubit<ListingFormState> {
   String? _editingId;
 
   /// Prefills the form when editing. Safe to call with null for a new listing.
-  void initialize(ListingModel? listing) {
-    if (listing == null) return;
-    _editingId = listing.id;
+  /// Without an explicit mode, an existing free listing stays in give-away
+  /// mode so editing never silently attaches a price to it.
+  void initialize(ListingModel? listing, {ListingMode? mode}) {
+    final isGiveAway = mode?.isGiveAway ?? (listing?.pricePln == 0);
+    _editingId = listing?.id;
+    if (listing == null) {
+      if (isGiveAway) emit(state.copyWith(isGiveAway: true));
+      return;
+    }
     emit(
       state.copyWith(
         isEditing: true,
+        isGiveAway: isGiveAway,
         title: listing.title,
         description: listing.description,
         district: listing.district,
         phone: listing.phone,
-        price: listing.pricePln.toString(),
+        price: isGiveAway ? '' : listing.pricePln.toString(),
         category: listing.category,
         condition: listing.condition,
         brand: listing.brand,
@@ -117,7 +126,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         condition: state.condition,
         brand: state.brand,
         district: state.district,
-        pricePln: int.tryParse(state.price.trim()) ?? 0,
+        pricePln: state.isGiveAway ? 0 : int.tryParse(state.price.trim()) ?? 0,
         photoCount: state.photos.length,
       );
       emit(
@@ -160,7 +169,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       final draft = ListingDraft(
         title: state.title.trim(),
         description: state.description.trim(),
-        pricePln: int.parse(state.price.trim()),
+        pricePln: state.isGiveAway ? 0 : int.parse(state.price.trim()),
         district: state.district,
         category: state.category,
         condition: state.condition,
@@ -198,9 +207,11 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     if (state.brand.isEmpty) return 'listing_form_brand_required';
     if (state.district.isEmpty) return 'listing_form_district_required';
     if (state.phone.trim().isEmpty) return 'listing_form_phone_required';
-    if (state.price.trim().isEmpty) return 'listing_form_price_required';
-    if (int.tryParse(state.price.trim()) == null) {
-      return 'listing_form_price_invalid';
+    if (!state.isGiveAway) {
+      if (state.price.trim().isEmpty) return 'listing_form_price_required';
+      if (int.tryParse(state.price.trim()) == null) {
+        return 'listing_form_price_invalid';
+      }
     }
     return null;
   }

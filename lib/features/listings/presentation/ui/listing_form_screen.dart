@@ -8,6 +8,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../../../shared/lublin_districts.dart';
 import '../../models/listing_filter_options.dart';
+import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
 import '../cubit/listing_form_cubit.dart';
 import 'listing_filter_labels.dart';
@@ -15,15 +16,18 @@ import 'listing_filter_labels.dart';
 const int _maxPhotos = 5;
 
 class ListingFormScreen extends StatelessWidget {
-  const ListingFormScreen({super.key, this.initial});
+  const ListingFormScreen({super.key, this.initial, this.mode});
 
   /// When provided the form edits the listing instead of creating a new one.
   final ListingModel? initial;
 
+  /// When omitted the mode is derived from the listing price (free = give-away).
+  final ListingMode? mode;
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ListingFormCubit>(
-      create: (_) => getIt<ListingFormCubit>()..initialize(initial),
+      create: (_) => getIt<ListingFormCubit>()..initialize(initial, mode: mode),
       child: const _ListingFormView(),
     );
   }
@@ -114,7 +118,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
                   elevation: 0,
                   foregroundColor: Colors.black87,
                   title: Text(
-                    state.isEditing
+                    state.isGiveAway
+                        ? l10n.listingFormGiveTitle
+                        : state.isEditing
                         ? l10n.listingFormEditTitle
                         : l10n.listingFormAddTitle,
                     style: const TextStyle(
@@ -637,18 +643,18 @@ class _DetailsFieldsSection extends StatelessWidget {
           onChanged: cubit.phoneChanged,
         ),
         const SizedBox(height: 16),
-        TextField(
-          controller: priceController,
-          enabled: !isBusy,
-          keyboardType: TextInputType.number,
-          textInputAction: TextInputAction.next,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: InputDecoration(
-            labelText: l10n.listingFormPriceLabel,
+        if (!state.isGiveAway) ...[
+          TextField(
+            controller: priceController,
+            enabled: !isBusy,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(labelText: l10n.listingFormPriceLabel),
+            onChanged: cubit.priceChanged,
           ),
-          onChanged: cubit.priceChanged,
-        ),
-        const SizedBox(height: 16),
+          const SizedBox(height: 16),
+        ],
         _DropdownField(
           label: l10n.listingFormConditionLabel,
           value: state.condition.isEmpty ? null : state.condition,

@@ -72,6 +72,7 @@ import 'package:myapp/features/listings/data/repositories/listing_view_repositor
     as _i953;
 import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart'
     as _i460;
+import 'package:myapp/features/listings/models/listing_mode.dart' as _i182;
 import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart'
     as _i430;
 import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart'
@@ -243,13 +244,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i165.ConnectivityCubit>(
       () => _i165.ConnectivityCubit(gh<_i220.ConnectivityRepository>()),
     );
-    gh.factory<_i172.ListingSearchCubit>(
-      () => _i172.ListingSearchCubit(
-        gh<_i526.SessionRepository>(),
-        gh<_i413.ListingRepository>(),
-        gh<_i953.ListingViewRepository>(),
-      ),
-    );
     gh.factory<_i798.ForgotPasswordCubit>(
       () => _i798.ForgotPasswordCubit(gh<_i37.AuthRepository>()),
     );
@@ -281,6 +275,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
         gh<_i894.SubscriptionRepository>(),
+      ),
+    );
+    gh.factoryParam<_i172.ListingSearchCubit, _i182.ListingMode, dynamic>(
+      (mode, _) => _i172.ListingSearchCubit(
+        mode,
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
+        gh<_i953.ListingViewRepository>(),
       ),
     );
     gh.factory<_i430.ListingFormCubit>(

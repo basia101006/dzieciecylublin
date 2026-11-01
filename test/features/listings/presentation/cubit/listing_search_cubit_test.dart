@@ -10,6 +10,7 @@ import 'package:myapp/app/session/models/user_session_model.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_view_repository.dart';
 import 'package:myapp/features/listings/models/listing_filters.dart';
+import 'package:myapp/features/listings/models/listing_mode.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
 import 'package:myapp/features/listings/models/listing_sort_option.dart';
 import 'package:myapp/features/listings/models/listing_view_mode.dart';
@@ -78,6 +79,17 @@ void main() {
     isNew: true,
   );
 
+  final free = ListingModel(
+    id: 'listing-4',
+    title: 'Śpioszki dla niemowlaka',
+    pricePln: 0,
+    district: 'Rury',
+    distanceKm: 0.9,
+    createdAt: DateTime(2026, 10, 30),
+    gender: 'unisex',
+    category: 'clothes',
+  );
+
   setUp(() {
     sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
@@ -107,6 +119,14 @@ void main() {
   });
 
   ListingSearchCubit buildCubit() => ListingSearchCubit(
+    ListingMode.sell,
+    sessionRepository,
+    listingRepository,
+    listingViewRepository,
+  );
+
+  ListingSearchCubit buildGiveAwayCubit() => ListingSearchCubit(
+    ListingMode.give,
     sessionRepository,
     listingRepository,
     listingViewRepository,
@@ -132,6 +152,24 @@ void main() {
       act: loadFeed,
       expect: () => [
         ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'give-away mode keeps only free listings',
+      build: buildGiveAwayCubit,
+      act: (cubit) => loadFeed(cubit, listings: [middle, free, nearest]),
+      expect: () => [
+        ListingSearchState(isLoading: false, results: [free]),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'sell mode keeps paid and free listings',
+      build: buildCubit,
+      act: (cubit) => loadFeed(cubit, listings: [middle, free]),
+      expect: () => [
+        ListingSearchState(isLoading: false, results: [free, middle]),
       ],
     );
 

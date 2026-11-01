@@ -6,6 +6,7 @@ import '../../features/auth/presentation/ui/login_screen.dart';
 import '../../features/chat/presentation/ui/chat_screen.dart';
 import '../../features/home/models/home_module.dart';
 import '../../features/home/ui/home_screen.dart';
+import '../../features/listings/models/listing_mode.dart';
 import '../../features/listings/presentation/ui/my_listings_screen.dart';
 import '../../features/listings/presentation/ui/sell_screen.dart';
 import '../../features/profiles/presentation/ui/profile_screen.dart';
@@ -57,6 +58,10 @@ class AppGate extends StatelessWidget {
           child: HomeScreen(
             isPro: session.isProOrNull == true,
             onOpenSales: () => _pushScreen(context, const _SalesScreen()),
+            onOpenGive: () => _pushScreen(
+              context,
+              const _SalesScreen(mode: ListingMode.give),
+            ),
             onOpenPaidModule: (module) => _openPaidModule(context, module),
           ),
         );
@@ -68,13 +73,16 @@ class AppGate extends StatelessWidget {
 /// Wraps the sales screen so the app layer can feed it the global unread
 /// notification count without the listings feature importing notifications.
 class _SalesScreen extends StatelessWidget {
-  const _SalesScreen();
+  const _SalesScreen({this.mode = ListingMode.sell});
+
+  final ListingMode mode;
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<NotificationsCubit, NotificationsState>(
       builder: (context, notifications) {
         return SellScreen(
+          mode: mode,
           unreadNotifications: notifications.unreadCount,
           onOpenNotifications: () =>
               _pushScreen(context, const NotificationsScreen()),
