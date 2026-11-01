@@ -8,6 +8,7 @@ import '../../../../shared/error_messages.dart';
 import '../cubit/login_cubit.dart';
 import '../cubit/welcome_cubit.dart';
 import 'forgot_password_screen.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -163,6 +164,17 @@ class _LoginViewState extends State<_LoginView> {
                               : Text(l10n.loginButtonLabel),
                         ),
                         if (!session.isAuthenticated) ...[
+                          const SizedBox(height: 8),
+                          OutlinedButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => Navigator.of(context).push<void>(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const RegisterScreen(),
+                                    ),
+                                  ),
+                            child: Text(l10n.registerButtonLabel),
+                          ),
                           const SizedBox(height: 8),
                           _ContinueAsGuestButton(loginIsLoading: isLoading),
                         ],

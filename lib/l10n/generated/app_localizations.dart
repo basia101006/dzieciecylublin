@@ -566,6 +566,18 @@ abstract class AppLocalizations {
   /// **'To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.'**
   String get secureGuestAccountBody;
 
+  /// No description provided for @createAccountTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz konto'**
+  String get createAccountTitle;
+
+  /// No description provided for @createAccountBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zarejestruj się, aby Twoje ogłoszenia i wiadomości były dostępne na każdym urządzeniu.'**
+  String get createAccountBody;
+
   /// No description provided for @registerButtonLabel.
   ///
   /// In pl, this message translates to:

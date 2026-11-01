@@ -63,6 +63,7 @@ class _RegisterViewState extends State<_RegisterView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final isGuestUpgrade = context.watch<SessionCubit>().state.isAnonymousUser;
 
     return BlocListener<SessionCubit, SessionState>(
       listenWhen: (previous, current) =>
@@ -96,12 +97,16 @@ class _RegisterViewState extends State<_RegisterView> {
                           _PandaHeader(),
                           const SizedBox(height: 32),
                           Text(
-                            l10n.secureGuestAccountTitle,
+                            isGuestUpgrade
+                                ? l10n.secureGuestAccountTitle
+                                : l10n.createAccountTitle,
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            l10n.secureGuestAccountBody,
+                            isGuestUpgrade
+                                ? l10n.secureGuestAccountBody
+                                : l10n.createAccountBody,
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                           const SizedBox(height: 24),
@@ -175,6 +180,21 @@ class _RegisterViewState extends State<_RegisterView> {
                               const _LoginInsteadAction(),
                             ],
                           ],
+                          const SizedBox(height: 24),
+                          FilledButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => _submit(context),
+                            child: isLoading
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(l10n.registerButtonLabel),
+                          ),
                         ],
                       );
                     },
@@ -215,9 +235,7 @@ class _LoginInsteadAction extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: TextButton(
             onPressed: () => Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(
-                builder: (_) => const LoginScreen(),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const LoginScreen()),
             ),
             child: Text(l10n.registerLoginInsteadButtonLabel),
           ),
@@ -274,10 +292,7 @@ class _PandaChild extends StatelessWidget {
         Container(
           width: size,
           height: size,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(height: 12),
         Row(
@@ -304,10 +319,7 @@ class _Balloon extends StatelessWidget {
     return Container(
       width: 24,
       height: 24,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-      ),
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
     );
   }
 }
@@ -336,7 +348,9 @@ class _CloudCategories extends StatelessWidget {
         spacing: 8.0,
         runSpacing: 8.0,
         alignment: WrapAlignment.center,
-        children: categories.map((category) => _CategoryChip(category: category)).toList(),
+        children: categories
+            .map((category) => _CategoryChip(category: category))
+            .toList(),
       ),
     );
   }

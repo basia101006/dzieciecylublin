@@ -282,6 +282,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.';
 
   @override
+  String get createAccountTitle => 'Utwórz konto';
+
+  @override
+  String get createAccountBody =>
+      'Zarejestruj się, aby Twoje ogłoszenia i wiadomości były dostępne na każdym urządzeniu.';
+
+  @override
   String get registerButtonLabel => 'Zarejestruj się';
 
   @override

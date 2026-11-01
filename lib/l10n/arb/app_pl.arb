@@ -127,6 +127,8 @@
   "registerScreenTitle": "Rejestracja",
   "secureGuestAccountTitle": "Zabezpiecz to konto gościa",
   "secureGuestAccountBody": "To zachowa Twoje obecne dane i połączy to konto gościa z adresem e-mail oraz hasłem.",
+  "createAccountTitle": "Utwórz konto",
+  "createAccountBody": "Zarejestruj się, aby Twoje ogłoszenia i wiadomości były dostępne na każdym urządzeniu.",
   "registerButtonLabel": "Zarejestruj się",
   "registerLoginInsteadHint": "Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.",
   "registerLoginInsteadButtonLabel": "Zaloguj się na to konto",

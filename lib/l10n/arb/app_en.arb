@@ -127,6 +127,8 @@
   "registerScreenTitle": "Sign up",
   "secureGuestAccountTitle": "Secure this guest account",
   "secureGuestAccountBody": "This will keep your current data and connect this guest account to an email address and password.",
+  "createAccountTitle": "Create an account",
+  "createAccountBody": "Sign up to keep your listings and messages available on every device.",
   "registerButtonLabel": "Sign up",
   "registerLoginInsteadHint": "You can log in to that account instead. Logging in will switch you away from the current guest account — guest data and Pro access are not merged automatically.",
   "registerLoginInsteadButtonLabel": "Log in to this account",

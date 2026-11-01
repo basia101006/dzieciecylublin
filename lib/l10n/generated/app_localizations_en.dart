@@ -280,6 +280,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This will keep your current data and connect this guest account to an email address and password.';
 
   @override
+  String get createAccountTitle => 'Create an account';
+
+  @override
+  String get createAccountBody =>
+      'Sign up to keep your listings and messages available on every device.';
+
+  @override
   String get registerButtonLabel => 'Sign up';
 
   @override

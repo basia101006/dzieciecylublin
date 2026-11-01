@@ -134,10 +134,18 @@ class AuthRepositoryImpl implements AuthRepository {
     required String email,
     required String password,
   }) async {
+    // Registration can start from a signed-out Welcome screen, so create the
+    // anonymous session first and upgrade it. Keeping the same guest id means
+    // a failed upgrade can simply sign the fresh session out again.
+    final needsGuestSession = currentPrincipal == null;
+
     try {
       debugPrint(
         'ℹ️ [AuthRepository] upgradeAnonymousWithEmail started email=$email',
       );
+      if (needsGuestSession) {
+        await _authDataSource.signInAnonymously();
+      }
       await _authDataSource.upgradeAnonymousWithEmail(
         email: email,
         password: password,
@@ -147,6 +155,16 @@ class AuthRepositoryImpl implements AuthRepository {
       );
       await _bootstrapCurrentUser();
     } catch (error) {
+      if (needsGuestSession) {
+        try {
+          await _authDataSource.signOut();
+        } catch (signOutError) {
+          debugPrint(
+            '❌ [AuthRepository] cleanup sign-out after failed registration '
+            'error: $signOutError',
+          );
+        }
+      }
       debugPrint('❌ [AuthRepository] upgradeAnonymousWithEmail error: $error');
       rethrow;
     }
