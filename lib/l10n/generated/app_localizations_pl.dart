@@ -1290,6 +1290,26 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get notificationsListingWatchedTitle =>
+      'Nowe dodanie do obserwowanych';
+
+  @override
+  String notificationsListingWatchedBody(String listing) {
+    return 'Ktoś dodał Twoje ogłoszenie „$listing” do obserwowanych.';
+  }
+
+  @override
+  String get notificationsReservationTitle => 'Nowa rezerwacja';
+
+  @override
+  String notificationsReservationBody(String listing, String name) {
+    return 'Twoje ogłoszenie „$listing” zostało zarezerwowane przez: $name.';
+  }
+
+  @override
+  String get notificationsReservationUnknownName => 'ktoś';
+
+  @override
   String get notificationsSettingsTitle => 'Powiadomienia';
 
   @override
@@ -1302,6 +1322,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get notificationsListingsLabel =>
       'Nowe ogłoszenia z obserwowanych wyszukiwań';
+
+  @override
+  String get notificationsWatchedLabel => 'Nowe dodania do obserwowanych';
+
+  @override
+  String get notificationsReservationsLabel => 'Nowe rezerwacje';
 
   @override
   String get notificationChannelInApp => 'W aplikacji';

@@ -98,6 +98,10 @@ class _NotificationTile extends StatelessWidget {
               Icon(switch (notification.type) {
                 AppNotificationType.message => Icons.chat_bubble_outline,
                 AppNotificationType.listingMatch => Icons.sell_outlined,
+                AppNotificationType.listingWatched =>
+                  Icons.bookmark_add_outlined,
+                AppNotificationType.reservation =>
+                  Icons.event_available_outlined,
               }, color: theme.colorScheme.primary),
               const SizedBox(width: 12),
               Expanded(
@@ -150,6 +154,9 @@ class _NotificationTile extends StatelessWidget {
     return switch (notification.type) {
       AppNotificationType.message => l10n.notificationsNewMessageTitle,
       AppNotificationType.listingMatch => l10n.notificationsListingMatchTitle,
+      AppNotificationType.listingWatched =>
+        l10n.notificationsListingWatchedTitle,
+      AppNotificationType.reservation => l10n.notificationsReservationTitle,
     };
   }
 
@@ -161,6 +168,14 @@ class _NotificationTile extends StatelessWidget {
       AppNotificationType.listingMatch => l10n.notificationsListingMatchBody(
         notification.listingTitle,
         _searchLabel(l10n, notification),
+      ),
+      AppNotificationType.listingWatched =>
+        l10n.notificationsListingWatchedBody(notification.listingTitle),
+      AppNotificationType.reservation => l10n.notificationsReservationBody(
+        notification.listingTitle,
+        notification.peerName.isEmpty
+            ? l10n.notificationsReservationUnknownName
+            : notification.peerName,
       ),
     };
   }

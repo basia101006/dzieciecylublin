@@ -92,12 +92,17 @@ class NotificationRepositoryImpl implements NotificationRepository {
     return switch (type) {
       AppNotificationType.message => 'message',
       AppNotificationType.listingMatch => 'listing_match',
+      AppNotificationType.listingWatched => 'listing_watched',
+      AppNotificationType.reservation => 'reservation',
     };
   }
 
   AppNotificationType _typeFromRow(String? raw) {
-    return raw == 'message'
-        ? AppNotificationType.message
-        : AppNotificationType.listingMatch;
+    return switch (raw) {
+      'message' => AppNotificationType.message,
+      'listing_watched' => AppNotificationType.listingWatched,
+      'reservation' => AppNotificationType.reservation,
+      _ => AppNotificationType.listingMatch,
+    };
   }
 }

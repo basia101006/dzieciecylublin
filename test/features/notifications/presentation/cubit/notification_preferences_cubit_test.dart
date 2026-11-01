@@ -107,6 +107,26 @@ void main() {
     );
 
     blocTest<NotificationPreferencesCubit, NotificationPreferencesState>(
+      'persists a new reservations channel',
+      build: buildCubit,
+      act: (cubit) async {
+        await signIn();
+        final saved = await cubit.setReservations(NotificationChannel.both);
+        expect(saved, isTrue);
+      },
+      verify: (_) {
+        verify(
+          () => preferencesRepository.savePreferences(
+            userId,
+            const NotificationPreferences(
+              reservations: NotificationChannel.both,
+            ),
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<NotificationPreferencesCubit, NotificationPreferencesState>(
       'reverts and reports a failed save',
       build: buildCubit,
       setUp: () {

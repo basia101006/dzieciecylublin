@@ -48,6 +48,7 @@ void main() {
   late StreamController<NotificationPreferences> preferencesController;
   late StreamController<List<SavedSearch>> searchesController;
   late StreamController<List<ListingModel>> listingsController;
+  late StreamController<List<ListingModel>> ownListingsController;
   late StreamController<List<ConversationModel>> conversationsController;
 
   const userId = 'user-1';
@@ -107,6 +108,7 @@ void main() {
         StreamController<NotificationPreferences>.broadcast();
     searchesController = StreamController<List<SavedSearch>>.broadcast();
     listingsController = StreamController<List<ListingModel>>.broadcast();
+    ownListingsController = StreamController<List<ListingModel>>.broadcast();
     conversationsController =
         StreamController<List<ConversationModel>>.broadcast();
 
@@ -125,6 +127,9 @@ void main() {
     when(
       () => listingRepository.watchNearbyListings(),
     ).thenAnswer((_) => listingsController.stream);
+    when(
+      () => listingRepository.watchUserListings(any()),
+    ).thenAnswer((_) => ownListingsController.stream);
     when(
       () => conversationRepository.watchConversations(any()),
     ).thenAnswer((_) => conversationsController.stream);
@@ -146,6 +151,7 @@ void main() {
     await preferencesController.close();
     await searchesController.close();
     await listingsController.close();
+    await ownListingsController.close();
     await conversationsController.close();
   });
 
@@ -306,6 +312,78 @@ void main() {
       },
       verify: (_) {
         verify(() => notificationRepository.markAllRead(userId)).called(1);
+      },
+    );
+
+    blocTest<NotificationsCubit, NotificationsState>(
+      'notifies when a listing gets a new watcher',
+      build: buildCubit,
+      act: (cubit) async {
+        await signIn();
+        preferencesController.add(
+          const NotificationPreferences(watched: NotificationChannel.inApp),
+        );
+        await settle();
+        ownListingsController.add([listing.copyWith(watchedCount: 5)]);
+        await settle();
+        ownListingsController.add([listing.copyWith(watchedCount: 6)]);
+        await settle();
+      },
+      verify: (_) {
+        verify(
+          () => notificationRepository.addNotification(
+            userId,
+            any(that: notificationWithId('watched-listing-1-6')),
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<NotificationsCubit, NotificationsState>(
+      'does not notify about the existing watched count on first load',
+      build: buildCubit,
+      act: (cubit) async {
+        await signIn();
+        preferencesController.add(
+          const NotificationPreferences(watched: NotificationChannel.inApp),
+        );
+        await settle();
+        ownListingsController.add([listing.copyWith(watchedCount: 99)]);
+        await settle();
+      },
+      verify: (_) {
+        verifyNever(() => notificationRepository.addNotification(any(), any()));
+      },
+    );
+
+    blocTest<NotificationsCubit, NotificationsState>(
+      'notifies when a listing becomes reserved',
+      build: buildCubit,
+      act: (cubit) async {
+        await signIn();
+        preferencesController.add(
+          const NotificationPreferences(
+            reservations: NotificationChannel.inApp,
+          ),
+        );
+        await settle();
+        ownListingsController.add([listing]);
+        await settle();
+        ownListingsController.add([
+          listing.copyWith(
+            status: ListingStatus.reserved,
+            reservedForName: 'Marta',
+          ),
+        ]);
+        await settle();
+      },
+      verify: (_) {
+        verify(
+          () => notificationRepository.addNotification(
+            userId,
+            any(that: notificationWithId('reservation-listing-1-Marta')),
+          ),
+        ).called(1);
       },
     );
   });

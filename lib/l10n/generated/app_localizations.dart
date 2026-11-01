@@ -2456,6 +2456,36 @@ abstract class AppLocalizations {
   /// **'„{listing}” pasuje do obserwowanego wyszukiwania „{search}”.'**
   String notificationsListingMatchBody(String listing, String search);
 
+  /// No description provided for @notificationsListingWatchedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe dodanie do obserwowanych'**
+  String get notificationsListingWatchedTitle;
+
+  /// No description provided for @notificationsListingWatchedBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ktoś dodał Twoje ogłoszenie „{listing}” do obserwowanych.'**
+  String notificationsListingWatchedBody(String listing);
+
+  /// No description provided for @notificationsReservationTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowa rezerwacja'**
+  String get notificationsReservationTitle;
+
+  /// No description provided for @notificationsReservationBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje ogłoszenie „{listing}” zostało zarezerwowane przez: {name}.'**
+  String notificationsReservationBody(String listing, String name);
+
+  /// No description provided for @notificationsReservationUnknownName.
+  ///
+  /// In pl, this message translates to:
+  /// **'ktoś'**
+  String get notificationsReservationUnknownName;
+
   /// No description provided for @notificationsSettingsTitle.
   ///
   /// In pl, this message translates to:
@@ -2479,6 +2509,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nowe ogłoszenia z obserwowanych wyszukiwań'**
   String get notificationsListingsLabel;
+
+  /// No description provided for @notificationsWatchedLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe dodania do obserwowanych'**
+  String get notificationsWatchedLabel;
+
+  /// No description provided for @notificationsReservationsLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowe rezerwacje'**
+  String get notificationsReservationsLabel;
 
   /// No description provided for @notificationChannelInApp.
   ///

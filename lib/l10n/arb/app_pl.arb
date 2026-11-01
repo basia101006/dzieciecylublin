@@ -517,10 +517,34 @@
       }
     }
   },
+  "notificationsListingWatchedTitle": "Nowe dodanie do obserwowanych",
+  "notificationsListingWatchedBody": "Ktoś dodał Twoje ogłoszenie „{listing}” do obserwowanych.",
+  "@notificationsListingWatchedBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationTitle": "Nowa rezerwacja",
+  "notificationsReservationBody": "Twoje ogłoszenie „{listing}” zostało zarezerwowane przez: {name}.",
+  "@notificationsReservationBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationUnknownName": "ktoś",
   "notificationsSettingsTitle": "Powiadomienia",
   "notificationsSettingsDescription": "Wybierz, jak chcesz otrzymywać powiadomienia.",
   "notificationsMessagesLabel": "Nowe wiadomości",
   "notificationsListingsLabel": "Nowe ogłoszenia z obserwowanych wyszukiwań",
+  "notificationsWatchedLabel": "Nowe dodania do obserwowanych",
+  "notificationsReservationsLabel": "Nowe rezerwacje",
   "notificationChannelInApp": "W aplikacji",
   "notificationChannelEmail": "E-mail",
   "notificationChannelBoth": "W aplikacji i e-mail",

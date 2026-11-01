@@ -581,6 +581,7 @@ class _NotificationSettings extends StatelessWidget {
     >(
       builder: (context, state) {
         final canEdit = isEnabled && !state.isLoading && !state.isSaving;
+        final cubit = context.read<NotificationPreferencesCubit>();
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -590,38 +591,32 @@ class _NotificationSettings extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<NotificationChannel>(
-              initialValue: state.preferences.messages,
-              decoration: _dropdownDecoration(
-                context,
-                l10n.notificationsMessagesLabel,
-              ),
-              items: _channelItems(l10n),
-              onChanged: canEdit
-                  ? (channel) {
-                      if (channel == null) return;
-                      context.read<NotificationPreferencesCubit>().setMessages(
-                        channel,
-                      );
-                    }
-                  : null,
+            _ChannelDropdown(
+              label: l10n.notificationsMessagesLabel,
+              value: state.preferences.messages,
+              isEnabled: canEdit,
+              onChanged: cubit.setMessages,
             ),
             const SizedBox(height: 12),
-            DropdownButtonFormField<NotificationChannel>(
-              initialValue: state.preferences.listings,
-              decoration: _dropdownDecoration(
-                context,
-                l10n.notificationsListingsLabel,
-              ),
-              items: _channelItems(l10n),
-              onChanged: canEdit
-                  ? (channel) {
-                      if (channel == null) return;
-                      context.read<NotificationPreferencesCubit>().setListings(
-                        channel,
-                      );
-                    }
-                  : null,
+            _ChannelDropdown(
+              label: l10n.notificationsListingsLabel,
+              value: state.preferences.listings,
+              isEnabled: canEdit,
+              onChanged: cubit.setListings,
+            ),
+            const SizedBox(height: 12),
+            _ChannelDropdown(
+              label: l10n.notificationsWatchedLabel,
+              value: state.preferences.watched,
+              isEnabled: canEdit,
+              onChanged: cubit.setWatched,
+            ),
+            const SizedBox(height: 12),
+            _ChannelDropdown(
+              label: l10n.notificationsReservationsLabel,
+              value: state.preferences.reservations,
+              isEnabled: canEdit,
+              onChanged: cubit.setReservations,
             ),
             if (state.errorKey != null) ...[
               const SizedBox(height: 8),
@@ -635,39 +630,60 @@ class _NotificationSettings extends StatelessWidget {
       },
     );
   }
+}
 
-  InputDecoration _dropdownDecoration(BuildContext context, String label) {
-    return InputDecoration(
-      labelText: label,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+class _ChannelDropdown extends StatelessWidget {
+  const _ChannelDropdown({
+    required this.label,
+    required this.value,
+    required this.isEnabled,
+    required this.onChanged,
+  });
+
+  final String label;
+  final NotificationChannel value;
+  final bool isEnabled;
+  final ValueChanged<NotificationChannel> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return DropdownButtonFormField<NotificationChannel>(
+      initialValue: value,
+      decoration: InputDecoration(
+        labelText: label,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(20),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
+        ),
       ),
+      items: [
+        DropdownMenuItem(
+          value: NotificationChannel.inApp,
+          child: Text(l10n.notificationChannelInApp),
+        ),
+        DropdownMenuItem(
+          value: NotificationChannel.email,
+          child: Text(l10n.notificationChannelEmail),
+        ),
+        DropdownMenuItem(
+          value: NotificationChannel.both,
+          child: Text(l10n.notificationChannelBoth),
+        ),
+        DropdownMenuItem(
+          value: NotificationChannel.off,
+          child: Text(l10n.notificationChannelOff),
+        ),
+      ],
+      onChanged: isEnabled
+          ? (channel) {
+              if (channel == null) return;
+              onChanged(channel);
+            }
+          : null,
     );
-  }
-
-  List<DropdownMenuItem<NotificationChannel>> _channelItems(
-    AppLocalizations l10n,
-  ) {
-    return [
-      DropdownMenuItem(
-        value: NotificationChannel.inApp,
-        child: Text(l10n.notificationChannelInApp),
-      ),
-      DropdownMenuItem(
-        value: NotificationChannel.email,
-        child: Text(l10n.notificationChannelEmail),
-      ),
-      DropdownMenuItem(
-        value: NotificationChannel.both,
-        child: Text(l10n.notificationChannelBoth),
-      ),
-      DropdownMenuItem(
-        value: NotificationChannel.off,
-        child: Text(l10n.notificationChannelOff),
-      ),
-    ];
   }
 }
 

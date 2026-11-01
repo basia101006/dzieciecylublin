@@ -14,6 +14,8 @@ abstract class NotificationPreferences with _$NotificationPreferences {
   const factory NotificationPreferences({
     @Default(NotificationChannel.inApp) NotificationChannel messages,
     @Default(NotificationChannel.inApp) NotificationChannel listings,
+    @Default(NotificationChannel.inApp) NotificationChannel watched,
+    @Default(NotificationChannel.inApp) NotificationChannel reservations,
   }) = _NotificationPreferences;
 
   bool get inAppMessages =>
@@ -24,6 +26,14 @@ abstract class NotificationPreferences with _$NotificationPreferences {
       listings == NotificationChannel.inApp ||
       listings == NotificationChannel.both;
 
+  bool get inAppWatched =>
+      watched == NotificationChannel.inApp ||
+      watched == NotificationChannel.both;
+
+  bool get inAppReservations =>
+      reservations == NotificationChannel.inApp ||
+      reservations == NotificationChannel.both;
+
   bool get emailMessages =>
       messages == NotificationChannel.email ||
       messages == NotificationChannel.both;
@@ -31,4 +41,12 @@ abstract class NotificationPreferences with _$NotificationPreferences {
   bool get emailListings =>
       listings == NotificationChannel.email ||
       listings == NotificationChannel.both;
+
+  bool get emailWatched =>
+      watched == NotificationChannel.email ||
+      watched == NotificationChannel.both;
+
+  bool get emailReservations =>
+      reservations == NotificationChannel.email ||
+      reservations == NotificationChannel.both;
 }

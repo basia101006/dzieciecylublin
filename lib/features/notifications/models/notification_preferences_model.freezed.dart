@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NotificationPreferences {
 
- NotificationChannel get messages; NotificationChannel get listings;
+ NotificationChannel get messages; NotificationChannel get listings; NotificationChannel get watched; NotificationChannel get reservations;
 /// Create a copy of NotificationPreferences
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $NotificationPreferencesCopyWith<NotificationPreferences> get copyWith => _$Noti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPreferences&&(identical(other.messages, messages) || other.messages == messages)&&(identical(other.listings, listings) || other.listings == listings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationPreferences&&(identical(other.messages, messages) || other.messages == messages)&&(identical(other.listings, listings) || other.listings == listings)&&(identical(other.watched, watched) || other.watched == watched)&&(identical(other.reservations, reservations) || other.reservations == reservations));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,messages,listings);
+int get hashCode => Object.hash(runtimeType,messages,listings,watched,reservations);
 
 @override
 String toString() {
-  return 'NotificationPreferences(messages: $messages, listings: $listings)';
+  return 'NotificationPreferences(messages: $messages, listings: $listings, watched: $watched, reservations: $reservations)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $NotificationPreferencesCopyWith<$Res>  {
   factory $NotificationPreferencesCopyWith(NotificationPreferences value, $Res Function(NotificationPreferences) _then) = _$NotificationPreferencesCopyWithImpl;
 @useResult
 $Res call({
- NotificationChannel messages, NotificationChannel listings
+ NotificationChannel messages, NotificationChannel listings, NotificationChannel watched, NotificationChannel reservations
 });
 
 
@@ -62,10 +62,12 @@ class _$NotificationPreferencesCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPreferences
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? messages = null,Object? listings = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? messages = null,Object? listings = null,Object? watched = null,Object? reservations = null,}) {
   return _then(_self.copyWith(
 messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as NotificationChannel,listings: null == listings ? _self.listings : listings // ignore: cast_nullable_to_non_nullable
+as NotificationChannel,watched: null == watched ? _self.watched : watched // ignore: cast_nullable_to_non_nullable
+as NotificationChannel,reservations: null == reservations ? _self.reservations : reservations // ignore: cast_nullable_to_non_nullable
 as NotificationChannel,
   ));
 }
@@ -151,10 +153,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NotificationChannel messages,  NotificationChannel listings)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NotificationChannel messages,  NotificationChannel listings,  NotificationChannel watched,  NotificationChannel reservations)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationPreferences() when $default != null:
-return $default(_that.messages,_that.listings);case _:
+return $default(_that.messages,_that.listings,_that.watched,_that.reservations);case _:
   return orElse();
 
 }
@@ -172,10 +174,10 @@ return $default(_that.messages,_that.listings);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NotificationChannel messages,  NotificationChannel listings)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NotificationChannel messages,  NotificationChannel listings,  NotificationChannel watched,  NotificationChannel reservations)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPreferences():
-return $default(_that.messages,_that.listings);case _:
+return $default(_that.messages,_that.listings,_that.watched,_that.reservations);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -192,10 +194,10 @@ return $default(_that.messages,_that.listings);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NotificationChannel messages,  NotificationChannel listings)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NotificationChannel messages,  NotificationChannel listings,  NotificationChannel watched,  NotificationChannel reservations)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationPreferences() when $default != null:
-return $default(_that.messages,_that.listings);case _:
+return $default(_that.messages,_that.listings,_that.watched,_that.reservations);case _:
   return null;
 
 }
@@ -207,11 +209,13 @@ return $default(_that.messages,_that.listings);case _:
 
 
 class _NotificationPreferences extends NotificationPreferences {
-  const _NotificationPreferences({this.messages = NotificationChannel.inApp, this.listings = NotificationChannel.inApp}): super._();
+  const _NotificationPreferences({this.messages = NotificationChannel.inApp, this.listings = NotificationChannel.inApp, this.watched = NotificationChannel.inApp, this.reservations = NotificationChannel.inApp}): super._();
   
 
 @override@JsonKey() final  NotificationChannel messages;
 @override@JsonKey() final  NotificationChannel listings;
+@override@JsonKey() final  NotificationChannel watched;
+@override@JsonKey() final  NotificationChannel reservations;
 
 /// Create a copy of NotificationPreferences
 /// with the given fields replaced by the non-null parameter values.
@@ -223,16 +227,16 @@ _$NotificationPreferencesCopyWith<_NotificationPreferences> get copyWith => __$N
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPreferences&&(identical(other.messages, messages) || other.messages == messages)&&(identical(other.listings, listings) || other.listings == listings));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationPreferences&&(identical(other.messages, messages) || other.messages == messages)&&(identical(other.listings, listings) || other.listings == listings)&&(identical(other.watched, watched) || other.watched == watched)&&(identical(other.reservations, reservations) || other.reservations == reservations));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,messages,listings);
+int get hashCode => Object.hash(runtimeType,messages,listings,watched,reservations);
 
 @override
 String toString() {
-  return 'NotificationPreferences(messages: $messages, listings: $listings)';
+  return 'NotificationPreferences(messages: $messages, listings: $listings, watched: $watched, reservations: $reservations)';
 }
 
 
@@ -243,7 +247,7 @@ abstract mixin class _$NotificationPreferencesCopyWith<$Res> implements $Notific
   factory _$NotificationPreferencesCopyWith(_NotificationPreferences value, $Res Function(_NotificationPreferences) _then) = __$NotificationPreferencesCopyWithImpl;
 @override @useResult
 $Res call({
- NotificationChannel messages, NotificationChannel listings
+ NotificationChannel messages, NotificationChannel listings, NotificationChannel watched, NotificationChannel reservations
 });
 
 
@@ -260,10 +264,12 @@ class __$NotificationPreferencesCopyWithImpl<$Res>
 
 /// Create a copy of NotificationPreferences
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? messages = null,Object? listings = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? messages = null,Object? listings = null,Object? watched = null,Object? reservations = null,}) {
   return _then(_NotificationPreferences(
 messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as NotificationChannel,listings: null == listings ? _self.listings : listings // ignore: cast_nullable_to_non_nullable
+as NotificationChannel,watched: null == watched ? _self.watched : watched // ignore: cast_nullable_to_non_nullable
+as NotificationChannel,reservations: null == reservations ? _self.reservations : reservations // ignore: cast_nullable_to_non_nullable
 as NotificationChannel,
   ));
 }

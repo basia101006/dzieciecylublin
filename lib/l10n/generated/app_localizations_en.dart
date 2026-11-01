@@ -1283,6 +1283,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notificationsListingWatchedTitle => 'New watcher';
+
+  @override
+  String notificationsListingWatchedBody(String listing) {
+    return 'Someone added your listing “$listing” to watched.';
+  }
+
+  @override
+  String get notificationsReservationTitle => 'New reservation';
+
+  @override
+  String notificationsReservationBody(String listing, String name) {
+    return 'Your listing “$listing” was reserved by $name.';
+  }
+
+  @override
+  String get notificationsReservationUnknownName => 'someone';
+
+  @override
   String get notificationsSettingsTitle => 'Notifications';
 
   @override
@@ -1294,6 +1313,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsListingsLabel => 'New listings from watched searches';
+
+  @override
+  String get notificationsWatchedLabel => 'New watchers';
+
+  @override
+  String get notificationsReservationsLabel => 'New reservations';
 
   @override
   String get notificationChannelInApp => 'In app';

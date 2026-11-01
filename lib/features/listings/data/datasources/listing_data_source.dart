@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -146,7 +148,9 @@ class PreviewListingDataSource implements ListingDataSource {
 
   @override
   Stream<List<Map<String, dynamic>>> watchUserListings(String userId) {
-    debugPrint('ℹ️ [PreviewListingDataSource] watchUserListings userId=$userId');
+    debugPrint(
+      'ℹ️ [PreviewListingDataSource] watchUserListings userId=$userId',
+    );
     _seedUser(userId);
     return _rowsSubject.stream.map(
       (rows) => rows
@@ -163,9 +167,8 @@ class PreviewListingDataSource implements ListingDataSource {
           .where((row) => row['status'] == 'active')
           .toList(growable: false);
       return [...active]..sort(
-        (a, b) => (b['created_at'] as String).compareTo(
-          a['created_at'] as String,
-        ),
+        (a, b) =>
+            (b['created_at'] as String).compareTo(a['created_at'] as String),
       );
     });
   }
@@ -241,6 +244,38 @@ class PreviewListingDataSource implements ListingDataSource {
     if (!_seededUsers.add(userId)) return;
     _rows.addAll(_initialListings(userId));
     _emit();
+    _schedulePreviewActivity(userId);
+  }
+
+  /// Preview mode is static, so simulate a new watcher and a new reservation
+  /// shortly after sign-in to exercise the notification flow end to end.
+  void _schedulePreviewActivity(String userId) {
+    Timer(const Duration(seconds: 10), () {
+      final watchedIndex = _rows.indexWhere(
+        (row) => row['id'] == '$userId-listing-2',
+      );
+      if (watchedIndex != -1) {
+        final watchedCount =
+            (_rows[watchedIndex]['watched_count'] as int?) ?? 0;
+        _rows[watchedIndex] = {
+          ..._rows[watchedIndex],
+          'watched_count': watchedCount + 1,
+        };
+      }
+
+      final reservedIndex = _rows.indexWhere(
+        (row) => row['id'] == '$userId-listing-1',
+      );
+      if (reservedIndex != -1) {
+        _rows[reservedIndex] = {
+          ..._rows[reservedIndex],
+          'status': 'reserved',
+          'reserved_for_name': 'Marta',
+        };
+      }
+
+      _emit();
+    });
   }
 
   List<Map<String, dynamic>> _initialListings(String userId) {
@@ -264,9 +299,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'views': 128,
         'watched_count': 14,
         'photo_count': 4,
-        'created_at': now
-            .subtract(const Duration(days: 2))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 2)).toIso8601String(),
       },
       {
         'id': '$userId-listing-2',
@@ -285,9 +318,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'views': 54,
         'watched_count': 6,
         'photo_count': 3,
-        'created_at': now
-            .subtract(const Duration(days: 5))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 5)).toIso8601String(),
       },
       {
         'id': '$userId-listing-3',
@@ -306,9 +337,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'views': 210,
         'watched_count': 3,
         'photo_count': 2,
-        'created_at': now
-            .subtract(const Duration(days: 20))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 20)).toIso8601String(),
       },
       {
         'id': '$userId-listing-4',
@@ -328,9 +357,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'views': 76,
         'watched_count': 9,
         'photo_count': 5,
-        'created_at': now
-            .subtract(const Duration(days: 1))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 1)).toIso8601String(),
       },
       {
         'id': '$userId-listing-5',
@@ -349,9 +376,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'views': 12,
         'watched_count': 1,
         'photo_count': 2,
-        'created_at': now
-            .subtract(const Duration(days: 16))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 16)).toIso8601String(),
       },
     ];
   }
@@ -373,9 +398,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'strollers',
         'is_new': false,
         'distance_km': 0.4,
-        'created_at': now
-            .subtract(const Duration(days: 2))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 2)).toIso8601String(),
       },
       {
         'id': 'nearby-2',
@@ -390,9 +413,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'toys',
         'is_new': true,
         'distance_km': 0.8,
-        'created_at': now
-            .subtract(const Duration(days: 1))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 1)).toIso8601String(),
       },
       {
         'id': 'nearby-3',
@@ -407,9 +428,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'carSeats',
         'is_new': false,
         'distance_km': 1.7,
-        'created_at': now
-            .subtract(const Duration(days: 4))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 4)).toIso8601String(),
       },
       {
         'id': 'nearby-4',
@@ -424,9 +443,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'toys',
         'is_new': true,
         'distance_km': 1.1,
-        'created_at': now
-            .subtract(const Duration(hours: 3))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(hours: 3)).toIso8601String(),
       },
       {
         'id': 'nearby-5',
@@ -441,9 +458,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'clothes',
         'is_new': true,
         'distance_km': 2.2,
-        'created_at': now
-            .subtract(const Duration(hours: 5))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(hours: 5)).toIso8601String(),
       },
       {
         'id': 'nearby-6',
@@ -458,9 +473,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'clothes',
         'is_new': false,
         'distance_km': 2.9,
-        'created_at': now
-            .subtract(const Duration(days: 7))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 7)).toIso8601String(),
       },
       {
         'id': 'nearby-7',
@@ -475,9 +488,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'furniture',
         'is_new': false,
         'distance_km': 3.4,
-        'created_at': now
-            .subtract(const Duration(days: 10))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 10)).toIso8601String(),
       },
       {
         'id': 'nearby-8',
@@ -492,9 +503,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'books',
         'is_new': true,
         'distance_km': 1.5,
-        'created_at': now
-            .subtract(const Duration(hours: 12))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(hours: 12)).toIso8601String(),
       },
       {
         'id': 'nearby-9',
@@ -509,9 +518,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'toys',
         'is_new': false,
         'distance_km': 4.1,
-        'created_at': now
-            .subtract(const Duration(days: 6))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 6)).toIso8601String(),
       },
       {
         'id': 'nearby-10',
@@ -526,9 +533,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'clothes',
         'is_new': true,
         'distance_km': 0.9,
-        'created_at': now
-            .subtract(const Duration(hours: 2))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(hours: 2)).toIso8601String(),
       },
       {
         'id': 'nearby-11',
@@ -543,9 +548,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'clothes',
         'is_new': false,
         'distance_km': 3.8,
-        'created_at': now
-            .subtract(const Duration(days: 15))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 15)).toIso8601String(),
       },
       {
         'id': 'nearby-12',
@@ -560,9 +563,7 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'toys',
         'is_new': false,
         'distance_km': 4.6,
-        'created_at': now
-            .subtract(const Duration(days: 8))
-            .toIso8601String(),
+        'created_at': now.subtract(const Duration(days: 8)).toIso8601String(),
       },
     ];
   }

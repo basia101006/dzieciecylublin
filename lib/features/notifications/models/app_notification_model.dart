@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'app_notification_model.freezed.dart';
 
-enum AppNotificationType { message, listingMatch }
+enum AppNotificationType { message, listingMatch, listingWatched, reservation }
 
 /// An in-app notification. Text is composed in the UI from the stored data so
 /// it can be localized instead of being frozen in the database.

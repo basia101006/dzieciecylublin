@@ -106,6 +106,14 @@ class NotificationPreferencesCubit extends Cubit<NotificationPreferencesState> {
     return _save(state.preferences.copyWith(listings: channel));
   }
 
+  Future<bool> setWatched(NotificationChannel channel) {
+    return _save(state.preferences.copyWith(watched: channel));
+  }
+
+  Future<bool> setReservations(NotificationChannel channel) {
+    return _save(state.preferences.copyWith(reservations: channel));
+  }
+
   Future<bool> _save(NotificationPreferences next) async {
     final userId = _userId;
     if (userId == null || state.isSaving) return false;

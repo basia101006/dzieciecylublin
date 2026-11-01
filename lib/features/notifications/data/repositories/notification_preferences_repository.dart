@@ -35,6 +35,8 @@ class NotificationPreferencesRepositoryImpl
       await _dataSource.upsertPreferences(userId, {
         'messages_channel': _channelToRow(preferences.messages),
         'listings_channel': _channelToRow(preferences.listings),
+        'watched_channel': _channelToRow(preferences.watched),
+        'reservations_channel': _channelToRow(preferences.reservations),
       });
     } catch (error) {
       debugPrint(
@@ -50,6 +52,8 @@ class NotificationPreferencesRepositoryImpl
     return NotificationPreferences(
       messages: _channelFromRow(raw['messages_channel'] as String?),
       listings: _channelFromRow(raw['listings_channel'] as String?),
+      watched: _channelFromRow(raw['watched_channel'] as String?),
+      reservations: _channelFromRow(raw['reservations_channel'] as String?),
     );
   }
 

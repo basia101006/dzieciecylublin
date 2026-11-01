@@ -482,10 +482,34 @@
       }
     }
   },
+  "notificationsListingWatchedTitle": "New watcher",
+  "notificationsListingWatchedBody": "Someone added your listing “{listing}” to watched.",
+  "@notificationsListingWatchedBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationTitle": "New reservation",
+  "notificationsReservationBody": "Your listing “{listing}” was reserved by {name}.",
+  "@notificationsReservationBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationUnknownName": "someone",
   "notificationsSettingsTitle": "Notifications",
   "notificationsSettingsDescription": "Choose how you want to be notified.",
   "notificationsMessagesLabel": "New messages",
   "notificationsListingsLabel": "New listings from watched searches",
+  "notificationsWatchedLabel": "New watchers",
+  "notificationsReservationsLabel": "New reservations",
   "notificationChannelInApp": "In app",
   "notificationChannelEmail": "Email",
   "notificationChannelBoth": "In app and email",

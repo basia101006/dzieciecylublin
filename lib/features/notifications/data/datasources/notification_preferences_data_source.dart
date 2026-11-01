@@ -75,6 +75,8 @@ class PreviewNotificationPreferencesDataSource
         'user_id': userId,
         'messages_channel': 'inApp',
         'listings_channel': 'inApp',
+        'watched_channel': 'inApp',
+        'reservations_channel': 'inApp',
       }),
     );
   }
