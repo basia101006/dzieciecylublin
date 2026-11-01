@@ -4,18 +4,41 @@ import 'dart:typed_data';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:myapp/app/session/data/repositories/session_repository.dart';
+import 'package:myapp/app/session/models/session_status_model.dart';
+import 'package:myapp/app/session/models/user_session_model.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
+import 'package:myapp/features/listings/data/repositories/listing_view_repository.dart';
 import 'package:myapp/features/listings/models/listing_filters.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
 import 'package:myapp/features/listings/models/listing_sort_option.dart';
 import 'package:myapp/features/listings/models/listing_view_mode.dart';
 import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart';
 
+class _MockSessionRepository extends Mock implements SessionRepository {}
+
 class _MockListingRepository extends Mock implements ListingRepository {}
 
+class _MockListingViewRepository extends Mock
+    implements ListingViewRepository {}
+
 void main() {
+  late SessionRepository sessionRepository;
   late ListingRepository listingRepository;
+  late ListingViewRepository listingViewRepository;
   late StreamController<List<ListingModel>> feedController;
+  late StreamController<SessionStatusModel> sessionController;
+  late StreamController<Set<String>> viewedController;
+
+  const authenticatedStatus = SessionStatusModel.authenticated(
+    session: UserSessionModel(
+      userId: 'user-1',
+      email: 'anna@example.com',
+      isAnonymous: false,
+      sharedUser: null,
+      isPro: false,
+    ),
+  );
 
   final nearest = ListingModel(
     id: 'listing-1',
@@ -56,19 +79,43 @@ void main() {
   );
 
   setUp(() {
+    sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
+    listingViewRepository = _MockListingViewRepository();
     feedController = StreamController<List<ListingModel>>.broadcast();
+    sessionController = StreamController<SessionStatusModel>.broadcast();
+    viewedController = StreamController<Set<String>>.broadcast();
 
     when(
       () => listingRepository.watchNearbyListings(),
     ).thenAnswer((_) => feedController.stream);
+    when(
+      () => sessionRepository.sessionStream,
+    ).thenAnswer((_) => sessionController.stream);
+    when(
+      () => listingViewRepository.watchViewedListingIds(any()),
+    ).thenAnswer((_) => viewedController.stream);
+    when(
+      () => listingViewRepository.markViewed(any(), any()),
+    ).thenAnswer((_) async {});
   });
 
   tearDown(() async {
     await feedController.close();
+    await sessionController.close();
+    await viewedController.close();
   });
 
-  ListingSearchCubit buildCubit() => ListingSearchCubit(listingRepository);
+  ListingSearchCubit buildCubit() => ListingSearchCubit(
+    sessionRepository,
+    listingRepository,
+    listingViewRepository,
+  );
+
+  Future<void> authenticate() async {
+    sessionController.add(authenticatedStatus);
+    await Future<void>.delayed(Duration.zero);
+  }
 
   Future<void> loadFeed(
     ListingSearchCubit cubit, {
@@ -84,10 +131,7 @@ void main() {
       build: buildCubit,
       act: loadFeed,
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
       ],
     );
 
@@ -99,10 +143,7 @@ void main() {
         cubit.setQuery('SUKIENKA');
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           query: 'SUKIENKA',
@@ -119,15 +160,8 @@ void main() {
         cubit.setQuery('LSM');
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
-        ListingSearchState(
-          isLoading: false,
-          query: 'LSM',
-          results: [far],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, query: 'LSM', results: [far]),
       ],
     );
 
@@ -139,15 +173,8 @@ void main() {
         cubit.setQuery('KLOCKÓW');
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
-        ListingSearchState(
-          isLoading: false,
-          query: 'KLOCKÓW',
-          results: [far],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, query: 'KLOCKÓW', results: [far]),
       ],
     );
 
@@ -165,10 +192,7 @@ void main() {
         );
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           filters: const ListingFilters(
@@ -189,10 +213,7 @@ void main() {
         cubit.setFilters(const ListingFilters(priceFrom: 40, priceTo: 50));
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           filters: const ListingFilters(priceFrom: 40, priceTo: 50),
@@ -209,10 +230,7 @@ void main() {
         cubit.setSort(ListingSortOption.cheapest);
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           sort: ListingSortOption.cheapest,
@@ -229,10 +247,7 @@ void main() {
         cubit.setSort(ListingSortOption.newest);
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           sort: ListingSortOption.newest,
@@ -258,10 +273,7 @@ void main() {
           filters: const ListingFilters(genders: {'girl'}),
           results: [middle],
         ),
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
       ],
     );
 
@@ -273,10 +285,7 @@ void main() {
         cubit.setViewMode(ListingViewMode.list);
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           viewMode: ListingViewMode.list,
@@ -295,10 +304,7 @@ void main() {
         cubit.searchByPhoto(photoBytes, 'pink');
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           filters: const ListingFilters(colors: {'pink'}),
@@ -327,10 +333,7 @@ void main() {
           photoBytes: photoBytes,
           results: [middle],
         ),
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
       ],
     );
 
@@ -370,10 +373,7 @@ void main() {
           reservations: {'listing-1': reservedUntil},
           results: [nearest, far, middle],
         ),
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
       ],
     );
 
@@ -387,10 +387,7 @@ void main() {
         cubit.toggleWatched('listing-1');
       },
       expect: () => [
-        ListingSearchState(
-          isLoading: false,
-          results: [nearest, far, middle],
-        ),
+        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
         ListingSearchState(
           isLoading: false,
           watchedIds: {'listing-1'},
@@ -438,6 +435,54 @@ void main() {
         expect(cubit.watchedListings.map((listing) => listing.id), [
           'listing-1',
         ]);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'loads persisted viewed listings for the signed-in user',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        viewedController.add({'listing-1', 'listing-2'});
+        await Future<void>.delayed(Duration.zero);
+      },
+      expect: () => const [
+        ListingSearchState(viewedIds: {'listing-1', 'listing-2'}),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'marks a listing as viewed and persists it',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        await cubit.markViewed('listing-1');
+      },
+      expect: () => const [
+        ListingSearchState(viewedIds: {'listing-1'}),
+      ],
+      verify: (_) {
+        verify(
+          () => listingViewRepository.markViewed('user-1', 'listing-1'),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'does not persist the same listing twice',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        await cubit.markViewed('listing-1');
+        await cubit.markViewed('listing-1');
+      },
+      expect: () => const [
+        ListingSearchState(viewedIds: {'listing-1'}),
+      ],
+      verify: (_) {
+        verify(
+          () => listingViewRepository.markViewed('user-1', 'listing-1'),
+        ).called(1);
       },
     );
 

@@ -779,6 +779,9 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get listingViewedBadge => 'Obejrzane';
+
+  @override
   String get chatTitle => 'Czat';
 
   @override

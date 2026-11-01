@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ import '../cubit/saved_searches_cubit.dart';
 import 'listing_filter_labels.dart';
 import 'listing_form_screen.dart';
 import 'photo_search.dart';
+import 'widgets/listing_details_sheet.dart';
 import 'widgets/listing_filters_sheet.dart';
 import 'widgets/listing_result_card.dart';
 import 'widgets/listing_sort_sheet.dart';
@@ -131,9 +133,9 @@ class _SellViewState extends State<_SellView> {
   }
 
   void _openAddListing() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const ListingFormScreen()),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const ListingFormScreen()));
   }
 
   Future<void> _openFilters(ListingFilters initial) async {
@@ -366,10 +368,7 @@ class _SearchRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        _FilterButton(
-          activeCount: activeFilterCount,
-          onPressed: onOpenFilters,
-        ),
+        _FilterButton(activeCount: activeFilterCount, onPressed: onOpenFilters),
       ],
     );
   }
@@ -506,9 +505,7 @@ class _ResultsToolbar extends StatelessWidget {
           ],
           selected: {viewMode},
           onSelectionChanged: (selection) => onViewModeChanged(selection.first),
-          style: const ButtonStyle(
-            visualDensity: VisualDensity.compact,
-          ),
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
         ),
       ],
     );
@@ -535,10 +532,7 @@ class _ActiveFiltersBar extends StatelessWidget {
               style: const TextStyle(fontSize: 13, color: Colors.black54),
             ),
           ),
-          TextButton(
-            onPressed: onClear,
-            child: Text(l10n.filtersResetButton),
-          ),
+          TextButton(onPressed: onClear, child: Text(l10n.filtersResetButton)),
         ],
       ),
     );
@@ -579,14 +573,19 @@ class _ResultsArea extends StatelessWidget {
     ListingCardActions actionsFor(ListingModel listing) {
       return ListingCardActions(
         isWatched: state.watchedIds.contains(listing.id),
+        isViewed: state.viewedIds.contains(listing.id),
         reservationEndsAt: state.reservations[listing.id],
+        onOpen: () {
+          unawaited(cubit.markViewed(listing.id));
+          showListingDetailsSheet(context, listing);
+        },
         onToggleWatched: () => cubit.toggleWatched(listing.id),
         onReserve: () => cubit.reserveListing(listing.id),
         onCancelReservation: () => cubit.cancelReservation(listing.id),
         onSendMessage: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const ChatScreen()),
-          );
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const ChatScreen()));
         },
       );
     }

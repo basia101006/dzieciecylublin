@@ -62,10 +62,14 @@ import 'package:myapp/features/connectivity/presentation/cubit/connectivity_cubi
     as _i165;
 import 'package:myapp/features/listings/data/datasources/listing_data_source.dart'
     as _i837;
+import 'package:myapp/features/listings/data/datasources/listing_view_data_source.dart'
+    as _i337;
 import 'package:myapp/features/listings/data/datasources/saved_search_data_source.dart'
     as _i731;
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart'
     as _i413;
+import 'package:myapp/features/listings/data/repositories/listing_view_repository.dart'
+    as _i953;
 import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart'
     as _i460;
 import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart'
@@ -136,6 +140,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i837.ListingDataSource>(
       () => appModule.listingDataSource,
     );
+    gh.lazySingleton<_i337.ListingViewDataSource>(
+      () => appModule.listingViewDataSource,
+    );
     gh.lazySingleton<_i731.SavedSearchDataSource>(
       () => appModule.savedSearchDataSource,
     );
@@ -195,6 +202,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i305.ReviewPresenter>(
       () => _i305.AppReviewPresenter(gh<_i460.SharedPreferences>()),
     );
+    gh.lazySingleton<_i953.ListingViewRepository>(
+      () => _i953.ListingViewRepositoryImpl(gh<_i337.ListingViewDataSource>()),
+    );
     gh.factory<_i833.DeleteAccountPreflightCubit>(
       () => _i833.DeleteAccountPreflightCubit(
         gh<_i504.SharedUserAppsRepository>(),
@@ -214,9 +224,6 @@ extension GetItInjectableX on _i174.GetIt {
           _i220.ConnectivityRepositoryImpl(gh<_i895.ConnectivityDataSource>()),
       dispose: (i) => i.dispose(),
     );
-    gh.factory<_i172.ListingSearchCubit>(
-      () => _i172.ListingSearchCubit(gh<_i413.ListingRepository>()),
-    );
     gh.lazySingleton<_i37.AuthRepository>(
       () => _i37.AuthRepositoryImpl(
         gh<_i538.AuthDataSource>(),
@@ -235,6 +242,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i165.ConnectivityCubit>(
       () => _i165.ConnectivityCubit(gh<_i220.ConnectivityRepository>()),
+    );
+    gh.factory<_i172.ListingSearchCubit>(
+      () => _i172.ListingSearchCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
+        gh<_i953.ListingViewRepository>(),
+      ),
     );
     gh.factory<_i798.ForgotPasswordCubit>(
       () => _i798.ForgotPasswordCubit(gh<_i37.AuthRepository>()),

@@ -11,7 +11,9 @@ enum ListingResultLayout { gallery, list, mosaic }
 class ListingCardActions {
   const ListingCardActions({
     required this.isWatched,
+    required this.isViewed,
     required this.reservationEndsAt,
+    required this.onOpen,
     required this.onToggleWatched,
     required this.onReserve,
     required this.onCancelReservation,
@@ -19,7 +21,9 @@ class ListingCardActions {
   });
 
   final bool isWatched;
+  final bool isViewed;
   final DateTime? reservationEndsAt;
+  final VoidCallback onOpen;
   final VoidCallback onToggleWatched;
   final VoidCallback onReserve;
   final VoidCallback onCancelReservation;
@@ -45,10 +49,7 @@ class ListingResultCard extends StatelessWidget {
         listing: listing,
         actions: actions,
       ),
-      ListingResultLayout.list => _ListCard(
-        listing: listing,
-        actions: actions,
-      ),
+      ListingResultLayout.list => _ListCard(listing: listing, actions: actions),
       ListingResultLayout.mosaic => _MosaicCard(
         listing: listing,
         actions: actions,
@@ -66,6 +67,7 @@ class _GalleryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _CardSurface(
+      onTap: actions.onOpen,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -73,6 +75,7 @@ class _GalleryCard extends StatelessWidget {
             child: _Thumbnail(
               category: listing.category,
               isNew: listing.isNew,
+              isViewed: actions.isViewed,
               actions: actions,
             ),
           ),
@@ -113,6 +116,7 @@ class _ListCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _CardSurface(
+      onTap: actions.onOpen,
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Row(
@@ -123,6 +127,7 @@ class _ListCard extends StatelessWidget {
               child: _Thumbnail(
                 category: listing.category,
                 isNew: false,
+                isViewed: actions.isViewed,
                 actions: actions,
                 iconSize: 34,
               ),
@@ -166,6 +171,7 @@ class _MosaicCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _CardSurface(
+      onTap: actions.onOpen,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -173,6 +179,7 @@ class _MosaicCard extends StatelessWidget {
             child: _Thumbnail(
               category: listing.category,
               isNew: false,
+              isViewed: actions.isViewed,
               actions: actions,
               iconSize: 28,
             ),
@@ -206,26 +213,31 @@ class _MosaicCard extends StatelessWidget {
 }
 
 class _CardSurface extends StatelessWidget {
-  const _CardSurface({required this.child});
+  const _CardSurface({required this.child, required this.onTap});
 
   final Widget child;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x11000000),
-            blurRadius: 8,
-            offset: Offset(0, 2),
-          ),
-        ],
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x11000000),
+              blurRadius: 8,
+              offset: Offset(0, 2),
+            ),
+          ],
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
 }
@@ -234,12 +246,14 @@ class _Thumbnail extends StatelessWidget {
   const _Thumbnail({
     required this.category,
     required this.isNew,
+    required this.isViewed,
     required this.actions,
     this.iconSize = 44,
   });
 
   final String category;
   final bool isNew;
+  final bool isViewed;
   final ListingCardActions actions;
   final double iconSize;
 
@@ -250,17 +264,40 @@ class _Thumbnail extends StatelessWidget {
       child: Stack(
         children: [
           Center(
-            child: Icon(
-              _categoryIcon(category),
-              size: iconSize,
-              color: Colors.blue,
+            child: Opacity(
+              opacity: isViewed ? 0.4 : 1,
+              child: Icon(
+                _categoryIcon(category),
+                size: iconSize,
+                color: Colors.blue,
+              ),
             ),
           ),
-          if (isNew)
-            const Positioned(top: 8, left: 8, child: _NewBadge()),
+          Positioned(
+            top: 6,
+            left: 6,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (isViewed) ...[
+                  _ViewedBadge(compact: iconSize < 44),
+                  if (isNew) const SizedBox(height: 4),
+                ],
+                if (isNew) const _NewBadge(),
+              ],
+            ),
+          ),
           Positioned(top: 6, right: 6, child: _ReserveBadge(actions: actions)),
-          Positioned(bottom: 6, left: 6, child: _MessageButton(actions: actions)),
-          Positioned(bottom: 6, right: 6, child: _WatchButton(actions: actions)),
+          Positioned(
+            bottom: 6,
+            left: 6,
+            child: _MessageButton(actions: actions),
+          ),
+          Positioned(
+            bottom: 6,
+            right: 6,
+            child: _WatchButton(actions: actions),
+          ),
         ],
       ),
     );
@@ -377,8 +414,14 @@ class _ReserveBadgeState extends State<_ReserveBadge> {
 
   String _formatRemaining(Duration remaining) {
     final hours = remaining.inHours;
-    final minutes = remaining.inMinutes.remainder(60).toString().padLeft(2, '0');
-    final seconds = remaining.inSeconds.remainder(60).toString().padLeft(2, '0');
+    final minutes = remaining.inMinutes
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
+    final seconds = remaining.inSeconds
+        .remainder(60)
+        .toString()
+        .padLeft(2, '0');
     return '$hours:$minutes:$seconds';
   }
 }
@@ -418,11 +461,7 @@ class _MessageButton extends StatelessWidget {
     return _RoundOverlayButton(
       tooltip: l10n.sellWatchTooltip,
       onTap: () => actions.onSendMessage(),
-      child: Icon(
-        Icons.chat_outlined,
-        size: 16,
-        color: Colors.grey.shade700,
-      ),
+      child: Icon(Icons.chat_outlined, size: 16, color: Colors.grey.shade700),
     );
   }
 }
@@ -449,6 +488,51 @@ class _RoundOverlayButton extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: SizedBox(width: 28, height: 28, child: Center(child: child)),
+        ),
+      ),
+    );
+  }
+}
+
+class _ViewedBadge extends StatelessWidget {
+  const _ViewedBadge({this.compact = false});
+
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Tooltip(
+      message: l10n.listingViewedBadge,
+      child: Container(
+        padding: compact
+            ? const EdgeInsets.all(4)
+            : const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.visibility_outlined,
+              size: 12,
+              color: Colors.white,
+            ),
+            if (!compact) ...[
+              const SizedBox(width: 4),
+              Text(
+                l10n.listingViewedBadge,
+                style: const TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );

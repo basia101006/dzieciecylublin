@@ -1490,6 +1490,12 @@ abstract class AppLocalizations {
   /// **'{price} zł'**
   String listingPriceLabel(String price);
 
+  /// No description provided for @listingViewedBadge.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obejrzane'**
+  String get listingViewedBadge;
+
   /// No description provided for @chatTitle.
   ///
   /// In pl, this message translates to:

@@ -298,6 +298,7 @@
       }
     }
   },
+  "listingViewedBadge": "Obejrzane",
   "chatTitle": "Czat",
   "chatTabCurrent": "Aktualne",
   "chatTabTrash": "Kosz",

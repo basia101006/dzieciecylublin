@@ -5,8 +5,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../app/session/data/repositories/session_repository.dart';
+import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
 import '../../data/repositories/listing_repository.dart';
+import '../../data/repositories/listing_view_repository.dart';
 import '../../models/listing_filters.dart';
 import '../../models/listing_matcher.dart';
 import '../../models/listing_model.dart';
@@ -27,6 +30,7 @@ abstract class ListingSearchState with _$ListingSearchState {
     Uint8List? photoBytes,
     @Default(<String, DateTime>{}) Map<String, DateTime> reservations,
     @Default(<String>{}) Set<String> watchedIds,
+    @Default(<String>{}) Set<String> viewedIds,
     String? errorKey,
   }) = _ListingSearchState;
 }
@@ -37,15 +41,29 @@ abstract class ListingSearchState with _$ListingSearchState {
 /// pickup-only listings.
 @injectable
 class ListingSearchCubit extends Cubit<ListingSearchState> {
-  ListingSearchCubit(this._listingRepository)
-    : super(const ListingSearchState()) {
+  ListingSearchCubit(
+    this._sessionRepository,
+    this._listingRepository,
+    this._listingViewRepository,
+  ) : super(const ListingSearchState()) {
     _subscribeToFeed();
+    _sessionSubscription = _sessionRepository.sessionStream.listen(
+      _onSessionChanged,
+      onError: (Object error, StackTrace stackTrace) {
+        debugPrint('❌ [ListingSearchCubit] session stream error: $error');
+      },
+    );
   }
 
+  final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
+  final ListingViewRepository _listingViewRepository;
 
   StreamSubscription<List<ListingModel>>? _feedSubscription;
+  StreamSubscription<SessionStatusModel>? _sessionSubscription;
+  StreamSubscription<Set<String>>? _viewedSubscription;
   List<ListingModel> _allListings = const [];
+  String? _userId;
 
   void setQuery(String query) {
     if (query == state.query) return;
@@ -114,9 +132,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   void cancelReservation(String id) {
     if (!state.reservations.containsKey(id)) return;
     _emitResults(
-      state.copyWith(
-        reservations: {...state.reservations}..remove(id),
-      ),
+      state.copyWith(reservations: {...state.reservations}..remove(id)),
     );
   }
 
@@ -126,14 +142,57 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     _emitResults(state.copyWith(watchedIds: watchedIds));
   }
 
+  /// Marks the listing as viewed by the current user. The badge appears
+  /// immediately (optimistic) and the stream confirms the persisted row.
+  Future<void> markViewed(String id) async {
+    if (state.viewedIds.contains(id)) return;
+
+    emit(state.copyWith(viewedIds: {...state.viewedIds, id}));
+
+    final userId = _userId;
+    if (userId == null) return;
+    try {
+      await _listingViewRepository.markViewed(userId, id);
+    } catch (error) {
+      debugPrint('❌ [ListingSearchCubit] markViewed error: $error');
+    }
+  }
+
+  void _onSessionChanged(SessionStatusModel status) {
+    final userId = status.sessionOrNull?.userId;
+    if (userId == _userId && _viewedSubscription != null) return;
+
+    _userId = userId;
+    _viewedSubscription?.cancel();
+    _viewedSubscription = null;
+
+    if (userId == null) {
+      if (state.viewedIds.isNotEmpty) {
+        emit(state.copyWith(viewedIds: const <String>{}));
+      }
+      return;
+    }
+
+    _viewedSubscription = _listingViewRepository
+        .watchViewedListingIds(userId)
+        .listen(
+          (ids) {
+            if (setEquals(ids, state.viewedIds)) return;
+            emit(state.copyWith(viewedIds: ids));
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint('❌ [ListingSearchCubit] viewed stream error: $error');
+          },
+        );
+  }
+
   /// Reserved listings from the full feed, including ones hidden by the
   /// current search query or filters.
   List<ListingModel> get reservedListings {
     final now = DateTime.now();
     return _allListings
         .where(
-          (listing) =>
-              state.reservations[listing.id]?.isAfter(now) ?? false,
+          (listing) => state.reservations[listing.id]?.isAfter(now) ?? false,
         )
         .toList();
   }
@@ -172,8 +231,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   List<ListingModel> _computeResults(ListingSearchState next) {
     final filtered = _allListings
         .where(
-          (listing) =>
-              listingMatchesSearch(listing, next.query, next.filters),
+          (listing) => listingMatchesSearch(listing, next.query, next.filters),
         )
         .toList();
 
@@ -185,13 +243,16 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     ListingSortOption sort,
   ) {
     return switch (sort) {
-      ListingSortOption.newest => (a, b) =>
-        _createdAt(b).compareTo(_createdAt(a)),
+      ListingSortOption.newest => (a, b) => _createdAt(
+        b,
+      ).compareTo(_createdAt(a)),
       ListingSortOption.cheapest => (a, b) => a.pricePln.compareTo(b.pricePln),
-      ListingSortOption.mostExpensive => (a, b) =>
-        b.pricePln.compareTo(a.pricePln),
-      ListingSortOption.nearest => (a, b) =>
-        a.distanceKm.compareTo(b.distanceKm),
+      ListingSortOption.mostExpensive => (a, b) => b.pricePln.compareTo(
+        a.pricePln,
+      ),
+      ListingSortOption.nearest => (a, b) => a.distanceKm.compareTo(
+        b.distanceKm,
+      ),
     };
   }
 
@@ -202,6 +263,8 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   @override
   Future<void> close() {
     _feedSubscription?.cancel();
+    _sessionSubscription?.cancel();
+    _viewedSubscription?.cancel();
     return super.close();
   }
 }

@@ -284,6 +284,7 @@
   "listingStatusFinished": "Finished",
   "listingStatusReserved": "Reserved",
   "listingPriceLabel": "PLN {price}",
+  "listingViewedBadge": "Viewed",
   "chatTitle": "Chat",
   "chatTabCurrent": "Current",
   "chatTabTrash": "Trash",

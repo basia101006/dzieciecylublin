@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../features/auth/data/datasources/auth_data_source.dart';
 import '../../features/chat/data/datasources/conversation_data_source.dart';
 import '../../features/listings/data/datasources/listing_data_source.dart';
+import '../../features/listings/data/datasources/listing_view_data_source.dart';
 import '../../features/listings/data/datasources/saved_search_data_source.dart';
 import '../../features/notifications/data/datasources/notification_data_source.dart';
 import '../../features/notifications/data/datasources/notification_preferences_data_source.dart';
@@ -59,13 +60,17 @@ abstract class AppModule {
       : PreviewListingDataSource();
 
   @lazySingleton
+  ListingViewDataSource get listingViewDataSource => AppConfig.hasSupabaseKeys
+      ? SupabaseListingViewDataSource(supabaseClient)
+      : PreviewListingViewDataSource();
+
+  @lazySingleton
   SavedSearchDataSource get savedSearchDataSource => AppConfig.hasSupabaseKeys
       ? SupabaseSavedSearchDataSource(supabaseClient)
       : PreviewSavedSearchDataSource();
 
   @lazySingleton
-  NotificationDataSource get notificationDataSource =>
-      AppConfig.hasSupabaseKeys
+  NotificationDataSource get notificationDataSource => AppConfig.hasSupabaseKeys
       ? SupabaseNotificationDataSource(supabaseClient)
       : PreviewNotificationDataSource();
 
@@ -76,8 +81,7 @@ abstract class AppModule {
       : PreviewNotificationPreferencesDataSource();
 
   @lazySingleton
-  ConversationDataSource get conversationDataSource =>
-      AppConfig.hasSupabaseKeys
+  ConversationDataSource get conversationDataSource => AppConfig.hasSupabaseKeys
       ? SupabaseConversationDataSource(supabaseClient)
       : PreviewConversationDataSource();
 

@@ -777,6 +777,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get listingViewedBadge => 'Viewed';
+
+  @override
   String get chatTitle => 'Chat';
 
   @override
