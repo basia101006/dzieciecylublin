@@ -260,6 +260,8 @@
   "homeCategoryTutoring": "Tutoring",
   "homeCategoryExtracurricular": "Extracurricular Activities",
   "homeCategoryNannies": "Nannies",
+  "moduleComingSoonTitle": "Module coming soon",
+  "moduleComingSoonBody": "This module will be available soon. Thanks for your support!",
   "homeSellDialogTitle": "Sales Platform",
   "homeSellDialogChooseOption": "Choose an option:",
   "homeSellOptionSell": "Sell",

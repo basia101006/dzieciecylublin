@@ -700,6 +700,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCategoryNannies => 'Nannies';
 
   @override
+  String get moduleComingSoonTitle => 'Module coming soon';
+
+  @override
+  String get moduleComingSoonBody =>
+      'This module will be available soon. Thanks for your support!';
+
+  @override
   String get homeSellDialogTitle => 'Sales Platform';
 
   @override

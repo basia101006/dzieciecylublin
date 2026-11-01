@@ -1346,6 +1346,18 @@ abstract class AppLocalizations {
   /// **'Nianie'**
   String get homeCategoryNannies;
 
+  /// No description provided for @moduleComingSoonTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Moduł w przygotowaniu'**
+  String get moduleComingSoonTitle;
+
+  /// No description provided for @moduleComingSoonBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten moduł pojawi się wkrótce. Dziękujemy za wsparcie!'**
+  String get moduleComingSoonBody;
+
   /// No description provided for @homeSellDialogTitle.
   ///
   /// In pl, this message translates to:

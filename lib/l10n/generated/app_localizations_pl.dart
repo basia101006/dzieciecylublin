@@ -702,6 +702,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeCategoryNannies => 'Nianie';
 
   @override
+  String get moduleComingSoonTitle => 'Moduł w przygotowaniu';
+
+  @override
+  String get moduleComingSoonBody =>
+      'Ten moduł pojawi się wkrótce. Dziękujemy za wsparcie!';
+
+  @override
   String get homeSellDialogTitle => 'Platforma Sprzedażowa';
 
   @override

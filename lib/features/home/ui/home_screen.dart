@@ -1,76 +1,65 @@
 import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
+import '../models/home_module.dart';
+import 'home_module_labels.dart';
 
-/// Finalny ekran główny: 10 kategorii z priorytetem Platformy Sprzedażowej.
-/// Brak nagłówka i tekstów wprowadzających — fokus pozostaje na kategoriach.
+/// Ekran główny: 10 modułów z priorytetem Platformy Sprzedażowej.
+/// Platforma jest bezpłatna, a pozostałe moduły odblokowuje jedno Pro.
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, required this.onOpenSales});
+  const HomeScreen({
+    super.key,
+    required this.onOpenSales,
+    required this.onOpenPaidModule,
+    required this.isPro,
+  });
 
   /// Ekran sprzedaży otwierany z kategorii. Przekazywany z warstwy `app`, aby
   /// feature `home` nie importował bezpośrednio feature `listings`.
   final VoidCallback onOpenSales;
 
+  /// Płatne moduły są obsługiwane przez warstwę `app` (bramka Pro + paywall).
+  final ValueChanged<HomeModule> onOpenPaidModule;
+
+  final bool isPro;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: _CategoryCloud(onOpenSales: onOpenSales)),
+      body: SafeArea(
+        child: _CategoryCloud(
+          onOpenSales: onOpenSales,
+          onOpenPaidModule: onOpenPaidModule,
+          isPro: isPro,
+        ),
+      ),
     );
   }
 }
 
-/// Identyfikatory kategorii. Stabilne klucze ułatwią późniejsze podpięcie
-/// Cubit/Repository, gdy kategorie przestaną być danymi lokalnymi.
-enum _HomeCategoryId {
-  salesPlatform,
-  attractions,
-  events,
-  education,
-  stationaryShops,
-  chatter,
-  healthcare,
-  tutoring,
-  extracurricular,
-  nannies,
-}
-
-class _HomeCategory {
-  const _HomeCategory(this.id, this.icon);
-
-  final _HomeCategoryId id;
-  final IconData icon;
-
-  String label(AppLocalizations l10n) => switch (id) {
-        _HomeCategoryId.salesPlatform => l10n.homeCategorySalesPlatform,
-        _HomeCategoryId.attractions => l10n.homeCategoryAttractions,
-        _HomeCategoryId.events => l10n.homeCategoryEvents,
-        _HomeCategoryId.education => l10n.homeCategoryEducation,
-        _HomeCategoryId.stationaryShops => l10n.homeCategoryStationaryShops,
-        _HomeCategoryId.chatter => l10n.homeCategoryChatter,
-        _HomeCategoryId.healthcare => l10n.homeCategoryHealthcare,
-        _HomeCategoryId.tutoring => l10n.homeCategoryTutoring,
-        _HomeCategoryId.extracurricular => l10n.homeCategoryExtracurricular,
-        _HomeCategoryId.nannies => l10n.homeCategoryNannies,
-      };
-}
-
-const List<_HomeCategory> _homeCategories = [
-  _HomeCategory(_HomeCategoryId.salesPlatform, Icons.trending_up),
-  _HomeCategory(_HomeCategoryId.attractions, Icons.star),
-  _HomeCategory(_HomeCategoryId.events, Icons.calendar_today),
-  _HomeCategory(_HomeCategoryId.education, Icons.school),
-  _HomeCategory(_HomeCategoryId.stationaryShops, Icons.store),
-  _HomeCategory(_HomeCategoryId.chatter, Icons.chat),
-  _HomeCategory(_HomeCategoryId.healthcare, Icons.medical_services),
-  _HomeCategory(_HomeCategoryId.tutoring, Icons.person),
-  _HomeCategory(_HomeCategoryId.extracurricular, Icons.autorenew),
-  _HomeCategory(_HomeCategoryId.nannies, Icons.child_care),
+const List<HomeModule> _homeModules = [
+  HomeModule.salesPlatform,
+  HomeModule.attractions,
+  HomeModule.events,
+  HomeModule.education,
+  HomeModule.stationaryShops,
+  HomeModule.chatter,
+  HomeModule.healthcare,
+  HomeModule.tutoring,
+  HomeModule.extracurricular,
+  HomeModule.nannies,
 ];
 
 class _CategoryCloud extends StatelessWidget {
-  const _CategoryCloud({required this.onOpenSales});
+  const _CategoryCloud({
+    required this.onOpenSales,
+    required this.onOpenPaidModule,
+    required this.isPro,
+  });
 
   final VoidCallback onOpenSales;
+  final ValueChanged<HomeModule> onOpenPaidModule;
+  final bool isPro;
 
   @override
   Widget build(BuildContext context) {
@@ -84,18 +73,18 @@ class _CategoryCloud extends StatelessWidget {
           spacing: 16,
           runSpacing: 16,
           children: [
-            for (final category in _homeCategories)
+            for (final module in _homeModules)
               _CategoryChip(
-                label: category.label(l10n),
-                icon: category.icon,
-                onTap: category.id == _HomeCategoryId.salesPlatform
+                label: homeModuleLabel(l10n, module),
+                icon: homeModuleIcon(module),
+                isLocked: module.requiresPro && !isPro,
+                onTap: module == HomeModule.salesPlatform
                     ? () => showDialog<void>(
-                          context: context,
-                          builder: (_) => _SellOptionsDialog(
-                            onOpenSales: onOpenSales,
-                          ),
-                        )
-                    : null,
+                        context: context,
+                        builder: (_) =>
+                            _SellOptionsDialog(onOpenSales: onOpenSales),
+                      )
+                    : () => onOpenPaidModule(module),
               ),
           ],
         ),
@@ -108,11 +97,13 @@ class _CategoryChip extends StatelessWidget {
   const _CategoryChip({
     required this.label,
     required this.icon,
+    required this.isLocked,
     this.onTap,
   });
 
   final String label;
   final IconData icon;
+  final bool isLocked;
   final VoidCallback? onTap;
 
   @override
@@ -134,13 +125,15 @@ class _CategoryChip extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
+            if (isLocked) ...[
+              const SizedBox(width: 6),
+              const Icon(Icons.lock_outline, color: Colors.white, size: 16),
+            ],
           ],
         ),
         backgroundColor: Colors.blue,
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(32),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       ),
     );
   }
