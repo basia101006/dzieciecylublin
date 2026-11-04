@@ -312,6 +312,7 @@
   "listingBuyNowSentSnackbar": "Wiadomość została wysłana do sprzedającego.",
   "listingContactChatButton": "Czat",
   "listingContactCallButton": "Zadzwoń",
+  "listingContactSmsButton": "SMS",
   "sellNavWatched": "Obserwowane",
   "sellNavReservations": "Rezerwacje",
   "sellNavAddListing": "Dodaj ogłoszenie",

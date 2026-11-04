@@ -1574,6 +1574,12 @@ abstract class AppLocalizations {
   /// **'Zadzwoń'**
   String get listingContactCallButton;
 
+  /// No description provided for @listingContactSmsButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'SMS'**
+  String get listingContactSmsButton;
+
   /// No description provided for @sellNavWatched.
   ///
   /// In pl, this message translates to:

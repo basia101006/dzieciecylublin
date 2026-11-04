@@ -822,6 +822,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingContactCallButton => 'Call';
 
   @override
+  String get listingContactSmsButton => 'SMS';
+
+  @override
   String get sellNavWatched => 'Watched';
 
   @override

@@ -825,6 +825,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get listingContactCallButton => 'Zadzwoń';
 
   @override
+  String get listingContactSmsButton => 'SMS';
+
+  @override
   String get sellNavWatched => 'Obserwowane';
 
   @override

@@ -132,19 +132,6 @@ class _ListingDetailsView extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (listing.phone.trim().isNotEmpty) ...[
-                      const SizedBox(height: 20),
-                      _SectionTitle(l10n.listingFormPhoneLabel),
-                      const SizedBox(height: 8),
-                      SelectableText(
-                        listing.phone,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black87,
-                        ),
-                      ),
-                    ],
                     const SizedBox(height: 20),
                     _LocationRow(listing: listing),
                   ],
@@ -200,31 +187,33 @@ class _ContactActions extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
-            Row(
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
               children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      final navigator = Navigator.of(context);
-                      navigator.pop();
-                      navigator.push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const ChatScreen(),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.chat_outlined),
-                    label: Text(l10n.listingContactChatButton),
-                  ),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    final navigator = Navigator.of(context);
+                    navigator.pop();
+                    navigator.push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ChatScreen(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.chat_outlined),
+                  label: Text(l10n.listingContactChatButton),
                 ),
                 if (listing.phone.trim().isNotEmpty) ...[
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _callSeller(listing.phone),
-                      icon: const Icon(Icons.call_outlined),
-                      label: Text(l10n.listingContactCallButton),
-                    ),
+                  OutlinedButton.icon(
+                    onPressed: () => _launchPhone(listing.phone),
+                    icon: const Icon(Icons.call_outlined),
+                    label: Text(l10n.listingContactCallButton),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _launchSms(listing.phone),
+                    icon: const Icon(Icons.sms_outlined),
+                    label: Text(l10n.listingContactSmsButton),
                   ),
                 ],
               ],
@@ -242,12 +231,19 @@ class _ContactActions extends StatelessWidget {
     );
   }
 
-  Future<void> _callSeller(String phone) async {
-    final uri = Uri(scheme: 'tel', path: phone.replaceAll(' ', ''));
+  Future<void> _launchPhone(String phone) {
+    return _launch(Uri(scheme: 'tel', path: phone.replaceAll(' ', '')));
+  }
+
+  Future<void> _launchSms(String phone) {
+    return _launch(Uri(scheme: 'sms', path: phone.replaceAll(' ', '')));
+  }
+
+  Future<void> _launch(Uri uri) async {
     try {
       await launchUrl(uri);
     } catch (error) {
-      debugPrint('❌ [ListingDetailsSheet] call seller error: $error');
+      debugPrint('❌ [ListingDetailsSheet] launch $uri error: $error');
     }
   }
 }

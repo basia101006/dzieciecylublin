@@ -298,6 +298,7 @@
   "listingBuyNowSentSnackbar": "Message sent to the seller.",
   "listingContactChatButton": "Chat",
   "listingContactCallButton": "Call",
+  "listingContactSmsButton": "SMS",
   "sellNavWatched": "Watched",
   "sellNavReservations": "Reservations",
   "sellNavAddListing": "Add listing",
