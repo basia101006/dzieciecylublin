@@ -716,6 +716,18 @@ abstract class AppLocalizations {
   /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
   String get errorProfileSessionMissing;
 
+  /// No description provided for @errorListingContactSessionMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie, aby wysłać wiadomość.'**
+  String get errorListingContactSessionMissing;
+
+  /// No description provided for @errorListingContactOwnListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'To Twoje ogłoszenie — nie możesz kupić od siebie.'**
+  String get errorListingContactOwnListing;
+
   /// No description provided for @languageOptionSystem.
   ///
   /// In pl, this message translates to:
@@ -1525,6 +1537,42 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Kosz jest pusty.'**
   String get chatEmptyTrash;
+
+  /// No description provided for @chatSellerFallbackName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprzedający'**
+  String get chatSellerFallbackName;
+
+  /// No description provided for @listingBuyNowButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kup teraz'**
+  String get listingBuyNowButton;
+
+  /// No description provided for @listingBuyNowMessage.
+  ///
+  /// In pl, this message translates to:
+  /// **'Witam, proszę o kontakt w celu ustalenia odbioru zakupionej przeze mnie rzeczy.'**
+  String get listingBuyNowMessage;
+
+  /// No description provided for @listingBuyNowSentSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiadomość została wysłana do sprzedającego.'**
+  String get listingBuyNowSentSnackbar;
+
+  /// No description provided for @listingContactChatButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czat'**
+  String get listingContactChatButton;
+
+  /// No description provided for @listingContactCallButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zadzwoń'**
+  String get listingContactCallButton;
 
   /// No description provided for @sellNavWatched.
   ///

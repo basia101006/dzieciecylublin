@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../../core/di/injection.dart';
 import '../../../../../l10n/l10n.dart';
+import '../../../../../shared/error_messages.dart';
+import '../../../../chat/presentation/cubit/listing_contact_cubit.dart';
+import '../../../../chat/presentation/ui/chat_screen.dart';
 import '../../../models/listing_model.dart';
 import '../listing_filter_labels.dart';
 
@@ -38,90 +44,211 @@ class ListingDetailsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<ListingContactCubit>(
+      create: (_) => getIt<ListingContactCubit>(),
+      child: _ListingDetailsView(listing: listing, showPrice: showPrice),
+    );
+  }
+}
+
+class _ListingDetailsView extends StatelessWidget {
+  const _ListingDetailsView({required this.listing, required this.showPrice});
+
+  final ListingModel listing;
+  final bool showPrice;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return FractionallySizedBox(
-      heightFactor: 0.8,
-      child: Column(
-        children: [
-          const SizedBox(height: 12),
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade300,
-              borderRadius: BorderRadius.circular(2),
+    return BlocListener<ListingContactCubit, ListingContactState>(
+      listenWhen: (previous, current) => current.isSent && !previous.isSent,
+      listener: (context, state) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.listingBuyNowSentSnackbar)));
+        Navigator.of(context).pop();
+      },
+      child: FractionallySizedBox(
+        heightFactor: 0.8,
+        child: Column(
+          children: [
+            const SizedBox(height: 12),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(
-                    listing.title,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.black87,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: l10n.closeButtonLabel,
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-              child: Column(
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (showPrice || listing.status != ListingStatus.active) ...[
-                    _PriceAndStatus(listing: listing, showPrice: showPrice),
-                    const SizedBox(height: 16),
-                  ],
-                  _DetailsWrap(listing: listing),
-                  if (listing.description.trim().isNotEmpty) ...[
-                    const SizedBox(height: 20),
-                    _SectionTitle(l10n.listingFormDescriptionLabel),
-                    const SizedBox(height: 8),
-                    SelectableText(
-                      listing.description,
+                  Expanded(
+                    child: Text(
+                      listing.title,
                       style: const TextStyle(
-                        fontSize: 14,
-                        height: 1.45,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
                         color: Colors.black87,
                       ),
                     ),
-                  ],
-                  if (listing.phone.trim().isNotEmpty) ...[
-                    const SizedBox(height: 20),
-                    _SectionTitle(l10n.listingFormPhoneLabel),
-                    const SizedBox(height: 8),
-                    SelectableText(
-                      listing.phone,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  _LocationRow(listing: listing),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    tooltip: l10n.closeButtonLabel,
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
                 ],
               ),
             ),
-          ),
-        ],
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (showPrice ||
+                        listing.status != ListingStatus.active) ...[
+                      _PriceAndStatus(listing: listing, showPrice: showPrice),
+                      const SizedBox(height: 16),
+                    ],
+                    _DetailsWrap(listing: listing),
+                    const SizedBox(height: 20),
+                    _ContactActions(listing: listing, showPrice: showPrice),
+                    if (listing.description.trim().isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      _SectionTitle(l10n.listingFormDescriptionLabel),
+                      const SizedBox(height: 8),
+                      SelectableText(
+                        listing.description,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          height: 1.45,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                    if (listing.phone.trim().isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      _SectionTitle(l10n.listingFormPhoneLabel),
+                      const SizedBox(height: 8),
+                      SelectableText(
+                        listing.phone,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    _LocationRow(listing: listing),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
+  }
+}
+
+class _ContactActions extends StatelessWidget {
+  const _ContactActions({required this.listing, required this.showPrice});
+
+  final ListingModel listing;
+  final bool showPrice;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final cubit = context.read<ListingContactCubit>();
+
+    return BlocBuilder<ListingContactCubit, ListingContactState>(
+      builder: (context, state) {
+        final canBuyNow =
+            showPrice &&
+            !listing.isWanted &&
+            listing.status == ListingStatus.active;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (canBuyNow) ...[
+              FilledButton.icon(
+                onPressed: state.isSending
+                    ? null
+                    : () => cubit.sendBuyNowMessage(
+                        sellerId: listing.sellerId,
+                        listingId: listing.id,
+                        listingTitle: listing.title,
+                        message: l10n.listingBuyNowMessage,
+                      ),
+                icon: state.isSending
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.shopping_bag_outlined),
+                label: Text(l10n.listingBuyNowButton),
+              ),
+              const SizedBox(height: 10),
+            ],
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      final navigator = Navigator.of(context);
+                      navigator.pop();
+                      navigator.push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ChatScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.chat_outlined),
+                    label: Text(l10n.listingContactChatButton),
+                  ),
+                ),
+                if (listing.phone.trim().isNotEmpty) ...[
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _callSeller(listing.phone),
+                      icon: const Icon(Icons.call_outlined),
+                      label: Text(l10n.listingContactCallButton),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            if (state.errorKey != null) ...[
+              const SizedBox(height: 10),
+              SelectableText(
+                messageForErrorKey(l10n, state.errorKey),
+                style: const TextStyle(color: Colors.red),
+              ),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _callSeller(String phone) async {
+    final uri = Uri(scheme: 'tel', path: phone.replaceAll(' ', ''));
+    try {
+      await launchUrl(uri);
+    } catch (error) {
+      debugPrint('❌ [ListingDetailsSheet] call seller error: $error');
+    }
   }
 }
 

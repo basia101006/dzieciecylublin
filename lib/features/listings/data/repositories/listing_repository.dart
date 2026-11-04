@@ -97,6 +97,7 @@ class ListingRepositoryImpl implements ListingRepository {
       title: raw['title'] as String? ?? '',
       pricePln: (raw['price_pln'] as num?)?.toInt() ?? 0,
       district: raw['district'] as String? ?? '',
+      sellerId: raw['seller_id'] as String? ?? '',
       status: _mapStatus(raw['status'] as String?),
       reservedForName: raw['reserved_for_name'] as String?,
       createdAt: DateTime.tryParse(raw['created_at'] as String? ?? ''),

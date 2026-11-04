@@ -7,6 +7,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// `supabase` stage.
 abstract class ConversationDataSource {
   Stream<List<Map<String, dynamic>>> watchConversations(String userId);
+
+  Future<void> sendMessage({
+    required String buyerId,
+    required String sellerId,
+    required String listingId,
+    required String listingTitle,
+    required String message,
+  });
 }
 
 class SupabaseConversationDataSource implements ConversationDataSource {
@@ -30,6 +38,52 @@ class SupabaseConversationDataSource implements ConversationDataSource {
               .toList(growable: false),
         );
   }
+
+  @override
+  Future<void> sendMessage({
+    required String buyerId,
+    required String sellerId,
+    required String listingId,
+    required String listingTitle,
+    required String message,
+  }) async {
+    final now = DateTime.now().toUtc().toIso8601String();
+    try {
+      final existing = await _supabaseClient
+          .from(_table)
+          .select('id')
+          .eq('buyer_id', buyerId)
+          .eq('listing_id', listingId)
+          .limit(1);
+
+      if (existing.isNotEmpty) {
+        await _supabaseClient
+            .from(_table)
+            .update({
+              'last_message': message,
+              'last_message_at': now,
+              'is_archived': false,
+            })
+            .eq('id', existing.first['id']);
+        return;
+      }
+
+      await _supabaseClient.from(_table).insert({
+        'buyer_id': buyerId,
+        'seller_id': sellerId,
+        'listing_id': listingId,
+        'peer_name': '',
+        'listing_title': listingTitle,
+        'last_message': message,
+        'last_message_at': now,
+        'unread_count': 0,
+        'is_archived': false,
+      });
+    } catch (error) {
+      debugPrint('❌ [ConversationDataSource] sendMessage error: $error');
+      rethrow;
+    }
+  }
 }
 
 class PreviewConversationDataSource implements ConversationDataSource {
@@ -42,6 +96,46 @@ class PreviewConversationDataSource implements ConversationDataSource {
       'ℹ️ [PreviewConversationDataSource] watchConversations userId=$userId',
     );
     return _controllerFor(userId).stream;
+  }
+
+  @override
+  Future<void> sendMessage({
+    required String buyerId,
+    required String sellerId,
+    required String listingId,
+    required String listingTitle,
+    required String message,
+  }) async {
+    final controller = _controllerFor(buyerId);
+    final rows = [...controller.value];
+    final index = rows.indexWhere(
+      (row) => row['buyer_id'] == buyerId && row['listing_id'] == listingId,
+    );
+    final now = DateTime.now().toIso8601String();
+
+    if (index >= 0) {
+      rows[index] = {
+        ...rows[index],
+        'last_message': message,
+        'last_message_at': now,
+        'is_archived': false,
+      };
+    } else {
+      rows.insert(0, {
+        'id': '$buyerId-$listingId',
+        'buyer_id': buyerId,
+        'seller_id': sellerId,
+        'listing_id': listingId,
+        'peer_name': '',
+        'listing_title': listingTitle,
+        'last_message': message,
+        'last_message_at': now,
+        'unread_count': 0,
+        'is_archived': false,
+      });
+    }
+
+    controller.add(rows);
   }
 
   BehaviorSubject<List<Map<String, dynamic>>> _controllerFor(String userId) {

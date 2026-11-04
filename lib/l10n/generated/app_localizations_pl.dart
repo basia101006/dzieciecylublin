@@ -362,6 +362,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.';
 
   @override
+  String get errorListingContactSessionMissing =>
+      'Nie znaleziono aktywnej sesji. Zaloguj się ponownie, aby wysłać wiadomość.';
+
+  @override
+  String get errorListingContactOwnListing =>
+      'To Twoje ogłoszenie — nie możesz kupić od siebie.';
+
+  @override
   String get languageOptionSystem => 'Automatyczny';
 
   @override
@@ -795,6 +803,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chatEmptyTrash => 'Kosz jest pusty.';
+
+  @override
+  String get chatSellerFallbackName => 'Sprzedający';
+
+  @override
+  String get listingBuyNowButton => 'Kup teraz';
+
+  @override
+  String get listingBuyNowMessage =>
+      'Witam, proszę o kontakt w celu ustalenia odbioru zakupionej przeze mnie rzeczy.';
+
+  @override
+  String get listingBuyNowSentSnackbar =>
+      'Wiadomość została wysłana do sprzedającego.';
+
+  @override
+  String get listingContactChatButton => 'Czat';
+
+  @override
+  String get listingContactCallButton => 'Zadzwoń';
 
   @override
   String get sellNavWatched => 'Obserwowane';

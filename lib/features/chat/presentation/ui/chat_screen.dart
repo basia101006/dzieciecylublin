@@ -119,6 +119,11 @@ class _ConversationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final peerName = conversation.peerName.trim().isEmpty
+        ? l10n.chatSellerFallbackName
+        : conversation.peerName;
+
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -138,7 +143,7 @@ class _ConversationTile extends StatelessWidget {
             radius: 24,
             backgroundColor: Colors.blue.shade50,
             child: Text(
-              _initials(conversation.peerName),
+              _initials(peerName),
               style: const TextStyle(
                 color: Colors.blue,
                 fontWeight: FontWeight.w700,
@@ -154,7 +159,7 @@ class _ConversationTile extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        conversation.peerName,
+                        peerName,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(

@@ -6,6 +6,14 @@ import '../datasources/conversation_data_source.dart';
 
 abstract class ConversationRepository {
   Stream<List<ConversationModel>> watchConversations(String userId);
+
+  Future<void> sendMessage({
+    required String buyerId,
+    required String sellerId,
+    required String listingId,
+    required String listingTitle,
+    required String message,
+  });
 }
 
 @LazySingleton(as: ConversationRepository)
@@ -22,6 +30,28 @@ class ConversationRepositoryImpl implements ConversationRepository {
       );
     } catch (error) {
       debugPrint('❌ [ConversationRepository] watchConversations error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> sendMessage({
+    required String buyerId,
+    required String sellerId,
+    required String listingId,
+    required String listingTitle,
+    required String message,
+  }) async {
+    try {
+      await _dataSource.sendMessage(
+        buyerId: buyerId,
+        sellerId: sellerId,
+        listingId: listingId,
+        listingTitle: listingTitle,
+        message: message,
+      );
+    } catch (error) {
+      debugPrint('❌ [ConversationRepository] sendMessage error: $error');
       rethrow;
     }
   }

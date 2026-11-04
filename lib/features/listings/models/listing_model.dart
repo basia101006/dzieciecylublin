@@ -17,6 +17,7 @@ abstract class ListingModel with _$ListingModel {
     required String title,
     required int pricePln,
     required String district,
+    @Default('') String sellerId,
     @Default(ListingStatus.active) ListingStatus status,
     String? reservedForName,
     DateTime? createdAt,

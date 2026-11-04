@@ -360,6 +360,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'No active session found. Please log in again.';
 
   @override
+  String get errorListingContactSessionMissing =>
+      'No active session found. Please log in again to send a message.';
+
+  @override
+  String get errorListingContactOwnListing =>
+      'This is your own listing — you cannot buy from yourself.';
+
+  @override
   String get languageOptionSystem => 'Automatic';
 
   @override
@@ -793,6 +801,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatEmptyTrash => 'Trash is empty.';
+
+  @override
+  String get chatSellerFallbackName => 'Seller';
+
+  @override
+  String get listingBuyNowButton => 'Buy now';
+
+  @override
+  String get listingBuyNowMessage =>
+      'Hello, please contact me to arrange pickup of the item I purchased.';
+
+  @override
+  String get listingBuyNowSentSnackbar => 'Message sent to the seller.';
+
+  @override
+  String get listingContactChatButton => 'Chat';
+
+  @override
+  String get listingContactCallButton => 'Call';
 
   @override
   String get sellNavWatched => 'Watched';

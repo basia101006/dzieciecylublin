@@ -122,6 +122,8 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'shared_users_setup_required' => l10n.errorSharedUsersSetupRequired,
     'delete_account_not_implemented' => l10n.errorDeleteAccountNotImplemented,
     'profile_session_missing' => l10n.errorProfileSessionMissing,
+    'listing_contact_session_missing' => l10n.errorListingContactSessionMissing,
+    'listing_contact_own_listing' => l10n.errorListingContactOwnListing,
     'listing_form_title_required' => l10n.listingFormErrorTitleRequired,
     'listing_form_category_required' => l10n.listingFormErrorCategoryRequired,
     'listing_form_condition_required' =>

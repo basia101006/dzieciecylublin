@@ -54,6 +54,8 @@ import 'package:myapp/features/chat/data/datasources/conversation_data_source.da
 import 'package:myapp/features/chat/data/repositories/conversation_repository.dart'
     as _i981;
 import 'package:myapp/features/chat/presentation/cubit/chat_cubit.dart' as _i56;
+import 'package:myapp/features/chat/presentation/cubit/listing_contact_cubit.dart'
+    as _i515;
 import 'package:myapp/features/connectivity/data/datasources/connectivity_data_source.dart'
     as _i895;
 import 'package:myapp/features/connectivity/data/repositories/connectivity_repository.dart'
@@ -267,6 +269,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i56.ChatCubit>(
       () => _i56.ChatCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i981.ConversationRepository>(),
+      ),
+    );
+    gh.factory<_i515.ListingContactCubit>(
+      () => _i515.ListingContactCubit(
         gh<_i526.SessionRepository>(),
         gh<_i981.ConversationRepository>(),
       ),

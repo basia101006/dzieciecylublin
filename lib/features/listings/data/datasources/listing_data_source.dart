@@ -136,7 +136,11 @@ class SupabaseListingDataSource implements ListingDataSource {
 
 class PreviewListingDataSource implements ListingDataSource {
   PreviewListingDataSource() {
-    _rows.addAll(_initialNearbyListings());
+    _rows.addAll(
+      _initialNearbyListings().map(
+        (row) => <String, dynamic>{'phone': '512 345 678', ...row},
+      ),
+    );
     _rowsSubject = BehaviorSubject<List<Map<String, dynamic>>>.seeded(
       _snapshot(),
     );
