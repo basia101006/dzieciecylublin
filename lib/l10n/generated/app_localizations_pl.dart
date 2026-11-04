@@ -812,7 +812,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get listingBuyNowMessage =>
-      'Witam, proszę o kontakt w celu ustalenia odbioru zakupionej przeze mnie rzeczy.';
+      'Witam, proszę o kontakt w celu ustalenia szczegółów odbioru. Pozdrawiam';
 
   @override
   String get listingBuyNowSentSnackbar =>

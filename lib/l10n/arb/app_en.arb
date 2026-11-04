@@ -294,7 +294,7 @@
   "chatEmptyTrash": "Trash is empty.",
   "chatSellerFallbackName": "Seller",
   "listingBuyNowButton": "Buy now",
-  "listingBuyNowMessage": "Hello, please contact me to arrange pickup of the item I purchased.",
+  "listingBuyNowMessage": "Hello, please contact me to arrange the pickup details. Best regards",
   "listingBuyNowSentSnackbar": "Message sent to the seller.",
   "listingContactChatButton": "Chat",
   "listingContactCallButton": "Call",

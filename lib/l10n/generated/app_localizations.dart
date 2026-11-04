@@ -1553,7 +1553,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingBuyNowMessage.
   ///
   /// In pl, this message translates to:
-  /// **'Witam, proszę o kontakt w celu ustalenia odbioru zakupionej przeze mnie rzeczy.'**
+  /// **'Witam, proszę o kontakt w celu ustalenia szczegółów odbioru. Pozdrawiam'**
   String get listingBuyNowMessage;
 
   /// No description provided for @listingBuyNowSentSnackbar.

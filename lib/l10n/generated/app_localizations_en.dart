@@ -810,7 +810,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingBuyNowMessage =>
-      'Hello, please contact me to arrange pickup of the item I purchased.';
+      'Hello, please contact me to arrange the pickup details. Best regards';
 
   @override
   String get listingBuyNowSentSnackbar => 'Message sent to the seller.';
