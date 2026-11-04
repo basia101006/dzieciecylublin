@@ -114,6 +114,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     required String phone,
     required String childrenInfo,
     required String avatarEmoji,
+    required String gender,
   }) async {
     if (state.isSaving) return;
 
@@ -139,6 +140,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         phone: phone,
         childrenInfo: childrenInfo,
         avatarEmoji: avatarEmoji,
+        gender: gender,
       );
       emit(state.copyWith(isSaving: false, successKey: 'profile_saved'));
     } catch (error) {

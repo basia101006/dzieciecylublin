@@ -13,5 +13,6 @@ abstract class UserProfileModel with _$UserProfileModel {
     @Default('') String phone,
     @Default('') String childrenInfo,
     @Default('') String avatarEmoji,
+    @Default('') String gender,
   }) = _UserProfileModel;
 }

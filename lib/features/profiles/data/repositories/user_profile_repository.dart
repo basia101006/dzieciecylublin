@@ -14,6 +14,7 @@ abstract class UserProfileRepository {
     required String phone,
     required String childrenInfo,
     required String avatarEmoji,
+    required String gender,
   });
 }
 
@@ -38,6 +39,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
     required String phone,
     required String childrenInfo,
     required String avatarEmoji,
+    required String gender,
   }) async {
     try {
       await _dataSource.upsertProfile({
@@ -47,6 +49,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
         'phone': phone.trim(),
         'children_info': childrenInfo.trim(),
         'avatar_emoji': avatarEmoji,
+        'gender': gender,
       });
     } catch (error) {
       debugPrint('❌ [UserProfileRepository] saveProfile error: $error');
@@ -64,6 +67,7 @@ class UserProfileRepositoryImpl implements UserProfileRepository {
       phone: raw['phone'] as String? ?? '',
       childrenInfo: raw['children_info'] as String? ?? '',
       avatarEmoji: raw['avatar_emoji'] as String? ?? '',
+      gender: raw['gender'] as String? ?? '',
     );
   }
 }

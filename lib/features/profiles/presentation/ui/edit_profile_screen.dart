@@ -53,9 +53,11 @@ class _EditProfileViewState extends State<_EditProfileView> {
   late final String _initialChildren;
   late final String _initialDistrict;
   late final String _initialAvatar;
+  late final String _initialGender;
 
   late String _district;
   late String _avatarEmoji;
+  late String _gender;
 
   @override
   void initState() {
@@ -70,6 +72,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
     _initialChildren = profile?.childrenInfo ?? '';
     _initialDistrict = profile?.district ?? '';
     _initialAvatar = profile?.avatarEmoji ?? '';
+    _initialGender = profile?.gender ?? '';
 
     _firstNameController = TextEditingController(text: _initialFirstName);
     _lastNameController = TextEditingController(text: _initialLastName);
@@ -77,6 +80,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
     _childrenController = TextEditingController(text: _initialChildren);
     _district = _initialDistrict;
     _avatarEmoji = _initialAvatar;
+    _gender = _initialGender;
   }
 
   @override
@@ -139,6 +143,13 @@ class _EditProfileViewState extends State<_EditProfileView> {
                             isEnabled: !isSaving,
                             onChanged: (value) =>
                                 setState(() => _avatarEmoji = value),
+                          ),
+                          const SizedBox(height: 16),
+                          _GenderSelector(
+                            value: _gender,
+                            isEnabled: !isSaving,
+                            onChanged: (value) =>
+                                setState(() => _gender = value),
                           ),
                           const SizedBox(height: 16),
                           TextField(
@@ -242,6 +253,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
       phone: _phoneController.text,
       childrenInfo: _childrenController.text,
       avatarEmoji: _avatarEmoji,
+      gender: _gender,
     );
   }
 
@@ -251,7 +263,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
         _phoneController.text.trim() != _initialPhone.trim() ||
         _childrenController.text.trim() != _initialChildren.trim() ||
         _district != _initialDistrict ||
-        _avatarEmoji != _initialAvatar;
+        _avatarEmoji != _initialAvatar ||
+        _gender != _initialGender;
   }
 
   Future<bool> _confirmDiscardChanges(BuildContext context) async {
@@ -315,6 +328,46 @@ class _AvatarPicker extends StatelessWidget {
         Text(
           l10n.avatarFieldHint,
           style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
+}
+
+class _GenderSelector extends StatelessWidget {
+  const _GenderSelector({
+    required this.value,
+    required this.isEnabled,
+    required this.onChanged,
+  });
+
+  final String value;
+  final bool isEnabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.profileGenderLabel),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            ChoiceChip(
+              label: Text(l10n.profileGenderFemale),
+              selected: value == 'female',
+              onSelected: isEnabled ? (_) => onChanged('female') : null,
+            ),
+            ChoiceChip(
+              label: Text(l10n.profileGenderMale),
+              selected: value == 'male',
+              onSelected: isEnabled ? (_) => onChanged('male') : null,
+            ),
+          ],
         ),
       ],
     );

@@ -692,6 +692,24 @@ abstract class AppLocalizations {
   /// **'Wybierz awatar'**
   String get avatarFieldHint;
 
+  /// No description provided for @profileGenderLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Płeć'**
+  String get profileGenderLabel;
+
+  /// No description provided for @profileGenderFemale.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kobieta'**
+  String get profileGenderFemale;
+
+  /// No description provided for @profileGenderMale.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mężczyzna'**
+  String get profileGenderMale;
+
   /// No description provided for @saveProfileButtonLabel.
   ///
   /// In pl, this message translates to:
@@ -1579,6 +1597,36 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'SMS'**
   String get listingContactSmsButton;
+
+  /// No description provided for @listingHaveItButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mam to'**
+  String get listingHaveItButton;
+
+  /// No description provided for @listingHaveItMessage.
+  ///
+  /// In pl, this message translates to:
+  /// **'Witam, posiadam poszukiwany przedmiot. Czy opowiedzieć o szczegółach?'**
+  String get listingHaveItMessage;
+
+  /// No description provided for @listingActionInterestedFemale.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zainteresowana'**
+  String get listingActionInterestedFemale;
+
+  /// No description provided for @listingActionInterestedMale.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zainteresowany'**
+  String get listingActionInterestedMale;
+
+  /// No description provided for @listingActionInterestedNeutral.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zainteresowany/a'**
+  String get listingActionInterestedNeutral;
 
   /// No description provided for @sellNavWatched.
   ///

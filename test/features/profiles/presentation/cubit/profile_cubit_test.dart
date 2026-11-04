@@ -67,6 +67,7 @@ void main() {
         phone: any(named: 'phone'),
         childrenInfo: any(named: 'childrenInfo'),
         avatarEmoji: any(named: 'avatarEmoji'),
+        gender: any(named: 'gender'),
       ),
     ).thenAnswer((_) async {});
   });
@@ -130,6 +131,7 @@ void main() {
           phone: '123456789',
           childrenInfo: 'Antoś 5 lat',
           avatarEmoji: '🌸',
+          gender: 'female',
         );
       },
       expect: () => const [
@@ -164,6 +166,7 @@ void main() {
             phone: '123456789',
             childrenInfo: 'Antoś 5 lat',
             avatarEmoji: '🌸',
+            gender: 'female',
           ),
         ).called(1);
       },
@@ -192,6 +195,7 @@ void main() {
           phone: '',
           childrenInfo: '',
           avatarEmoji: '',
+          gender: '',
         );
       },
       expect: () => const [
@@ -237,6 +241,7 @@ void main() {
           phone: '',
           childrenInfo: '',
           avatarEmoji: '',
+          gender: '',
         );
         await cubit.save(
           firstName: 'Ewa',
@@ -245,6 +250,7 @@ void main() {
           phone: '',
           childrenInfo: '',
           avatarEmoji: '',
+          gender: '',
         );
         pendingSave.complete();
         await firstSave;

@@ -8,6 +8,7 @@ import '../../../../../l10n/l10n.dart';
 import '../../../../../shared/error_messages.dart';
 import '../../../../chat/presentation/cubit/listing_contact_cubit.dart';
 import '../../../../chat/presentation/ui/chat_screen.dart';
+import '../../../../profiles/presentation/cubit/profile_cubit.dart';
 import '../../../models/listing_model.dart';
 import '../listing_filter_labels.dart';
 
@@ -44,8 +45,13 @@ class ListingDetailsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ListingContactCubit>(
-      create: (_) => getIt<ListingContactCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ListingContactCubit>(
+          create: (_) => getIt<ListingContactCubit>(),
+        ),
+        BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+      ],
       child: _ListingDetailsView(listing: listing, showPrice: showPrice),
     );
   }
@@ -158,15 +164,12 @@ class _ContactActions extends StatelessWidget {
 
     return BlocBuilder<ListingContactCubit, ListingContactState>(
       builder: (context, state) {
-        final canBuyNow =
-            showPrice &&
-            !listing.isWanted &&
-            listing.status == ListingStatus.active;
+        final action = _primaryAction(context);
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (canBuyNow) ...[
+            if (action != null) ...[
               FilledButton.icon(
                 onPressed: state.isSending
                     ? null
@@ -174,7 +177,7 @@ class _ContactActions extends StatelessWidget {
                         sellerId: listing.sellerId,
                         listingId: listing.id,
                         listingTitle: listing.title,
-                        message: l10n.listingBuyNowMessage,
+                        message: action.message,
                       ),
                 icon: state.isSending
                     ? const SizedBox(
@@ -183,7 +186,7 @@ class _ContactActions extends StatelessWidget {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.shopping_bag_outlined),
-                label: Text(l10n.listingBuyNowButton),
+                label: Text(action.label),
               ),
               const SizedBox(height: 10),
             ],
@@ -229,6 +232,34 @@ class _ContactActions extends StatelessWidget {
         );
       },
     );
+  }
+
+  ({String label, String message})? _primaryAction(BuildContext context) {
+    if (listing.status != ListingStatus.active) return null;
+
+    final l10n = context.l10n;
+    if (listing.isWanted) {
+      return (
+        label: l10n.listingHaveItButton,
+        message: l10n.listingHaveItMessage,
+      );
+    }
+
+    if (showPrice) {
+      return (
+        label: l10n.listingBuyNowButton,
+        message: l10n.listingBuyNowMessage,
+      );
+    }
+
+    // Give-away section: the button copy follows the user's profile gender.
+    final gender = context.watch<ProfileCubit>().state.profile?.gender ?? '';
+    final label = switch (gender) {
+      'female' => l10n.listingActionInterestedFemale,
+      'male' => l10n.listingActionInterestedMale,
+      _ => l10n.listingActionInterestedNeutral,
+    };
+    return (label: label, message: l10n.listingBuyNowMessage);
   }
 
   Future<void> _launchPhone(String phone) {

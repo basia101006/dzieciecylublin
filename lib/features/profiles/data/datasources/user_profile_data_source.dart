@@ -80,6 +80,7 @@ class PreviewUserProfileDataSource implements UserProfileDataSource {
       'phone': '',
       'children_info': '',
       'avatar_emoji': '',
+      'gender': '',
     };
   }
 
@@ -92,6 +93,7 @@ class PreviewUserProfileDataSource implements UserProfileDataSource {
         previous?['district'] == next?['district'] &&
         previous?['phone'] == next?['phone'] &&
         previous?['children_info'] == next?['children_info'] &&
-        previous?['avatar_emoji'] == next?['avatar_emoji'];
+        previous?['avatar_emoji'] == next?['avatar_emoji'] &&
+        previous?['gender'] == next?['gender'];
   }
 }

@@ -348,6 +348,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get avatarFieldHint => 'Wybierz awatar';
 
   @override
+  String get profileGenderLabel => 'Płeć';
+
+  @override
+  String get profileGenderFemale => 'Kobieta';
+
+  @override
+  String get profileGenderMale => 'Mężczyzna';
+
+  @override
   String get saveProfileButtonLabel => 'Zapisz profil';
 
   @override
@@ -826,6 +835,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get listingContactSmsButton => 'SMS';
+
+  @override
+  String get listingHaveItButton => 'Mam to';
+
+  @override
+  String get listingHaveItMessage =>
+      'Witam, posiadam poszukiwany przedmiot. Czy opowiedzieć o szczegółach?';
+
+  @override
+  String get listingActionInterestedFemale => 'Zainteresowana';
+
+  @override
+  String get listingActionInterestedMale => 'Zainteresowany';
+
+  @override
+  String get listingActionInterestedNeutral => 'Zainteresowany/a';
 
   @override
   String get sellNavWatched => 'Obserwowane';

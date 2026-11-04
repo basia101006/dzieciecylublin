@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserProfileModel {
 
- String get userId; String get lastName; String get district; String get phone; String get childrenInfo; String get avatarEmoji;
+ String get userId; String get lastName; String get district; String get phone; String get childrenInfo; String get avatarEmoji; String get gender;
 /// Create a copy of UserProfileModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $UserProfileModelCopyWith<UserProfileModel> get copyWith => _$UserProfileModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileModel&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.district, district) || other.district == district)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.childrenInfo, childrenInfo) || other.childrenInfo == childrenInfo)&&(identical(other.avatarEmoji, avatarEmoji) || other.avatarEmoji == avatarEmoji));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfileModel&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.district, district) || other.district == district)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.childrenInfo, childrenInfo) || other.childrenInfo == childrenInfo)&&(identical(other.avatarEmoji, avatarEmoji) || other.avatarEmoji == avatarEmoji)&&(identical(other.gender, gender) || other.gender == gender));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,lastName,district,phone,childrenInfo,avatarEmoji);
+int get hashCode => Object.hash(runtimeType,userId,lastName,district,phone,childrenInfo,avatarEmoji,gender);
 
 @override
 String toString() {
-  return 'UserProfileModel(userId: $userId, lastName: $lastName, district: $district, phone: $phone, childrenInfo: $childrenInfo, avatarEmoji: $avatarEmoji)';
+  return 'UserProfileModel(userId: $userId, lastName: $lastName, district: $district, phone: $phone, childrenInfo: $childrenInfo, avatarEmoji: $avatarEmoji, gender: $gender)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $UserProfileModelCopyWith<$Res>  {
   factory $UserProfileModelCopyWith(UserProfileModel value, $Res Function(UserProfileModel) _then) = _$UserProfileModelCopyWithImpl;
 @useResult
 $Res call({
- String userId, String lastName, String district, String phone, String childrenInfo, String avatarEmoji
+ String userId, String lastName, String district, String phone, String childrenInfo, String avatarEmoji, String gender
 });
 
 
@@ -62,7 +62,7 @@ class _$UserProfileModelCopyWithImpl<$Res>
 
 /// Create a copy of UserProfileModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? lastName = null,Object? district = null,Object? phone = null,Object? childrenInfo = null,Object? avatarEmoji = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? lastName = null,Object? district = null,Object? phone = null,Object? childrenInfo = null,Object? avatarEmoji = null,Object? gender = null,}) {
   return _then(_self.copyWith(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -70,6 +70,7 @@ as String,district: null == district ? _self.district : district // ignore: cast
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,childrenInfo: null == childrenInfo ? _self.childrenInfo : childrenInfo // ignore: cast_nullable_to_non_nullable
 as String,avatarEmoji: null == avatarEmoji ? _self.avatarEmoji : avatarEmoji // ignore: cast_nullable_to_non_nullable
+as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -155,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  String lastName,  String district,  String phone,  String childrenInfo,  String avatarEmoji)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  String lastName,  String district,  String phone,  String childrenInfo,  String avatarEmoji,  String gender)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserProfileModel() when $default != null:
-return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.childrenInfo,_that.avatarEmoji);case _:
+return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.childrenInfo,_that.avatarEmoji,_that.gender);case _:
   return orElse();
 
 }
@@ -176,10 +177,10 @@ return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.chi
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  String lastName,  String district,  String phone,  String childrenInfo,  String avatarEmoji)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  String lastName,  String district,  String phone,  String childrenInfo,  String avatarEmoji,  String gender)  $default,) {final _that = this;
 switch (_that) {
 case _UserProfileModel():
-return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.childrenInfo,_that.avatarEmoji);case _:
+return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.childrenInfo,_that.avatarEmoji,_that.gender);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +197,10 @@ return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.chi
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  String lastName,  String district,  String phone,  String childrenInfo,  String avatarEmoji)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  String lastName,  String district,  String phone,  String childrenInfo,  String avatarEmoji,  String gender)?  $default,) {final _that = this;
 switch (_that) {
 case _UserProfileModel() when $default != null:
-return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.childrenInfo,_that.avatarEmoji);case _:
+return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.childrenInfo,_that.avatarEmoji,_that.gender);case _:
   return null;
 
 }
@@ -211,7 +212,7 @@ return $default(_that.userId,_that.lastName,_that.district,_that.phone,_that.chi
 
 
 class _UserProfileModel implements UserProfileModel {
-  const _UserProfileModel({required this.userId, this.lastName = '', this.district = '', this.phone = '', this.childrenInfo = '', this.avatarEmoji = ''});
+  const _UserProfileModel({required this.userId, this.lastName = '', this.district = '', this.phone = '', this.childrenInfo = '', this.avatarEmoji = '', this.gender = ''});
   
 
 @override final  String userId;
@@ -220,6 +221,7 @@ class _UserProfileModel implements UserProfileModel {
 @override@JsonKey() final  String phone;
 @override@JsonKey() final  String childrenInfo;
 @override@JsonKey() final  String avatarEmoji;
+@override@JsonKey() final  String gender;
 
 /// Create a copy of UserProfileModel
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +233,16 @@ _$UserProfileModelCopyWith<_UserProfileModel> get copyWith => __$UserProfileMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileModel&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.district, district) || other.district == district)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.childrenInfo, childrenInfo) || other.childrenInfo == childrenInfo)&&(identical(other.avatarEmoji, avatarEmoji) || other.avatarEmoji == avatarEmoji));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfileModel&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.district, district) || other.district == district)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.childrenInfo, childrenInfo) || other.childrenInfo == childrenInfo)&&(identical(other.avatarEmoji, avatarEmoji) || other.avatarEmoji == avatarEmoji)&&(identical(other.gender, gender) || other.gender == gender));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,lastName,district,phone,childrenInfo,avatarEmoji);
+int get hashCode => Object.hash(runtimeType,userId,lastName,district,phone,childrenInfo,avatarEmoji,gender);
 
 @override
 String toString() {
-  return 'UserProfileModel(userId: $userId, lastName: $lastName, district: $district, phone: $phone, childrenInfo: $childrenInfo, avatarEmoji: $avatarEmoji)';
+  return 'UserProfileModel(userId: $userId, lastName: $lastName, district: $district, phone: $phone, childrenInfo: $childrenInfo, avatarEmoji: $avatarEmoji, gender: $gender)';
 }
 
 
@@ -251,7 +253,7 @@ abstract mixin class _$UserProfileModelCopyWith<$Res> implements $UserProfileMod
   factory _$UserProfileModelCopyWith(_UserProfileModel value, $Res Function(_UserProfileModel) _then) = __$UserProfileModelCopyWithImpl;
 @override @useResult
 $Res call({
- String userId, String lastName, String district, String phone, String childrenInfo, String avatarEmoji
+ String userId, String lastName, String district, String phone, String childrenInfo, String avatarEmoji, String gender
 });
 
 
@@ -268,7 +270,7 @@ class __$UserProfileModelCopyWithImpl<$Res>
 
 /// Create a copy of UserProfileModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? lastName = null,Object? district = null,Object? phone = null,Object? childrenInfo = null,Object? avatarEmoji = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? lastName = null,Object? district = null,Object? phone = null,Object? childrenInfo = null,Object? avatarEmoji = null,Object? gender = null,}) {
   return _then(_UserProfileModel(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -276,6 +278,7 @@ as String,district: null == district ? _self.district : district // ignore: cast
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String,childrenInfo: null == childrenInfo ? _self.childrenInfo : childrenInfo // ignore: cast_nullable_to_non_nullable
 as String,avatarEmoji: null == avatarEmoji ? _self.avatarEmoji : avatarEmoji // ignore: cast_nullable_to_non_nullable
+as String,gender: null == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
