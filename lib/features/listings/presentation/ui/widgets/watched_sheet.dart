@@ -7,7 +7,7 @@ import '../../cubit/listing_search_cubit.dart';
 
 /// Shows the listings the user added to watched. The sheet keeps its own copy
 /// of the items so removing one updates the list without closing the sheet.
-Future<void> showWatchedSheet(BuildContext context) {
+Future<void> showWatchedSheet(BuildContext context, {bool showPrice = true}) {
   final cubit = context.read<ListingSearchCubit>();
 
   return showModalBottomSheet<void>(
@@ -21,15 +21,21 @@ Future<void> showWatchedSheet(BuildContext context) {
     builder: (_) => _WatchedSheet(
       items: cubit.watchedListings,
       onUnwatch: cubit.toggleWatched,
+      showPrice: showPrice,
     ),
   );
 }
 
 class _WatchedSheet extends StatefulWidget {
-  const _WatchedSheet({required this.items, required this.onUnwatch});
+  const _WatchedSheet({
+    required this.items,
+    required this.onUnwatch,
+    required this.showPrice,
+  });
 
   final List<ListingModel> items;
   final ValueChanged<String> onUnwatch;
+  final bool showPrice;
 
   @override
   State<_WatchedSheet> createState() => _WatchedSheetState();
@@ -94,6 +100,7 @@ class _WatchedSheetState extends State<_WatchedSheet> {
                       return _WatchedTile(
                         listing: listing,
                         onUnwatch: () => _unwatch(listing.id),
+                        showPrice: widget.showPrice,
                       );
                     },
                   ),
@@ -121,10 +128,15 @@ class _EmptyWatched extends StatelessWidget {
 }
 
 class _WatchedTile extends StatelessWidget {
-  const _WatchedTile({required this.listing, required this.onUnwatch});
+  const _WatchedTile({
+    required this.listing,
+    required this.onUnwatch,
+    required this.showPrice,
+  });
 
   final ListingModel listing;
   final VoidCallback onUnwatch;
+  final bool showPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -142,8 +154,10 @@ class _WatchedTile extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Text(
-        '${l10n.listingPriceLabel(listing.pricePln.toString())} • '
-        '${listing.district}',
+        showPrice
+            ? '${l10n.listingPriceLabel(listing.pricePln.toString())} • '
+                  '${listing.district}'
+            : listing.district,
       ),
       trailing: IconButton(
         icon: const Icon(Icons.favorite, color: Colors.red),

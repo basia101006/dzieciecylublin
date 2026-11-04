@@ -646,18 +646,14 @@ class _DetailsFieldsSection extends StatelessWidget {
           onChanged: cubit.phoneChanged,
         ),
         const SizedBox(height: 16),
-        if (!state.mode.isGiveAway) ...[
+        if (state.mode == ListingMode.sell) ...[
           TextField(
             controller: priceController,
             enabled: !isBusy,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.next,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: InputDecoration(
-              labelText: state.mode.isWanted
-                  ? l10n.listingFormBudgetLabel
-                  : l10n.listingFormPriceLabel,
-            ),
+            decoration: InputDecoration(labelText: l10n.listingFormPriceLabel),
             onChanged: cubit.priceChanged,
           ),
           const SizedBox(height: 16),

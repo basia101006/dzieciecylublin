@@ -18,6 +18,7 @@ class ListingCardActions {
     required this.onReserve,
     required this.onCancelReservation,
     required this.onSendMessage,
+    this.showPrice = true,
   });
 
   final bool isWatched;
@@ -28,6 +29,9 @@ class ListingCardActions {
   final VoidCallback onReserve;
   final VoidCallback onCancelReservation;
   final VoidCallback onSendMessage;
+
+  /// Give-away and wanted sections have no price at all.
+  final bool showPrice;
 }
 
 class ListingResultCard extends StatelessWidget {
@@ -95,8 +99,10 @@ class _GalleryCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                _PriceText(pricePln: listing.pricePln),
-                const SizedBox(height: 4),
+                if (actions.showPrice) ...[
+                  _PriceText(pricePln: listing.pricePln),
+                  const SizedBox(height: 4),
+                ],
                 _DistanceRow(distanceKm: listing.distanceKm),
               ],
             ),
@@ -148,8 +154,10 @@ class _ListCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  _PriceText(pricePln: listing.pricePln),
-                  const SizedBox(height: 4),
+                  if (actions.showPrice) ...[
+                    _PriceText(pricePln: listing.pricePln),
+                    const SizedBox(height: 4),
+                  ],
                   _DistanceRow(distanceKm: listing.distanceKm),
                 ],
               ),
@@ -200,8 +208,10 @@ class _MosaicCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                _PriceText(pricePln: listing.pricePln, fontSize: 13),
-                const SizedBox(height: 2),
+                if (actions.showPrice) ...[
+                  _PriceText(pricePln: listing.pricePln, fontSize: 13),
+                  const SizedBox(height: 2),
+                ],
                 _DistanceRow(distanceKm: listing.distanceKm, fontSize: 10),
               ],
             ),

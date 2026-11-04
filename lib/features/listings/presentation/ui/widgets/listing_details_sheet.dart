@@ -9,8 +9,9 @@ import '../listing_filter_labels.dart';
 /// listing as viewed for the current user.
 Future<void> showListingDetailsSheet(
   BuildContext context,
-  ListingModel listing,
-) {
+  ListingModel listing, {
+  bool showPrice = true,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -19,14 +20,21 @@ Future<void> showListingDetailsSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (_) => ListingDetailsSheet(listing: listing),
+    builder: (_) => ListingDetailsSheet(listing: listing, showPrice: showPrice),
   );
 }
 
 class ListingDetailsSheet extends StatelessWidget {
-  const ListingDetailsSheet({super.key, required this.listing});
+  const ListingDetailsSheet({
+    super.key,
+    required this.listing,
+    this.showPrice = true,
+  });
 
   final ListingModel listing;
+
+  /// Give-away and wanted sections have no price at all.
+  final bool showPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -74,8 +82,10 @@ class ListingDetailsSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _PriceAndStatus(listing: listing),
-                  const SizedBox(height: 16),
+                  if (showPrice || listing.status != ListingStatus.active) ...[
+                    _PriceAndStatus(listing: listing, showPrice: showPrice),
+                    const SizedBox(height: 16),
+                  ],
                   _DetailsWrap(listing: listing),
                   if (listing.description.trim().isNotEmpty) ...[
                     const SizedBox(height: 20),
@@ -116,9 +126,10 @@ class ListingDetailsSheet extends StatelessWidget {
 }
 
 class _PriceAndStatus extends StatelessWidget {
-  const _PriceAndStatus({required this.listing});
+  const _PriceAndStatus({required this.listing, required this.showPrice});
 
   final ListingModel listing;
+  final bool showPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -131,15 +142,17 @@ class _PriceAndStatus extends StatelessWidget {
 
     return Row(
       children: [
-        Text(
-          l10n.listingPriceLabel(listing.pricePln.toString()),
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.blue,
+        if (showPrice) ...[
+          Text(
+            l10n.listingPriceLabel(listing.pricePln.toString()),
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: Colors.blue,
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
+          const SizedBox(width: 12),
+        ],
         if (statusLabel != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

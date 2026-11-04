@@ -2024,12 +2024,6 @@ abstract class AppLocalizations {
   /// **'Kupię — dodaj ogłoszenie'**
   String get listingFormBuyTitle;
 
-  /// No description provided for @listingFormBudgetLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Budżet (zł)'**
-  String get listingFormBudgetLabel;
-
   /// No description provided for @listingFormEditTitle.
   ///
   /// In pl, this message translates to:

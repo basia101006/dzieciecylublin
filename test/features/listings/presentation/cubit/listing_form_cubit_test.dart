@@ -250,7 +250,7 @@ void main() {
       ),
       verify: (cubit) {
         expect(cubit.state.mode.isWanted, isTrue);
-        expect(cubit.state.price, '300');
+        expect(cubit.state.price, '');
       },
     );
 

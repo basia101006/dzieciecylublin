@@ -1050,9 +1050,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingFormBuyTitle => 'Wanted — add listing';
 
   @override
-  String get listingFormBudgetLabel => 'Budget (PLN)';
-
-  @override
   String get listingFormEditTitle => 'Edit listing';
 
   @override

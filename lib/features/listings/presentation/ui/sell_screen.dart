@@ -299,6 +299,7 @@ class _SellViewState extends State<_SellView> {
           Expanded(
             child: _ResultsArea(
               state: state,
+              showPrice: widget.mode == ListingMode.sell,
               onRetry: () => context.read<ListingSearchCubit>().retry(),
               onClearFilters: () =>
                   context.read<ListingSearchCubit>().clearFilters(),
@@ -307,8 +308,14 @@ class _SellViewState extends State<_SellView> {
         ],
       ),
       bottomNavigationBar: _BottomNav(
-        onOpenWatched: () => showWatchedSheet(context),
-        onOpenReservations: () => showReservationsSheet(context),
+        onOpenWatched: () => showWatchedSheet(
+          context,
+          showPrice: widget.mode == ListingMode.sell,
+        ),
+        onOpenReservations: () => showReservationsSheet(
+          context,
+          showPrice: widget.mode == ListingMode.sell,
+        ),
         onAddListing: _openAddListing,
         onOpenProfile: widget.onOpenProfile,
         onOpenChat: widget.onOpenChat,
@@ -557,11 +564,13 @@ class _ActiveFiltersBar extends StatelessWidget {
 class _ResultsArea extends StatelessWidget {
   const _ResultsArea({
     required this.state,
+    required this.showPrice,
     required this.onRetry,
     required this.onClearFilters,
   });
 
   final ListingSearchState state;
+  final bool showPrice;
   final VoidCallback onRetry;
   final VoidCallback onClearFilters;
 
@@ -592,7 +601,7 @@ class _ResultsArea extends StatelessWidget {
         reservationEndsAt: state.reservations[listing.id],
         onOpen: () {
           unawaited(cubit.markViewed(listing.id));
-          showListingDetailsSheet(context, listing);
+          showListingDetailsSheet(context, listing, showPrice: showPrice);
         },
         onToggleWatched: () => cubit.toggleWatched(listing.id),
         onReserve: () => cubit.reserveListing(listing.id),
@@ -602,6 +611,7 @@ class _ResultsArea extends StatelessWidget {
             context,
           ).push(MaterialPageRoute(builder: (_) => const ChatScreen()));
         },
+        showPrice: showPrice,
       );
     }
 

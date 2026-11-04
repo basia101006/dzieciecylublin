@@ -25,11 +25,9 @@ String buildAiListingDescription({
     ListingMode.buy => 'Kupię',
     ListingMode.sell => pricePln > 0 ? 'Sprzedam' : 'Oddam za darmo',
   };
-  final pricePart = switch (mode) {
-    ListingMode.give => '',
-    ListingMode.buy => pricePln > 0 ? ' Budżet: $pricePln zł.' : '',
-    ListingMode.sell => pricePln > 0 ? ' Cena: $pricePln zł.' : '',
-  };
+  final pricePart = mode == ListingMode.sell && pricePln > 0
+      ? ' Cena: $pricePln zł.'
+      : '';
 
   final conditionPart = mode.isWanted ? '' : ' Stan: $conditionName.';
   final locationPart = mode.isWanted

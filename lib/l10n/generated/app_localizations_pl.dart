@@ -1053,9 +1053,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get listingFormBuyTitle => 'Kupię — dodaj ogłoszenie';
 
   @override
-  String get listingFormBudgetLabel => 'Budżet (zł)';
-
-  @override
   String get listingFormEditTitle => 'Edytuj ogłoszenie';
 
   @override

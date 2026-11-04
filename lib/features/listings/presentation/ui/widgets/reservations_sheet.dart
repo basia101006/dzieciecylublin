@@ -12,7 +12,10 @@ typedef _ReservedItem = ({ListingModel listing, DateTime endsAt});
 /// Shows the active reservations for the current search feed. The sheet keeps
 /// its own copy of the items so cancelled or expired rows disappear without
 /// touching the search results underneath.
-Future<void> showReservationsSheet(BuildContext context) {
+Future<void> showReservationsSheet(
+  BuildContext context, {
+  bool showPrice = true,
+}) {
   final cubit = context.read<ListingSearchCubit>();
   final items = cubit.reservedListings
       .map(
@@ -34,15 +37,21 @@ Future<void> showReservationsSheet(BuildContext context) {
     builder: (_) => _ReservationsSheet(
       items: items,
       onCancel: cubit.cancelReservation,
+      showPrice: showPrice,
     ),
   );
 }
 
 class _ReservationsSheet extends StatefulWidget {
-  const _ReservationsSheet({required this.items, required this.onCancel});
+  const _ReservationsSheet({
+    required this.items,
+    required this.onCancel,
+    required this.showPrice,
+  });
 
   final List<_ReservedItem> items;
   final ValueChanged<String> onCancel;
+  final bool showPrice;
 
   @override
   State<_ReservationsSheet> createState() => _ReservationsSheetState();
@@ -112,6 +121,7 @@ class _ReservationsSheetState extends State<_ReservationsSheet> {
                         item: item,
                         onCancel: () => _cancel(item.listing.id),
                         onExpired: () => _remove(item.listing.id),
+                        showPrice: widget.showPrice,
                       );
                     },
                   ),
@@ -143,11 +153,13 @@ class _ReservationTile extends StatelessWidget {
     required this.item,
     required this.onCancel,
     required this.onExpired,
+    required this.showPrice,
   });
 
   final _ReservedItem item;
   final VoidCallback onCancel;
   final VoidCallback onExpired;
+  final bool showPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -166,8 +178,10 @@ class _ReservationTile extends StatelessWidget {
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Text(
-        '${l10n.listingPriceLabel(listing.pricePln.toString())} • '
-        '${listing.district}',
+        showPrice
+            ? '${l10n.listingPriceLabel(listing.pricePln.toString())} • '
+                  '${listing.district}'
+            : listing.district,
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,

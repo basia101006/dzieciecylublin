@@ -69,7 +69,9 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         description: listing.description,
         district: listing.district,
         phone: listing.phone,
-        price: resolvedMode.isGiveAway ? '' : listing.pricePln.toString(),
+        price: resolvedMode == ListingMode.sell
+            ? listing.pricePln.toString()
+            : '',
         category: listing.category,
         condition: listing.condition,
         brand: listing.brand,
@@ -136,9 +138,9 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         condition: state.condition,
         brand: state.brand,
         district: state.district,
-        pricePln: state.mode.isGiveAway
-            ? 0
-            : int.tryParse(state.price.trim()) ?? 0,
+        pricePln: state.mode == ListingMode.sell
+            ? int.tryParse(state.price.trim()) ?? 0
+            : 0,
         mode: state.mode,
         photoCount: state.photos.length,
       );
@@ -182,9 +184,9 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       final draft = ListingDraft(
         title: state.title.trim(),
         description: state.description.trim(),
-        pricePln: state.mode.isGiveAway
-            ? 0
-            : int.tryParse(state.price.trim()) ?? 0,
+        pricePln: state.mode == ListingMode.sell
+            ? int.tryParse(state.price.trim()) ?? 0
+            : 0,
         district: state.district,
         category: state.category,
         condition: state.condition,
