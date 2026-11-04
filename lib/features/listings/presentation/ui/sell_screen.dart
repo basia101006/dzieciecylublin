@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../../../features/chat/presentation/ui/chat_screen.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
@@ -606,11 +605,6 @@ class _ResultsArea extends StatelessWidget {
         onToggleWatched: () => cubit.toggleWatched(listing.id),
         onReserve: () => cubit.reserveListing(listing.id),
         onCancelReservation: () => cubit.cancelReservation(listing.id),
-        onSendMessage: () {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const ChatScreen()));
-        },
         showPrice: showPrice,
       );
     }
