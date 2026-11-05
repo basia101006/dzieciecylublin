@@ -2528,11 +2528,107 @@ abstract class AppLocalizations {
   /// **'Dziecięcy Lublin to lokalny marketplace dla Mam z Lublina.\n\n• Dodawaj ogłoszenia w sekcjach Sprzedam, Oddam i Kupię.\n• Filtruj ogłoszenia po dzielnicy, kategorii i cenie.\n• Kontaktuj się ze sprzedającym przez czat, telefon lub SMS.\n• Obserwuj ogłoszenia i zapisuj wyszukiwania, aby wracać do nich później.\n\nW razie problemów skontaktuj się z autorką aplikacji.'**
   String get profileHelpBody;
 
-  /// No description provided for @profileTermsBody.
+  /// No description provided for @profileTermsIntro.
   ///
   /// In pl, this message translates to:
-  /// **'Korzystając z Dziecięcego Lublina, zobowiązujesz się do:\n\n• dodawania wyłącznie prawdziwych ogłoszeń,\n• przekazywania rzeczy zgodnie z opisem i ustaloną ceną,\n• szacunku wobec innych użytkowników,\n• niepublikowania treści niezgodnych z prawem.\n\nAplikacja łączy lokalną społeczność i nie pośredniczy w płatnościach ani dostawie. Odbiór odbywa się osobiście, w wybranej dzielnicy Lublina.'**
-  String get profileTermsBody;
+  /// **'Dziecięcy Lublin to lokalny marketplace dla Mam z Lublina. Korzystając z aplikacji, akceptujesz poniższe zasady. Prosimy o uważną lekturę.'**
+  String get profileTermsIntro;
+
+  /// No description provided for @profileTermsAccountTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'1. Konto i dostęp'**
+  String get profileTermsAccountTitle;
+
+  /// No description provided for @profileTermsAccountBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Możesz korzystać z aplikacji jako gość lub utworzyć konto. Jesteś odpowiedzialna/y za bezpieczeństwo swojego konta i za działania wykonywane w aplikacji. Podając dane, zobowiązujesz się do podania prawdziwych informacji.'**
+  String get profileTermsAccountBody;
+
+  /// No description provided for @profileTermsListingsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'2. Ogłoszenia'**
+  String get profileTermsListingsTitle;
+
+  /// No description provided for @profileTermsListingsBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodawaj wyłącznie rzeczy, które naprawdę posiadasz i możesz przekazać. Opis, stan, zdjęcia i cena muszą być zgodne z rzeczywistością. Ogłoszenia mogą dotyczyć rzeczy dla dzieci i domowych; nie publikuj ofert usług ani treści niezwiązanych z aplikacją.'**
+  String get profileTermsListingsBody;
+
+  /// No description provided for @profileTermsProhibitedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'3. Treści zabronione'**
+  String get profileTermsProhibitedTitle;
+
+  /// No description provided for @profileTermsProhibitedBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zabronione jest publikowanie treści niezgodnych z prawem, obraźliwych, wprowadzających w błąd, naruszających prawa osób trzecich oraz przedmiotów, których sprzedaż lub przekazanie jest niedozwolone. Takie ogłoszenia możemy usunąć.'**
+  String get profileTermsProhibitedBody;
+
+  /// No description provided for @profileTermsPickupTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'4. Odbiór osobisty i płatności'**
+  String get profileTermsPickupTitle;
+
+  /// No description provided for @profileTermsPickupBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ogłoszenia dotyczą odbioru osobistego w wybranej dzielnicy Lublina. Aplikacja nie pośredniczy w płatnościach, nie pobiera prowizji od transakcji i nie organizuje dostawy. Warunki przekazania rzeczy ustalasz bezpośrednio z drugą osobą.'**
+  String get profileTermsPickupBody;
+
+  /// No description provided for @profileTermsSafetyTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'5. Kontakt i bezpieczeństwo'**
+  String get profileTermsSafetyTitle;
+
+  /// No description provided for @profileTermsSafetyBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontaktuj się przez czat, telefon lub SMS. Spotykaj się w miejscach publicznych, sprawdzaj przedmiot przed odbiorem i nie przekazuj zaliczek osobom, których nie znasz. Zgłaszaj podejrzane ogłoszenia lub zachowania.'**
+  String get profileTermsSafetyBody;
+
+  /// No description provided for @profileTermsContentTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'6. Treści i zdjęcia'**
+  String get profileTermsContentTitle;
+
+  /// No description provided for @profileTermsContentBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Publikując zdjęcia i opisy, potwierdzasz, że masz prawo do ich udostępnienia. Nie dodawaj zdjęć zawierających dane osobowe innych osób bez ich zgody. Zachowujesz prawa do swoich treści, ale udzielasz aplikacji zgody na ich wyświetlanie w ramach serwisu.'**
+  String get profileTermsContentBody;
+
+  /// No description provided for @profileTermsLiabilityTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'7. Odpowiedzialność'**
+  String get profileTermsLiabilityTitle;
+
+  /// No description provided for @profileTermsLiabilityBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Aplikacja łączy użytkowników i nie jest stroną transakcji. Za zgodność ogłoszenia z rzeczywistością, jakość przedmiotu i przebieg przekazania odpowiadają użytkownicy. Korzystasz z aplikacji na własną odpowiedzialność, z zachowaniem ostrożności.'**
+  String get profileTermsLiabilityBody;
+
+  /// No description provided for @profileTermsChangesTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'8. Zmiany regulaminu i kontakt'**
+  String get profileTermsChangesTitle;
+
+  /// No description provided for @profileTermsChangesBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Możemy aktualizować regulamin wraz z rozwojem aplikacji. O istotnych zmianach poinformujemy w aplikacji. Dalsze korzystanie z aplikacji po zmianach oznacza ich akceptację. W razie pytań skorzystaj z sekcji Pomoc lub skontaktuj się z autorką aplikacji.'**
+  String get profileTermsChangesBody;
 
   /// No description provided for @profileAboutBody.
   ///

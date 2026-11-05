@@ -17,6 +17,7 @@ import '../cubit/profile_cubit.dart';
 import 'edit_profile_screen.dart';
 import 'profile_info_screen.dart';
 import 'profile_settings_screen.dart';
+import 'profile_terms_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -510,10 +511,7 @@ class _ProfileMenuCard extends StatelessWidget {
             isEnabled: isEnabled,
             onTap: () => Navigator.of(context).push<void>(
               MaterialPageRoute<void>(
-                builder: (_) => ProfileInfoScreen(
-                  title: l10n.profileTerms,
-                  body: l10n.profileTermsBody,
-                ),
+                builder: (_) => const ProfileTermsScreen(),
               ),
             ),
           ),

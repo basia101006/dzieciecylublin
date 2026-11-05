@@ -1314,8 +1314,64 @@ class AppLocalizationsEn extends AppLocalizations {
       'Dziecięcy Lublin is a local marketplace for mums in Lublin.\n\n• Add listings in the Sell, Give away, and Wanted sections.\n• Filter listings by district, category, and price.\n• Contact the seller via chat, phone, or SMS.\n• Watch listings and save searches to come back to them later.\n\nIf you run into problems, contact the app\'s author.';
 
   @override
-  String get profileTermsBody =>
-      'By using Dziecięcy Lublin, you agree to:\n\n• post only genuine listings,\n• hand over items as described and at the agreed price,\n• treat other users with respect,\n• not publish content that is unlawful.\n\nThe app connects the local community and does not handle payments or delivery. Pickup happens in person in the chosen Lublin district.';
+  String get profileTermsIntro =>
+      'Dziecięcy Lublin is a local marketplace for mums in Lublin. By using the app, you accept the rules below. Please read them carefully.';
+
+  @override
+  String get profileTermsAccountTitle => '1. Account and access';
+
+  @override
+  String get profileTermsAccountBody =>
+      'You can use the app as a guest or create an account. You are responsible for the security of your account and for actions taken in the app. When providing details, you agree to give accurate information.';
+
+  @override
+  String get profileTermsListingsTitle => '2. Listings';
+
+  @override
+  String get profileTermsListingsBody =>
+      'Only add items you actually own and can hand over. The description, condition, photos, and price must match reality. Listings may cover children\'s and household items; do not publish service offers or content unrelated to the app.';
+
+  @override
+  String get profileTermsProhibitedTitle => '3. Prohibited content';
+
+  @override
+  String get profileTermsProhibitedBody =>
+      'It is forbidden to publish unlawful, offensive, or misleading content, content that infringes third-party rights, or items whose sale or transfer is not allowed. We may remove such listings.';
+
+  @override
+  String get profileTermsPickupTitle => '4. In-person pickup and payments';
+
+  @override
+  String get profileTermsPickupBody =>
+      'Listings are for in-person pickup in the chosen Lublin district. The app does not handle payments, does not charge a commission on transactions, and does not arrange delivery. You agree the handover terms directly with the other person.';
+
+  @override
+  String get profileTermsSafetyTitle => '5. Contact and safety';
+
+  @override
+  String get profileTermsSafetyBody =>
+      'Contact others via chat, phone, or SMS. Meet in public places, inspect the item before pickup, and do not send deposits to people you do not know. Report suspicious listings or behaviour.';
+
+  @override
+  String get profileTermsContentTitle => '6. Content and photos';
+
+  @override
+  String get profileTermsContentBody =>
+      'By publishing photos and descriptions, you confirm that you have the right to share them. Do not add photos containing other people\'s personal data without their consent. You keep the rights to your content but grant the app permission to display it within the service.';
+
+  @override
+  String get profileTermsLiabilityTitle => '7. Liability';
+
+  @override
+  String get profileTermsLiabilityBody =>
+      'The app connects users and is not a party to any transaction. Users are responsible for the accuracy of listings, the quality of items, and the handover. You use the app at your own responsibility and with due caution.';
+
+  @override
+  String get profileTermsChangesTitle => '8. Changes and contact';
+
+  @override
+  String get profileTermsChangesBody =>
+      'We may update these terms as the app evolves. We will inform you about significant changes in the app. Continued use after changes means you accept them. If you have questions, use the Help section or contact the app\'s author.';
 
   @override
   String get profileAboutBody =>
