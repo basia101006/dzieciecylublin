@@ -2522,6 +2522,30 @@ abstract class AppLocalizations {
   /// **'Wyloguj'**
   String get profileLogout;
 
+  /// No description provided for @profileHelpBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziecięcy Lublin to lokalny marketplace dla Mam z Lublina.\n\n• Dodawaj ogłoszenia w sekcjach Sprzedam, Oddam i Kupię.\n• Filtruj ogłoszenia po dzielnicy, kategorii i cenie.\n• Kontaktuj się ze sprzedającym przez czat, telefon lub SMS.\n• Obserwuj ogłoszenia i zapisuj wyszukiwania, aby wracać do nich później.\n\nW razie problemów skontaktuj się z autorką aplikacji.'**
+  String get profileHelpBody;
+
+  /// No description provided for @profileTermsBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Korzystając z Dziecięcego Lublina, zobowiązujesz się do:\n\n• dodawania wyłącznie prawdziwych ogłoszeń,\n• przekazywania rzeczy zgodnie z opisem i ustaloną ceną,\n• szacunku wobec innych użytkowników,\n• niepublikowania treści niezgodnych z prawem.\n\nAplikacja łączy lokalną społeczność i nie pośredniczy w płatnościach ani dostawie. Odbiór odbywa się osobiście, w wybranej dzielnicy Lublina.'**
+  String get profileTermsBody;
+
+  /// No description provided for @profileAboutBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziecięcy Lublin to lokalny marketplace dla Mam z Lublina, umożliwiający kupno, sprzedaż i oddawanie rzeczy dla dzieci i domowych z odbiorem w swojej dzielnicy — bez wysyłki.\n\nAplikacja łączy Mamy wokół rzeczy, które dzieci szybko wyrastają, i zastępuje chaos grup na Facebooku prostym podziałem na dzielnice.'**
+  String get profileAboutBody;
+
+  /// No description provided for @profileAboutAuthor.
+  ///
+  /// In pl, this message translates to:
+  /// **'Autorka: Barbara Lato'**
+  String get profileAboutAuthor;
+
   /// No description provided for @savedSearchesTitle.
   ///
   /// In pl, this message translates to:

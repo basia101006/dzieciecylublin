@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/developer/ui/developer_screen.dart';
-import '../../../../app/locale/models/app_locale_option_model.dart';
-import '../../../../app/locale/presentation/cubit/app_locale_cubit.dart';
 import '../../../../app/paywall/presentation/paywall_presenter.dart';
 import '../../../../app/profile/presentation/cubit/account_actions_cubit.dart';
 import '../../../../app/profile/presentation/ui/delete_account_confirmation_screen.dart';
@@ -12,13 +10,13 @@ import '../../../../app/session/presentation/cubit/session_cubit.dart';
 import '../../../../app/session/presentation/session_localizations.dart';
 import '../../../../core/config/revenuecat_config.dart';
 import '../../../../core/di/injection.dart';
-import '../../../../features/notifications/models/notification_channel.dart';
-import '../../../../features/notifications/presentation/cubit/notification_preferences_cubit.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
 import 'edit_profile_screen.dart';
+import 'profile_info_screen.dart';
+import 'profile_settings_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -27,14 +25,10 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AppLocaleCubit>.value(value: getIt<AppLocaleCubit>()),
         BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
         BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
         BlocProvider<AccountActionsCubit>(
           create: (_) => getIt<AccountActionsCubit>(),
-        ),
-        BlocProvider<NotificationPreferencesCubit>(
-          create: (_) => getIt<NotificationPreferencesCubit>(),
         ),
       ],
       child: const _ProfileView(),
@@ -197,18 +191,10 @@ class _ProfileViewState extends State<_ProfileView> {
                                 ),
                               ],
                               const SizedBox(height: 24),
-                              _ProfileSectionCard(
-                                title: l10n.profileLanguageSectionTitle,
-                                child: _AppLanguageDropdown(
-                                  isEnabled: !isInteractionLocked,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              _ProfileSectionCard(
-                                title: l10n.notificationsSettingsTitle,
-                                child: _NotificationSettings(
-                                  isEnabled: !isInteractionLocked,
-                                ),
+                              _ProfileMenuCard(
+                                isEnabled: !isInteractionLocked,
+                                isAnonymousUser: session.isAnonymousUser,
+                                activeAccountAction: activeAccountAction,
                               ),
                               const SizedBox(height: 32),
                               if (session.isAnonymousUser && canBuyPro) ...[
@@ -246,25 +232,6 @@ class _ProfileViewState extends State<_ProfileView> {
                                   ),
                                   const SizedBox(height: 12),
                                 ],
-                                OutlinedButton(
-                                  onPressed: !isInteractionLocked
-                                      ? () => context
-                                            .read<AccountActionsCubit>()
-                                            .signOut()
-                                      : null,
-                                  child:
-                                      activeAccountAction ==
-                                          AccountAction.signOut
-                                      ? const SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                          ),
-                                        )
-                                      : Text(l10n.logoutButtonLabel),
-                                ),
-                                const SizedBox(height: 12),
                               ],
                               // Explicit restore mechanism (App Store
                               // Guideline 3.1.1) for users who reinstall and
@@ -491,210 +458,20 @@ class _InfoRow extends StatelessWidget {
   }
 }
 
-class _AppLanguageDropdown extends StatelessWidget {
-  const _AppLanguageDropdown({required this.isEnabled});
-
-  final bool isEnabled;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return BlocBuilder<AppLocaleCubit, AppLocaleState>(
-      builder: (context, state) {
-        final isSelectionEnabled = isEnabled && !state.isSaving;
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            DropdownButtonFormField<AppLocaleOptionModel>(
-              initialValue: state.selectedOption,
-              decoration: InputDecoration(
-                helperText: l10n.profileLanguageSectionDescription,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                labelStyle: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-              items: [
-                DropdownMenuItem(
-                  value: AppLocaleOptionModel.system,
-                  child: Text(l10n.languageOptionSystem),
-                ),
-                DropdownMenuItem(
-                  value: AppLocaleOptionModel.polish,
-                  child: Text(l10n.languageOptionPolish),
-                ),
-                DropdownMenuItem(
-                  value: AppLocaleOptionModel.english,
-                  child: Text(l10n.languageOptionEnglish),
-                ),
-              ],
-              onChanged: isSelectionEnabled
-                  ? (option) {
-                      if (option == null) return;
-                      context.read<AppLocaleCubit>().selectLocale(option);
-                    }
-                  : null,
-            ),
-            if (state.selectedOption == AppLocaleOptionModel.system) ...[
-              const SizedBox(height: 4),
-              Text(
-                l10n.languageOptionSystemDescription,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-            if (state.errorKey != null) ...[
-              const SizedBox(height: 8),
-              SelectableText(
-                messageForErrorKey(l10n, state.errorKey),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _NotificationSettings extends StatelessWidget {
-  const _NotificationSettings({required this.isEnabled});
-
-  final bool isEnabled;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return BlocBuilder<
-      NotificationPreferencesCubit,
-      NotificationPreferencesState
-    >(
-      builder: (context, state) {
-        final canEdit = isEnabled && !state.isLoading && !state.isSaving;
-        final cubit = context.read<NotificationPreferencesCubit>();
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.notificationsSettingsDescription,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
-              label: l10n.notificationsMessagesLabel,
-              value: state.preferences.messages,
-              isEnabled: canEdit,
-              onChanged: cubit.setMessages,
-            ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
-              label: l10n.notificationsListingsLabel,
-              value: state.preferences.listings,
-              isEnabled: canEdit,
-              onChanged: cubit.setListings,
-            ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
-              label: l10n.notificationsWatchedLabel,
-              value: state.preferences.watched,
-              isEnabled: canEdit,
-              onChanged: cubit.setWatched,
-            ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
-              label: l10n.notificationsReservationsLabel,
-              value: state.preferences.reservations,
-              isEnabled: canEdit,
-              onChanged: cubit.setReservations,
-            ),
-            if (state.errorKey != null) ...[
-              const SizedBox(height: 8),
-              SelectableText(
-                messageForErrorKey(l10n, state.errorKey!),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _ChannelDropdown extends StatelessWidget {
-  const _ChannelDropdown({
-    required this.label,
-    required this.value,
+class _ProfileMenuCard extends StatelessWidget {
+  const _ProfileMenuCard({
     required this.isEnabled,
-    required this.onChanged,
+    required this.isAnonymousUser,
+    required this.activeAccountAction,
   });
 
-  final String label;
-  final NotificationChannel value;
   final bool isEnabled;
-  final ValueChanged<NotificationChannel> onChanged;
+  final bool isAnonymousUser;
+  final AccountAction? activeAccountAction;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-
-    return DropdownButtonFormField<NotificationChannel>(
-      initialValue: value,
-      decoration: InputDecoration(
-        labelText: label,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
-          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
-        ),
-      ),
-      items: [
-        DropdownMenuItem(
-          value: NotificationChannel.inApp,
-          child: Text(l10n.notificationChannelInApp),
-        ),
-        DropdownMenuItem(
-          value: NotificationChannel.email,
-          child: Text(l10n.notificationChannelEmail),
-        ),
-        DropdownMenuItem(
-          value: NotificationChannel.both,
-          child: Text(l10n.notificationChannelBoth),
-        ),
-        DropdownMenuItem(
-          value: NotificationChannel.off,
-          child: Text(l10n.notificationChannelOff),
-        ),
-      ],
-      onChanged: isEnabled
-          ? (channel) {
-              if (channel == null) return;
-              onChanged(channel);
-            }
-          : null,
-    );
-  }
-}
-
-class _ProfileSectionCard extends StatelessWidget {
-  const _ProfileSectionCard({required this.title, required this.child});
-
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return DecoratedBox(
@@ -702,17 +479,106 @@ class _ProfileSectionCard extends StatelessWidget {
         color: theme.colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 16),
-            child,
-          ],
-        ),
+      child: Column(
+        children: [
+          _ProfileMenuTile(
+            icon: Icons.settings_outlined,
+            label: l10n.profileSettings,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const ProfileSettingsScreen(),
+              ),
+            ),
+          ),
+          _ProfileMenuTile(
+            icon: Icons.help_outline,
+            label: l10n.profileHelp,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => ProfileInfoScreen(
+                  title: l10n.profileHelp,
+                  body: l10n.profileHelpBody,
+                ),
+              ),
+            ),
+          ),
+          _ProfileMenuTile(
+            icon: Icons.description_outlined,
+            label: l10n.profileTerms,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => ProfileInfoScreen(
+                  title: l10n.profileTerms,
+                  body: l10n.profileTermsBody,
+                ),
+              ),
+            ),
+          ),
+          _ProfileMenuTile(
+            icon: Icons.info_outline,
+            label: l10n.profileAbout,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => ProfileInfoScreen(
+                  title: l10n.profileAbout,
+                  body:
+                      '${l10n.profileAboutBody}\n\n${l10n.profileAboutAuthor}',
+                ),
+              ),
+            ),
+          ),
+          if (!isAnonymousUser)
+            _ProfileMenuTile(
+              icon: Icons.logout,
+              label: l10n.profileLogout,
+              isEnabled: isEnabled,
+              isBusy: activeAccountAction == AccountAction.signOut,
+              showChevron: false,
+              onTap: () => context.read<AccountActionsCubit>().signOut(),
+            ),
+        ],
       ),
+    );
+  }
+}
+
+class _ProfileMenuTile extends StatelessWidget {
+  const _ProfileMenuTile({
+    required this.icon,
+    required this.label,
+    required this.isEnabled,
+    required this.onTap,
+    this.isBusy = false,
+    this.showChevron = true,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool isEnabled;
+  final VoidCallback onTap;
+  final bool isBusy;
+  final bool showChevron;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+      leading: Icon(icon),
+      title: Text(label),
+      trailing: isBusy
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : showChevron
+          ? const Icon(Icons.chevron_right)
+          : null,
+      onTap: isEnabled ? onTap : null,
     );
   }
 }

@@ -1310,6 +1310,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileLogout => 'Logout';
 
   @override
+  String get profileHelpBody =>
+      'Dziecięcy Lublin is a local marketplace for mums in Lublin.\n\n• Add listings in the Sell, Give away, and Wanted sections.\n• Filter listings by district, category, and price.\n• Contact the seller via chat, phone, or SMS.\n• Watch listings and save searches to come back to them later.\n\nIf you run into problems, contact the app\'s author.';
+
+  @override
+  String get profileTermsBody =>
+      'By using Dziecięcy Lublin, you agree to:\n\n• post only genuine listings,\n• hand over items as described and at the agreed price,\n• treat other users with respect,\n• not publish content that is unlawful.\n\nThe app connects the local community and does not handle payments or delivery. Pickup happens in person in the chosen Lublin district.';
+
+  @override
+  String get profileAboutBody =>
+      'Dziecięcy Lublin is a local marketplace for mums in Lublin for buying, selling, and giving away children\'s and household items, with pickup in your own district — no shipping.\n\nThe app connects mums around items children quickly outgrow and replaces the chaos of Facebook groups with a simple district-based layout.';
+
+  @override
+  String get profileAboutAuthor => 'Author: Barbara Lato';
+
+  @override
   String get savedSearchesTitle => 'Watched searches';
 
   @override
