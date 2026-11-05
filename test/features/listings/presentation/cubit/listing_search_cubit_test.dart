@@ -184,11 +184,11 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
-      'sell mode keeps paid and free listings',
+      'sell mode hides free listings',
       build: buildCubit,
       act: (cubit) => loadFeed(cubit, listings: [middle, free]),
       expect: () => [
-        ListingSearchState(isLoading: false, results: [free, middle]),
+        ListingSearchState(isLoading: false, results: [middle]),
       ],
     );
 

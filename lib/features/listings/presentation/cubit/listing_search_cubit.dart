@@ -244,12 +244,12 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     return List<ListingModel>.unmodifiable(filtered);
   }
 
-  /// Each section shows only its own kind of listing. Selling keeps regular
-  /// and free items so nothing disappears from the main screen; wanted ads are
-  /// shown only in the "Kupię" section.
+  /// Each section shows only its own kind of listing. Selling keeps only paid
+  /// items; free give-away items live in the "Oddam" section and wanted ads in
+  /// the "Kupię" section.
   bool _matchesMode(ListingModel listing) {
     return switch (mode) {
-      ListingMode.sell => !listing.isWanted,
+      ListingMode.sell => !listing.isWanted && listing.pricePln > 0,
       ListingMode.give => !listing.isWanted && listing.pricePln == 0,
       ListingMode.buy => listing.isWanted,
     };
