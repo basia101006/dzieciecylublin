@@ -1562,6 +1562,24 @@ abstract class AppLocalizations {
   /// **'Sprzedający'**
   String get chatSellerFallbackName;
 
+  /// No description provided for @chatThreadEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak wiadomości. Napisz pierwszą.'**
+  String get chatThreadEmpty;
+
+  /// No description provided for @chatMessageHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Napisz wiadomość...'**
+  String get chatMessageHint;
+
+  /// No description provided for @chatSendTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij'**
+  String get chatSendTooltip;
+
   /// No description provided for @listingBuyNowButton.
   ///
   /// In pl, this message translates to:

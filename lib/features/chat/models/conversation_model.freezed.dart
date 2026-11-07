@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ConversationModel {
 
- String get id; String get peerName; String get listingTitle; String get lastMessage; DateTime get lastMessageAt; int get unreadCount; bool get isArchived;
+ String get id; String get peerName; String get listingTitle; String get lastMessage; DateTime get lastMessageAt; String get buyerId; String get sellerId; String get listingId; int get unreadCount; bool get isArchived;
 /// Create a copy of ConversationModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ConversationModelCopyWith<ConversationModel> get copyWith => _$ConversationMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConversationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.listingTitle, listingTitle) || other.listingTitle == listingTitle)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConversationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.listingTitle, listingTitle) || other.listingTitle == listingTitle)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&(identical(other.buyerId, buyerId) || other.buyerId == buyerId)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.listingId, listingId) || other.listingId == listingId)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,peerName,listingTitle,lastMessage,lastMessageAt,unreadCount,isArchived);
+int get hashCode => Object.hash(runtimeType,id,peerName,listingTitle,lastMessage,lastMessageAt,buyerId,sellerId,listingId,unreadCount,isArchived);
 
 @override
 String toString() {
-  return 'ConversationModel(id: $id, peerName: $peerName, listingTitle: $listingTitle, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, unreadCount: $unreadCount, isArchived: $isArchived)';
+  return 'ConversationModel(id: $id, peerName: $peerName, listingTitle: $listingTitle, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, buyerId: $buyerId, sellerId: $sellerId, listingId: $listingId, unreadCount: $unreadCount, isArchived: $isArchived)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ConversationModelCopyWith<$Res>  {
   factory $ConversationModelCopyWith(ConversationModel value, $Res Function(ConversationModel) _then) = _$ConversationModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String peerName, String listingTitle, String lastMessage, DateTime lastMessageAt, int unreadCount, bool isArchived
+ String id, String peerName, String listingTitle, String lastMessage, DateTime lastMessageAt, String buyerId, String sellerId, String listingId, int unreadCount, bool isArchived
 });
 
 
@@ -62,14 +62,17 @@ class _$ConversationModelCopyWithImpl<$Res>
 
 /// Create a copy of ConversationModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? peerName = null,Object? listingTitle = null,Object? lastMessage = null,Object? lastMessageAt = null,Object? unreadCount = null,Object? isArchived = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? peerName = null,Object? listingTitle = null,Object? lastMessage = null,Object? lastMessageAt = null,Object? buyerId = null,Object? sellerId = null,Object? listingId = null,Object? unreadCount = null,Object? isArchived = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,peerName: null == peerName ? _self.peerName : peerName // ignore: cast_nullable_to_non_nullable
 as String,listingTitle: null == listingTitle ? _self.listingTitle : listingTitle // ignore: cast_nullable_to_non_nullable
 as String,lastMessage: null == lastMessage ? _self.lastMessage : lastMessage // ignore: cast_nullable_to_non_nullable
 as String,lastMessageAt: null == lastMessageAt ? _self.lastMessageAt : lastMessageAt // ignore: cast_nullable_to_non_nullable
-as DateTime,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
+as DateTime,buyerId: null == buyerId ? _self.buyerId : buyerId // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,listingId: null == listingId ? _self.listingId : listingId // ignore: cast_nullable_to_non_nullable
+as String,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
 as int,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -156,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String peerName,  String listingTitle,  String lastMessage,  DateTime lastMessageAt,  int unreadCount,  bool isArchived)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String peerName,  String listingTitle,  String lastMessage,  DateTime lastMessageAt,  String buyerId,  String sellerId,  String listingId,  int unreadCount,  bool isArchived)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ConversationModel() when $default != null:
-return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_that.lastMessageAt,_that.unreadCount,_that.isArchived);case _:
+return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_that.lastMessageAt,_that.buyerId,_that.sellerId,_that.listingId,_that.unreadCount,_that.isArchived);case _:
   return orElse();
 
 }
@@ -177,10 +180,10 @@ return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String peerName,  String listingTitle,  String lastMessage,  DateTime lastMessageAt,  int unreadCount,  bool isArchived)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String peerName,  String listingTitle,  String lastMessage,  DateTime lastMessageAt,  String buyerId,  String sellerId,  String listingId,  int unreadCount,  bool isArchived)  $default,) {final _that = this;
 switch (_that) {
 case _ConversationModel():
-return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_that.lastMessageAt,_that.unreadCount,_that.isArchived);case _:
+return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_that.lastMessageAt,_that.buyerId,_that.sellerId,_that.listingId,_that.unreadCount,_that.isArchived);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +200,10 @@ return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String peerName,  String listingTitle,  String lastMessage,  DateTime lastMessageAt,  int unreadCount,  bool isArchived)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String peerName,  String listingTitle,  String lastMessage,  DateTime lastMessageAt,  String buyerId,  String sellerId,  String listingId,  int unreadCount,  bool isArchived)?  $default,) {final _that = this;
 switch (_that) {
 case _ConversationModel() when $default != null:
-return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_that.lastMessageAt,_that.unreadCount,_that.isArchived);case _:
+return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_that.lastMessageAt,_that.buyerId,_that.sellerId,_that.listingId,_that.unreadCount,_that.isArchived);case _:
   return null;
 
 }
@@ -211,8 +214,8 @@ return $default(_that.id,_that.peerName,_that.listingTitle,_that.lastMessage,_th
 /// @nodoc
 
 
-class _ConversationModel implements ConversationModel {
-  const _ConversationModel({required this.id, required this.peerName, required this.listingTitle, required this.lastMessage, required this.lastMessageAt, this.unreadCount = 0, this.isArchived = false});
+class _ConversationModel extends ConversationModel {
+  const _ConversationModel({required this.id, required this.peerName, required this.listingTitle, required this.lastMessage, required this.lastMessageAt, this.buyerId = '', this.sellerId = '', this.listingId = '', this.unreadCount = 0, this.isArchived = false}): super._();
   
 
 @override final  String id;
@@ -220,6 +223,9 @@ class _ConversationModel implements ConversationModel {
 @override final  String listingTitle;
 @override final  String lastMessage;
 @override final  DateTime lastMessageAt;
+@override@JsonKey() final  String buyerId;
+@override@JsonKey() final  String sellerId;
+@override@JsonKey() final  String listingId;
 @override@JsonKey() final  int unreadCount;
 @override@JsonKey() final  bool isArchived;
 
@@ -233,16 +239,16 @@ _$ConversationModelCopyWith<_ConversationModel> get copyWith => __$ConversationM
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConversationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.listingTitle, listingTitle) || other.listingTitle == listingTitle)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConversationModel&&(identical(other.id, id) || other.id == id)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.listingTitle, listingTitle) || other.listingTitle == listingTitle)&&(identical(other.lastMessage, lastMessage) || other.lastMessage == lastMessage)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&(identical(other.buyerId, buyerId) || other.buyerId == buyerId)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.listingId, listingId) || other.listingId == listingId)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount)&&(identical(other.isArchived, isArchived) || other.isArchived == isArchived));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,peerName,listingTitle,lastMessage,lastMessageAt,unreadCount,isArchived);
+int get hashCode => Object.hash(runtimeType,id,peerName,listingTitle,lastMessage,lastMessageAt,buyerId,sellerId,listingId,unreadCount,isArchived);
 
 @override
 String toString() {
-  return 'ConversationModel(id: $id, peerName: $peerName, listingTitle: $listingTitle, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, unreadCount: $unreadCount, isArchived: $isArchived)';
+  return 'ConversationModel(id: $id, peerName: $peerName, listingTitle: $listingTitle, lastMessage: $lastMessage, lastMessageAt: $lastMessageAt, buyerId: $buyerId, sellerId: $sellerId, listingId: $listingId, unreadCount: $unreadCount, isArchived: $isArchived)';
 }
 
 
@@ -253,7 +259,7 @@ abstract mixin class _$ConversationModelCopyWith<$Res> implements $ConversationM
   factory _$ConversationModelCopyWith(_ConversationModel value, $Res Function(_ConversationModel) _then) = __$ConversationModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String peerName, String listingTitle, String lastMessage, DateTime lastMessageAt, int unreadCount, bool isArchived
+ String id, String peerName, String listingTitle, String lastMessage, DateTime lastMessageAt, String buyerId, String sellerId, String listingId, int unreadCount, bool isArchived
 });
 
 
@@ -270,14 +276,17 @@ class __$ConversationModelCopyWithImpl<$Res>
 
 /// Create a copy of ConversationModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? peerName = null,Object? listingTitle = null,Object? lastMessage = null,Object? lastMessageAt = null,Object? unreadCount = null,Object? isArchived = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? peerName = null,Object? listingTitle = null,Object? lastMessage = null,Object? lastMessageAt = null,Object? buyerId = null,Object? sellerId = null,Object? listingId = null,Object? unreadCount = null,Object? isArchived = null,}) {
   return _then(_ConversationModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,peerName: null == peerName ? _self.peerName : peerName // ignore: cast_nullable_to_non_nullable
 as String,listingTitle: null == listingTitle ? _self.listingTitle : listingTitle // ignore: cast_nullable_to_non_nullable
 as String,lastMessage: null == lastMessage ? _self.lastMessage : lastMessage // ignore: cast_nullable_to_non_nullable
 as String,lastMessageAt: null == lastMessageAt ? _self.lastMessageAt : lastMessageAt // ignore: cast_nullable_to_non_nullable
-as DateTime,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
+as DateTime,buyerId: null == buyerId ? _self.buyerId : buyerId // ignore: cast_nullable_to_non_nullable
+as String,sellerId: null == sellerId ? _self.sellerId : sellerId // ignore: cast_nullable_to_non_nullable
+as String,listingId: null == listingId ? _self.listingId : listingId // ignore: cast_nullable_to_non_nullable
+as String,unreadCount: null == unreadCount ? _self.unreadCount : unreadCount // ignore: cast_nullable_to_non_nullable
 as int,isArchived: null == isArchived ? _self.isArchived : isArchived // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

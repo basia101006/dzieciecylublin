@@ -1,0 +1,146 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:injectable/injectable.dart';
+
+import '../../../../app/session/data/repositories/session_repository.dart';
+import '../../../../app/session/models/session_status_model.dart';
+import '../../../../shared/error_messages.dart';
+import '../../data/repositories/conversation_repository.dart';
+import '../../models/chat_message_model.dart';
+
+part 'chat_thread_cubit.freezed.dart';
+
+@freezed
+abstract class ChatThreadState with _$ChatThreadState {
+  const factory ChatThreadState({
+    @Default('') String userId,
+    @Default(true) bool isLoading,
+    @Default(<ChatMessageModel>[]) List<ChatMessageModel> messages,
+    @Default(false) bool isSending,
+    String? errorKey,
+    String? sendErrorKey,
+  }) = _ChatThreadState;
+}
+
+/// Per-conversation cubit. Subscribes to the message stream so both
+/// participants see new messages without manual refresh.
+@injectable
+class ChatThreadCubit extends Cubit<ChatThreadState> {
+  ChatThreadCubit(
+    @factoryParam this.conversationId,
+    this._sessionRepository,
+    this._conversationRepository,
+  ) : super(const ChatThreadState()) {
+    _sessionSubscription = _sessionRepository.sessionStream.listen(
+      _onSessionChanged,
+      onError: (Object error, StackTrace stackTrace) {
+        debugPrint('❌ [ChatThreadCubit] session stream error: $error');
+        emit(state.copyWith(isLoading: false, errorKey: mapErrorToKey(error)));
+      },
+    );
+  }
+
+  final String conversationId;
+  final SessionRepository _sessionRepository;
+  final ConversationRepository _conversationRepository;
+
+  StreamSubscription<SessionStatusModel>? _sessionSubscription;
+  StreamSubscription<List<ChatMessageModel>>? _messagesSubscription;
+  String? _userId;
+
+  void _onSessionChanged(SessionStatusModel status) {
+    if (status.isLoading) {
+      emit(state.copyWith(isLoading: true, errorKey: null));
+      return;
+    }
+
+    final userId = status.sessionOrNull?.userId;
+    if (userId == _userId && _messagesSubscription != null) return;
+
+    _userId = userId;
+    _messagesSubscription?.cancel();
+    _messagesSubscription = null;
+
+    if (userId == null) {
+      emit(const ChatThreadState(isLoading: false));
+      return;
+    }
+
+    emit(state.copyWith(userId: userId));
+    _subscribeToMessages();
+  }
+
+  void _subscribeToMessages() {
+    emit(state.copyWith(isLoading: true, errorKey: null, messages: const []));
+    _messagesSubscription = _conversationRepository
+        .watchMessages(conversationId)
+        .listen(
+          (messages) => emit(
+            state.copyWith(
+              isLoading: false,
+              messages: messages,
+              errorKey: null,
+            ),
+          ),
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint('❌ [ChatThreadCubit] messages stream error: $error');
+            emit(
+              state.copyWith(isLoading: false, errorKey: mapErrorToKey(error)),
+            );
+          },
+        );
+  }
+
+  /// Returns `true` when the message was stored, so the UI can clear the
+  /// input only after a successful write.
+  Future<bool> sendMessage(String text) async {
+    final message = text.trim();
+    if (message.isEmpty || state.isSending) return false;
+
+    final userId = _userId;
+    if (userId == null) {
+      emit(state.copyWith(sendErrorKey: 'chat_thread_session_missing'));
+      return false;
+    }
+
+    emit(state.copyWith(isSending: true, sendErrorKey: null));
+    try {
+      await _conversationRepository.sendMessageToConversation(
+        conversationId: conversationId,
+        senderId: userId,
+        message: message,
+      );
+      if (!isClosed) emit(state.copyWith(isSending: false));
+      return true;
+    } catch (error, stackTrace) {
+      debugPrint('❌ [ChatThreadCubit] sendMessage error: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(
+          state.copyWith(isSending: false, sendErrorKey: mapErrorToKey(error)),
+        );
+      }
+      return false;
+    }
+  }
+
+  /// Safe to call repeatedly: cancels the previous subscription first.
+  void retry() {
+    final userId = _userId;
+    if (userId == null) return;
+
+    _messagesSubscription?.cancel();
+    _messagesSubscription = null;
+    _subscribeToMessages();
+  }
+
+  @override
+  Future<void> close() {
+    _sessionSubscription?.cancel();
+    _messagesSubscription?.cancel();
+    return super.close();
+  }
+}

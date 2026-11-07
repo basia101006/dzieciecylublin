@@ -1,17 +1,26 @@
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../models/chat_message_model.dart';
 import '../../models/conversation_model.dart';
 import '../datasources/conversation_data_source.dart';
 
 abstract class ConversationRepository {
   Stream<List<ConversationModel>> watchConversations(String userId);
 
+  Stream<List<ChatMessageModel>> watchMessages(String conversationId);
+
   Future<void> sendMessage({
     required String buyerId,
     required String sellerId,
     required String listingId,
     required String listingTitle,
+    required String message,
+  });
+
+  Future<void> sendMessageToConversation({
+    required String conversationId,
+    required String senderId,
     required String message,
   });
 }
@@ -25,11 +34,23 @@ class ConversationRepositoryImpl implements ConversationRepository {
   @override
   Stream<List<ConversationModel>> watchConversations(String userId) {
     try {
-      return _dataSource.watchConversations(userId).map(
-        (rows) => rows.map(_mapConversation).toList(growable: false),
-      );
+      return _dataSource
+          .watchConversations(userId)
+          .map((rows) => rows.map(_mapConversation).toList(growable: false));
     } catch (error) {
       debugPrint('❌ [ConversationRepository] watchConversations error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Stream<List<ChatMessageModel>> watchMessages(String conversationId) {
+    try {
+      return _dataSource
+          .watchMessages(conversationId)
+          .map((rows) => rows.map(_mapMessage).toList(growable: false));
+    } catch (error) {
+      debugPrint('❌ [ConversationRepository] watchMessages error: $error');
       rethrow;
     }
   }
@@ -56,6 +77,26 @@ class ConversationRepositoryImpl implements ConversationRepository {
     }
   }
 
+  @override
+  Future<void> sendMessageToConversation({
+    required String conversationId,
+    required String senderId,
+    required String message,
+  }) async {
+    try {
+      await _dataSource.sendMessageToConversation(
+        conversationId: conversationId,
+        senderId: senderId,
+        message: message,
+      );
+    } catch (error) {
+      debugPrint(
+        '❌ [ConversationRepository] sendMessageToConversation error: $error',
+      );
+      rethrow;
+    }
+  }
+
   ConversationModel _mapConversation(Map<String, dynamic> raw) {
     return ConversationModel(
       id: raw['id'] as String? ?? '',
@@ -65,8 +106,23 @@ class ConversationRepositoryImpl implements ConversationRepository {
       lastMessageAt:
           DateTime.tryParse(raw['last_message_at'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
+      buyerId: raw['buyer_id'] as String? ?? '',
+      sellerId: raw['seller_id'] as String? ?? '',
+      listingId: raw['listing_id'] as String? ?? '',
       unreadCount: (raw['unread_count'] as num?)?.toInt() ?? 0,
       isArchived: raw['is_archived'] as bool? ?? false,
+    );
+  }
+
+  ChatMessageModel _mapMessage(Map<String, dynamic> raw) {
+    return ChatMessageModel(
+      id: raw['id'] as String? ?? '',
+      conversationId: raw['conversation_id'] as String? ?? '',
+      senderId: raw['sender_id'] as String? ?? '',
+      body: raw['body'] as String? ?? '',
+      createdAt:
+          DateTime.tryParse(raw['created_at'] as String? ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 }

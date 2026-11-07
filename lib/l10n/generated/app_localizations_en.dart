@@ -815,6 +815,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatSellerFallbackName => 'Seller';
 
   @override
+  String get chatThreadEmpty => 'No messages yet. Write the first one.';
+
+  @override
+  String get chatMessageHint => 'Write a message...';
+
+  @override
+  String get chatSendTooltip => 'Send';
+
+  @override
   String get listingBuyNowButton => 'Buy now';
 
   @override

@@ -10,7 +10,16 @@ abstract class ConversationModel with _$ConversationModel {
     required String listingTitle,
     required String lastMessage,
     required DateTime lastMessageAt,
+    @Default('') String buyerId,
+    @Default('') String sellerId,
+    @Default('') String listingId,
     @Default(0) int unreadCount,
     @Default(false) bool isArchived,
   }) = _ConversationModel;
+
+  const ConversationModel._();
+
+  /// The other participant's id from [currentUserId]'s perspective.
+  String peerId(String currentUserId) =>
+      buyerId == currentUserId ? sellerId : buyerId;
 }
