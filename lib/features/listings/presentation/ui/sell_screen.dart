@@ -186,6 +186,18 @@ class _SellViewState extends State<_SellView> {
     context.read<ListingSearchCubit>().setSort(result);
   }
 
+  Future<void> _saveCurrentSearch() async {
+    final searchState = context.read<ListingSearchCubit>().state;
+    final saved = await context.read<SavedSearchesCubit>().saveCurrent(
+      query: searchState.query,
+      filters: searchState.filters,
+    );
+    if (!mounted || !saved) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.savedSearchesSavedSnackbar)),
+    );
+  }
+
   Future<void> _openSavedSearches() async {
     final state = context.read<ListingSearchCubit>().state;
     final cubit = context.read<SavedSearchesCubit>();
@@ -215,6 +227,9 @@ class _SellViewState extends State<_SellView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final state = context.watch<ListingSearchCubit>().state;
+    final savedState = context.watch<SavedSearchesCubit>().state;
+    final canSaveSearch =
+        state.query.trim().isNotEmpty || state.filters.activeCount > 0;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
@@ -222,14 +237,11 @@ class _SellViewState extends State<_SellView> {
         backgroundColor: Colors.white,
         elevation: 0,
         foregroundColor: Colors.black87,
-        title: Text(
-          switch (widget.mode) {
-            ListingMode.sell => l10n.sellScreenTitle,
-            ListingMode.give => l10n.giveScreenTitle,
-            ListingMode.buy => l10n.buyScreenTitle,
-          },
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-        ),
+        title: Text(switch (widget.mode) {
+          ListingMode.sell => l10n.sellScreenTitle,
+          ListingMode.give => l10n.giveScreenTitle,
+          ListingMode.buy => l10n.buyScreenTitle,
+        }, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
         actions: [
           IconButton(
             icon: const Icon(Icons.bookmark_border),
@@ -260,11 +272,32 @@ class _SellViewState extends State<_SellView> {
               controller: _searchController,
               activeFilterCount: state.filters.activeCount,
               isPickingPhoto: _isPickingPhoto,
+              canSaveSearch: canSaveSearch,
+              isSavingSearch: savedState.isMutating,
               onChanged: (query) =>
                   context.read<ListingSearchCubit>().setQuery(query),
               onOpenFilters: () => _openFilters(state.filters),
               onSearchByPhoto: _openPhotoSearch,
+              onSaveSearch: _saveCurrentSearch,
             ),
+          ),
+          BlocBuilder<SavedSearchesCubit, SavedSearchesState>(
+            buildWhen: (previous, current) =>
+                previous.actionErrorKey != current.actionErrorKey,
+            builder: (context, savedState) {
+              final errorKey = savedState.actionErrorKey;
+              if (errorKey == null) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: SelectableText(
+                  messageForErrorKey(l10n, errorKey),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              );
+            },
           ),
           if (_photoError)
             Padding(
@@ -328,17 +361,23 @@ class _SearchRow extends StatelessWidget {
     required this.controller,
     required this.activeFilterCount,
     required this.isPickingPhoto,
+    required this.canSaveSearch,
+    required this.isSavingSearch,
     required this.onChanged,
     required this.onOpenFilters,
     required this.onSearchByPhoto,
+    required this.onSaveSearch,
   });
 
   final TextEditingController controller;
   final int activeFilterCount;
   final bool isPickingPhoto;
+  final bool canSaveSearch;
+  final bool isSavingSearch;
   final ValueChanged<String> onChanged;
   final VoidCallback onOpenFilters;
   final VoidCallback onSearchByPhoto;
+  final VoidCallback onSaveSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -389,6 +428,17 @@ class _SearchRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
+        IconButton(
+          icon: isSavingSearch
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.bookmark_add_outlined),
+          tooltip: l10n.savedSearchesSaveCurrent,
+          onPressed: canSaveSearch && !isSavingSearch ? onSaveSearch : null,
+        ),
         _FilterButton(activeCount: activeFilterCount, onPressed: onOpenFilters),
       ],
     );
