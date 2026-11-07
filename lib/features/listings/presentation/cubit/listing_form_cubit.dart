@@ -6,6 +6,7 @@ import 'package:injectable/injectable.dart';
 import '../../../../app/session/data/repositories/session_repository.dart';
 import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
+import '../../data/repositories/listing_photo_repository.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../models/listing_description_generator.dart';
 import '../../models/listing_draft.dart';
@@ -26,6 +27,7 @@ abstract class ListingFormState with _$ListingFormState {
     @Default('') String condition,
     @Default('') String brand,
     @Default(<Uint8List>[]) List<Uint8List> photos,
+    @Default(<String>[]) List<String> existingPhotoUrls,
     @Default(false) bool isEditing,
     @Default(ListingMode.sell) ListingMode mode,
     @Default(false) bool isGeneratingDescription,
@@ -40,11 +42,15 @@ abstract class ListingFormState with _$ListingFormState {
 /// testable.
 @injectable
 class ListingFormCubit extends Cubit<ListingFormState> {
-  ListingFormCubit(this._sessionRepository, this._listingRepository)
-    : super(const ListingFormState());
+  ListingFormCubit(
+    this._sessionRepository,
+    this._listingRepository,
+    this._photoRepository,
+  ) : super(const ListingFormState());
 
   final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
+  final ListingPhotoRepository _photoRepository;
 
   String? _editingId;
 
@@ -75,6 +81,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         category: listing.category,
         condition: listing.condition,
         brand: listing.brand,
+        existingPhotoUrls: listing.photoUrls,
       ),
     );
   }
@@ -112,7 +119,12 @@ class ListingFormCubit extends Cubit<ListingFormState> {
 
   void addPhotos(List<Uint8List> photos) {
     if (photos.isEmpty) return;
-    final merged = [...state.photos, ...photos].take(5).toList(growable: false);
+    final limit = 5 - state.existingPhotoUrls.length;
+    if (limit <= 0) return;
+    final merged = [
+      ...state.photos,
+      ...photos,
+    ].take(limit).toList(growable: false);
     emit(state.copyWith(photos: merged, errorKey: null));
   }
 
@@ -120,6 +132,12 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     if (index < 0 || index >= state.photos.length) return;
     final photos = [...state.photos]..removeAt(index);
     emit(state.copyWith(photos: photos));
+  }
+
+  void removeExistingPhoto(int index) {
+    if (index < 0 || index >= state.existingPhotoUrls.length) return;
+    final urls = [...state.existingPhotoUrls]..removeAt(index);
+    emit(state.copyWith(existingPhotoUrls: urls));
   }
 
   /// Preview stand-in for the AI backend: composes a description from the
@@ -181,6 +199,12 @@ class ListingFormCubit extends Cubit<ListingFormState> {
 
     emit(state.copyWith(isSaving: true, errorKey: null));
     try {
+      final uploadedUrls = await _photoRepository.uploadPhotos(
+        userId: userId,
+        photos: state.photos,
+      );
+      final photoUrls = [...state.existingPhotoUrls, ...uploadedUrls];
+
       final draft = ListingDraft(
         title: state.title.trim(),
         description: state.description.trim(),
@@ -193,7 +217,8 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         brand: state.brand,
         phone: state.phone.trim(),
         color: '',
-        photoCount: state.photos.length,
+        photoCount: photoUrls.length,
+        photoUrls: photoUrls,
         isWanted: state.mode.isWanted,
       );
 
@@ -211,9 +236,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       debugPrint('❌ [ListingFormCubit] save error: $error');
       debugPrintStack(stackTrace: stackTrace);
       if (!isClosed) {
-        emit(
-          state.copyWith(isSaving: false, errorKey: mapErrorToKey(error)),
-        );
+        emit(state.copyWith(isSaving: false, errorKey: mapErrorToKey(error)));
       }
     }
   }

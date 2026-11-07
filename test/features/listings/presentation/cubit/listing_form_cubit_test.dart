@@ -6,6 +6,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:myapp/app/session/data/repositories/session_repository.dart';
 import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
+import 'package:myapp/features/listings/data/repositories/listing_photo_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/models/listing_draft.dart';
 import 'package:myapp/features/listings/models/listing_mode.dart';
@@ -15,6 +16,9 @@ import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.da
 class _MockSessionRepository extends Mock implements SessionRepository {}
 
 class _MockListingRepository extends Mock implements ListingRepository {}
+
+class _MockListingPhotoRepository extends Mock
+    implements ListingPhotoRepository {}
 
 const _authenticatedStatus = SessionStatusModel.authenticated(
   session: UserSessionModel(
@@ -41,6 +45,7 @@ const _listing = ListingModel(
 void main() {
   late SessionRepository sessionRepository;
   late ListingRepository listingRepository;
+  late ListingPhotoRepository photoRepository;
 
   setUpAll(() {
     registerFallbackValue(
@@ -62,12 +67,19 @@ void main() {
   setUp(() {
     sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
+    photoRepository = _MockListingPhotoRepository();
 
     when(() => sessionRepository.current).thenReturn(_authenticatedStatus);
+    when(
+      () => photoRepository.uploadPhotos(
+        userId: any(named: 'userId'),
+        photos: any(named: 'photos'),
+      ),
+    ).thenAnswer((_) async => const <String>[]);
   });
 
   ListingFormCubit buildCubit() =>
-      ListingFormCubit(sessionRepository, listingRepository);
+      ListingFormCubit(sessionRepository, listingRepository, photoRepository);
 
   void fillRequiredFields(ListingFormCubit cubit) {
     cubit.titleChanged('Wózek dziecięcy');
@@ -94,6 +106,30 @@ void main() {
       expect(cubit.state.price, '350');
       expect(cubit.state.description, 'Wózek w dobrym stanie.');
     });
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'initialize keeps existing photo URLs and can remove them',
+      build: buildCubit,
+      act: (cubit) {
+        cubit.initialize(
+          const ListingModel(
+            id: 'listing-photos',
+            title: 'Wózek',
+            pricePln: 200,
+            district: 'LSM',
+            category: 'strollers',
+            condition: 'good',
+            brand: 'other',
+            phone: '512 345 678',
+            photoUrls: ['https://cdn/a.jpg', 'https://cdn/b.jpg'],
+          ),
+        );
+        cubit.removeExistingPhoto(0);
+      },
+      verify: (cubit) {
+        expect(cubit.state.existingPhotoUrls, ['https://cdn/b.jpg']);
+      },
+    );
 
     blocTest<ListingFormCubit, ListingFormState>(
       'generateDescription fills the description from the form fields',
@@ -272,6 +308,39 @@ void main() {
         verify(
           () => listingRepository.updateListing('listing-1', any()),
         ).called(1);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save uploads new photos and stores their URLs',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => photoRepository.uploadPhotos(
+            userId: any(named: 'userId'),
+            photos: any(named: 'photos'),
+          ),
+        ).thenAnswer((_) async => const ['https://cdn/photo-1.jpg']);
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        fillRequiredFields(cubit);
+        cubit.addPhotos([
+          Uint8List.fromList([1, 2, 3]),
+        ]);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isTrue);
+        final draft =
+            verify(
+                  () => listingRepository.createListing('user-1', captureAny()),
+                ).captured.single
+                as ListingDraft;
+        expect(draft.photoCount, 1);
+        expect(draft.photoUrls, ['https://cdn/photo-1.jpg']);
       },
     );
 

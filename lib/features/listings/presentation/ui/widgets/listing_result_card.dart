@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../../l10n/l10n.dart';
 import '../../../models/listing_model.dart';
+import 'listing_photo_image.dart';
 
 enum ListingResultLayout { gallery, list, mosaic }
 
@@ -76,6 +77,9 @@ class _GalleryCard extends StatelessWidget {
           Expanded(
             child: _Thumbnail(
               category: listing.category,
+              photoUrl: listing.photoUrls.isEmpty
+                  ? null
+                  : listing.photoUrls.first,
               isNew: listing.isNew,
               isViewed: actions.isViewed,
               actions: actions,
@@ -130,6 +134,9 @@ class _ListCard extends StatelessWidget {
               height: 76,
               child: _Thumbnail(
                 category: listing.category,
+                photoUrl: listing.photoUrls.isEmpty
+                    ? null
+                    : listing.photoUrls.first,
                 isNew: false,
                 isViewed: actions.isViewed,
                 actions: actions,
@@ -184,6 +191,9 @@ class _MosaicCard extends StatelessWidget {
           Expanded(
             child: _Thumbnail(
               category: listing.category,
+              photoUrl: listing.photoUrls.isEmpty
+                  ? null
+                  : listing.photoUrls.first,
               isNew: false,
               isViewed: actions.isViewed,
               actions: actions,
@@ -253,6 +263,7 @@ class _CardSurface extends StatelessWidget {
 class _Thumbnail extends StatelessWidget {
   const _Thumbnail({
     required this.category,
+    required this.photoUrl,
     required this.isNew,
     required this.isViewed,
     required this.actions,
@@ -260,6 +271,7 @@ class _Thumbnail extends StatelessWidget {
   });
 
   final String category;
+  final String? photoUrl;
   final bool isNew;
   final bool isViewed;
   final ListingCardActions actions;
@@ -267,18 +279,23 @@ class _Thumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final photoUrl = this.photoUrl;
     return Container(
       color: Colors.blue.shade50,
       child: Stack(
         children: [
-          Center(
+          Positioned.fill(
             child: Opacity(
               opacity: isViewed ? 0.4 : 1,
-              child: Icon(
-                _categoryIcon(category),
-                size: iconSize,
-                color: Colors.blue,
-              ),
+              child: photoUrl == null
+                  ? Center(
+                      child: Icon(
+                        _categoryIcon(category),
+                        size: iconSize,
+                        color: Colors.blue,
+                      ),
+                    )
+                  : ListingPhotoImage(url: photoUrl),
             ),
           ),
           Positioned(

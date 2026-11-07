@@ -11,6 +11,7 @@ class ListingDraft {
     required this.phone,
     required this.color,
     required this.photoCount,
+    this.photoUrls = const [],
     this.isWanted = false,
   });
 
@@ -24,6 +25,7 @@ class ListingDraft {
   final String phone;
   final String color;
   final int photoCount;
+  final List<String> photoUrls;
 
   /// Wanted ads live in the "Kupię" section instead of the sales feed.
   final bool isWanted;
@@ -40,6 +42,7 @@ class ListingDraft {
       'phone': phone,
       'color': color,
       'photo_count': photoCount,
+      'photo_urls': photoUrls,
       'is_wanted': isWanted,
     };
   }

@@ -11,6 +11,7 @@ import '../../../../chat/presentation/ui/chat_screen.dart';
 import '../../../../profiles/presentation/cubit/profile_cubit.dart';
 import '../../../models/listing_model.dart';
 import '../listing_filter_labels.dart';
+import 'listing_photo_image.dart';
 
 /// Read-only listing preview opened from the feed. Opening it also marks the
 /// listing as viewed for the current user.
@@ -117,6 +118,10 @@ class _ListingDetailsView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (listing.photoUrls.isNotEmpty) ...[
+                      _PhotoGallery(urls: listing.photoUrls),
+                      const SizedBox(height: 16),
+                    ],
                     if (showPrice ||
                         listing.status != ListingStatus.active) ...[
                       _PriceAndStatus(listing: listing, showPrice: showPrice),
@@ -276,6 +281,28 @@ class _ContactActions extends StatelessWidget {
     } catch (error) {
       debugPrint('❌ [ListingDetailsSheet] launch $uri error: $error');
     }
+  }
+}
+
+class _PhotoGallery extends StatelessWidget {
+  const _PhotoGallery({required this.urls});
+
+  final List<String> urls;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 220,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: urls.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, index) => ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: ListingPhotoImage(url: urls[index], width: 220),
+        ),
+      ),
+    );
   }
 }
 

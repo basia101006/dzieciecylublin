@@ -28,9 +28,9 @@ class ListingRepositoryImpl implements ListingRepository {
   @override
   Stream<List<ListingModel>> watchUserListings(String userId) {
     try {
-      return _dataSource.watchUserListings(userId).map(
-        (rows) => rows.map(_mapListing).toList(growable: false),
-      );
+      return _dataSource
+          .watchUserListings(userId)
+          .map((rows) => rows.map(_mapListing).toList(growable: false));
     } catch (error) {
       debugPrint('❌ [ListingRepository] watchUserListings error: $error');
       rethrow;
@@ -50,7 +50,10 @@ class ListingRepositoryImpl implements ListingRepository {
   }
 
   @override
-  Future<ListingModel> createListing(String sellerId, ListingDraft draft) async {
+  Future<ListingModel> createListing(
+    String sellerId,
+    ListingDraft draft,
+  ) async {
     try {
       final row = await _dataSource.createListing(sellerId, draft.toRow());
       return _mapListing(row);
@@ -61,7 +64,10 @@ class ListingRepositoryImpl implements ListingRepository {
   }
 
   @override
-  Future<ListingModel> updateListing(String listingId, ListingDraft draft) async {
+  Future<ListingModel> updateListing(
+    String listingId,
+    ListingDraft draft,
+  ) async {
     try {
       final row = await _dataSource.updateListing(listingId, draft.toRow());
       return _mapListing(row);
@@ -113,6 +119,11 @@ class ListingRepositoryImpl implements ListingRepository {
       brand: raw['brand'] as String? ?? '',
       condition: raw['condition'] as String? ?? '',
       photoCount: (raw['photo_count'] as num?)?.toInt() ?? 0,
+      photoUrls:
+          (raw['photo_urls'] as List?)?.whereType<String>().toList(
+            growable: false,
+          ) ??
+          const [],
       views: (raw['views'] as num?)?.toInt() ?? 0,
       watchedCount: (raw['watched_count'] as num?)?.toInt() ?? 0,
     );

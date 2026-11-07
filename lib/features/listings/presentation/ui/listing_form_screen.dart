@@ -12,6 +12,7 @@ import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
 import '../cubit/listing_form_cubit.dart';
 import 'listing_filter_labels.dart';
+import 'widgets/listing_photo_image.dart';
 
 const int _maxPhotos = 5;
 
@@ -145,12 +146,16 @@ class _ListingFormViewState extends State<_ListingFormView> {
                             _SectionCard(
                               child: _PhotosSection(
                                 photos: state.photos,
+                                existingPhotoUrls: state.existingPhotoUrls,
                                 isEnabled: !isBusy,
                                 hasError: _photoPickFailed,
                                 onAdd: _addPhotos,
                                 onRemove: (index) => context
                                     .read<ListingFormCubit>()
                                     .removePhoto(index),
+                                onRemoveExisting: (index) => context
+                                    .read<ListingFormCubit>()
+                                    .removeExistingPhoto(index),
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -215,7 +220,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
 
   Future<void> _addPhotos() async {
     final remaining =
-        _maxPhotos - context.read<ListingFormCubit>().state.photos.length;
+        _maxPhotos -
+        context.read<ListingFormCubit>().state.photos.length -
+        context.read<ListingFormCubit>().state.existingPhotoUrls.length;
     if (remaining <= 0) return;
 
     final source = await showModalBottomSheet<ImageSource>(
@@ -368,22 +375,26 @@ class _SectionCard extends StatelessWidget {
 class _PhotosSection extends StatelessWidget {
   const _PhotosSection({
     required this.photos,
+    required this.existingPhotoUrls,
     required this.isEnabled,
     required this.hasError,
     required this.onAdd,
     required this.onRemove,
+    required this.onRemoveExisting,
   });
 
   final List<Uint8List> photos;
+  final List<String> existingPhotoUrls;
   final bool isEnabled;
   final bool hasError;
   final VoidCallback onAdd;
   final ValueChanged<int> onRemove;
+  final ValueChanged<int> onRemoveExisting;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final canAdd = photos.length < _maxPhotos;
+    final canAdd = photos.length + existingPhotoUrls.length < _maxPhotos;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,17 +413,26 @@ class _PhotosSection extends StatelessWidget {
           height: 96,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: photos.length + (canAdd ? 1 : 0),
+            itemCount:
+                existingPhotoUrls.length + photos.length + (canAdd ? 1 : 0),
             separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
-              if (index == photos.length) {
-                return _AddPhotoTile(isEnabled: isEnabled, onTap: onAdd);
+              if (index < existingPhotoUrls.length) {
+                return _ExistingPhotoTile(
+                  url: existingPhotoUrls[index],
+                  isEnabled: isEnabled,
+                  onRemove: () => onRemoveExisting(index),
+                );
               }
-              return _PhotoTile(
-                bytes: photos[index],
-                isEnabled: isEnabled,
-                onRemove: () => onRemove(index),
-              );
+              final newIndex = index - existingPhotoUrls.length;
+              if (newIndex < photos.length) {
+                return _PhotoTile(
+                  bytes: photos[newIndex],
+                  isEnabled: isEnabled,
+                  onRemove: () => onRemove(newIndex),
+                );
+              }
+              return _AddPhotoTile(isEnabled: isEnabled, onTap: onAdd);
             },
           ),
         ),
@@ -492,6 +512,46 @@ class _PhotoTile extends StatelessWidget {
             fit: BoxFit.cover,
             gaplessPlayback: true,
           ),
+        ),
+        Positioned(
+          top: 4,
+          right: 4,
+          child: Material(
+            color: Colors.black54,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: isEnabled ? onRemove : null,
+              child: const Padding(
+                padding: EdgeInsets.all(4),
+                child: Icon(Icons.close, size: 16, color: Colors.white),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ExistingPhotoTile extends StatelessWidget {
+  const _ExistingPhotoTile({
+    required this.url,
+    required this.isEnabled,
+    required this.onRemove,
+  });
+
+  final String url;
+  final bool isEnabled;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: ListingPhotoImage(url: url, width: 96, height: 96),
         ),
         Positioned(
           top: 4,

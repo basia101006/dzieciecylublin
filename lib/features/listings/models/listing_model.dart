@@ -33,6 +33,7 @@ abstract class ListingModel with _$ListingModel {
     @Default('') String brand,
     @Default('') String condition,
     @Default(0) int photoCount,
+    @Default(<String>[]) List<String> photoUrls,
     @Default(0) int views,
     @Default(0) int watchedCount,
   }) = _ListingModel;
