@@ -15,6 +15,7 @@ import '../../../../shared/error_messages.dart';
 import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
 import 'edit_profile_screen.dart';
+import 'profile_help_screen.dart';
 import 'profile_info_screen.dart';
 import 'profile_settings_screen.dart';
 import 'profile_terms_screen.dart';
@@ -498,10 +499,7 @@ class _ProfileMenuCard extends StatelessWidget {
             isEnabled: isEnabled,
             onTap: () => Navigator.of(context).push<void>(
               MaterialPageRoute<void>(
-                builder: (_) => ProfileInfoScreen(
-                  title: l10n.profileHelp,
-                  body: l10n.profileHelpBody,
-                ),
+                builder: (_) => const ProfileHelpScreen(),
               ),
             ),
           ),

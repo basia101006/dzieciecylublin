@@ -2522,11 +2522,95 @@ abstract class AppLocalizations {
   /// **'Wyloguj'**
   String get profileLogout;
 
-  /// No description provided for @profileHelpBody.
+  /// No description provided for @profileHelpIntro.
   ///
   /// In pl, this message translates to:
-  /// **'Dziecięcy Lublin to lokalny marketplace dla Mam z Lublina.\n\n• Dodawaj ogłoszenia w sekcjach Sprzedam, Oddam i Kupię.\n• Filtruj ogłoszenia po dzielnicy, kategorii i cenie.\n• Kontaktuj się ze sprzedającym przez czat, telefon lub SMS.\n• Obserwuj ogłoszenia i zapisuj wyszukiwania, aby wracać do nich później.\n\nW razie problemów skontaktuj się z autorką aplikacji.'**
-  String get profileHelpBody;
+  /// **'Potrzebujesz pomocy? Poniżej znajdziesz odpowiedzi na najczęstsze pytania. Jeśli nie znajdziesz rozwiązania, skontaktuj się z autorką aplikacji.'**
+  String get profileHelpIntro;
+
+  /// No description provided for @profileHelpAddListingQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak dodać ogłoszenie?'**
+  String get profileHelpAddListingQuestion;
+
+  /// No description provided for @profileHelpAddListingAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'W sekcji Sprzedam, Oddam lub Kupię wybierz przycisk dodawania, uzupełnij tytuł, kategorię, opis, dzielnicę i zdjęcia, a następnie zapisz. Cena jest wymagana tylko w sekcji Sprzedam.'**
+  String get profileHelpAddListingAnswer;
+
+  /// No description provided for @profileHelpSectionsQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czym różnią się sekcje Sprzedam, Oddam i Kupię?'**
+  String get profileHelpSectionsQuestion;
+
+  /// No description provided for @profileHelpSectionsAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprzedam pokazuje rzeczy na sprzedaż z ceną większą niż 0 zł. Oddam zawiera darmowe rzeczy do odebrania. Kupię to ogłoszenia osób szukających przedmiotów — odpowiadasz na nie przyciskiem „Mam to”.'**
+  String get profileHelpSectionsAnswer;
+
+  /// No description provided for @profileHelpFiltersQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak filtrować ogłoszenia?'**
+  String get profileHelpFiltersQuestion;
+
+  /// No description provided for @profileHelpFiltersAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użyj wyszukiwarki i filtrów, aby zawęzić wyniki po dzielnicy, kategorii, rozmiarze, kolorze, stanie i cenie. Możesz też zmienić sposób wyświetlania listy.'**
+  String get profileHelpFiltersAnswer;
+
+  /// No description provided for @profileHelpContactQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak skontaktować się ze sprzedającym?'**
+  String get profileHelpContactQuestion;
+
+  /// No description provided for @profileHelpContactAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Otwórz szczegóły ogłoszenia i wybierz Czat, Zadzwoń lub SMS. W sekcji Kupię użyj przycisku „Mam to”, który wyśle wiadomość do osoby szukającej przedmiotu.'**
+  String get profileHelpContactAnswer;
+
+  /// No description provided for @profileHelpWatchQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak działają obserwowane ogłoszenia i wyszukiwania?'**
+  String get profileHelpWatchQuestion;
+
+  /// No description provided for @profileHelpWatchAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Serduszkiem dodasz ogłoszenie do obserwowanych, a w wynikach wyszukiwania możesz zapisać bieżące wyszukiwanie. Wrócisz do nich z profilu i powiadomień.'**
+  String get profileHelpWatchAnswer;
+
+  /// No description provided for @profileHelpProfileQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak zmienić dane lub dzielnicę?'**
+  String get profileHelpProfileQuestion;
+
+  /// No description provided for @profileHelpProfileAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'W Profilu wybierz Edytuj profil i zaktualizuj imię, dzielnicę, telefon lub pozostałe dane. Zmiany zapisują się na koncie.'**
+  String get profileHelpProfileAnswer;
+
+  /// No description provided for @profileHelpReportQuestion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak zgłosić problem lub podejrzane ogłoszenie?'**
+  String get profileHelpReportQuestion;
+
+  /// No description provided for @profileHelpReportAnswer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jeśli ogłoszenie jest nieaktualne, nieprawdziwe lub niebezpieczne, skontaktuj się z autorką aplikacji. Dane autorki znajdziesz w sekcji O aplikacji.'**
+  String get profileHelpReportAnswer;
 
   /// No description provided for @profileTermsIntro.
   ///

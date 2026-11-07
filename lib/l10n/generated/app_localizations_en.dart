@@ -1310,8 +1310,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileLogout => 'Logout';
 
   @override
-  String get profileHelpBody =>
-      'Dziecięcy Lublin is a local marketplace for mums in Lublin.\n\n• Add listings in the Sell, Give away, and Wanted sections.\n• Filter listings by district, category, and price.\n• Contact the seller via chat, phone, or SMS.\n• Watch listings and save searches to come back to them later.\n\nIf you run into problems, contact the app\'s author.';
+  String get profileHelpIntro =>
+      'Need help? Below are answers to the most common questions. If you cannot find a solution, contact the app\'s author.';
+
+  @override
+  String get profileHelpAddListingQuestion => 'How do I add a listing?';
+
+  @override
+  String get profileHelpAddListingAnswer =>
+      'In the Sell, Give away, or Wanted section, choose the add button, fill in the title, category, description, district, and photos, then save. A price is required only in the Sell section.';
+
+  @override
+  String get profileHelpSectionsQuestion =>
+      'What is the difference between Sell, Give away, and Wanted?';
+
+  @override
+  String get profileHelpSectionsAnswer =>
+      'Sell shows items for sale with a price above 0 PLN. Give away contains free items to pick up. Wanted contains ads from people looking for items — reply to them with the \"I have it\" button.';
+
+  @override
+  String get profileHelpFiltersQuestion => 'How do I filter listings?';
+
+  @override
+  String get profileHelpFiltersAnswer =>
+      'Use the search bar and filters to narrow results by district, category, size, colour, condition, and price. You can also change how the list is displayed.';
+
+  @override
+  String get profileHelpContactQuestion => 'How do I contact the seller?';
+
+  @override
+  String get profileHelpContactAnswer =>
+      'Open the listing details and choose Chat, Call, or SMS. In the Wanted section, use the \"I have it\" button to send a message to the person looking for the item.';
+
+  @override
+  String get profileHelpWatchQuestion =>
+      'How do watched listings and searches work?';
+
+  @override
+  String get profileHelpWatchAnswer =>
+      'Use the heart icon to add a listing to your watched items, and save the current search from the results screen. You can return to them from your profile and notifications.';
+
+  @override
+  String get profileHelpProfileQuestion =>
+      'How do I change my details or district?';
+
+  @override
+  String get profileHelpProfileAnswer =>
+      'In your Profile, choose Edit profile and update your first name, district, phone, or other details. Changes are saved to your account.';
+
+  @override
+  String get profileHelpReportQuestion =>
+      'How do I report a problem or a suspicious listing?';
+
+  @override
+  String get profileHelpReportAnswer =>
+      'If a listing is outdated, untrue, or unsafe, contact the app\'s author. You can find the author\'s details in the About section.';
 
   @override
   String get profileTermsIntro =>
