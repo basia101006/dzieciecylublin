@@ -75,8 +75,7 @@ class _ListingFormViewState extends State<_ListingFormView> {
     final l10n = context.l10n;
 
     return BlocConsumer<ListingFormCubit, ListingFormState>(
-      listenWhen: (previous, current) =>
-          current.isSaved && !previous.isSaved,
+      listenWhen: (previous, current) => current.isSaved && !previous.isSaved,
       listener: (context, state) {
         final messenger = ScaffoldMessenger.of(context);
         final message = state.isEditing
@@ -215,8 +214,8 @@ class _ListingFormViewState extends State<_ListingFormView> {
   }
 
   Future<void> _addPhotos() async {
-    final remaining = _maxPhotos -
-        context.read<ListingFormCubit>().state.photos.length;
+    final remaining =
+        _maxPhotos - context.read<ListingFormCubit>().state.photos.length;
     if (remaining <= 0) return;
 
     final source = await showModalBottomSheet<ImageSource>(
@@ -297,7 +296,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
       if (!mounted) return;
       context.read<ListingFormCubit>().addPhotos(bytes);
     } on Exception catch (error, stackTrace) {
-      debugPrint('❌ [ListingFormScreen] photo pick failed: $error\n$stackTrace');
+      debugPrint(
+        '❌ [ListingFormScreen] photo pick failed: $error\n$stackTrace',
+      );
       if (mounted) setState(() => _photoPickFailed = true);
     }
   }
@@ -554,6 +555,14 @@ class _BasicFieldsSection extends StatelessWidget {
               DropdownMenuItem(
                 value: category,
                 child: Text(listingCategoryLabel(l10n, category)),
+              ),
+            // Older listings may still use a retired category slug; keep it
+            // selectable so editing does not crash on a missing dropdown value.
+            if (state.category.isNotEmpty &&
+                !listingCategoryOptions.contains(state.category))
+              DropdownMenuItem(
+                value: state.category,
+                child: Text(listingCategoryLabel(l10n, state.category)),
               ),
           ],
           isEnabled: !isBusy,

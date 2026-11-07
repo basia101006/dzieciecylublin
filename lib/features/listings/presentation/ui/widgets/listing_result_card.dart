@@ -308,11 +308,17 @@ class _Thumbnail extends StatelessWidget {
 
   IconData _categoryIcon(String category) {
     return switch (category) {
-      'strollers' => Icons.child_care,
+      'babyAccessories' => Icons.child_friendly,
+      'schoolSupplies' => Icons.school,
+      'pregnancy' => Icons.pregnant_woman,
       'carSeats' => Icons.event_seat,
-      'toys' => Icons.toys,
-      'clothes' => Icons.checkroom,
       'furniture' => Icons.chair_outlined,
+      'decorations' => Icons.auto_awesome,
+      'boysClothes' || 'girlsClothes' || 'clothes' => Icons.checkroom,
+      'strollers' => Icons.child_care,
+      'toys' => Icons.toys,
+      'bikes' => Icons.directions_bike,
+      'baby-registry' => Icons.card_giftcard,
       'books' => Icons.menu_book,
       _ => Icons.shopping_bag_outlined,
     };

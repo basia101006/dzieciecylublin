@@ -2063,13 +2063,13 @@ abstract class AppLocalizations {
   /// No description provided for @categoryStrollers.
   ///
   /// In pl, this message translates to:
-  /// **'Wózki'**
+  /// **'Wózki dziecięce'**
   String get categoryStrollers;
 
   /// No description provided for @categoryCarSeats.
   ///
   /// In pl, this message translates to:
-  /// **'Foteliki'**
+  /// **'Foteliki samochodowe'**
   String get categoryCarSeats;
 
   /// No description provided for @categoryToys.
@@ -2078,29 +2078,65 @@ abstract class AppLocalizations {
   /// **'Zabawki'**
   String get categoryToys;
 
-  /// No description provided for @categoryClothes.
-  ///
-  /// In pl, this message translates to:
-  /// **'Ubranka'**
-  String get categoryClothes;
-
   /// No description provided for @categoryFurniture.
   ///
   /// In pl, this message translates to:
   /// **'Meble'**
   String get categoryFurniture;
 
+  /// No description provided for @categoryOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pozostałe'**
+  String get categoryOther;
+
+  /// No description provided for @categoryBabyAccessories.
+  ///
+  /// In pl, this message translates to:
+  /// **'Akcesoria dla niemowląt'**
+  String get categoryBabyAccessories;
+
+  /// No description provided for @categorySchoolSupplies.
+  ///
+  /// In pl, this message translates to:
+  /// **'Artykuły szkolne'**
+  String get categorySchoolSupplies;
+
+  /// No description provided for @categoryDecorations.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dekoracje'**
+  String get categoryDecorations;
+
+  /// No description provided for @categoryBoysClothes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ubranka dla chłopców'**
+  String get categoryBoysClothes;
+
+  /// No description provided for @categoryGirlsClothes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ubranka dla dziewczynek'**
+  String get categoryGirlsClothes;
+
+  /// No description provided for @categoryBikes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rowery i pojazdy'**
+  String get categoryBikes;
+
+  /// No description provided for @categoryClothes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ubranka'**
+  String get categoryClothes;
+
   /// No description provided for @categoryBooks.
   ///
   /// In pl, this message translates to:
   /// **'Książki'**
   String get categoryBooks;
-
-  /// No description provided for @categoryOther.
-  ///
-  /// In pl, this message translates to:
-  /// **'Inne'**
-  String get categoryOther;
 
   /// No description provided for @cancelButtonLabel.
   ///

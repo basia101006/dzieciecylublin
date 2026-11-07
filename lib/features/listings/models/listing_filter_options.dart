@@ -43,18 +43,19 @@ const List<String> listingSizeOptions = [
 ];
 
 const List<String> listingCategoryOptions = [
-  'strollers',
-  'carSeats',
-  'toys',
-  'clothes',
-  'furniture',
-  'books',
-  'other',
+  'babyAccessories',
+  'schoolSupplies',
   'pregnancy',
+  'carSeats',
+  'furniture',
+  'decorations',
+  'boysClothes',
+  'girlsClothes',
+  'strollers',
+  'toys',
+  'other',
+  'bikes',
   'baby-registry',
-  'infants',
-  'children',
-  'home',
 ];
 
 const List<String> listingConditionOptions = [

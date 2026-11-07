@@ -1076,25 +1076,43 @@ class AppLocalizationsPl extends AppLocalizations {
   String get colorMulticolor => 'Wielokolorowy';
 
   @override
-  String get categoryStrollers => 'Wózki';
+  String get categoryStrollers => 'Wózki dziecięce';
 
   @override
-  String get categoryCarSeats => 'Foteliki';
+  String get categoryCarSeats => 'Foteliki samochodowe';
 
   @override
   String get categoryToys => 'Zabawki';
 
   @override
-  String get categoryClothes => 'Ubranka';
-
-  @override
   String get categoryFurniture => 'Meble';
 
   @override
-  String get categoryBooks => 'Książki';
+  String get categoryOther => 'Pozostałe';
 
   @override
-  String get categoryOther => 'Inne';
+  String get categoryBabyAccessories => 'Akcesoria dla niemowląt';
+
+  @override
+  String get categorySchoolSupplies => 'Artykuły szkolne';
+
+  @override
+  String get categoryDecorations => 'Dekoracje';
+
+  @override
+  String get categoryBoysClothes => 'Ubranka dla chłopców';
+
+  @override
+  String get categoryGirlsClothes => 'Ubranka dla dziewczynek';
+
+  @override
+  String get categoryBikes => 'Rowery i pojazdy';
+
+  @override
+  String get categoryClothes => 'Ubranka';
+
+  @override
+  String get categoryBooks => 'Książki';
 
   @override
   String get cancelButtonLabel => 'Anuluj';

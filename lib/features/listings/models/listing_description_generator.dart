@@ -53,13 +53,22 @@ String _photoWord(int count) {
 }
 
 const Map<String, String> _categoryNames = {
-  'strollers': 'wózki',
+  'babyAccessories': 'akcesoria dla niemowląt',
+  'schoolSupplies': 'artykuły szkolne',
+  'pregnancy': 'ciąża',
   'carSeats': 'foteliki samochodowe',
-  'toys': 'zabawki',
-  'clothes': 'ubranka',
   'furniture': 'meble',
+  'decorations': 'dekoracje',
+  'boysClothes': 'ubranka dla chłopców',
+  'girlsClothes': 'ubranka dla dziewczynek',
+  'strollers': 'wózki dziecięce',
+  'toys': 'zabawki',
+  'other': 'pozostałe',
+  'bikes': 'rowery i pojazdy',
+  'baby-registry': 'wyprawka',
+  // Legacy slugs kept so older listings still generate a readable description.
+  'clothes': 'ubranka',
   'books': 'książki',
-  'other': 'inne',
 };
 
 const Map<String, String> _conditionNames = {
