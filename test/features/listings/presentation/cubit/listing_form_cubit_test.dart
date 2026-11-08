@@ -76,6 +76,7 @@ void main() {
         photos: any(named: 'photos'),
       ),
     ).thenAnswer((_) async => const <String>[]);
+    when(() => photoRepository.deletePhotos(any())).thenAnswer((_) async {});
   });
 
   ListingFormCubit buildCubit() =>
@@ -307,6 +308,68 @@ void main() {
         expect(cubit.state.isSaved, isTrue);
         verify(
           () => listingRepository.updateListing('listing-1', any()),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save removes photos deleted during editing',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.updateListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        cubit.initialize(
+          const ListingModel(
+            id: 'listing-photos',
+            title: 'Wózek',
+            pricePln: 200,
+            district: 'LSM',
+            category: 'strollers',
+            condition: 'good',
+            brand: 'other',
+            phone: '512 345 678',
+            photoUrls: ['https://cdn/a.jpg', 'https://cdn/b.jpg'],
+          ),
+        );
+        cubit.removeExistingPhoto(0);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isTrue);
+        verify(
+          () => photoRepository.deletePhotos(const ['https://cdn/a.jpg']),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save cleans up uploaded photos when the update fails',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => photoRepository.uploadPhotos(
+            userId: any(named: 'userId'),
+            photos: any(named: 'photos'),
+          ),
+        ).thenAnswer((_) async => const ['https://cdn/new.jpg']);
+        when(
+          () => listingRepository.updateListing(any(), any()),
+        ).thenAnswer((_) async => throw Exception('network failed'));
+      },
+      act: (cubit) async {
+        cubit.initialize(_listing);
+        cubit.addPhotos([
+          Uint8List.fromList([1, 2, 3]),
+        ]);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.errorKey, 'network_error');
+        verify(
+          () => photoRepository.deletePhotos(const ['https://cdn/new.jpg']),
         ).called(1);
       },
     );

@@ -53,6 +53,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
   final ListingPhotoRepository _photoRepository;
 
   String? _editingId;
+  List<String> _originalPhotoUrls = const [];
 
   /// Prefills the form when editing. Safe to call with null for a new listing.
   /// Without an explicit mode, an existing free listing stays in give-away
@@ -61,6 +62,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
   void initialize(ListingModel? listing, {ListingMode? mode}) {
     final resolvedMode = mode ?? _modeFor(listing);
     _editingId = listing?.id;
+    _originalPhotoUrls = [...?listing?.photoUrls];
     if (listing == null) {
       if (resolvedMode != ListingMode.sell) {
         emit(state.copyWith(mode: resolvedMode));
@@ -198,8 +200,9 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     }
 
     emit(state.copyWith(isSaving: true, errorKey: null));
+    var uploadedUrls = const <String>[];
     try {
-      final uploadedUrls = await _photoRepository.uploadPhotos(
+      uploadedUrls = await _photoRepository.uploadPhotos(
         userId: userId,
         photos: state.photos,
       );
@@ -225,6 +228,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       final editingId = _editingId;
       if (editingId != null) {
         await _listingRepository.updateListing(editingId, draft);
+        await _deleteRemovedPhotos();
       } else {
         await _listingRepository.createListing(userId, draft);
       }
@@ -235,9 +239,28 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     } catch (error, stackTrace) {
       debugPrint('❌ [ListingFormCubit] save error: $error');
       debugPrintStack(stackTrace: stackTrace);
+      // The listing was not stored, so freshly uploaded files are orphans.
+      await _deletePhotosQuietly(uploadedUrls);
       if (!isClosed) {
         emit(state.copyWith(isSaving: false, errorKey: mapErrorToKey(error)));
       }
+    }
+  }
+
+  Future<void> _deleteRemovedPhotos() async {
+    final removed = _originalPhotoUrls
+        .where((url) => !state.existingPhotoUrls.contains(url))
+        .toList(growable: false);
+    await _deletePhotosQuietly(removed);
+  }
+
+  Future<void> _deletePhotosQuietly(List<String> urls) async {
+    if (urls.isEmpty) return;
+    try {
+      await _photoRepository.deletePhotos(urls);
+    } catch (error) {
+      // The listing itself is saved correctly; stale files are not fatal.
+      debugPrint('❌ [ListingFormCubit] deletePhotos error: $error');
     }
   }
 
