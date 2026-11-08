@@ -2786,6 +2786,90 @@ abstract class AppLocalizations {
   /// **'Autorka: Barbara Lato'**
   String get profileAboutAuthor;
 
+  /// No description provided for @profilePrivacy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Polityka prywatności'**
+  String get profilePrivacy;
+
+  /// No description provided for @profilePrivacyIntro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dbamy o Twoją prywatność. Poniżej wyjaśniamy, jakie dane zbieramy, w jakim celu i jakie masz prawa. Korzystanie z aplikacji oznacza akceptację tej polityki.'**
+  String get profilePrivacyIntro;
+
+  /// No description provided for @profilePrivacyDataTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'1. Jakie dane zbieramy'**
+  String get profilePrivacyDataTitle;
+
+  /// No description provided for @profilePrivacyDataBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zbieramy dane konta (identyfikator, adres e-mail, imię), dane profilu (dzielnica, telefon, informacje o dzieciach, awatar), treści ogłoszeń i wiadomości oraz podstawowe dane techniczne niezbędne do działania aplikacji.'**
+  String get profilePrivacyDataBody;
+
+  /// No description provided for @profilePrivacyPurposeTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'2. Cel przetwarzania'**
+  String get profilePrivacyPurposeTitle;
+
+  /// No description provided for @profilePrivacyPurposeBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dane wykorzystujemy do obsługi konta, publikowania ogłoszeń, kontaktu między użytkownikami, powiadomień o dopasowaniach oraz zapewnienia bezpieczeństwa i wsparcia.'**
+  String get profilePrivacyPurposeBody;
+
+  /// No description provided for @profilePrivacyStorageTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'3. Przechowywanie i zdjęcia'**
+  String get profilePrivacyStorageTitle;
+
+  /// No description provided for @profilePrivacyStorageBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dane przechowujemy w usłudze Supabase. Zdjęcia ogłoszeń są publiczne i dostępne pod adresem URL, dlatego nie umieszczaj na nich danych osobowych. Ogłoszenia i wiadomości przechowujemy do momentu ich usunięcia lub usunięcia konta.'**
+  String get profilePrivacyStorageBody;
+
+  /// No description provided for @profilePrivacySharingTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'4. Udostępnianie danych'**
+  String get profilePrivacySharingTitle;
+
+  /// No description provided for @profilePrivacySharingBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie sprzedajemy danych. Korzystamy z dostawców infrastruktury (Supabase) oraz płatności (RevenueCat, App Store, Google Play). Dane mogą być ujawnione, gdy wymaga tego prawo.'**
+  String get profilePrivacySharingBody;
+
+  /// No description provided for @profilePrivacyRightsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'5. Twoje prawa'**
+  String get profilePrivacyRightsTitle;
+
+  /// No description provided for @profilePrivacyRightsBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Możesz edytować dane w profilu, usunąć ogłoszenia oraz usunąć konto w aplikacji. Masz prawo dostępu, poprawiania i usunięcia danych; w sprawach prywatności skontaktuj się z autorką aplikacji.'**
+  String get profilePrivacyRightsBody;
+
+  /// No description provided for @profilePrivacySecurityTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'6. Bezpieczeństwo i zmiany'**
+  String get profilePrivacySecurityTitle;
+
+  /// No description provided for @profilePrivacySecurityBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Stosujemy środki techniczne i organizacyjne chroniące dane, ale żadna transmisja w internecie nie jest w pełni bezpieczna. Politykę możemy aktualizować wraz z rozwojem aplikacji; o istotnych zmianach poinformujemy w aplikacji.'**
+  String get profilePrivacySecurityBody;
+
   /// No description provided for @savedSearchesTitle.
   ///
   /// In pl, this message translates to:

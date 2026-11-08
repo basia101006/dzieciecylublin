@@ -1464,6 +1464,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAboutAuthor => 'Author: Barbara Lato';
 
   @override
+  String get profilePrivacy => 'Privacy policy';
+
+  @override
+  String get profilePrivacyIntro =>
+      'We care about your privacy. Below we explain what data we collect, why, and what rights you have. Using the app means you accept this policy.';
+
+  @override
+  String get profilePrivacyDataTitle => '1. What data we collect';
+
+  @override
+  String get profilePrivacyDataBody =>
+      'We collect account data (identifier, e-mail address, first name), profile data (district, phone, children information, avatar), listing and message content, and basic technical data needed to run the app.';
+
+  @override
+  String get profilePrivacyPurposeTitle => '2. Why we process it';
+
+  @override
+  String get profilePrivacyPurposeBody =>
+      'We use the data to run your account, publish listings, enable contact between users, send match notifications, and provide security and support.';
+
+  @override
+  String get profilePrivacyStorageTitle => '3. Storage and photos';
+
+  @override
+  String get profilePrivacyStorageBody =>
+      'Data is stored in Supabase. Listing photos are public and available via URL, so do not include personal data in them. Listings and messages are kept until you delete them or delete your account.';
+
+  @override
+  String get profilePrivacySharingTitle => '4. Data sharing';
+
+  @override
+  String get profilePrivacySharingBody =>
+      'We do not sell data. We use infrastructure providers (Supabase) and payment providers (RevenueCat, App Store, Google Play). Data may be disclosed when required by law.';
+
+  @override
+  String get profilePrivacyRightsTitle => '5. Your rights';
+
+  @override
+  String get profilePrivacyRightsBody =>
+      'You can edit your profile data, delete listings, and delete your account in the app. You have the right to access, correct, and delete your data; for privacy matters contact the app\'s author.';
+
+  @override
+  String get profilePrivacySecurityTitle => '6. Security and changes';
+
+  @override
+  String get profilePrivacySecurityBody =>
+      'We apply technical and organisational measures to protect data, but no internet transmission is fully secure. We may update this policy as the app evolves; we will inform you about significant changes in the app.';
+
+  @override
   String get savedSearchesTitle => 'Watched searches';
 
   @override

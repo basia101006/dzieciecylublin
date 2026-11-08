@@ -1469,6 +1469,55 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profileAboutAuthor => 'Autorka: Barbara Lato';
 
   @override
+  String get profilePrivacy => 'Polityka prywatności';
+
+  @override
+  String get profilePrivacyIntro =>
+      'Dbamy o Twoją prywatność. Poniżej wyjaśniamy, jakie dane zbieramy, w jakim celu i jakie masz prawa. Korzystanie z aplikacji oznacza akceptację tej polityki.';
+
+  @override
+  String get profilePrivacyDataTitle => '1. Jakie dane zbieramy';
+
+  @override
+  String get profilePrivacyDataBody =>
+      'Zbieramy dane konta (identyfikator, adres e-mail, imię), dane profilu (dzielnica, telefon, informacje o dzieciach, awatar), treści ogłoszeń i wiadomości oraz podstawowe dane techniczne niezbędne do działania aplikacji.';
+
+  @override
+  String get profilePrivacyPurposeTitle => '2. Cel przetwarzania';
+
+  @override
+  String get profilePrivacyPurposeBody =>
+      'Dane wykorzystujemy do obsługi konta, publikowania ogłoszeń, kontaktu między użytkownikami, powiadomień o dopasowaniach oraz zapewnienia bezpieczeństwa i wsparcia.';
+
+  @override
+  String get profilePrivacyStorageTitle => '3. Przechowywanie i zdjęcia';
+
+  @override
+  String get profilePrivacyStorageBody =>
+      'Dane przechowujemy w usłudze Supabase. Zdjęcia ogłoszeń są publiczne i dostępne pod adresem URL, dlatego nie umieszczaj na nich danych osobowych. Ogłoszenia i wiadomości przechowujemy do momentu ich usunięcia lub usunięcia konta.';
+
+  @override
+  String get profilePrivacySharingTitle => '4. Udostępnianie danych';
+
+  @override
+  String get profilePrivacySharingBody =>
+      'Nie sprzedajemy danych. Korzystamy z dostawców infrastruktury (Supabase) oraz płatności (RevenueCat, App Store, Google Play). Dane mogą być ujawnione, gdy wymaga tego prawo.';
+
+  @override
+  String get profilePrivacyRightsTitle => '5. Twoje prawa';
+
+  @override
+  String get profilePrivacyRightsBody =>
+      'Możesz edytować dane w profilu, usunąć ogłoszenia oraz usunąć konto w aplikacji. Masz prawo dostępu, poprawiania i usunięcia danych; w sprawach prywatności skontaktuj się z autorką aplikacji.';
+
+  @override
+  String get profilePrivacySecurityTitle => '6. Bezpieczeństwo i zmiany';
+
+  @override
+  String get profilePrivacySecurityBody =>
+      'Stosujemy środki techniczne i organizacyjne chroniące dane, ale żadna transmisja w internecie nie jest w pełni bezpieczna. Politykę możemy aktualizować wraz z rozwojem aplikacji; o istotnych zmianach poinformujemy w aplikacji.';
+
+  @override
   String get savedSearchesTitle => 'Obserwowane wyszukiwania';
 
   @override
