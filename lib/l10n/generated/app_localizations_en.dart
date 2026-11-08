@@ -789,6 +789,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingStatusReserved => 'Reserved';
 
   @override
+  String get listingDetailsTitle => 'Listing details';
+
+  @override
   String listingPriceLabel(String price) {
     return 'PLN $price';
   }

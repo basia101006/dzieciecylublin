@@ -791,6 +791,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get listingStatusReserved => 'Zarezerwowane';
 
   @override
+  String get listingDetailsTitle => 'Szczegóły ogłoszenia';
+
+  @override
   String listingPriceLabel(String price) {
     return '$price zł';
   }

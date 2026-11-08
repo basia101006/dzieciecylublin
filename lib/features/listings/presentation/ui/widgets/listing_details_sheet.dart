@@ -37,12 +37,16 @@ class ListingDetailsSheet extends StatelessWidget {
     super.key,
     required this.listing,
     this.showPrice = true,
+    this.isFullScreen = false,
   });
 
   final ListingModel listing;
 
   /// Give-away and wanted sections have no price at all.
   final bool showPrice;
+
+  /// Full-screen mode is used when the sheet is pushed as a page (deep link).
+  final bool isFullScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -53,16 +57,25 @@ class ListingDetailsSheet extends StatelessWidget {
         ),
         BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
       ],
-      child: _ListingDetailsView(listing: listing, showPrice: showPrice),
+      child: _ListingDetailsView(
+        listing: listing,
+        showPrice: showPrice,
+        isFullScreen: isFullScreen,
+      ),
     );
   }
 }
 
 class _ListingDetailsView extends StatelessWidget {
-  const _ListingDetailsView({required this.listing, required this.showPrice});
+  const _ListingDetailsView({
+    required this.listing,
+    required this.showPrice,
+    required this.isFullScreen,
+  });
 
   final ListingModel listing;
   final bool showPrice;
+  final bool isFullScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -77,18 +90,20 @@ class _ListingDetailsView extends StatelessWidget {
         Navigator.of(context).pop();
       },
       child: FractionallySizedBox(
-        heightFactor: 0.8,
+        heightFactor: isFullScreen ? 1 : 0.8,
         child: Column(
           children: [
-            const SizedBox(height: 12),
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
+            if (!isFullScreen) ...[
+              const SizedBox(height: 12),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
-            ),
+            ],
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
               child: Row(

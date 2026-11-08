@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../features/chat/models/conversation_model.dart';
+import '../../../features/chat/presentation/ui/chat_thread_screen.dart';
+import '../../../features/listings/presentation/ui/listing_details_screen.dart';
 import '../../../features/listings/presentation/ui/listing_filter_labels.dart';
 import '../../../features/notifications/models/app_notification_model.dart';
 import '../../../l10n/l10n.dart';
@@ -57,9 +60,7 @@ class NotificationsScreen extends StatelessWidget {
                 final notification = state.notifications[index];
                 return _NotificationTile(
                   notification: notification,
-                  onTap: () => context.read<NotificationsCubit>().markRead(
-                    notification.id,
-                  ),
+                  onTap: () => _openNotification(context, notification),
                 );
               },
             );
@@ -67,6 +68,36 @@ class NotificationsScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _openNotification(BuildContext context, AppNotification notification) {
+    context.read<NotificationsCubit>().markRead(notification.id);
+
+    final conversationId = notification.conversationId;
+    if (conversationId != null && conversationId.isNotEmpty) {
+      final conversation = ConversationModel(
+        id: conversationId,
+        peerName: notification.peerName,
+        listingTitle: notification.listingTitle,
+        lastMessage: '',
+        lastMessageAt: notification.createdAt,
+      );
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChatThreadScreen(conversation: conversation),
+        ),
+      );
+      return;
+    }
+
+    final listingId = notification.listingId;
+    if (listingId != null && listingId.isNotEmpty) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ListingDetailsScreen(listingId: listingId),
+        ),
+      );
+    }
   }
 }
 

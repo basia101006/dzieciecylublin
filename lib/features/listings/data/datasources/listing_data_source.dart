@@ -11,6 +11,8 @@ abstract class ListingDataSource {
 
   Stream<List<Map<String, dynamic>>> watchNearbyListings();
 
+  Future<Map<String, dynamic>> fetchListing(String listingId);
+
   Future<Map<String, dynamic>> createListing(
     String sellerId,
     Map<String, dynamic> fields,
@@ -53,6 +55,21 @@ class SupabaseListingDataSource implements ListingDataSource {
         .eq('status', 'active')
         .order('created_at', ascending: false)
         .map(_mapRows);
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchListing(String listingId) async {
+    try {
+      final row = await _supabaseClient
+          .from(_table)
+          .select()
+          .eq('id', listingId)
+          .single();
+      return Map<String, dynamic>.from(row);
+    } catch (error) {
+      debugPrint('❌ [ListingDataSource] fetchListing error: $error');
+      rethrow;
+    }
   }
 
   @override
@@ -175,6 +192,12 @@ class PreviewListingDataSource implements ListingDataSource {
             (b['created_at'] as String).compareTo(a['created_at'] as String),
       );
     });
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchListing(String listingId) async {
+    final index = _indexOf(listingId);
+    return Map<String, dynamic>.from(_rows[index]);
   }
 
   @override

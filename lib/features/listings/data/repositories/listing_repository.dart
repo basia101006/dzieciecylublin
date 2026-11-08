@@ -10,6 +10,8 @@ abstract class ListingRepository {
 
   Stream<List<ListingModel>> watchNearbyListings();
 
+  Future<ListingModel> fetchListing(String listingId);
+
   Future<ListingModel> createListing(String sellerId, ListingDraft draft);
 
   Future<ListingModel> updateListing(String listingId, ListingDraft draft);
@@ -45,6 +47,17 @@ class ListingRepositoryImpl implements ListingRepository {
       );
     } catch (error) {
       debugPrint('❌ [ListingRepository] watchNearbyListings error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<ListingModel> fetchListing(String listingId) async {
+    try {
+      final row = await _dataSource.fetchListing(listingId);
+      return _mapListing(row);
+    } catch (error) {
+      debugPrint('❌ [ListingRepository] fetchListing error: $error');
       rethrow;
     }
   }

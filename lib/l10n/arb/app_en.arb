@@ -288,6 +288,7 @@
   "listingStatusActive": "Active",
   "listingStatusFinished": "Finished",
   "listingStatusReserved": "Reserved",
+  "listingDetailsTitle": "Listing details",
   "listingPriceLabel": "PLN {price}",
   "listingViewedBadge": "Viewed",
   "chatTitle": "Chat",

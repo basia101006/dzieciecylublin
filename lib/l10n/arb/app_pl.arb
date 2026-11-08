@@ -295,6 +295,7 @@
   "listingStatusActive": "Aktywne",
   "listingStatusFinished": "Zakończone",
   "listingStatusReserved": "Zarezerwowane",
+  "listingDetailsTitle": "Szczegóły ogłoszenia",
   "listingPriceLabel": "{price} zł",
   "@listingPriceLabel": {
     "placeholders": {

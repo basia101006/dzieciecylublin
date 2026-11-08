@@ -1514,6 +1514,12 @@ abstract class AppLocalizations {
   /// **'Zarezerwowane'**
   String get listingStatusReserved;
 
+  /// No description provided for @listingDetailsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szczegóły ogłoszenia'**
+  String get listingDetailsTitle;
+
   /// No description provided for @listingPriceLabel.
   ///
   /// In pl, this message translates to:

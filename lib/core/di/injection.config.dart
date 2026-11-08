@@ -81,6 +81,8 @@ import 'package:myapp/features/listings/data/repositories/listing_view_repositor
 import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart'
     as _i460;
 import 'package:myapp/features/listings/models/listing_mode.dart' as _i182;
+import 'package:myapp/features/listings/presentation/cubit/listing_by_id_cubit.dart'
+    as _i166;
 import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart'
     as _i430;
 import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart'
@@ -228,6 +230,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i413.ListingRepository>(
       () => _i413.ListingRepositoryImpl(gh<_i837.ListingDataSource>()),
+    );
+    gh.factoryParam<_i166.ListingByIdCubit, String, dynamic>(
+      (listingId, _) =>
+          _i166.ListingByIdCubit(listingId, gh<_i413.ListingRepository>()),
     );
     gh.lazySingleton<_i656.AccountBootstrapRepository>(
       () => _i656.AccountBootstrapRepositoryImpl(
