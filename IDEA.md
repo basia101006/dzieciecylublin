@@ -3,7 +3,7 @@
 ## Identity
 - **APP_DISPLAY_NAME**: Dziecięcy Lublin
 - **APP_BUNDLE_ID**: `com.barbaralato.dzieciecylublin`
-- **SUPABASE_TABLE_PREFIX**: `dzieciecylublin_`
+- **SUPABASE_TABLE_PREFIX**: `dzieciecylublin__`
 - **Autor**: Barbara Lato
 
 ## Search Intents

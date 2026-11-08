@@ -9,6 +9,16 @@ import 'package:myapp/features/profiles/data/repositories/shared_user_repository
 import 'package:myapp/features/profiles/models/shared_user_model.dart';
 import 'package:myapp/features/subscription/data/repositories/subscription_repository.dart';
 
+Future<void> _waitUntil(bool Function() condition) async {
+  final deadline = DateTime.now().add(const Duration(seconds: 5));
+  while (!condition()) {
+    if (DateTime.now().isAfter(deadline)) {
+      fail('Timed out waiting for condition');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
+}
+
 void main() {
   group('SessionRepository', () {
     test(
@@ -51,7 +61,7 @@ void main() {
           ),
         );
 
-        await Future<void>.delayed(const Duration(milliseconds: 550));
+        await _waitUntil(() => sharedUserRepository.watchCount == 2);
 
         expect(errors, isEmpty);
         expect(sharedUserRepository.watchCount, 2);

@@ -330,17 +330,18 @@ class _CloudCategories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final categories = [
-      'Platforma Sprzedażowa',
-      'Opieka Zdrowotna',
-      'Nianie',
-      'Atrakcje',
-      'Zajęcia dodatkowe',
-      'Sklepy Stacjonarne',
-      'Korepetycja',
-      'Pogaduchy',
-      'Wydarzenia',
-      'Edukacja',
+      (label: l10n.homeCategorySalesPlatform, color: const Color(0xFF66BB6A)),
+      (label: l10n.homeCategoryHealthcare, color: const Color(0xFF42A5F5)),
+      (label: l10n.homeCategoryNannies, color: const Color(0xFFFB8C00)),
+      (label: l10n.homeCategoryAttractions, color: const Color(0xFFAB47BC)),
+      (label: l10n.homeCategoryExtracurricular, color: const Color(0xFF00BCD4)),
+      (label: l10n.homeCategoryStationaryShops, color: const Color(0xFFFFC107)),
+      (label: l10n.homeCategoryTutoring, color: const Color(0xFF7E57C2)),
+      (label: l10n.homeCategoryChatter, color: const Color(0xFFFF5722)),
+      (label: l10n.homeCategoryEvents, color: const Color(0xFF26A69A)),
+      (label: l10n.homeCategoryEducation, color: const Color(0xFFEF9A9A)),
     ];
 
     return Center(
@@ -349,7 +350,10 @@ class _CloudCategories extends StatelessWidget {
         runSpacing: 8.0,
         alignment: WrapAlignment.center,
         children: categories
-            .map((category) => _CategoryChip(category: category))
+            .map(
+              (category) =>
+                  _CategoryChip(label: category.label, color: category.color),
+            )
             .toList(),
       ),
     );
@@ -357,14 +361,13 @@ class _CloudCategories extends StatelessWidget {
 }
 
 class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({required this.category});
+  const _CategoryChip({required this.label, required this.color});
 
-  final String category;
+  final String label;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final color = _getCategoryColor(category);
-
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -373,7 +376,7 @@ class _CategoryChip extends StatelessWidget {
         border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Text(
-        category,
+        label,
         style: TextStyle(
           color: color,
           fontSize: 10,
@@ -381,21 +384,5 @@ class _CategoryChip extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Color _getCategoryColor(String category) {
-    const colorMap = {
-      'Platforma Sprzedażowa': Color(0xFF66BB6A),
-      'Opieka Zdrowotna': Color(0xFF42A5F5),
-      'Nianie': Color(0xFFFB8C00),
-      'Atrakcje': Color(0xFFAB47BC),
-      'Zajęcia dodatkowe': Color(0xFF00BCD4),
-      'Sklepy Stacjonarne': Color(0xFFFFC107),
-      'Korepetycja': Color(0xFF7E57C2),
-      'Pogaduchy': Color(0xFFFF5722),
-      'Wydarzenia': Color(0xFF26A69A),
-      'Edukacja': Color(0xFFEF9A9A),
-    };
-    return colorMap[category] ?? Color(0xFF78909C);
   }
 }
