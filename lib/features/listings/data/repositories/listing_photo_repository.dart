@@ -8,6 +8,8 @@ abstract class ListingPhotoRepository {
     required String userId,
     required List<Uint8List> photos,
   });
+
+  Future<void> deletePhotos(List<String> urls);
 }
 
 @LazySingleton(as: ListingPhotoRepository)
@@ -25,6 +27,16 @@ class ListingPhotoRepositoryImpl implements ListingPhotoRepository {
       return await _dataSource.uploadPhotos(userId: userId, photos: photos);
     } catch (error) {
       debugPrint('❌ [ListingPhotoRepository] uploadPhotos error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deletePhotos(List<String> urls) async {
+    try {
+      await _dataSource.deletePhotos(urls);
+    } catch (error) {
+      debugPrint('❌ [ListingPhotoRepository] deletePhotos error: $error');
       rethrow;
     }
   }

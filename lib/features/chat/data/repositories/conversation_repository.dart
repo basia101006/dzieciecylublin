@@ -23,6 +23,11 @@ abstract class ConversationRepository {
     required String senderId,
     required String message,
   });
+
+  Future<void> markConversationRead({
+    required String conversationId,
+    required String userId,
+  });
 }
 
 @LazySingleton(as: ConversationRepository)
@@ -36,7 +41,11 @@ class ConversationRepositoryImpl implements ConversationRepository {
     try {
       return _dataSource
           .watchConversations(userId)
-          .map((rows) => rows.map(_mapConversation).toList(growable: false));
+          .map(
+            (rows) => rows
+                .map((row) => _mapConversation(row, userId))
+                .toList(growable: false),
+          );
     } catch (error) {
       debugPrint('❌ [ConversationRepository] watchConversations error: $error');
       rethrow;
@@ -97,19 +106,50 @@ class ConversationRepositoryImpl implements ConversationRepository {
     }
   }
 
-  ConversationModel _mapConversation(Map<String, dynamic> raw) {
+  @override
+  Future<void> markConversationRead({
+    required String conversationId,
+    required String userId,
+  }) async {
+    try {
+      await _dataSource.markConversationRead(
+        conversationId: conversationId,
+        userId: userId,
+      );
+    } catch (error) {
+      debugPrint(
+        '❌ [ConversationRepository] markConversationRead error: $error',
+      );
+      rethrow;
+    }
+  }
+
+  ConversationModel _mapConversation(Map<String, dynamic> raw, String userId) {
+    final buyerId = raw['buyer_id'] as String? ?? '';
+    final isBuyer = buyerId == userId;
+    final buyerName = (raw['buyer_name'] as String? ?? '').trim();
+    final sellerName = (raw['seller_name'] as String? ?? '').trim();
+    final peerName = isBuyer ? sellerName : buyerName;
+
     return ConversationModel(
       id: raw['id'] as String? ?? '',
-      peerName: raw['peer_name'] as String? ?? '',
+      // Legacy rows only stored the seller name; keep it as a fallback.
+      peerName: peerName.isNotEmpty
+          ? peerName
+          : (raw['peer_name'] as String? ?? ''),
       listingTitle: raw['listing_title'] as String? ?? '',
       lastMessage: raw['last_message'] as String? ?? '',
       lastMessageAt:
           DateTime.tryParse(raw['last_message_at'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
-      buyerId: raw['buyer_id'] as String? ?? '',
+      buyerId: buyerId,
       sellerId: raw['seller_id'] as String? ?? '',
       listingId: raw['listing_id'] as String? ?? '',
-      unreadCount: (raw['unread_count'] as num?)?.toInt() ?? 0,
+      unreadCount:
+          ((isBuyer ? raw['buyer_unread_count'] : raw['seller_unread_count'])
+                  as num?)
+              ?.toInt() ??
+          0,
       isArchived: raw['is_archived'] as bool? ?? false,
     );
   }

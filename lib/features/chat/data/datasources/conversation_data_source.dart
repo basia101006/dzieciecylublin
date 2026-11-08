@@ -23,6 +23,11 @@ abstract class ConversationDataSource {
     required String senderId,
     required String message,
   });
+
+  Future<void> markConversationRead({
+    required String conversationId,
+    required String userId,
+  });
 }
 
 class SupabaseConversationDataSource implements ConversationDataSource {
@@ -48,10 +53,7 @@ class SupabaseConversationDataSource implements ConversationDataSource {
     return Rx.combineLatest2(
       asBuyer,
       asSeller,
-      (buyerRows, sellerRows) => _mergeConversations(
-        buyerRows,
-        sellerRows,
-      ),
+      (buyerRows, sellerRows) => _mergeConversations(buyerRows, sellerRows),
     );
   }
 
@@ -128,17 +130,59 @@ class SupabaseConversationDataSource implements ConversationDataSource {
         'body': message,
         'created_at': now,
       });
+      final conversation = await _supabaseClient
+          .from(_table)
+          .select('buyer_id, buyer_unread_count, seller_unread_count')
+          .eq('id', conversationId)
+          .single();
+      final senderIsBuyer = conversation['buyer_id'] == senderId;
+      final recipientUnread = senderIsBuyer
+          ? (conversation['seller_unread_count'] as num?)?.toInt() ?? 0
+          : (conversation['buyer_unread_count'] as num?)?.toInt() ?? 0;
       await _supabaseClient
           .from(_table)
           .update({
             'last_message': message,
             'last_message_at': now,
             'is_archived': false,
+            // Only the recipient sees a badge, never the sender.
+            if (senderIsBuyer)
+              'seller_unread_count': recipientUnread + 1
+            else
+              'buyer_unread_count': recipientUnread + 1,
           })
           .eq('id', conversationId);
     } catch (error) {
       debugPrint(
         '❌ [ConversationDataSource] sendMessageToConversation error: $error',
+      );
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> markConversationRead({
+    required String conversationId,
+    required String userId,
+  }) async {
+    try {
+      final conversation = await _supabaseClient
+          .from(_table)
+          .select('buyer_id')
+          .eq('id', conversationId)
+          .maybeSingle();
+      if (conversation == null) return;
+
+      final column = conversation['buyer_id'] == userId
+          ? 'buyer_unread_count'
+          : 'seller_unread_count';
+      await _supabaseClient
+          .from(_table)
+          .update({column: 0})
+          .eq('id', conversationId);
+    } catch (error) {
+      debugPrint(
+        '❌ [ConversationDataSource] markConversationRead error: $error',
       );
       rethrow;
     }
@@ -159,22 +203,56 @@ class SupabaseConversationDataSource implements ConversationDataSource {
 
     if (existing.isNotEmpty) return existing.first['id'] as String;
 
-    final created = await _supabaseClient
-        .from(_table)
-        .insert({
-          'buyer_id': buyerId,
-          'seller_id': sellerId,
-          'listing_id': listingId,
-          'peer_name': '',
-          'listing_title': listingTitle,
-          'last_message': '',
-          'last_message_at': DateTime.now().toUtc().toIso8601String(),
-          'unread_count': 0,
-          'is_archived': false,
-        })
-        .select('id')
-        .single();
-    return created['id'] as String;
+    final names = await _participantNames(buyerId: buyerId, sellerId: sellerId);
+
+    try {
+      final created = await _supabaseClient
+          .from(_table)
+          .insert({
+            'buyer_id': buyerId,
+            'seller_id': sellerId,
+            'listing_id': listingId,
+            'buyer_name': names[buyerId] ?? '',
+            'seller_name': names[sellerId] ?? '',
+            'listing_title': listingTitle,
+            'last_message': '',
+            'last_message_at': DateTime.now().toUtc().toIso8601String(),
+            'unread_count': 0,
+            'buyer_unread_count': 0,
+            'seller_unread_count': 0,
+            'is_archived': false,
+          })
+          .select('id')
+          .single();
+      return created['id'] as String;
+    } on PostgrestException catch (error) {
+      // The unique index on (buyer_id, listing_id) means a parallel insert
+      // already created the thread; reuse it instead of failing.
+      if (error.code != '23505') rethrow;
+      final raced = await _supabaseClient
+          .from(_table)
+          .select('id')
+          .eq('buyer_id', buyerId)
+          .eq('listing_id', listingId)
+          .limit(1);
+      if (raced.isEmpty) rethrow;
+      return raced.first['id'] as String;
+    }
+  }
+
+  Future<Map<String, String>> _participantNames({
+    required String buyerId,
+    required String sellerId,
+  }) async {
+    final rows = await _supabaseClient
+        .from('shared_users')
+        .select('id, first_name')
+        .inFilter('id', [buyerId, sellerId]);
+
+    return {
+      for (final row in rows)
+        row['id'] as String: (row['first_name'] as String?)?.trim() ?? '',
+    };
   }
 }
 
@@ -229,11 +307,14 @@ class PreviewConversationDataSource implements ConversationDataSource {
         'buyer_id': buyerId,
         'seller_id': sellerId,
         'listing_id': listingId,
-        'peer_name': '',
+        'buyer_name': '',
+        'seller_name': '',
         'listing_title': listingTitle,
         'last_message': '',
         'last_message_at': DateTime.now().toIso8601String(),
         'unread_count': 0,
+        'buyer_unread_count': 0,
+        'seller_unread_count': 0,
         'is_archived': false,
       });
       controller.add(rows);
@@ -257,11 +338,19 @@ class PreviewConversationDataSource implements ConversationDataSource {
       final rows = [...controller.value];
       final index = rows.indexWhere((row) => row['id'] == conversationId);
       if (index < 0) continue;
+      final senderIsBuyer = rows[index]['buyer_id'] == senderId;
+      final recipientUnread = senderIsBuyer
+          ? (rows[index]['seller_unread_count'] as num?)?.toInt() ?? 0
+          : (rows[index]['buyer_unread_count'] as num?)?.toInt() ?? 0;
       rows[index] = {
         ...rows[index],
         'last_message': message,
         'last_message_at': now,
         'is_archived': false,
+        if (senderIsBuyer)
+          'seller_unread_count': recipientUnread + 1
+        else
+          'buyer_unread_count': recipientUnread + 1,
       };
       controller.add(rows);
     }
@@ -275,6 +364,24 @@ class PreviewConversationDataSource implements ConversationDataSource {
       'created_at': now,
     });
     _messagesFor(conversationId).add(messages);
+  }
+
+  @override
+  Future<void> markConversationRead({
+    required String conversationId,
+    required String userId,
+  }) async {
+    for (final controller in _controllers.values) {
+      final rows = [...controller.value];
+      final index = rows.indexWhere((row) => row['id'] == conversationId);
+      if (index < 0) continue;
+      final isBuyer = rows[index]['buyer_id'] == userId;
+      rows[index] = {
+        ...rows[index],
+        if (isBuyer) 'buyer_unread_count': 0 else 'seller_unread_count': 0,
+      };
+      controller.add(rows);
+    }
   }
 
   BehaviorSubject<List<Map<String, dynamic>>> _controllerFor(String userId) {
@@ -306,13 +413,16 @@ class PreviewConversationDataSource implements ConversationDataSource {
         'buyer_id': userId,
         'seller_id': '$userId-seller-1',
         'listing_id': '$userId-listing-1',
-        'peer_name': 'Marta',
+        'buyer_name': 'Anna',
+        'seller_name': 'Marta',
         'listing_title': 'Wózek dziecięcy 3w1',
         'last_message': 'Czy wózek jest jeszcze dostępny?',
         'last_message_at': now
             .subtract(const Duration(minutes: 12))
             .toIso8601String(),
         'unread_count': 2,
+        'buyer_unread_count': 2,
+        'seller_unread_count': 0,
         'is_archived': false,
       },
       {
@@ -320,13 +430,16 @@ class PreviewConversationDataSource implements ConversationDataSource {
         'buyer_id': userId,
         'seller_id': '$userId-seller-2',
         'listing_id': '$userId-listing-2',
-        'peer_name': 'Kasia',
+        'buyer_name': 'Anna',
+        'seller_name': 'Kasia',
         'listing_title': 'Klocki LEGO Duplo',
         'last_message': 'Dziękuję, odbieram w sobotę.',
         'last_message_at': now
             .subtract(const Duration(hours: 5))
             .toIso8601String(),
         'unread_count': 0,
+        'buyer_unread_count': 0,
+        'seller_unread_count': 0,
         'is_archived': false,
       },
       {
@@ -334,13 +447,16 @@ class PreviewConversationDataSource implements ConversationDataSource {
         'buyer_id': userId,
         'seller_id': '$userId-seller-3',
         'listing_id': '$userId-listing-3',
-        'peer_name': 'Ania',
+        'buyer_name': 'Anna',
+        'seller_name': 'Ania',
         'listing_title': 'Fotelik samochodowy',
         'last_message': 'Super, do zobaczenia!',
         'last_message_at': now
             .subtract(const Duration(days: 3))
             .toIso8601String(),
         'unread_count': 0,
+        'buyer_unread_count': 0,
+        'seller_unread_count': 0,
         'is_archived': true,
       },
     ];

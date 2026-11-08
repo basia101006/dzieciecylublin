@@ -11,6 +11,8 @@ abstract class ListingPhotoDataSource {
     required String userId,
     required List<Uint8List> photos,
   });
+
+  Future<void> deletePhotos(List<String> urls);
 }
 
 class SupabaseListingPhotoDataSource implements ListingPhotoDataSource {
@@ -45,6 +47,31 @@ class SupabaseListingPhotoDataSource implements ListingPhotoDataSource {
       rethrow;
     }
   }
+
+  @override
+  Future<void> deletePhotos(List<String> urls) async {
+    final paths = urls.map(_pathFromUrl).whereType<String>().toList();
+    if (paths.isEmpty) return;
+    try {
+      await _supabaseClient.storage.from(_bucket).remove(paths);
+    } catch (error) {
+      debugPrint('❌ [ListingPhotoDataSource] deletePhotos error: $error');
+      rethrow;
+    }
+  }
+
+  String? _pathFromUrl(String url) {
+    for (final marker in [
+      '/object/public/$_bucket/',
+      '/object/sign/$_bucket/',
+    ]) {
+      final index = url.indexOf(marker);
+      if (index < 0) continue;
+      final path = url.substring(index + marker.length).split('?').first;
+      return Uri.decodeComponent(path);
+    }
+    return null;
+  }
 }
 
 class PreviewListingPhotoDataSource implements ListingPhotoDataSource {
@@ -58,4 +85,7 @@ class PreviewListingPhotoDataSource implements ListingPhotoDataSource {
         .map((bytes) => 'data:image/jpeg;base64,${base64Encode(bytes)}')
         .toList(growable: false);
   }
+
+  @override
+  Future<void> deletePhotos(List<String> urls) async {}
 }

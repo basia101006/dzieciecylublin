@@ -45,6 +45,12 @@ void main() {
     when(
       () => conversationRepository.watchMessages('conversation-1'),
     ).thenAnswer((_) => Stream.value([_message]));
+    when(
+      () => conversationRepository.markConversationRead(
+        conversationId: any(named: 'conversationId'),
+        userId: any(named: 'userId'),
+      ),
+    ).thenAnswer((_) async {});
   });
 
   ChatThreadCubit buildCubit() => ChatThreadCubit(

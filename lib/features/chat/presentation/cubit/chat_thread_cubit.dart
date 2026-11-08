@@ -71,6 +71,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
 
     emit(state.copyWith(userId: userId));
     _subscribeToMessages();
+    unawaited(_markRead(userId));
   }
 
   void _subscribeToMessages() {
@@ -78,13 +79,22 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     _messagesSubscription = _conversationRepository
         .watchMessages(conversationId)
         .listen(
-          (messages) => emit(
-            state.copyWith(
-              isLoading: false,
-              messages: messages,
-              errorKey: null,
-            ),
-          ),
+          (messages) {
+            emit(
+              state.copyWith(
+                isLoading: false,
+                messages: messages,
+                errorKey: null,
+              ),
+            );
+            final userId = _userId;
+            // Keep the peer's badge cleared while the thread stays open.
+            if (userId != null &&
+                messages.isNotEmpty &&
+                messages.last.senderId != userId) {
+              unawaited(_markRead(userId));
+            }
+          },
           onError: (Object error, StackTrace stackTrace) {
             debugPrint('❌ [ChatThreadCubit] messages stream error: $error');
             emit(
@@ -92,6 +102,17 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
             );
           },
         );
+  }
+
+  Future<void> _markRead(String userId) async {
+    try {
+      await _conversationRepository.markConversationRead(
+        conversationId: conversationId,
+        userId: userId,
+      );
+    } catch (error) {
+      debugPrint('❌ [ChatThreadCubit] markConversationRead error: $error');
+    }
   }
 
   /// Returns `true` when the message was stored, so the UI can clear the
