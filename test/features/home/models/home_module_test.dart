@@ -17,10 +17,11 @@ void main() {
       expect(canOpenModule(HomeModule.salesPlatform, false), isTrue);
     });
 
-    test('paid modules require a resolved Pro flag', () {
+    test('coming soon modules stay closed even for Pro', () {
       expect(canOpenModule(HomeModule.tutoring, null), isFalse);
       expect(canOpenModule(HomeModule.tutoring, false), isFalse);
-      expect(canOpenModule(HomeModule.tutoring, true), isTrue);
+      expect(canOpenModule(HomeModule.tutoring, true), isFalse);
+      expect(HomeModule.tutoring.isComingSoon, isTrue);
     });
   });
 }

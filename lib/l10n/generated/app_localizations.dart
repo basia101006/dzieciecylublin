@@ -1322,6 +1322,12 @@ abstract class AppLocalizations {
   /// **'Platforma Sprzedażowa'**
   String get homeCategorySalesPlatform;
 
+  /// No description provided for @homeModuleComingSoonBadge.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wkrótce'**
+  String get homeModuleComingSoonBadge;
+
   /// No description provided for @homeCategoryAttractions.
   ///
   /// In pl, this message translates to:

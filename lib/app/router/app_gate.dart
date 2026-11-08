@@ -102,6 +102,11 @@ class _SalesScreen extends StatelessWidget {
 /// shown only when the session is not Pro yet; a completed purchase or restore
 /// opens the module immediately without waiting for the session stream.
 Future<void> _openPaidModule(BuildContext context, HomeModule module) async {
+  if (module.isComingSoon) {
+    _pushScreen(context, ModuleComingSoonScreen(module: module));
+    return;
+  }
+
   final session = context.read<SessionCubit>().state;
   if (!canOpenModule(module, session.isProOrNull)) {
     final result = await getIt<PaywallPresenter>().presentIfNeeded(

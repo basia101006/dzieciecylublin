@@ -92,7 +92,8 @@ class _CategoryCloud extends StatelessWidget {
               _CategoryChip(
                 label: homeModuleLabel(l10n, module),
                 icon: homeModuleIcon(module),
-                isLocked: module.requiresPro && !isPro,
+                isLocked: module.isAvailable && module.requiresPro && !isPro,
+                isComingSoon: module.isComingSoon,
                 onTap: module == HomeModule.salesPlatform
                     ? () => showDialog<void>(
                         context: context,
@@ -116,12 +117,14 @@ class _CategoryChip extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.isLocked,
+    required this.isComingSoon,
     this.onTap,
   });
 
   final String label;
   final IconData icon;
   final bool isLocked;
+  final bool isComingSoon;
   final VoidCallback? onTap;
 
   @override
@@ -146,6 +149,24 @@ class _CategoryChip extends StatelessWidget {
             if (isLocked) ...[
               const SizedBox(width: 6),
               const Icon(Icons.lock_outline, color: Colors.white, size: 16),
+            ],
+            if (isComingSoon) ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  context.l10n.homeModuleComingSoonBadge,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
             ],
           ],
         ),

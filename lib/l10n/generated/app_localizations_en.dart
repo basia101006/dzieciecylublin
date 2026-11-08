@@ -690,6 +690,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeCategorySalesPlatform => 'Sales Platform';
 
   @override
+  String get homeModuleComingSoonBadge => 'Soon';
+
+  @override
   String get homeCategoryAttractions => 'Attractions';
 
   @override
