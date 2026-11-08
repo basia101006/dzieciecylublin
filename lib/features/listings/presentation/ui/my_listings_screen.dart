@@ -121,7 +121,7 @@ class _MyListingsView extends StatelessWidget {
         final confirmed = await _confirmDelete(context);
         if (!confirmed || !context.mounted) return;
 
-        await cubit.deleteListing(listing.id);
+        await cubit.deleteListing(listing.id, photoUrls: listing.photoUrls);
         if (!context.mounted || cubit.state.actionErrorKey != null) return;
         ScaffoldMessenger.of(
           context,

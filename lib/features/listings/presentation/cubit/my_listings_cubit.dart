@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import '../../../../app/session/data/repositories/session_repository.dart';
 import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
+import '../../data/repositories/listing_photo_repository.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../models/listing_model.dart';
 
@@ -28,8 +29,11 @@ abstract class MyListingsState with _$MyListingsState {
 /// stream so the screen always reflects the signed-in account.
 @injectable
 class MyListingsCubit extends Cubit<MyListingsState> {
-  MyListingsCubit(this._sessionRepository, this._listingRepository)
-    : super(const MyListingsState()) {
+  MyListingsCubit(
+    this._sessionRepository,
+    this._listingRepository,
+    this._photoRepository,
+  ) : super(const MyListingsState()) {
     _sessionSubscription = _sessionRepository.sessionStream.listen(
       _onSessionChanged,
       onError: (Object error, StackTrace stackTrace) {
@@ -41,6 +45,7 @@ class MyListingsCubit extends Cubit<MyListingsState> {
 
   final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
+  final ListingPhotoRepository _photoRepository;
 
   StreamSubscription<SessionStatusModel>? _sessionSubscription;
   StreamSubscription<List<ListingModel>>? _listingsSubscription;
@@ -102,8 +107,21 @@ class MyListingsCubit extends Cubit<MyListingsState> {
     return _mutate(() => _listingRepository.endListing(listingId));
   }
 
-  Future<void> deleteListing(String listingId) {
-    return _mutate(() => _listingRepository.deleteListing(listingId));
+  Future<void> deleteListing(
+    String listingId, {
+    List<String> photoUrls = const [],
+  }) {
+    return _mutate(() async {
+      await _listingRepository.deleteListing(listingId);
+      if (photoUrls.isEmpty) return;
+      try {
+        await _photoRepository.deletePhotos(photoUrls);
+      } catch (error) {
+        // The listing is already gone; orphaned files must not surface as a
+        // failed delete to the user.
+        debugPrint('❌ [MyListingsCubit] deletePhotos error: $error');
+      }
+    });
   }
 
   Future<void> refreshListing(String listingId) {

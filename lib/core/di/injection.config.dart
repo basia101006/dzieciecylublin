@@ -312,12 +312,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i953.ListingViewRepository>(),
       ),
     );
-    gh.factory<_i270.MyListingsCubit>(
-      () => _i270.MyListingsCubit(
-        gh<_i526.SessionRepository>(),
-        gh<_i413.ListingRepository>(),
-      ),
-    );
     gh.lazySingleton<_i463.ProfileCubit>(
       () => _i463.ProfileCubit(
         gh<_i526.SessionRepository>(),
@@ -347,6 +341,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i430.ListingFormCubit>(
       () => _i430.ListingFormCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
+        gh<_i830.ListingPhotoRepository>(),
+      ),
+    );
+    gh.factory<_i270.MyListingsCubit>(
+      () => _i270.MyListingsCubit(
         gh<_i526.SessionRepository>(),
         gh<_i413.ListingRepository>(),
         gh<_i830.ListingPhotoRepository>(),

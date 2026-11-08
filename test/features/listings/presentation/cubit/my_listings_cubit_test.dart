@@ -6,6 +6,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:myapp/app/session/data/repositories/session_repository.dart';
 import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
+import 'package:myapp/features/listings/data/repositories/listing_photo_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
 import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart';
@@ -14,9 +15,13 @@ class _MockSessionRepository extends Mock implements SessionRepository {}
 
 class _MockListingRepository extends Mock implements ListingRepository {}
 
+class _MockListingPhotoRepository extends Mock
+    implements ListingPhotoRepository {}
+
 void main() {
   late SessionRepository sessionRepository;
   late ListingRepository listingRepository;
+  late ListingPhotoRepository photoRepository;
   late StreamController<SessionStatusModel> sessionController;
   late StreamController<List<ListingModel>> listingsController;
 
@@ -40,6 +45,7 @@ void main() {
   setUp(() {
     sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
+    photoRepository = _MockListingPhotoRepository();
     sessionController = StreamController<SessionStatusModel>.broadcast();
     listingsController = StreamController<List<ListingModel>>.broadcast();
 
@@ -49,6 +55,7 @@ void main() {
     when(
       () => listingRepository.watchUserListings(any()),
     ).thenAnswer((_) => listingsController.stream);
+    when(() => photoRepository.deletePhotos(any())).thenAnswer((_) async {});
   });
 
   tearDown(() async {
@@ -57,7 +64,7 @@ void main() {
   });
 
   MyListingsCubit buildCubit() =>
-      MyListingsCubit(sessionRepository, listingRepository);
+      MyListingsCubit(sessionRepository, listingRepository, photoRepository);
 
   Future<void> authenticate(MyListingsCubit cubit) async {
     sessionController.add(authenticatedStatus);
@@ -175,6 +182,52 @@ void main() {
       ],
       verify: (_) {
         verify(() => listingRepository.deleteListing('listing-1')).called(1);
+      },
+    );
+
+    blocTest<MyListingsCubit, MyListingsState>(
+      'deletes listing photos after the listing is removed',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.deleteListing('listing-1'),
+        ).thenAnswer((_) async {});
+      },
+      act: (cubit) => cubit.deleteListing(
+        'listing-1',
+        photoUrls: const ['https://cdn/object/public/bucket/user/1.jpg'],
+      ),
+      expect: () => const [
+        MyListingsState(isLoading: true, isMutating: true),
+        MyListingsState(isLoading: true),
+      ],
+      verify: (_) {
+        verify(() => listingRepository.deleteListing('listing-1')).called(1);
+        verify(
+          () => photoRepository.deletePhotos(const [
+            'https://cdn/object/public/bucket/user/1.jpg',
+          ]),
+        ).called(1);
+      },
+    );
+
+    blocTest<MyListingsCubit, MyListingsState>(
+      'keeps the delete successful when photo cleanup fails',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.deleteListing('listing-1'),
+        ).thenAnswer((_) async {});
+        when(
+          () => photoRepository.deletePhotos(any()),
+        ).thenAnswer((_) async => throw Exception('storage failed'));
+      },
+      act: (cubit) => cubit.deleteListing(
+        'listing-1',
+        photoUrls: const ['https://cdn/object/public/bucket/user/1.jpg'],
+      ),
+      verify: (cubit) {
+        expect(cubit.state.actionErrorKey, isNull);
       },
     );
 
