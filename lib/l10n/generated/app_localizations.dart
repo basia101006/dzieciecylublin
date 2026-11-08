@@ -2468,6 +2468,30 @@ abstract class AppLocalizations {
   /// **'Ogłoszenie zostało zakończone.'**
   String get myListingsEnded;
 
+  /// No description provided for @myListingsDelete.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń ogłoszenie'**
+  String get myListingsDelete;
+
+  /// No description provided for @myListingsDeleteConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć ogłoszenie?'**
+  String get myListingsDeleteConfirmTitle;
+
+  /// No description provided for @myListingsDeleteConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ogłoszenie i jego zdjęcia zostaną trwale usunięte. Tej operacji nie można cofnąć.'**
+  String get myListingsDeleteConfirmBody;
+
+  /// No description provided for @myListingsDeleted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ogłoszenie zostało usunięte.'**
+  String get myListingsDeleted;
+
   /// No description provided for @myListingsRefreshed.
   ///
   /// In pl, this message translates to:

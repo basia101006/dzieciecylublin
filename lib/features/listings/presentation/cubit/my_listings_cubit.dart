@@ -82,10 +82,7 @@ class MyListingsCubit extends Cubit<MyListingsState> {
           onError: (Object error, StackTrace stackTrace) {
             debugPrint('❌ [MyListingsCubit] listings stream error: $error');
             emit(
-              state.copyWith(
-                isLoading: false,
-                errorKey: mapErrorToKey(error),
-              ),
+              state.copyWith(isLoading: false, errorKey: mapErrorToKey(error)),
             );
           },
         );
@@ -103,6 +100,10 @@ class MyListingsCubit extends Cubit<MyListingsState> {
 
   Future<void> endListing(String listingId) {
     return _mutate(() => _listingRepository.endListing(listingId));
+  }
+
+  Future<void> deleteListing(String listingId) {
+    return _mutate(() => _listingRepository.deleteListing(listingId));
   }
 
   Future<void> refreshListing(String listingId) {

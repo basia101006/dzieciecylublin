@@ -1280,6 +1280,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myListingsEnded => 'Listing ended.';
 
   @override
+  String get myListingsDelete => 'Delete listing';
+
+  @override
+  String get myListingsDeleteConfirmTitle => 'Delete listing?';
+
+  @override
+  String get myListingsDeleteConfirmBody =>
+      'The listing and its photos will be permanently removed. This cannot be undone.';
+
+  @override
+  String get myListingsDeleted => 'Listing deleted.';
+
+  @override
   String get myListingsRefreshed => 'Listing refreshed.';
 
   @override

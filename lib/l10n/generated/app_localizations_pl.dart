@@ -1284,6 +1284,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get myListingsEnded => 'Ogłoszenie zostało zakończone.';
 
   @override
+  String get myListingsDelete => 'Usuń ogłoszenie';
+
+  @override
+  String get myListingsDeleteConfirmTitle => 'Usunąć ogłoszenie?';
+
+  @override
+  String get myListingsDeleteConfirmBody =>
+      'Ogłoszenie i jego zdjęcia zostaną trwale usunięte. Tej operacji nie można cofnąć.';
+
+  @override
+  String get myListingsDeleted => 'Ogłoszenie zostało usunięte.';
+
+  @override
   String get myListingsRefreshed => 'Ogłoszenie zostało odświeżone.';
 
   @override

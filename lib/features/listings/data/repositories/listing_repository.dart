@@ -18,6 +18,8 @@ abstract class ListingRepository {
 
   Future<void> endListing(String listingId);
 
+  Future<void> deleteListing(String listingId);
+
   Future<void> refreshListing(String listingId);
 }
 
@@ -96,6 +98,16 @@ class ListingRepositoryImpl implements ListingRepository {
       await _dataSource.endListing(listingId);
     } catch (error) {
       debugPrint('❌ [ListingRepository] endListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteListing(String listingId) async {
+    try {
+      await _dataSource.deleteListing(listingId);
+    } catch (error) {
+      debugPrint('❌ [ListingRepository] deleteListing error: $error');
       rethrow;
     }
   }

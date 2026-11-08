@@ -9,7 +9,7 @@ import '../../models/listing_model.dart';
 import '../cubit/my_listings_cubit.dart';
 import 'listing_form_screen.dart';
 
-enum _ListingAction { edit, end, refresh, share, stats }
+enum _ListingAction { edit, end, refresh, share, stats, delete }
 
 class MyListingsScreen extends StatelessWidget {
   const MyListingsScreen({super.key});
@@ -117,7 +117,41 @@ class _MyListingsView extends StatelessWidget {
         await _shareListing(context, listing);
       case _ListingAction.stats:
         await _showStats(context, listing);
+      case _ListingAction.delete:
+        final confirmed = await _confirmDelete(context);
+        if (!confirmed || !context.mounted) return;
+
+        await cubit.deleteListing(listing.id);
+        if (!context.mounted || cubit.state.actionErrorKey != null) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.myListingsDeleted)));
     }
+  }
+
+  Future<bool> _confirmDelete(BuildContext context) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        final l10n = dialogContext.l10n;
+        return AlertDialog(
+          title: Text(l10n.myListingsDeleteConfirmTitle),
+          content: Text(l10n.myListingsDeleteConfirmBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(l10n.cancelButtonLabel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(true),
+              child: Text(l10n.myListingsDelete),
+            ),
+          ],
+        );
+      },
+    );
+
+    return result ?? false;
   }
 
   Future<bool> _confirmEnd(BuildContext context) async {
@@ -278,9 +312,9 @@ class _MyListingsBody extends StatelessWidget {
     List<ListingModel> listings,
     ListingStatus status,
   ) {
-    return listings.where((listing) => listing.status == status).toList(
-      growable: false,
-    );
+    return listings
+        .where((listing) => listing.status == status)
+        .toList(growable: false);
   }
 }
 
@@ -484,7 +518,11 @@ class _ListingMenu extends StatelessWidget {
       icon: const Icon(Icons.more_vert, size: 20, color: Colors.black54),
       onSelected: onAction,
       itemBuilder: (context) => [
-        _menuItem(l10n.myListingsEdit, Icons.edit_outlined, _ListingAction.edit),
+        _menuItem(
+          l10n.myListingsEdit,
+          Icons.edit_outlined,
+          _ListingAction.edit,
+        ),
         if (!isFinished)
           _menuItem(l10n.myListingsEnd, Icons.block, _ListingAction.end),
         _menuItem(
@@ -497,10 +535,11 @@ class _ListingMenu extends StatelessWidget {
           Icons.share_outlined,
           _ListingAction.share,
         ),
+        _menuItem(l10n.myListingsStats, Icons.bar_chart, _ListingAction.stats),
         _menuItem(
-          l10n.myListingsStats,
-          Icons.bar_chart,
-          _ListingAction.stats,
+          l10n.myListingsDelete,
+          Icons.delete_outline,
+          _ListingAction.delete,
         ),
       ],
     );
@@ -590,7 +629,11 @@ class _EmptyListings extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.inventory_2_outlined, size: 48, color: Colors.grey),
+            const Icon(
+              Icons.inventory_2_outlined,
+              size: 48,
+              color: Colors.grey,
+            ),
             const SizedBox(height: 12),
             Text(
               text,

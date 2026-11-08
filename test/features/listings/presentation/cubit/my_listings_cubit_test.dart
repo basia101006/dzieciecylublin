@@ -120,9 +120,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       },
       verify: (_) {
-        verify(
-          () => listingRepository.watchUserListings('user-1'),
-        ).called(2);
+        verify(() => listingRepository.watchUserListings('user-1')).called(2);
       },
     );
 
@@ -159,6 +157,24 @@ void main() {
       ],
       verify: (_) {
         verify(() => listingRepository.refreshListing('listing-1')).called(1);
+      },
+    );
+
+    blocTest<MyListingsCubit, MyListingsState>(
+      'deletes a listing through the repository',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.deleteListing('listing-1'),
+        ).thenAnswer((_) async {});
+      },
+      act: (cubit) => cubit.deleteListing('listing-1'),
+      expect: () => const [
+        MyListingsState(isLoading: true, isMutating: true),
+        MyListingsState(isLoading: true),
+      ],
+      verify: (_) {
+        verify(() => listingRepository.deleteListing('listing-1')).called(1);
       },
     );
 

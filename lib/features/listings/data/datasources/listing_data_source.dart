@@ -25,6 +25,8 @@ abstract class ListingDataSource {
 
   Future<void> endListing(String listingId);
 
+  Future<void> deleteListing(String listingId);
+
   Future<void> refreshListing(String listingId);
 }
 
@@ -126,6 +128,16 @@ class SupabaseListingDataSource implements ListingDataSource {
           .eq('id', listingId);
     } catch (error) {
       debugPrint('❌ [ListingDataSource] endListing error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteListing(String listingId) async {
+    try {
+      await _supabaseClient.from(_table).delete().eq('id', listingId);
+    } catch (error) {
+      debugPrint('❌ [ListingDataSource] deleteListing error: $error');
       rethrow;
     }
   }
@@ -237,6 +249,13 @@ class PreviewListingDataSource implements ListingDataSource {
   Future<void> endListing(String listingId) async {
     final index = _indexOf(listingId);
     _rows[index] = {..._rows[index], 'status': 'finished'};
+    _emit();
+  }
+
+  @override
+  Future<void> deleteListing(String listingId) async {
+    final index = _indexOf(listingId);
+    _rows.removeAt(index);
     _emit();
   }
 
