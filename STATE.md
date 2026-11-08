@@ -15,7 +15,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | --- | --- | --- |
 | `done` | `start` | `docs/commands/01_start.md` |
 | `done` | `home` | `docs/commands/02_home.md` |
-| `not-started` | `redesign` | `docs/commands/03_redesign.md` |
+| `in-progress` | `redesign` | `docs/commands/03_redesign.md` |
 | `done` | `register_screen` | - |
 | `not-started` | `supabase` | `docs/commands/04_supabase.md` |
 | `not-started` | `plan` | `docs/commands/05_plan.md` |
