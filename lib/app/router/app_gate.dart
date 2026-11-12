@@ -9,6 +9,8 @@ import '../../features/home/ui/home_screen.dart';
 import '../../features/listings/models/listing_mode.dart';
 import '../../features/listings/presentation/ui/my_listings_screen.dart';
 import '../../features/listings/presentation/ui/sell_screen.dart';
+import '../../features/onboarding/presentation/cubit/onboarding_cubit.dart';
+import '../../features/onboarding/presentation/ui/onboarding_screen.dart';
 import '../../features/profiles/presentation/ui/profile_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/error_messages.dart';
@@ -34,7 +36,7 @@ class AppGate extends StatelessWidget {
         }
 
         if (session.isUnauthenticated) {
-          return const LoginScreen();
+          return const _UnauthenticatedGate();
         }
 
         if (session.errorKeyOrNull != null) {
@@ -68,6 +70,42 @@ class AppGate extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Shows first-launch onboarding once, then falls back to the login screen.
+/// The onboarding flag is local to the device, so it also runs before the
+/// anonymous guest session is created.
+class _UnauthenticatedGate extends StatelessWidget {
+  const _UnauthenticatedGate();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<OnboardingCubit>(
+      create: (_) => getIt<OnboardingCubit>(),
+      child: BlocBuilder<OnboardingCubit, OnboardingState>(
+        builder: (context, state) {
+          if (state.isLoading) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          if (state.errorKey != null) {
+            return _SessionErrorScreen(
+              errorKey: state.errorKey!,
+              onRetry: () => context.read<OnboardingCubit>().retry(),
+            );
+          }
+
+          if (state.isCompleted) {
+            return const LoginScreen();
+          }
+
+          return const OnboardingScreen();
+        },
+      ),
     );
   }
 }

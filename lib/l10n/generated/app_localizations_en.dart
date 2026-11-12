@@ -1786,4 +1786,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorMessageBlocked => 'You cannot message this user.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get onboardingSlide1Title => 'Buy and sell locally';
+
+  @override
+  String get onboardingSlide1Body =>
+      'Kids\' items picked up in your neighbourhood - no shipping or couriers.';
+
+  @override
+  String get onboardingSlide2Title => 'Pass on what your kids outgrew';
+
+  @override
+  String get onboardingSlide2Body =>
+      'Find a new home for clothes, toys and gear instead of keeping them in the closet.';
+
+  @override
+  String get onboardingSlide3Title => 'Stay in the loop';
+
+  @override
+  String get onboardingSlide3Body =>
+      'Follow searches and get notified when something for you appears.';
 }

@@ -1797,4 +1797,34 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get errorMessageBlocked =>
       'Nie możesz wysłać wiadomości do tego użytkownika.';
+
+  @override
+  String get onboardingSkip => 'Pomiń';
+
+  @override
+  String get onboardingNext => 'Dalej';
+
+  @override
+  String get onboardingStart => 'Zaczynamy';
+
+  @override
+  String get onboardingSlide1Title => 'Kupuj i sprzedawaj lokalnie';
+
+  @override
+  String get onboardingSlide1Body =>
+      'Rzeczy dla dzieci z odbiorem w Twojej dzielnicy - bez wysyłki i kurierów.';
+
+  @override
+  String get onboardingSlide2Title => 'Oddawaj to, z czego dzieci wyrosły';
+
+  @override
+  String get onboardingSlide2Body =>
+      'Znajdź dom dla ubrań, zabawek i sprzętu, zamiast trzymać je w szafie.';
+
+  @override
+  String get onboardingSlide3Title => 'Bądź na bieżąco';
+
+  @override
+  String get onboardingSlide3Body =>
+      'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.';
 }

@@ -113,6 +113,12 @@ import 'package:myapp/features/notifications/data/repositories/notification_repo
     as _i45;
 import 'package:myapp/features/notifications/presentation/cubit/notification_preferences_cubit.dart'
     as _i101;
+import 'package:myapp/features/onboarding/data/datasources/onboarding_data_source.dart'
+    as _i748;
+import 'package:myapp/features/onboarding/data/repositories/onboarding_repository.dart'
+    as _i131;
+import 'package:myapp/features/onboarding/presentation/cubit/onboarding_cubit.dart'
+    as _i529;
 import 'package:myapp/features/profiles/data/datasources/shared_user_apps_data_source.dart'
     as _i842;
 import 'package:myapp/features/profiles/data/datasources/shared_user_data_source.dart'
@@ -193,6 +199,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i217.ModerationRepository>(
       () => _i217.ModerationRepositoryImpl(gh<_i563.ModerationDataSource>()),
     );
+    gh.lazySingleton<_i748.OnboardingDataSource>(
+      () => _i748.OnboardingDataSourceImpl(),
+    );
     gh.lazySingleton<_i830.ListingPhotoRepository>(
       () =>
           _i830.ListingPhotoRepositoryImpl(gh<_i148.ListingPhotoDataSource>()),
@@ -216,6 +225,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i45.NotificationRepository>(
       () => _i45.NotificationRepositoryImpl(gh<_i363.NotificationDataSource>()),
+    );
+    gh.lazySingleton<_i131.OnboardingRepository>(
+      () => _i131.OnboardingRepositoryImpl(gh<_i748.OnboardingDataSource>()),
+    );
+    gh.factory<_i529.OnboardingCubit>(
+      () => _i529.OnboardingCubit(gh<_i131.OnboardingRepository>()),
     );
     gh.lazySingleton<_i634.AppLocaleDataSource>(
       () => _i634.SharedPreferencesAppLocaleDataSource(

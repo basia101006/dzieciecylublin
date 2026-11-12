@@ -3379,6 +3379,60 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nie możesz wysłać wiadomości do tego użytkownika.'**
   String get errorMessageBlocked;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pomiń'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dalej'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaczynamy'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingSlide1Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupuj i sprzedawaj lokalnie'**
+  String get onboardingSlide1Title;
+
+  /// No description provided for @onboardingSlide1Body.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rzeczy dla dzieci z odbiorem w Twojej dzielnicy - bez wysyłki i kurierów.'**
+  String get onboardingSlide1Body;
+
+  /// No description provided for @onboardingSlide2Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oddawaj to, z czego dzieci wyrosły'**
+  String get onboardingSlide2Title;
+
+  /// No description provided for @onboardingSlide2Body.
+  ///
+  /// In pl, this message translates to:
+  /// **'Znajdź dom dla ubrań, zabawek i sprzętu, zamiast trzymać je w szafie.'**
+  String get onboardingSlide2Body;
+
+  /// No description provided for @onboardingSlide3Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bądź na bieżąco'**
+  String get onboardingSlide3Title;
+
+  /// No description provided for @onboardingSlide3Body.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.'**
+  String get onboardingSlide3Body;
 }
 
 class _AppLocalizationsDelegate
