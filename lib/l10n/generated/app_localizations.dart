@@ -3433,6 +3433,12 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.'**
   String get onboardingSlide3Body;
+
+  /// No description provided for @listingSubcategoryPolishOnlyNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwy podkategorii są na razie dostępne tylko po polsku.'**
+  String get listingSubcategoryPolishOnlyNote;
 }
 
 class _AppLocalizationsDelegate

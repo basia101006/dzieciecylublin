@@ -6,8 +6,8 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 ## Aktualny stan
 
-- Aktualny etap: `redesign`
-- Ostatni zakończony etap: `home`
+- Aktualny etap: `limits`
+- Ostatni zakończony etap: `onboarding`
 
 ## Etapy
 
@@ -15,15 +15,15 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | --- | --- | --- |
 | `done` | `start` | `docs/commands/01_start.md` |
 | `done` | `home` | `docs/commands/02_home.md` |
-| `in-progress` | `redesign` | `docs/commands/03_redesign.md` |
+| `done` | `redesign` | `docs/commands/03_redesign.md` |
 | `done` | `register_screen` | - |
 | `not-started` | `supabase` | `docs/commands/04_supabase.md` |
 | `not-started` | `plan` | `docs/commands/05_plan.md` |
 | `not-started` | `build` | `docs/commands/06_build.md` |
 | `not-started` | `test` | `docs/commands/07_test.md` |
 | `not-started` | `publish` | `docs/commands/08_publish.md` |
-| `not-started` | `onboarding` | `docs/commands/09_onboarding.md` |
-| `not-started` | `limits` | `docs/commands/10_limits.md` |
+| `done` | `onboarding` | `docs/commands/09_onboarding.md` |
+| `in-progress` | `limits` | `docs/commands/10_limits.md` |
 | `not-started` | `revenuecat` | `docs/commands/11_revenuecat.md` |
 | `not-started` | `review` | `docs/commands/12_review.md` |
 | `not-started` | `finalize` | `docs/commands/13_finalize.md` |

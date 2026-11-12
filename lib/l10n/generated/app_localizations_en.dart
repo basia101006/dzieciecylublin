@@ -1816,4 +1816,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingSlide3Body =>
       'Follow searches and get notified when something for you appears.';
+
+  @override
+  String get listingSubcategoryPolishOnlyNote =>
+      'Subcategory names are currently available in Polish only.';
 }

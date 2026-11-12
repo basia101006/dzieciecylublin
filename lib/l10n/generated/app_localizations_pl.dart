@@ -1827,4 +1827,8 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get onboardingSlide3Body =>
       'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.';
+
+  @override
+  String get listingSubcategoryPolishOnlyNote =>
+      'Nazwy podkategorii są na razie dostępne tylko po polsku.';
 }

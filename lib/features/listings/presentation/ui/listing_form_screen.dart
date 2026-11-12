@@ -655,6 +655,13 @@ class _BasicFieldsSection extends StatelessWidget {
             isEnabled: !isBusy,
             onChanged: cubit.subcategoryChanged,
           ),
+          if (Localizations.localeOf(context).languageCode != 'pl') ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.listingSubcategoryPolishOnlyNote,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ],
         const SizedBox(height: 16),
         TextField(
