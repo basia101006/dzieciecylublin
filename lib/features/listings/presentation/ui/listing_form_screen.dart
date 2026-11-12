@@ -633,6 +633,9 @@ class _BasicFieldsSection extends StatelessWidget {
         if (subcategoryPaths.isNotEmpty) ...[
           const SizedBox(height: 16),
           _DropdownField(
+            // Recreate the form field when the category changes so its
+            // internal value cannot point at an option that no longer exists.
+            key: ValueKey('listing-subcategory-${state.category}'),
             label: l10n.listingFormSubcategoryLabel,
             value: state.subcategory,
             items: [
@@ -786,6 +789,7 @@ class _DetailsFieldsSection extends StatelessWidget {
 
 class _DropdownField extends StatelessWidget {
   const _DropdownField({
+    super.key,
     required this.label,
     required this.value,
     required this.items,
