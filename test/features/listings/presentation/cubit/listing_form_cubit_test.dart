@@ -133,6 +133,44 @@ void main() {
     );
 
     blocTest<ListingFormCubit, ListingFormState>(
+      'categoryChanged clears the previously selected subcategory',
+      build: buildCubit,
+      act: (cubit) {
+        cubit.categoryChanged('schoolSupplies');
+        cubit.subcategoryChanged('Papiernicze › Bibuły');
+        cubit.categoryChanged('toys');
+      },
+      verify: (cubit) {
+        expect(cubit.state.category, 'toys');
+        expect(cubit.state.subcategory, isEmpty);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save stores the selected subcategory',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        fillRequiredFields(cubit);
+        cubit.categoryChanged('schoolSupplies');
+        cubit.subcategoryChanged('Papiernicze › Bibuły');
+        await cubit.save();
+      },
+      verify: (cubit) {
+        final draft =
+            verify(
+                  () => listingRepository.createListing('user-1', captureAny()),
+                ).captured.single
+                as ListingDraft;
+        expect(draft.subcategory, 'Papiernicze › Bibuły');
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
       'generateDescription fills the description from the form fields',
       build: buildCubit,
       act: (cubit) async {

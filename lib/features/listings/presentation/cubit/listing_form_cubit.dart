@@ -24,6 +24,7 @@ abstract class ListingFormState with _$ListingFormState {
     @Default('') String phone,
     @Default('') String price,
     @Default('') String category,
+    @Default('') String subcategory,
     @Default('') String condition,
     @Default('') String brand,
     @Default(<Uint8List>[]) List<Uint8List> photos,
@@ -81,6 +82,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
             ? listing.pricePln.toString()
             : '',
         category: listing.category,
+        subcategory: listing.subcategory,
         condition: listing.condition,
         brand: listing.brand,
         existingPhotoUrls: listing.photoUrls,
@@ -111,7 +113,10 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       emit(state.copyWith(price: value, errorKey: null));
 
   void categoryChanged(String value) =>
-      emit(state.copyWith(category: value, errorKey: null));
+      emit(state.copyWith(category: value, subcategory: '', errorKey: null));
+
+  void subcategoryChanged(String value) =>
+      emit(state.copyWith(subcategory: value, errorKey: null));
 
   void conditionChanged(String value) =>
       emit(state.copyWith(condition: value, errorKey: null));
@@ -216,6 +221,7 @@ class ListingFormCubit extends Cubit<ListingFormState> {
             : 0,
         district: state.district,
         category: state.category,
+        subcategory: state.subcategory,
         condition: state.condition,
         brand: state.brand,
         phone: state.phone.trim(),

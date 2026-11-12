@@ -1096,13 +1096,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryToys => 'Toys';
 
   @override
-  String get categoryFurniture => 'Furniture';
+  String get categoryFurniture => 'Kids room';
 
   @override
   String get categoryOther => 'Other';
 
   @override
-  String get categoryBabyAccessories => 'Baby accessories';
+  String get categoryBabyAccessories => 'Kids accessories';
 
   @override
   String get categorySchoolSupplies => 'School supplies';
@@ -1124,6 +1124,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryBooks => 'Books';
+
+  @override
+  String get categoryJewelry => 'Jewelry';
+
+  @override
+  String get categoryCelebrations => 'Celebrations';
+
+  @override
+  String get categoryFashionAccessories => 'Accessories';
+
+  @override
+  String get categoryKeepsakes => 'Keepsakes';
+
+  @override
+  String get categoryCarnival => 'Carnival';
+
+  @override
+  String get categoryHealthSafety => 'Health & safety';
+
+  @override
+  String get categoryTherapy => 'Therapy aids';
+
+  @override
+  String get categoryGames => 'Games & play';
+
+  @override
+  String get categoryShoes => 'Shoes';
+
+  @override
+  String get categoryBath => 'Bath & hygiene';
+
+  @override
+  String get categoryPottyTraining => 'Potty training';
+
+  @override
+  String get categoryDiapering => 'Diapering';
+
+  @override
+  String get categoryFeeding => 'Feeding';
+
+  @override
+  String get categorySleep => 'Sleep';
 
   @override
   String get cancelButtonLabel => 'Cancel';
@@ -1161,6 +1203,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingFormCategoryLabel => 'Category';
+
+  @override
+  String get listingFormSubcategoryLabel => 'Subcategory';
+
+  @override
+  String get listingFormSubcategoryNone => 'No subcategory';
 
   @override
   String get listingFormDescriptionLabel => 'Description';

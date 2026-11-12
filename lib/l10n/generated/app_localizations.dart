@@ -2111,7 +2111,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryFurniture.
   ///
   /// In pl, this message translates to:
-  /// **'Meble'**
+  /// **'Pokój dziecka'**
   String get categoryFurniture;
 
   /// No description provided for @categoryOther.
@@ -2123,7 +2123,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryBabyAccessories.
   ///
   /// In pl, this message translates to:
-  /// **'Akcesoria dla niemowląt'**
+  /// **'Akcesoria dziecięce'**
   String get categoryBabyAccessories;
 
   /// No description provided for @categorySchoolSupplies.
@@ -2165,8 +2165,92 @@ abstract class AppLocalizations {
   /// No description provided for @categoryBooks.
   ///
   /// In pl, this message translates to:
-  /// **'Książki'**
+  /// **'Książeczki'**
   String get categoryBooks;
+
+  /// No description provided for @categoryJewelry.
+  ///
+  /// In pl, this message translates to:
+  /// **'Biżuteria'**
+  String get categoryJewelry;
+
+  /// No description provided for @categoryCelebrations.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uroczystości'**
+  String get categoryCelebrations;
+
+  /// No description provided for @categoryFashionAccessories.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodatki'**
+  String get categoryFashionAccessories;
+
+  /// No description provided for @categoryKeepsakes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pamiątki'**
+  String get categoryKeepsakes;
+
+  /// No description provided for @categoryCarnival.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bale karnawałowe'**
+  String get categoryCarnival;
+
+  /// No description provided for @categoryHealthSafety.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bezpieczeństwo i zdrowie'**
+  String get categoryHealthSafety;
+
+  /// No description provided for @categoryTherapy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Akcesoria terapeutyczne'**
+  String get categoryTherapy;
+
+  /// No description provided for @categoryGames.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gry i zabawy'**
+  String get categoryGames;
+
+  /// No description provided for @categoryShoes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obuwie'**
+  String get categoryShoes;
+
+  /// No description provided for @categoryBath.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kąpiel i higiena'**
+  String get categoryBath;
+
+  /// No description provided for @categoryPottyTraining.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odpieluchowanie'**
+  String get categoryPottyTraining;
+
+  /// No description provided for @categoryDiapering.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przewijanie'**
+  String get categoryDiapering;
+
+  /// No description provided for @categoryFeeding.
+  ///
+  /// In pl, this message translates to:
+  /// **'Karmienie'**
+  String get categoryFeeding;
+
+  /// No description provided for @categorySleep.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sen'**
+  String get categorySleep;
 
   /// No description provided for @cancelButtonLabel.
   ///
@@ -2239,6 +2323,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Kategoria'**
   String get listingFormCategoryLabel;
+
+  /// No description provided for @listingFormSubcategoryLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podkategoria'**
+  String get listingFormSubcategoryLabel;
+
+  /// No description provided for @listingFormSubcategoryNone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bez podkategorii'**
+  String get listingFormSubcategoryNone;
 
   /// No description provided for @listingFormDescriptionLabel.
   ///

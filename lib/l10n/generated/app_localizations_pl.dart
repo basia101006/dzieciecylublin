@@ -1100,13 +1100,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get categoryToys => 'Zabawki';
 
   @override
-  String get categoryFurniture => 'Meble';
+  String get categoryFurniture => 'Pokój dziecka';
 
   @override
   String get categoryOther => 'Pozostałe';
 
   @override
-  String get categoryBabyAccessories => 'Akcesoria dla niemowląt';
+  String get categoryBabyAccessories => 'Akcesoria dziecięce';
 
   @override
   String get categorySchoolSupplies => 'Artykuły szkolne';
@@ -1127,7 +1127,49 @@ class AppLocalizationsPl extends AppLocalizations {
   String get categoryClothes => 'Ubranka';
 
   @override
-  String get categoryBooks => 'Książki';
+  String get categoryBooks => 'Książeczki';
+
+  @override
+  String get categoryJewelry => 'Biżuteria';
+
+  @override
+  String get categoryCelebrations => 'Uroczystości';
+
+  @override
+  String get categoryFashionAccessories => 'Dodatki';
+
+  @override
+  String get categoryKeepsakes => 'Pamiątki';
+
+  @override
+  String get categoryCarnival => 'Bale karnawałowe';
+
+  @override
+  String get categoryHealthSafety => 'Bezpieczeństwo i zdrowie';
+
+  @override
+  String get categoryTherapy => 'Akcesoria terapeutyczne';
+
+  @override
+  String get categoryGames => 'Gry i zabawy';
+
+  @override
+  String get categoryShoes => 'Obuwie';
+
+  @override
+  String get categoryBath => 'Kąpiel i higiena';
+
+  @override
+  String get categoryPottyTraining => 'Odpieluchowanie';
+
+  @override
+  String get categoryDiapering => 'Przewijanie';
+
+  @override
+  String get categoryFeeding => 'Karmienie';
+
+  @override
+  String get categorySleep => 'Sen';
 
   @override
   String get cancelButtonLabel => 'Anuluj';
@@ -1165,6 +1207,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get listingFormCategoryLabel => 'Kategoria';
+
+  @override
+  String get listingFormSubcategoryLabel => 'Podkategoria';
+
+  @override
+  String get listingFormSubcategoryNone => 'Bez podkategorii';
 
   @override
   String get listingFormDescriptionLabel => 'Opis';

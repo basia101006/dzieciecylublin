@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ListingModel {
 
- String get id; String get title; int get pricePln; String get district; String get sellerId; ListingStatus get status; String? get reservedForName; DateTime? get createdAt; String get gender; String get color; String get size; String get category; bool get isNew; bool get isWanted; double get distanceKm; String get description; String get phone; String get brand; String get condition; int get photoCount; List<String> get photoUrls; int get views; int get watchedCount;
+ String get id; String get title; int get pricePln; String get district; String get sellerId; ListingStatus get status; String? get reservedForName; DateTime? get createdAt; String get gender; String get color; String get size; String get category; String get subcategory; bool get isNew; bool get isWanted; double get distanceKm; String get description; String get phone; String get brand; String get condition; int get photoCount; List<String> get photoUrls; int get views; int get watchedCount;
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ListingModelCopyWith<ListingModel> get copyWith => _$ListingModelCopyWithImpl<L
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.color, color) || other.color == color)&&(identical(other.size, size) || other.size == size)&&(identical(other.category, category) || other.category == category)&&(identical(other.isNew, isNew) || other.isNew == isNew)&&(identical(other.isWanted, isWanted) || other.isWanted == isWanted)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm)&&(identical(other.description, description) || other.description == description)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.photoCount, photoCount) || other.photoCount == photoCount)&&const DeepCollectionEquality().equals(other.photoUrls, photoUrls)&&(identical(other.views, views) || other.views == views)&&(identical(other.watchedCount, watchedCount) || other.watchedCount == watchedCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.color, color) || other.color == color)&&(identical(other.size, size) || other.size == size)&&(identical(other.category, category) || other.category == category)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.isNew, isNew) || other.isNew == isNew)&&(identical(other.isWanted, isWanted) || other.isWanted == isWanted)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm)&&(identical(other.description, description) || other.description == description)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.photoCount, photoCount) || other.photoCount == photoCount)&&const DeepCollectionEquality().equals(other.photoUrls, photoUrls)&&(identical(other.views, views) || other.views == views)&&(identical(other.watchedCount, watchedCount) || other.watchedCount == watchedCount));
 }
 
 
 @override
-int get hashCode => Object.hashAll([runtimeType,id,title,pricePln,district,sellerId,status,reservedForName,createdAt,gender,color,size,category,isNew,isWanted,distanceKm,description,phone,brand,condition,photoCount,const DeepCollectionEquality().hash(photoUrls),views,watchedCount]);
+int get hashCode => Object.hashAll([runtimeType,id,title,pricePln,district,sellerId,status,reservedForName,createdAt,gender,color,size,category,subcategory,isNew,isWanted,distanceKm,description,phone,brand,condition,photoCount,const DeepCollectionEquality().hash(photoUrls),views,watchedCount]);
 
 @override
 String toString() {
-  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, sellerId: $sellerId, status: $status, reservedForName: $reservedForName, createdAt: $createdAt, gender: $gender, color: $color, size: $size, category: $category, isNew: $isNew, isWanted: $isWanted, distanceKm: $distanceKm, description: $description, phone: $phone, brand: $brand, condition: $condition, photoCount: $photoCount, photoUrls: $photoUrls, views: $views, watchedCount: $watchedCount)';
+  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, sellerId: $sellerId, status: $status, reservedForName: $reservedForName, createdAt: $createdAt, gender: $gender, color: $color, size: $size, category: $category, subcategory: $subcategory, isNew: $isNew, isWanted: $isWanted, distanceKm: $distanceKm, description: $description, phone: $phone, brand: $brand, condition: $condition, photoCount: $photoCount, photoUrls: $photoUrls, views: $views, watchedCount: $watchedCount)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ListingModelCopyWith<$Res>  {
   factory $ListingModelCopyWith(ListingModel value, $Res Function(ListingModel) _then) = _$ListingModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, int pricePln, String district, String sellerId, ListingStatus status, String? reservedForName, DateTime? createdAt, String gender, String color, String size, String category, bool isNew, bool isWanted, double distanceKm, String description, String phone, String brand, String condition, int photoCount, List<String> photoUrls, int views, int watchedCount
+ String id, String title, int pricePln, String district, String sellerId, ListingStatus status, String? reservedForName, DateTime? createdAt, String gender, String color, String size, String category, String subcategory, bool isNew, bool isWanted, double distanceKm, String description, String phone, String brand, String condition, int photoCount, List<String> photoUrls, int views, int watchedCount
 });
 
 
@@ -62,7 +62,7 @@ class _$ListingModelCopyWithImpl<$Res>
 
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? sellerId = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,Object? gender = null,Object? color = null,Object? size = null,Object? category = null,Object? isNew = null,Object? isWanted = null,Object? distanceKm = null,Object? description = null,Object? phone = null,Object? brand = null,Object? condition = null,Object? photoCount = null,Object? photoUrls = null,Object? views = null,Object? watchedCount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? sellerId = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,Object? gender = null,Object? color = null,Object? size = null,Object? category = null,Object? subcategory = null,Object? isNew = null,Object? isWanted = null,Object? distanceKm = null,Object? description = null,Object? phone = null,Object? brand = null,Object? condition = null,Object? photoCount = null,Object? photoUrls = null,Object? views = null,Object? watchedCount = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -76,6 +76,7 @@ as DateTime?,gender: null == gender ? _self.gender : gender // ignore: cast_null
 as String,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,subcategory: null == subcategory ? _self.subcategory : subcategory // ignore: cast_nullable_to_non_nullable
 as String,isNew: null == isNew ? _self.isNew : isNew // ignore: cast_nullable_to_non_nullable
 as bool,isWanted: null == isWanted ? _self.isWanted : isWanted // ignore: cast_nullable_to_non_nullable
 as bool,distanceKm: null == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
@@ -172,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  String sellerId,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  bool isNew,  bool isWanted,  double distanceKm,  String description,  String phone,  String brand,  String condition,  int photoCount,  List<String> photoUrls,  int views,  int watchedCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  String sellerId,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  String subcategory,  bool isNew,  bool isWanted,  double distanceKm,  String description,  String phone,  String brand,  String condition,  int photoCount,  List<String> photoUrls,  int views,  int watchedCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ListingModel() when $default != null:
-return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerId,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.isNew,_that.isWanted,_that.distanceKm,_that.description,_that.phone,_that.brand,_that.condition,_that.photoCount,_that.photoUrls,_that.views,_that.watchedCount);case _:
+return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerId,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.subcategory,_that.isNew,_that.isWanted,_that.distanceKm,_that.description,_that.phone,_that.brand,_that.condition,_that.photoCount,_that.photoUrls,_that.views,_that.watchedCount);case _:
   return orElse();
 
 }
@@ -193,10 +194,10 @@ return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerI
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  String sellerId,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  bool isNew,  bool isWanted,  double distanceKm,  String description,  String phone,  String brand,  String condition,  int photoCount,  List<String> photoUrls,  int views,  int watchedCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  int pricePln,  String district,  String sellerId,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  String subcategory,  bool isNew,  bool isWanted,  double distanceKm,  String description,  String phone,  String brand,  String condition,  int photoCount,  List<String> photoUrls,  int views,  int watchedCount)  $default,) {final _that = this;
 switch (_that) {
 case _ListingModel():
-return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerId,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.isNew,_that.isWanted,_that.distanceKm,_that.description,_that.phone,_that.brand,_that.condition,_that.photoCount,_that.photoUrls,_that.views,_that.watchedCount);case _:
+return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerId,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.subcategory,_that.isNew,_that.isWanted,_that.distanceKm,_that.description,_that.phone,_that.brand,_that.condition,_that.photoCount,_that.photoUrls,_that.views,_that.watchedCount);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -213,10 +214,10 @@ return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerI
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int pricePln,  String district,  String sellerId,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  bool isNew,  bool isWanted,  double distanceKm,  String description,  String phone,  String brand,  String condition,  int photoCount,  List<String> photoUrls,  int views,  int watchedCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  int pricePln,  String district,  String sellerId,  ListingStatus status,  String? reservedForName,  DateTime? createdAt,  String gender,  String color,  String size,  String category,  String subcategory,  bool isNew,  bool isWanted,  double distanceKm,  String description,  String phone,  String brand,  String condition,  int photoCount,  List<String> photoUrls,  int views,  int watchedCount)?  $default,) {final _that = this;
 switch (_that) {
 case _ListingModel() when $default != null:
-return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerId,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.isNew,_that.isWanted,_that.distanceKm,_that.description,_that.phone,_that.brand,_that.condition,_that.photoCount,_that.photoUrls,_that.views,_that.watchedCount);case _:
+return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerId,_that.status,_that.reservedForName,_that.createdAt,_that.gender,_that.color,_that.size,_that.category,_that.subcategory,_that.isNew,_that.isWanted,_that.distanceKm,_that.description,_that.phone,_that.brand,_that.condition,_that.photoCount,_that.photoUrls,_that.views,_that.watchedCount);case _:
   return null;
 
 }
@@ -228,7 +229,7 @@ return $default(_that.id,_that.title,_that.pricePln,_that.district,_that.sellerI
 
 
 class _ListingModel extends ListingModel {
-  const _ListingModel({required this.id, required this.title, required this.pricePln, required this.district, this.sellerId = '', this.status = ListingStatus.active, this.reservedForName, this.createdAt, this.gender = '', this.color = '', this.size = '', this.category = '', this.isNew = false, this.isWanted = false, this.distanceKm = 0, this.description = '', this.phone = '', this.brand = '', this.condition = '', this.photoCount = 0, final  List<String> photoUrls = const <String>[], this.views = 0, this.watchedCount = 0}): _photoUrls = photoUrls,super._();
+  const _ListingModel({required this.id, required this.title, required this.pricePln, required this.district, this.sellerId = '', this.status = ListingStatus.active, this.reservedForName, this.createdAt, this.gender = '', this.color = '', this.size = '', this.category = '', this.subcategory = '', this.isNew = false, this.isWanted = false, this.distanceKm = 0, this.description = '', this.phone = '', this.brand = '', this.condition = '', this.photoCount = 0, final  List<String> photoUrls = const <String>[], this.views = 0, this.watchedCount = 0}): _photoUrls = photoUrls,super._();
   
 
 @override final  String id;
@@ -243,6 +244,7 @@ class _ListingModel extends ListingModel {
 @override@JsonKey() final  String color;
 @override@JsonKey() final  String size;
 @override@JsonKey() final  String category;
+@override@JsonKey() final  String subcategory;
 @override@JsonKey() final  bool isNew;
 @override@JsonKey() final  bool isWanted;
 @override@JsonKey() final  double distanceKm;
@@ -271,16 +273,16 @@ _$ListingModelCopyWith<_ListingModel> get copyWith => __$ListingModelCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.color, color) || other.color == color)&&(identical(other.size, size) || other.size == size)&&(identical(other.category, category) || other.category == category)&&(identical(other.isNew, isNew) || other.isNew == isNew)&&(identical(other.isWanted, isWanted) || other.isWanted == isWanted)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm)&&(identical(other.description, description) || other.description == description)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.photoCount, photoCount) || other.photoCount == photoCount)&&const DeepCollectionEquality().equals(other._photoUrls, _photoUrls)&&(identical(other.views, views) || other.views == views)&&(identical(other.watchedCount, watchedCount) || other.watchedCount == watchedCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListingModel&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.pricePln, pricePln) || other.pricePln == pricePln)&&(identical(other.district, district) || other.district == district)&&(identical(other.sellerId, sellerId) || other.sellerId == sellerId)&&(identical(other.status, status) || other.status == status)&&(identical(other.reservedForName, reservedForName) || other.reservedForName == reservedForName)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.color, color) || other.color == color)&&(identical(other.size, size) || other.size == size)&&(identical(other.category, category) || other.category == category)&&(identical(other.subcategory, subcategory) || other.subcategory == subcategory)&&(identical(other.isNew, isNew) || other.isNew == isNew)&&(identical(other.isWanted, isWanted) || other.isWanted == isWanted)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm)&&(identical(other.description, description) || other.description == description)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.condition, condition) || other.condition == condition)&&(identical(other.photoCount, photoCount) || other.photoCount == photoCount)&&const DeepCollectionEquality().equals(other._photoUrls, _photoUrls)&&(identical(other.views, views) || other.views == views)&&(identical(other.watchedCount, watchedCount) || other.watchedCount == watchedCount));
 }
 
 
 @override
-int get hashCode => Object.hashAll([runtimeType,id,title,pricePln,district,sellerId,status,reservedForName,createdAt,gender,color,size,category,isNew,isWanted,distanceKm,description,phone,brand,condition,photoCount,const DeepCollectionEquality().hash(_photoUrls),views,watchedCount]);
+int get hashCode => Object.hashAll([runtimeType,id,title,pricePln,district,sellerId,status,reservedForName,createdAt,gender,color,size,category,subcategory,isNew,isWanted,distanceKm,description,phone,brand,condition,photoCount,const DeepCollectionEquality().hash(_photoUrls),views,watchedCount]);
 
 @override
 String toString() {
-  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, sellerId: $sellerId, status: $status, reservedForName: $reservedForName, createdAt: $createdAt, gender: $gender, color: $color, size: $size, category: $category, isNew: $isNew, isWanted: $isWanted, distanceKm: $distanceKm, description: $description, phone: $phone, brand: $brand, condition: $condition, photoCount: $photoCount, photoUrls: $photoUrls, views: $views, watchedCount: $watchedCount)';
+  return 'ListingModel(id: $id, title: $title, pricePln: $pricePln, district: $district, sellerId: $sellerId, status: $status, reservedForName: $reservedForName, createdAt: $createdAt, gender: $gender, color: $color, size: $size, category: $category, subcategory: $subcategory, isNew: $isNew, isWanted: $isWanted, distanceKm: $distanceKm, description: $description, phone: $phone, brand: $brand, condition: $condition, photoCount: $photoCount, photoUrls: $photoUrls, views: $views, watchedCount: $watchedCount)';
 }
 
 
@@ -291,7 +293,7 @@ abstract mixin class _$ListingModelCopyWith<$Res> implements $ListingModelCopyWi
   factory _$ListingModelCopyWith(_ListingModel value, $Res Function(_ListingModel) _then) = __$ListingModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, int pricePln, String district, String sellerId, ListingStatus status, String? reservedForName, DateTime? createdAt, String gender, String color, String size, String category, bool isNew, bool isWanted, double distanceKm, String description, String phone, String brand, String condition, int photoCount, List<String> photoUrls, int views, int watchedCount
+ String id, String title, int pricePln, String district, String sellerId, ListingStatus status, String? reservedForName, DateTime? createdAt, String gender, String color, String size, String category, String subcategory, bool isNew, bool isWanted, double distanceKm, String description, String phone, String brand, String condition, int photoCount, List<String> photoUrls, int views, int watchedCount
 });
 
 
@@ -308,7 +310,7 @@ class __$ListingModelCopyWithImpl<$Res>
 
 /// Create a copy of ListingModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? sellerId = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,Object? gender = null,Object? color = null,Object? size = null,Object? category = null,Object? isNew = null,Object? isWanted = null,Object? distanceKm = null,Object? description = null,Object? phone = null,Object? brand = null,Object? condition = null,Object? photoCount = null,Object? photoUrls = null,Object? views = null,Object? watchedCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? pricePln = null,Object? district = null,Object? sellerId = null,Object? status = null,Object? reservedForName = freezed,Object? createdAt = freezed,Object? gender = null,Object? color = null,Object? size = null,Object? category = null,Object? subcategory = null,Object? isNew = null,Object? isWanted = null,Object? distanceKm = null,Object? description = null,Object? phone = null,Object? brand = null,Object? condition = null,Object? photoCount = null,Object? photoUrls = null,Object? views = null,Object? watchedCount = null,}) {
   return _then(_ListingModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -322,6 +324,7 @@ as DateTime?,gender: null == gender ? _self.gender : gender // ignore: cast_null
 as String,color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as String,subcategory: null == subcategory ? _self.subcategory : subcategory // ignore: cast_nullable_to_non_nullable
 as String,isNew: null == isNew ? _self.isNew : isNew // ignore: cast_nullable_to_non_nullable
 as bool,isWanted: null == isWanted ? _self.isWanted : isWanted // ignore: cast_nullable_to_non_nullable
 as bool,distanceKm: null == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable

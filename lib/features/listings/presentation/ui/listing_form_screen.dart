@@ -318,6 +318,7 @@ class _ListingFormViewState extends State<_ListingFormView> {
         _phoneController.text.trim() != _initialState.phone.trim() ||
         _priceController.text.trim() != _initialState.price.trim() ||
         state.category != _initialState.category ||
+        state.subcategory != _initialState.subcategory ||
         state.condition != _initialState.condition ||
         state.brand != _initialState.brand ||
         state.district != _initialState.district ||
@@ -591,6 +592,7 @@ class _BasicFieldsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<ListingFormCubit>();
+    final subcategoryPaths = listingSubcategoryPaths(state.category);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -628,6 +630,29 @@ class _BasicFieldsSection extends StatelessWidget {
           isEnabled: !isBusy,
           onChanged: cubit.categoryChanged,
         ),
+        if (subcategoryPaths.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          _DropdownField(
+            label: l10n.listingFormSubcategoryLabel,
+            value: state.subcategory,
+            items: [
+              DropdownMenuItem(
+                value: '',
+                child: Text(l10n.listingFormSubcategoryNone),
+              ),
+              for (final path in subcategoryPaths)
+                DropdownMenuItem(value: path, child: Text(path)),
+              if (state.subcategory.isNotEmpty &&
+                  !subcategoryPaths.contains(state.subcategory))
+                DropdownMenuItem(
+                  value: state.subcategory,
+                  child: Text(state.subcategory),
+                ),
+            ],
+            isEnabled: !isBusy,
+            onChanged: cubit.subcategoryChanged,
+          ),
+        ],
         const SizedBox(height: 16),
         TextField(
           controller: descriptionController,

@@ -6,6 +6,7 @@ class ListingDraft {
     required this.pricePln,
     required this.district,
     required this.category,
+    this.subcategory = '',
     required this.condition,
     required this.brand,
     required this.phone,
@@ -20,6 +21,7 @@ class ListingDraft {
   final int pricePln;
   final String district;
   final String category;
+  final String subcategory;
   final String condition;
   final String brand;
   final String phone;
@@ -37,6 +39,7 @@ class ListingDraft {
       'price_pln': pricePln,
       'district': district,
       'category': category,
+      'subcategory': subcategory,
       'condition': condition,
       'brand': brand,
       'phone': phone,

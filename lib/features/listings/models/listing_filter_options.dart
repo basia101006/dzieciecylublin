@@ -1,3 +1,6 @@
+export 'listing_categories.dart'
+    show ListingSubcategory, listingCategoryOptions, listingSubcategoryPaths;
+
 const List<String> listingGenderOptions = ['girl', 'boy', 'unisex'];
 
 const List<String> listingColorOptions = [
@@ -40,22 +43,6 @@ const List<String> listingSizeOptions = [
   '164',
   '170',
   '176',
-];
-
-const List<String> listingCategoryOptions = [
-  'babyAccessories',
-  'schoolSupplies',
-  'pregnancy',
-  'carSeats',
-  'furniture',
-  'decorations',
-  'boysClothes',
-  'girlsClothes',
-  'strollers',
-  'toys',
-  'other',
-  'bikes',
-  'baby-registry',
 ];
 
 const List<String> listingConditionOptions = [
