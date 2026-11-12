@@ -20,6 +20,7 @@ abstract class ChatThreadState with _$ChatThreadState {
     @Default(true) bool isLoading,
     @Default(<ChatMessageModel>[]) List<ChatMessageModel> messages,
     @Default(false) bool isSending,
+    @Default(false) bool deleted,
     String? errorKey,
     String? sendErrorKey,
   }) = _ChatThreadState;
@@ -145,6 +146,70 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
         );
       }
       return false;
+    }
+  }
+
+  /// Uploads a photo and stores a message that references it. The upload is
+  /// completed before the message row exists, so a failed upload never leaves
+  /// an empty bubble in the thread.
+  Future<bool> sendPhoto(Uint8List bytes, String fileExtension) async {
+    if (state.isSending) return false;
+
+    final userId = _userId;
+    if (userId == null) {
+      emit(state.copyWith(sendErrorKey: 'chat_thread_session_missing'));
+      return false;
+    }
+
+    emit(state.copyWith(isSending: true, sendErrorKey: null));
+    try {
+      final url = await _conversationRepository.uploadAttachment(
+        userId: userId,
+        conversationId: conversationId,
+        bytes: bytes,
+        fileExtension: fileExtension,
+      );
+      await _conversationRepository.sendMessageToConversation(
+        conversationId: conversationId,
+        senderId: userId,
+        message: '',
+        attachmentUrl: url,
+      );
+      if (!isClosed) emit(state.copyWith(isSending: false));
+      return true;
+    } catch (error, stackTrace) {
+      debugPrint('❌ [ChatThreadCubit] sendPhoto error: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isSending: false,
+            sendErrorKey: 'chat_attachment_upload_failed',
+          ),
+        );
+      }
+      return false;
+    }
+  }
+
+  Future<void> deleteConversation() async {
+    final userId = _userId;
+    if (userId == null) {
+      emit(state.copyWith(sendErrorKey: 'chat_thread_session_missing'));
+      return;
+    }
+
+    try {
+      await _conversationRepository.deleteConversation(
+        conversationId: conversationId,
+        userId: userId,
+      );
+      if (!isClosed) emit(state.copyWith(deleted: true));
+    } catch (error) {
+      debugPrint('❌ [ChatThreadCubit] deleteConversation error: $error');
+      if (!isClosed) {
+        emit(state.copyWith(sendErrorKey: mapErrorToKey(error)));
+      }
     }
   }
 

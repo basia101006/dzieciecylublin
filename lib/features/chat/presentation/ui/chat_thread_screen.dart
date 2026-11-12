@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
+import '../../../../app/moderation/models/report_target_type.dart';
+import '../../../../app/moderation/presentation/cubit/blocked_user_cubit.dart';
+import '../../../../app/moderation/presentation/ui/report_dialog.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
@@ -9,23 +13,42 @@ import '../../models/conversation_model.dart';
 import '../cubit/chat_thread_cubit.dart';
 
 class ChatThreadScreen extends StatelessWidget {
-  const ChatThreadScreen({super.key, required this.conversation});
+  const ChatThreadScreen({
+    super.key,
+    required this.conversation,
+    this.peerId = '',
+  });
 
   final ConversationModel conversation;
 
+  /// Empty when the thread was opened from a notification, which does not
+  /// carry the peer id. Blocking/reporting the peer is hidden in that case.
+  final String peerId;
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ChatThreadCubit>(
-      create: (_) => getIt<ChatThreadCubit>(param1: conversation.id),
-      child: _ChatThreadView(conversation: conversation),
+    final hasPeer = peerId.isNotEmpty;
+
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ChatThreadCubit>(
+          create: (_) => getIt<ChatThreadCubit>(param1: conversation.id),
+        ),
+        if (hasPeer)
+          BlocProvider<BlockedUserCubit>(
+            create: (_) => getIt<BlockedUserCubit>(param1: peerId),
+          ),
+      ],
+      child: _ChatThreadView(conversation: conversation, peerId: peerId),
     );
   }
 }
 
 class _ChatThreadView extends StatelessWidget {
-  const _ChatThreadView({required this.conversation});
+  const _ChatThreadView({required this.conversation, required this.peerId});
 
   final ConversationModel conversation;
+  final String peerId;
 
   @override
   Widget build(BuildContext context) {
@@ -34,92 +57,279 @@ class _ChatThreadView extends StatelessWidget {
         ? l10n.chatSellerFallbackName
         : conversation.peerName;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        foregroundColor: Colors.black87,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              peerName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-            if (conversation.listingTitle.isNotEmpty)
+    return BlocListener<ChatThreadCubit, ChatThreadState>(
+      listenWhen: (previous, current) => current.deleted && !previous.deleted,
+      listener: (context, state) {
+        final messenger = ScaffoldMessenger.of(context);
+        Navigator.of(context).pop();
+        messenger.showSnackBar(
+          SnackBar(content: Text(l10n.chatDeleteConversationSuccess)),
+        );
+      },
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF7F8FA),
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          foregroundColor: Colors.black87,
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
-                conversation.listingTitle,
+                peerName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12, color: Colors.blue),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-          ],
+              if (conversation.listingTitle.isNotEmpty)
+                Text(
+                  conversation.listingTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12, color: Colors.blue),
+                ),
+            ],
+          ),
+          actions: [_ThreadActions(conversation: conversation, peerId: peerId)],
         ),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: BlocBuilder<ChatThreadCubit, ChatThreadState>(
-                builder: (context, state) {
-                  if (state.isLoading && state.messages.isEmpty) {
-                    return const Center(child: CircularProgressIndicator());
-                  }
+        body: SafeArea(
+          child: Column(
+            children: [
+              if (peerId.isNotEmpty) const _BlockedUserErrorBanner(),
+              Expanded(
+                child: BlocBuilder<ChatThreadCubit, ChatThreadState>(
+                  builder: (context, state) {
+                    if (state.isLoading && state.messages.isEmpty) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
 
-                  if (state.errorKey != null && state.messages.isEmpty) {
-                    return _ThreadError(
-                      errorKey: state.errorKey!,
-                      onRetry: () => context.read<ChatThreadCubit>().retry(),
-                    );
-                  }
+                    if (state.errorKey != null && state.messages.isEmpty) {
+                      return _ThreadError(
+                        errorKey: state.errorKey!,
+                        onRetry: () => context.read<ChatThreadCubit>().retry(),
+                      );
+                    }
 
-                  if (state.messages.isEmpty) {
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          l10n.chatThreadEmpty,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.black54),
+                    if (state.messages.isEmpty) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Text(
+                            l10n.chatThreadEmpty,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.black54),
+                          ),
                         ),
+                      );
+                    }
+
+                    final messages = state.messages.reversed.toList(
+                      growable: false,
+                    );
+                    return ListView.builder(
+                      reverse: true,
+                      padding: const EdgeInsets.all(16),
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      itemCount: messages.length,
+                      itemBuilder: (context, index) => _MessageBubble(
+                        message: messages[index],
+                        isMine: messages[index].senderId == state.userId,
                       ),
                     );
-                  }
-
-                  final messages = state.messages.reversed.toList(
-                    growable: false,
-                  );
-                  return ListView.builder(
-                    reverse: true,
-                    padding: const EdgeInsets.all(16),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    itemCount: messages.length,
-                    itemBuilder: (context, index) => _MessageBubble(
-                      message: messages[index],
-                      isMine: messages[index].senderId == state.userId,
-                    ),
-                  );
-                },
+                  },
+                ),
               ),
-            ),
-            BlocBuilder<ChatThreadCubit, ChatThreadState>(
-              buildWhen: (previous, current) =>
-                  previous.isSending != current.isSending ||
-                  previous.sendErrorKey != current.sendErrorKey,
-              builder: (context, state) => _MessageComposer(
-                isSending: state.isSending,
-                sendErrorKey: state.sendErrorKey,
-                onSend: (text) =>
-                    context.read<ChatThreadCubit>().sendMessage(text),
+              BlocBuilder<ChatThreadCubit, ChatThreadState>(
+                buildWhen: (previous, current) =>
+                    previous.isSending != current.isSending ||
+                    previous.sendErrorKey != current.sendErrorKey,
+                builder: (context, state) => _MessageComposer(
+                  isSending: state.isSending,
+                  sendErrorKey: state.sendErrorKey,
+                  onSend: (text) =>
+                      context.read<ChatThreadCubit>().sendMessage(text),
+                  onPickPhoto: () => _pickPhoto(context),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
+    );
+  }
+
+  Future<void> _pickPhoto(BuildContext context) async {
+    try {
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 80,
+        maxWidth: 1600,
+      );
+      if (file == null) return;
+
+      final bytes = await file.readAsBytes();
+      if (!context.mounted) return;
+      final extension = file.name.contains('.')
+          ? file.name.split('.').last
+          : 'jpg';
+      await context.read<ChatThreadCubit>().sendPhoto(bytes, extension);
+    } catch (error) {
+      debugPrint('❌ [ChatThreadScreen] pickPhoto error: $error');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.chatAttachmentUploadFailed)),
+      );
+    }
+  }
+}
+
+class _ThreadActions extends StatelessWidget {
+  const _ThreadActions({required this.conversation, required this.peerId});
+
+  final ConversationModel conversation;
+  final String peerId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return BlocBuilder<BlockedUserCubit, BlockedUserState>(
+      builder: (context, state) {
+        return PopupMenuButton<String>(
+          tooltip: l10n.chatThreadActionsTooltip,
+          onSelected: (action) => _handle(context, action),
+          itemBuilder: (context) => [
+            if (peerId.isNotEmpty) ...[
+              PopupMenuItem(
+                value: 'report',
+                child: Text(l10n.chatReportPeerAction),
+              ),
+              PopupMenuItem(
+                value: 'block',
+                child: Text(
+                  state.isBlocked
+                      ? l10n.chatUnblockPeerAction
+                      : l10n.chatBlockPeerAction,
+                ),
+              ),
+              const PopupMenuDivider(),
+            ],
+            PopupMenuItem(
+              value: 'delete',
+              child: Text(l10n.chatDeleteConversationAction),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _handle(BuildContext context, String action) async {
+    switch (action) {
+      case 'report':
+        await showReportDialog(
+          context,
+          targetType: ReportTargetType.user,
+          targetId: peerId,
+        );
+      case 'block':
+        await _toggleBlock(context);
+      case 'delete':
+        await _confirmDelete(context);
+    }
+  }
+
+  Future<void> _toggleBlock(BuildContext context) async {
+    final l10n = context.l10n;
+    final cubit = context.read<BlockedUserCubit>();
+    final wasBlocked = cubit.state.isBlocked;
+
+    final confirmed = await _confirm(
+      context,
+      title: l10n.chatBlockConfirmTitle,
+      body: l10n.chatBlockConfirmBody,
+      confirmLabel: l10n.chatBlockConfirmButton,
+    );
+    if (!confirmed || !context.mounted) return;
+
+    await cubit.toggleBlock();
+    if (!context.mounted || cubit.state.errorKey != null) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          wasBlocked ? l10n.chatUnblockSuccess : l10n.chatBlockSuccess,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmDelete(BuildContext context) async {
+    final l10n = context.l10n;
+    final confirmed = await _confirm(
+      context,
+      title: l10n.chatDeleteConversationConfirmTitle,
+      body: l10n.chatDeleteConversationConfirmBody,
+      confirmLabel: l10n.chatDeleteConversationConfirmButton,
+    );
+    if (!confirmed || !context.mounted) return;
+    await context.read<ChatThreadCubit>().deleteConversation();
+  }
+
+  Future<bool> _confirm(
+    BuildContext context, {
+    required String title,
+    required String body,
+    required String confirmLabel,
+  }) async {
+    final l10n = context.l10n;
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(confirmLabel),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
+}
+
+class _BlockedUserErrorBanner extends StatelessWidget {
+  const _BlockedUserErrorBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return BlocBuilder<BlockedUserCubit, BlockedUserState>(
+      builder: (context, state) {
+        final errorKey = state.errorKey;
+        if (errorKey == null) return const SizedBox.shrink();
+
+        return Container(
+          width: double.infinity,
+          color: Colors.red.shade50,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: SelectableText(
+            messageForErrorKey(l10n, errorKey),
+            style: TextStyle(fontSize: 12, color: Colors.red.shade700),
+          ),
+        );
+      },
     );
   }
 }
@@ -152,14 +362,32 @@ class _MessageBubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              message.body,
-              style: TextStyle(
-                fontSize: 14,
-                height: 1.35,
-                color: isMine ? Colors.white : Colors.black87,
+            if (message.attachmentUrl.isNotEmpty) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  message.attachmentUrl,
+                  width: 200,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(
+                    width: 200,
+                    height: 140,
+                    color: isMine ? Colors.blue.shade300 : Colors.grey.shade200,
+                    child: const Icon(Icons.broken_image_outlined),
+                  ),
+                ),
               ),
-            ),
+              if (message.body.trim().isNotEmpty) const SizedBox(height: 6),
+            ],
+            if (message.body.trim().isNotEmpty)
+              Text(
+                message.body,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.35,
+                  color: isMine ? Colors.white : Colors.black87,
+                ),
+              ),
             const SizedBox(height: 4),
             Text(
               _formatTime(message.createdAt),
@@ -186,11 +414,13 @@ class _MessageComposer extends StatefulWidget {
     required this.isSending,
     required this.sendErrorKey,
     required this.onSend,
+    required this.onPickPhoto,
   });
 
   final bool isSending;
   final String? sendErrorKey;
   final Future<bool> Function(String text) onSend;
+  final VoidCallback onPickPhoto;
 
   @override
   State<_MessageComposer> createState() => _MessageComposerState();
@@ -238,6 +468,11 @@ class _MessageComposerState extends State<_MessageComposer> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              IconButton(
+                tooltip: l10n.chatAttachPhotoTooltip,
+                onPressed: widget.isSending ? null : widget.onPickPhoto,
+                icon: const Icon(Icons.add_photo_alternate_outlined),
+              ),
               Expanded(
                 child: TextField(
                   controller: _controller,

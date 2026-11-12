@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ChatMessageModel {
 
- String get id; String get conversationId; String get senderId; String get body; DateTime get createdAt;
+ String get id; String get conversationId; String get senderId; String get body; DateTime get createdAt; String get attachmentUrl;
 /// Create a copy of ChatMessageModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ChatMessageModelCopyWith<ChatMessageModel> get copyWith => _$ChatMessageModelCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.body, body) || other.body == body)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.body, body) || other.body == body)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,conversationId,senderId,body,createdAt);
+int get hashCode => Object.hash(runtimeType,id,conversationId,senderId,body,createdAt,attachmentUrl);
 
 @override
 String toString() {
-  return 'ChatMessageModel(id: $id, conversationId: $conversationId, senderId: $senderId, body: $body, createdAt: $createdAt)';
+  return 'ChatMessageModel(id: $id, conversationId: $conversationId, senderId: $senderId, body: $body, createdAt: $createdAt, attachmentUrl: $attachmentUrl)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ChatMessageModelCopyWith<$Res>  {
   factory $ChatMessageModelCopyWith(ChatMessageModel value, $Res Function(ChatMessageModel) _then) = _$ChatMessageModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String conversationId, String senderId, String body, DateTime createdAt
+ String id, String conversationId, String senderId, String body, DateTime createdAt, String attachmentUrl
 });
 
 
@@ -62,14 +62,15 @@ class _$ChatMessageModelCopyWithImpl<$Res>
 
 /// Create a copy of ChatMessageModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? conversationId = null,Object? senderId = null,Object? body = null,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? conversationId = null,Object? senderId = null,Object? body = null,Object? createdAt = null,Object? attachmentUrl = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,senderId: null == senderId ? _self.senderId : senderId // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,attachmentUrl: null == attachmentUrl ? _self.attachmentUrl : attachmentUrl // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String conversationId,  String senderId,  String body,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String conversationId,  String senderId,  String body,  DateTime createdAt,  String attachmentUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChatMessageModel() when $default != null:
-return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.createdAt);case _:
+return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.createdAt,_that.attachmentUrl);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.cr
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String conversationId,  String senderId,  String body,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String conversationId,  String senderId,  String body,  DateTime createdAt,  String attachmentUrl)  $default,) {final _that = this;
 switch (_that) {
 case _ChatMessageModel():
-return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.createdAt);case _:
+return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.createdAt,_that.attachmentUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.cr
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String conversationId,  String senderId,  String body,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String conversationId,  String senderId,  String body,  DateTime createdAt,  String attachmentUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _ChatMessageModel() when $default != null:
-return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.createdAt);case _:
+return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.createdAt,_that.attachmentUrl);case _:
   return null;
 
 }
@@ -210,7 +211,7 @@ return $default(_that.id,_that.conversationId,_that.senderId,_that.body,_that.cr
 
 
 class _ChatMessageModel implements ChatMessageModel {
-  const _ChatMessageModel({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt});
+  const _ChatMessageModel({required this.id, required this.conversationId, required this.senderId, required this.body, required this.createdAt, this.attachmentUrl = ''});
   
 
 @override final  String id;
@@ -218,6 +219,7 @@ class _ChatMessageModel implements ChatMessageModel {
 @override final  String senderId;
 @override final  String body;
 @override final  DateTime createdAt;
+@override@JsonKey() final  String attachmentUrl;
 
 /// Create a copy of ChatMessageModel
 /// with the given fields replaced by the non-null parameter values.
@@ -229,16 +231,16 @@ _$ChatMessageModelCopyWith<_ChatMessageModel> get copyWith => __$ChatMessageMode
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatMessageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.body, body) || other.body == body)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatMessageModel&&(identical(other.id, id) || other.id == id)&&(identical(other.conversationId, conversationId) || other.conversationId == conversationId)&&(identical(other.senderId, senderId) || other.senderId == senderId)&&(identical(other.body, body) || other.body == body)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,conversationId,senderId,body,createdAt);
+int get hashCode => Object.hash(runtimeType,id,conversationId,senderId,body,createdAt,attachmentUrl);
 
 @override
 String toString() {
-  return 'ChatMessageModel(id: $id, conversationId: $conversationId, senderId: $senderId, body: $body, createdAt: $createdAt)';
+  return 'ChatMessageModel(id: $id, conversationId: $conversationId, senderId: $senderId, body: $body, createdAt: $createdAt, attachmentUrl: $attachmentUrl)';
 }
 
 
@@ -249,7 +251,7 @@ abstract mixin class _$ChatMessageModelCopyWith<$Res> implements $ChatMessageMod
   factory _$ChatMessageModelCopyWith(_ChatMessageModel value, $Res Function(_ChatMessageModel) _then) = __$ChatMessageModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String conversationId, String senderId, String body, DateTime createdAt
+ String id, String conversationId, String senderId, String body, DateTime createdAt, String attachmentUrl
 });
 
 
@@ -266,14 +268,15 @@ class __$ChatMessageModelCopyWithImpl<$Res>
 
 /// Create a copy of ChatMessageModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? conversationId = null,Object? senderId = null,Object? body = null,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? conversationId = null,Object? senderId = null,Object? body = null,Object? createdAt = null,Object? attachmentUrl = null,}) {
   return _then(_ChatMessageModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,conversationId: null == conversationId ? _self.conversationId : conversationId // ignore: cast_nullable_to_non_nullable
 as String,senderId: null == senderId ? _self.senderId : senderId // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,attachmentUrl: null == attachmentUrl ? _self.attachmentUrl : attachmentUrl // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

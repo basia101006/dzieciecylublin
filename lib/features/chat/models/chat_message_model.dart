@@ -11,5 +11,6 @@ abstract class ChatMessageModel with _$ChatMessageModel {
     required String senderId,
     required String body,
     required DateTime createdAt,
+    @Default('') String attachmentUrl,
   }) = _ChatMessageModel;
 }

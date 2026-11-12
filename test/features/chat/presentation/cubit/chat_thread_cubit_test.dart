@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -32,6 +34,8 @@ final _message = ChatMessageModel(
 );
 
 void main() {
+  setUpAll(() => registerFallbackValue(Uint8List(0)));
+
   late SessionRepository sessionRepository;
   late ConversationRepository conversationRepository;
 
@@ -47,6 +51,28 @@ void main() {
     ).thenAnswer((_) => Stream.value([_message]));
     when(
       () => conversationRepository.markConversationRead(
+        conversationId: any(named: 'conversationId'),
+        userId: any(named: 'userId'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => conversationRepository.sendMessageToConversation(
+        conversationId: any(named: 'conversationId'),
+        senderId: any(named: 'senderId'),
+        message: any(named: 'message'),
+        attachmentUrl: any(named: 'attachmentUrl'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => conversationRepository.uploadAttachment(
+        userId: any(named: 'userId'),
+        conversationId: any(named: 'conversationId'),
+        bytes: any(named: 'bytes'),
+        fileExtension: any(named: 'fileExtension'),
+      ),
+    ).thenAnswer((_) async => 'https://example.com/photo.jpg');
+    when(
+      () => conversationRepository.deleteConversation(
         conversationId: any(named: 'conversationId'),
         userId: any(named: 'userId'),
       ),
@@ -145,6 +171,72 @@ void main() {
       verify: (cubit) {
         expect(cubit.state.isSending, isFalse);
         expect(cubit.state.sendErrorKey, 'network_error');
+      },
+    );
+    blocTest<ChatThreadCubit, ChatThreadState>(
+      'sendPhoto uploads the image before storing the message',
+      build: buildCubit,
+      act: (cubit) async {
+        await cubit.stream.firstWhere((state) => !state.isLoading);
+        await cubit.sendPhoto(Uint8List.fromList([1, 2, 3]), 'jpg');
+      },
+      verify: (_) {
+        verify(
+          () => conversationRepository.uploadAttachment(
+            userId: 'user-1',
+            conversationId: 'conversation-1',
+            bytes: any(named: 'bytes'),
+            fileExtension: 'jpg',
+          ),
+        ).called(1);
+        verify(
+          () => conversationRepository.sendMessageToConversation(
+            conversationId: 'conversation-1',
+            senderId: 'user-1',
+            message: '',
+            attachmentUrl: 'https://example.com/photo.jpg',
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<ChatThreadCubit, ChatThreadState>(
+      'sendPhoto reports an upload failure without storing a message',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => conversationRepository.uploadAttachment(
+            userId: any(named: 'userId'),
+            conversationId: any(named: 'conversationId'),
+            bytes: any(named: 'bytes'),
+            fileExtension: any(named: 'fileExtension'),
+          ),
+        ).thenThrow(Exception('upload failed'));
+      },
+      act: (cubit) async {
+        await cubit.stream.firstWhere((state) => !state.isLoading);
+        await cubit.sendPhoto(Uint8List.fromList([1]), 'png');
+      },
+      verify: (cubit) {
+        expect(cubit.state.sendErrorKey, 'chat_attachment_upload_failed');
+      },
+    );
+
+    blocTest<ChatThreadCubit, ChatThreadState>(
+      'deleteConversation hides the thread for the current user',
+      build: buildCubit,
+      act: (cubit) async {
+        await cubit.stream.firstWhere((state) => !state.isLoading);
+        await cubit.deleteConversation();
+      },
+      verify: (cubit) {
+        expect(cubit.state.deleted, isTrue);
+        verify(
+          () => conversationRepository.deleteConversation(
+            conversationId: 'conversation-1',
+            userId: 'user-1',
+          ),
+        ).called(1);
       },
     );
   });

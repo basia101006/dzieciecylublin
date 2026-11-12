@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ChatThreadState implements DiagnosticableTreeMixin {
 
- String get userId; bool get isLoading; List<ChatMessageModel> get messages; bool get isSending; String? get errorKey; String? get sendErrorKey;
+ String get userId; bool get isLoading; List<ChatMessageModel> get messages; bool get isSending; bool get deleted; String? get errorKey; String? get sendErrorKey;
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,21 +26,21 @@ $ChatThreadStateCopyWith<ChatThreadState> get copyWith => _$ChatThreadStateCopyW
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'ChatThreadState'))
-    ..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('messages', messages))..add(DiagnosticsProperty('isSending', isSending))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('sendErrorKey', sendErrorKey));
+    ..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('messages', messages))..add(DiagnosticsProperty('isSending', isSending))..add(DiagnosticsProperty('deleted', deleted))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('sendErrorKey', sendErrorKey));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatThreadState&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.sendErrorKey, sendErrorKey) || other.sendErrorKey == sendErrorKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatThreadState&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.messages, messages)&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.deleted, deleted) || other.deleted == deleted)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.sendErrorKey, sendErrorKey) || other.sendErrorKey == sendErrorKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,isLoading,const DeepCollectionEquality().hash(messages),isSending,errorKey,sendErrorKey);
+int get hashCode => Object.hash(runtimeType,userId,isLoading,const DeepCollectionEquality().hash(messages),isSending,deleted,errorKey,sendErrorKey);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ChatThreadState(userId: $userId, isLoading: $isLoading, messages: $messages, isSending: $isSending, errorKey: $errorKey, sendErrorKey: $sendErrorKey)';
+  return 'ChatThreadState(userId: $userId, isLoading: $isLoading, messages: $messages, isSending: $isSending, deleted: $deleted, errorKey: $errorKey, sendErrorKey: $sendErrorKey)';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ChatThreadStateCopyWith<$Res>  {
   factory $ChatThreadStateCopyWith(ChatThreadState value, $Res Function(ChatThreadState) _then) = _$ChatThreadStateCopyWithImpl;
 @useResult
 $Res call({
- String userId, bool isLoading, List<ChatMessageModel> messages, bool isSending, String? errorKey, String? sendErrorKey
+ String userId, bool isLoading, List<ChatMessageModel> messages, bool isSending, bool deleted, String? errorKey, String? sendErrorKey
 });
 
 
@@ -68,12 +68,13 @@ class _$ChatThreadStateCopyWithImpl<$Res>
 
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? isLoading = null,Object? messages = null,Object? isSending = null,Object? errorKey = freezed,Object? sendErrorKey = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? isLoading = null,Object? messages = null,Object? isSending = null,Object? deleted = null,Object? errorKey = freezed,Object? sendErrorKey = freezed,}) {
   return _then(_self.copyWith(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,messages: null == messages ? _self.messages : messages // ignore: cast_nullable_to_non_nullable
 as List<ChatMessageModel>,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
+as bool,deleted: null == deleted ? _self.deleted : deleted // ignore: cast_nullable_to_non_nullable
 as bool,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
 as String?,sendErrorKey: freezed == sendErrorKey ? _self.sendErrorKey : sendErrorKey // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -161,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  bool isLoading,  List<ChatMessageModel> messages,  bool isSending,  String? errorKey,  String? sendErrorKey)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  bool isLoading,  List<ChatMessageModel> messages,  bool isSending,  bool deleted,  String? errorKey,  String? sendErrorKey)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChatThreadState() when $default != null:
-return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_that.errorKey,_that.sendErrorKey);case _:
+return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_that.deleted,_that.errorKey,_that.sendErrorKey);case _:
   return orElse();
 
 }
@@ -182,10 +183,10 @@ return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  bool isLoading,  List<ChatMessageModel> messages,  bool isSending,  String? errorKey,  String? sendErrorKey)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  bool isLoading,  List<ChatMessageModel> messages,  bool isSending,  bool deleted,  String? errorKey,  String? sendErrorKey)  $default,) {final _that = this;
 switch (_that) {
 case _ChatThreadState():
-return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_that.errorKey,_that.sendErrorKey);case _:
+return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_that.deleted,_that.errorKey,_that.sendErrorKey);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +203,10 @@ return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  bool isLoading,  List<ChatMessageModel> messages,  bool isSending,  String? errorKey,  String? sendErrorKey)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  bool isLoading,  List<ChatMessageModel> messages,  bool isSending,  bool deleted,  String? errorKey,  String? sendErrorKey)?  $default,) {final _that = this;
 switch (_that) {
 case _ChatThreadState() when $default != null:
-return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_that.errorKey,_that.sendErrorKey);case _:
+return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_that.deleted,_that.errorKey,_that.sendErrorKey);case _:
   return null;
 
 }
@@ -217,7 +218,7 @@ return $default(_that.userId,_that.isLoading,_that.messages,_that.isSending,_tha
 
 
 class _ChatThreadState with DiagnosticableTreeMixin implements ChatThreadState {
-  const _ChatThreadState({this.userId = '', this.isLoading = true, final  List<ChatMessageModel> messages = const <ChatMessageModel>[], this.isSending = false, this.errorKey, this.sendErrorKey}): _messages = messages;
+  const _ChatThreadState({this.userId = '', this.isLoading = true, final  List<ChatMessageModel> messages = const <ChatMessageModel>[], this.isSending = false, this.deleted = false, this.errorKey, this.sendErrorKey}): _messages = messages;
   
 
 @override@JsonKey() final  String userId;
@@ -230,6 +231,7 @@ class _ChatThreadState with DiagnosticableTreeMixin implements ChatThreadState {
 }
 
 @override@JsonKey() final  bool isSending;
+@override@JsonKey() final  bool deleted;
 @override final  String? errorKey;
 @override final  String? sendErrorKey;
 
@@ -244,21 +246,21 @@ _$ChatThreadStateCopyWith<_ChatThreadState> get copyWith => __$ChatThreadStateCo
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'ChatThreadState'))
-    ..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('messages', messages))..add(DiagnosticsProperty('isSending', isSending))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('sendErrorKey', sendErrorKey));
+    ..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('messages', messages))..add(DiagnosticsProperty('isSending', isSending))..add(DiagnosticsProperty('deleted', deleted))..add(DiagnosticsProperty('errorKey', errorKey))..add(DiagnosticsProperty('sendErrorKey', sendErrorKey));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatThreadState&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.sendErrorKey, sendErrorKey) || other.sendErrorKey == sendErrorKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatThreadState&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other._messages, _messages)&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.deleted, deleted) || other.deleted == deleted)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey)&&(identical(other.sendErrorKey, sendErrorKey) || other.sendErrorKey == sendErrorKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,userId,isLoading,const DeepCollectionEquality().hash(_messages),isSending,errorKey,sendErrorKey);
+int get hashCode => Object.hash(runtimeType,userId,isLoading,const DeepCollectionEquality().hash(_messages),isSending,deleted,errorKey,sendErrorKey);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ChatThreadState(userId: $userId, isLoading: $isLoading, messages: $messages, isSending: $isSending, errorKey: $errorKey, sendErrorKey: $sendErrorKey)';
+  return 'ChatThreadState(userId: $userId, isLoading: $isLoading, messages: $messages, isSending: $isSending, deleted: $deleted, errorKey: $errorKey, sendErrorKey: $sendErrorKey)';
 }
 
 
@@ -269,7 +271,7 @@ abstract mixin class _$ChatThreadStateCopyWith<$Res> implements $ChatThreadState
   factory _$ChatThreadStateCopyWith(_ChatThreadState value, $Res Function(_ChatThreadState) _then) = __$ChatThreadStateCopyWithImpl;
 @override @useResult
 $Res call({
- String userId, bool isLoading, List<ChatMessageModel> messages, bool isSending, String? errorKey, String? sendErrorKey
+ String userId, bool isLoading, List<ChatMessageModel> messages, bool isSending, bool deleted, String? errorKey, String? sendErrorKey
 });
 
 
@@ -286,12 +288,13 @@ class __$ChatThreadStateCopyWithImpl<$Res>
 
 /// Create a copy of ChatThreadState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? isLoading = null,Object? messages = null,Object? isSending = null,Object? errorKey = freezed,Object? sendErrorKey = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? isLoading = null,Object? messages = null,Object? isSending = null,Object? deleted = null,Object? errorKey = freezed,Object? sendErrorKey = freezed,}) {
   return _then(_ChatThreadState(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,messages: null == messages ? _self._messages : messages // ignore: cast_nullable_to_non_nullable
 as List<ChatMessageModel>,isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
+as bool,deleted: null == deleted ? _self.deleted : deleted // ignore: cast_nullable_to_non_nullable
 as bool,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
 as String?,sendErrorKey: freezed == sendErrorKey ? _self.sendErrorKey : sendErrorKey // ignore: cast_nullable_to_non_nullable
 as String?,

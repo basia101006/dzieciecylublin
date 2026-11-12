@@ -22,11 +22,24 @@ abstract class ConversationDataSource {
     required String conversationId,
     required String senderId,
     required String message,
+    String attachmentUrl = '',
   });
 
   Future<void> markConversationRead({
     required String conversationId,
     required String userId,
+  });
+
+  Future<void> deleteConversation({
+    required String conversationId,
+    required String userId,
+  });
+
+  Future<String> uploadAttachment({
+    required String userId,
+    required String conversationId,
+    required Uint8List bytes,
+    required String fileExtension,
   });
 }
 
@@ -35,6 +48,7 @@ class SupabaseConversationDataSource implements ConversationDataSource {
 
   static const _table = 'dzieciecylublin__conversations';
   static const _messagesTable = 'dzieciecylublin__messages';
+  static const _attachmentsBucket = 'dzieciecylublin__chat-attachments';
 
   final SupabaseClient _supabaseClient;
 
@@ -53,8 +67,19 @@ class SupabaseConversationDataSource implements ConversationDataSource {
     return Rx.combineLatest2(
       asBuyer,
       asSeller,
-      (buyerRows, sellerRows) => _mergeConversations(buyerRows, sellerRows),
+      (buyerRows, sellerRows) => _mergeConversations(
+        buyerRows,
+        sellerRows,
+      ).where((row) => _isVisibleFor(row, userId)).toList(growable: false),
     );
+  }
+
+  bool _isVisibleFor(Map<String, dynamic> row, String userId) {
+    final isBuyer = row['buyer_id'] == userId;
+    final deletedAt = isBuyer
+        ? row['buyer_deleted_at']
+        : row['seller_deleted_at'];
+    return deletedAt == null;
   }
 
   List<Map<String, dynamic>> _mergeConversations(
@@ -121,6 +146,7 @@ class SupabaseConversationDataSource implements ConversationDataSource {
     required String conversationId,
     required String senderId,
     required String message,
+    String attachmentUrl = '',
   }) async {
     final now = DateTime.now().toUtc().toIso8601String();
     try {
@@ -128,6 +154,7 @@ class SupabaseConversationDataSource implements ConversationDataSource {
         'conversation_id': conversationId,
         'sender_id': senderId,
         'body': message,
+        'attachment_url': attachmentUrl,
         'created_at': now,
       });
       final conversation = await _supabaseClient
@@ -184,6 +211,64 @@ class SupabaseConversationDataSource implements ConversationDataSource {
       debugPrint(
         '❌ [ConversationDataSource] markConversationRead error: $error',
       );
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteConversation({
+    required String conversationId,
+    required String userId,
+  }) async {
+    try {
+      final conversation = await _supabaseClient
+          .from(_table)
+          .select('buyer_id')
+          .eq('id', conversationId)
+          .maybeSingle();
+      if (conversation == null) return;
+
+      final column = conversation['buyer_id'] == userId
+          ? 'buyer_deleted_at'
+          : 'seller_deleted_at';
+      await _supabaseClient
+          .from(_table)
+          .update({column: DateTime.now().toUtc().toIso8601String()})
+          .eq('id', conversationId);
+    } catch (error) {
+      debugPrint('❌ [ConversationDataSource] deleteConversation error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> uploadAttachment({
+    required String userId,
+    required String conversationId,
+    required Uint8List bytes,
+    required String fileExtension,
+  }) async {
+    try {
+      final extension = fileExtension.toLowerCase().replaceAll('.', '');
+      final safeExtension = extension.isEmpty ? 'jpg' : extension;
+      final path =
+          '$userId/$conversationId/${DateTime.now().microsecondsSinceEpoch}.$safeExtension';
+      await _supabaseClient.storage
+          .from(_attachmentsBucket)
+          .uploadBinary(
+            path,
+            bytes,
+            fileOptions: FileOptions(
+              contentType: safeExtension == 'jpg'
+                  ? 'image/jpeg'
+                  : 'image/$safeExtension',
+            ),
+          );
+      return _supabaseClient.storage
+          .from(_attachmentsBucket)
+          .getPublicUrl(path);
+    } catch (error) {
+      debugPrint('❌ [ConversationDataSource] uploadAttachment error: $error');
       rethrow;
     }
   }
@@ -269,10 +354,20 @@ class PreviewConversationDataSource implements ConversationDataSource {
     return _controllerFor(userId).stream.map(
       (rows) => rows
           .where(
-            (row) => row['buyer_id'] == userId || row['seller_id'] == userId,
+            (row) =>
+                (row['buyer_id'] == userId || row['seller_id'] == userId) &&
+                _isVisibleFor(row, userId),
           )
           .toList(growable: false),
     );
+  }
+
+  bool _isVisibleFor(Map<String, dynamic> row, String userId) {
+    final isBuyer = row['buyer_id'] == userId;
+    final deletedAt = isBuyer
+        ? row['buyer_deleted_at']
+        : row['seller_deleted_at'];
+    return deletedAt == null;
   }
 
   @override
@@ -332,6 +427,7 @@ class PreviewConversationDataSource implements ConversationDataSource {
     required String conversationId,
     required String senderId,
     required String message,
+    String attachmentUrl = '',
   }) async {
     final now = DateTime.now().toIso8601String();
     for (final controller in _controllers.values) {
@@ -361,9 +457,41 @@ class PreviewConversationDataSource implements ConversationDataSource {
       'conversation_id': conversationId,
       'sender_id': senderId,
       'body': message,
+      'attachment_url': attachmentUrl,
       'created_at': now,
     });
     _messagesFor(conversationId).add(messages);
+  }
+
+  @override
+  Future<void> deleteConversation({
+    required String conversationId,
+    required String userId,
+  }) async {
+    for (final controller in _controllers.values) {
+      final rows = [...controller.value];
+      final index = rows.indexWhere((row) => row['id'] == conversationId);
+      if (index < 0) continue;
+      final isBuyer = rows[index]['buyer_id'] == userId;
+      rows[index] = {
+        ...rows[index],
+        if (isBuyer)
+          'buyer_deleted_at': DateTime.now().toUtc().toIso8601String()
+        else
+          'seller_deleted_at': DateTime.now().toUtc().toIso8601String(),
+      };
+      controller.add(rows);
+    }
+  }
+
+  @override
+  Future<String> uploadAttachment({
+    required String userId,
+    required String conversationId,
+    required Uint8List bytes,
+    required String fileExtension,
+  }) async {
+    return '';
   }
 
   @override

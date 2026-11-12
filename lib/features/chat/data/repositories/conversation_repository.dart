@@ -22,11 +22,24 @@ abstract class ConversationRepository {
     required String conversationId,
     required String senderId,
     required String message,
+    String attachmentUrl = '',
   });
 
   Future<void> markConversationRead({
     required String conversationId,
     required String userId,
+  });
+
+  Future<void> deleteConversation({
+    required String conversationId,
+    required String userId,
+  });
+
+  Future<String> uploadAttachment({
+    required String userId,
+    required String conversationId,
+    required Uint8List bytes,
+    required String fileExtension,
   });
 }
 
@@ -91,12 +104,14 @@ class ConversationRepositoryImpl implements ConversationRepository {
     required String conversationId,
     required String senderId,
     required String message,
+    String attachmentUrl = '',
   }) async {
     try {
       await _dataSource.sendMessageToConversation(
         conversationId: conversationId,
         senderId: senderId,
         message: message,
+        attachmentUrl: attachmentUrl,
       );
     } catch (error) {
       debugPrint(
@@ -120,6 +135,42 @@ class ConversationRepositoryImpl implements ConversationRepository {
       debugPrint(
         '❌ [ConversationRepository] markConversationRead error: $error',
       );
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> deleteConversation({
+    required String conversationId,
+    required String userId,
+  }) async {
+    try {
+      await _dataSource.deleteConversation(
+        conversationId: conversationId,
+        userId: userId,
+      );
+    } catch (error) {
+      debugPrint('❌ [ConversationRepository] deleteConversation error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> uploadAttachment({
+    required String userId,
+    required String conversationId,
+    required Uint8List bytes,
+    required String fileExtension,
+  }) async {
+    try {
+      return await _dataSource.uploadAttachment(
+        userId: userId,
+        conversationId: conversationId,
+        bytes: bytes,
+        fileExtension: fileExtension,
+      );
+    } catch (error) {
+      debugPrint('❌ [ConversationRepository] uploadAttachment error: $error');
       rethrow;
     }
   }
@@ -160,6 +211,7 @@ class ConversationRepositoryImpl implements ConversationRepository {
       conversationId: raw['conversation_id'] as String? ?? '',
       senderId: raw['sender_id'] as String? ?? '',
       body: raw['body'] as String? ?? '',
+      attachmentUrl: raw['attachment_url'] as String? ?? '',
       createdAt:
           DateTime.tryParse(raw['created_at'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
