@@ -44,9 +44,14 @@ class _OnboardingViewState extends State<_OnboardingView> {
         body: l10n.onboardingSlide2Body,
       ),
       _OnboardingPageData(
-        icon: Icons.notifications_active_outlined,
+        icon: Icons.apps_rounded,
         title: l10n.onboardingSlide3Title,
         body: l10n.onboardingSlide3Body,
+      ),
+      _OnboardingPageData(
+        icon: Icons.notifications_active_outlined,
+        title: l10n.onboardingSlide4Title,
+        body: l10n.onboardingSlide4Body,
       ),
     ];
 

@@ -3407,7 +3407,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide1Body.
   ///
   /// In pl, this message translates to:
-  /// **'Rzeczy dla dzieci z odbiorem w Twojej dzielnicy - bez wysyłki i kurierów.'**
+  /// **'Znajdź rzeczy dla dzieci w swojej dzielnicy i sprzedaj to, czego już nie potrzebujesz - bez wysyłki i kurierów.'**
   String get onboardingSlide1Body;
 
   /// No description provided for @onboardingSlide2Title.
@@ -3425,14 +3425,26 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide3Title.
   ///
   /// In pl, this message translates to:
-  /// **'Bądź na bieżąco'**
+  /// **'Wszystko dla rodziny w jednym miejscu'**
   String get onboardingSlide3Title;
 
   /// No description provided for @onboardingSlide3Body.
   ///
   /// In pl, this message translates to:
-  /// **'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.'**
+  /// **'Po opłacie Pro odblokujesz: Pogaduchy, Sklepy Stacjonarne, Atrakcje, Opiekę Zdrowotną, Nianie, Wydarzenia, Korepetycje, Edukację i Zajęcia Dodatkowe.'**
   String get onboardingSlide3Body;
+
+  /// No description provided for @onboardingSlide4Title.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bądź na bieżąco'**
+  String get onboardingSlide4Title;
+
+  /// No description provided for @onboardingSlide4Body.
+  ///
+  /// In pl, this message translates to:
+  /// **'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.'**
+  String get onboardingSlide4Body;
 
   /// No description provided for @listingSubcategoryPolishOnlyNote.
   ///

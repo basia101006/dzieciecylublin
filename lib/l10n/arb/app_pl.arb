@@ -692,10 +692,12 @@
   "onboardingNext": "Dalej",
   "onboardingStart": "Zaczynamy",
   "onboardingSlide1Title": "Kupuj i sprzedawaj lokalnie",
-  "onboardingSlide1Body": "Rzeczy dla dzieci z odbiorem w Twojej dzielnicy - bez wysyłki i kurierów.",
+  "onboardingSlide1Body": "Znajdź rzeczy dla dzieci w swojej dzielnicy i sprzedaj to, czego już nie potrzebujesz - bez wysyłki i kurierów.",
   "onboardingSlide2Title": "Oddawaj to, z czego dzieci wyrosły",
   "onboardingSlide2Body": "Znajdź dom dla ubrań, zabawek i sprzętu, zamiast trzymać je w szafie.",
-  "onboardingSlide3Title": "Bądź na bieżąco",
-  "onboardingSlide3Body": "Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.",
+  "onboardingSlide3Title": "Wszystko dla rodziny w jednym miejscu",
+  "onboardingSlide3Body": "Po opłacie Pro odblokujesz: Pogaduchy, Sklepy Stacjonarne, Atrakcje, Opiekę Zdrowotną, Nianie, Wydarzenia, Korepetycje, Edukację i Zajęcia Dodatkowe.",
+  "onboardingSlide4Title": "Bądź na bieżąco",
+  "onboardingSlide4Body": "Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.",
   "listingSubcategoryPolishOnlyNote": "Nazwy podkategorii są na razie dostępne tylko po polsku."
 }

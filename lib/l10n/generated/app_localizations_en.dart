@@ -1801,7 +1801,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingSlide1Body =>
-      'Kids\' items picked up in your neighbourhood - no shipping or couriers.';
+      'Find kids\' items in your neighbourhood and sell what you no longer need - no shipping or couriers.';
 
   @override
   String get onboardingSlide2Title => 'Pass on what your kids outgrew';
@@ -1811,10 +1811,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Find a new home for clothes, toys and gear instead of keeping them in the closet.';
 
   @override
-  String get onboardingSlide3Title => 'Stay in the loop';
+  String get onboardingSlide3Title => 'Everything for your family in one place';
 
   @override
   String get onboardingSlide3Body =>
+      'With Pro you unlock Chatter, Local Shops, Attractions, Healthcare, Nannies, Events, Tutoring, Education and Extracurricular Activities.';
+
+  @override
+  String get onboardingSlide4Title => 'Stay in the loop';
+
+  @override
+  String get onboardingSlide4Body =>
       'Follow searches and get notified when something for you appears.';
 
   @override

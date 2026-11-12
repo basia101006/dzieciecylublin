@@ -1812,7 +1812,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onboardingSlide1Body =>
-      'Rzeczy dla dzieci z odbiorem w Twojej dzielnicy - bez wysyłki i kurierów.';
+      'Znajdź rzeczy dla dzieci w swojej dzielnicy i sprzedaj to, czego już nie potrzebujesz - bez wysyłki i kurierów.';
 
   @override
   String get onboardingSlide2Title => 'Oddawaj to, z czego dzieci wyrosły';
@@ -1822,10 +1822,17 @@ class AppLocalizationsPl extends AppLocalizations {
       'Znajdź dom dla ubrań, zabawek i sprzętu, zamiast trzymać je w szafie.';
 
   @override
-  String get onboardingSlide3Title => 'Bądź na bieżąco';
+  String get onboardingSlide3Title => 'Wszystko dla rodziny w jednym miejscu';
 
   @override
   String get onboardingSlide3Body =>
+      'Po opłacie Pro odblokujesz: Pogaduchy, Sklepy Stacjonarne, Atrakcje, Opiekę Zdrowotną, Nianie, Wydarzenia, Korepetycje, Edukację i Zajęcia Dodatkowe.';
+
+  @override
+  String get onboardingSlide4Title => 'Bądź na bieżąco';
+
+  @override
+  String get onboardingSlide4Body =>
       'Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.';
 
   @override
