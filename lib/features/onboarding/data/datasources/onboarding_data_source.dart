@@ -9,7 +9,9 @@ abstract class OnboardingDataSource {
 
 @LazySingleton(as: OnboardingDataSource)
 class OnboardingDataSourceImpl implements OnboardingDataSource {
-  static const _completedKey = 'dzieciecylublin__onboarding_completed';
+  // Bumped to v2 when the slide content changed, so existing installs see the
+  // new onboarding instead of silently skipping it.
+  static const _completedKey = 'dzieciecylublin__onboarding_completed_v2';
 
   @override
   Future<bool> isCompleted() async {

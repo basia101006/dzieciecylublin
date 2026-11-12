@@ -27,83 +27,76 @@ class AppGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<SessionCubit, SessionState>(
-      builder: (context, session) {
-        if (session.isInitial) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-
-        if (session.isUnauthenticated) {
-          return const _UnauthenticatedGate();
-        }
-
-        if (session.errorKeyOrNull != null) {
-          if (session.errorKeyOrNull == 'shared_users_setup_required') {
-            return const SharedUsersSetupRequiredScreen();
-          }
-
-          return _SessionErrorScreen(
-            errorKey: session.errorKeyOrNull!,
-            onRetry: () => context.read<SessionCubit>().refresh(),
-          );
-        }
-
-        // ValueKey(userId): switching to a DIFFERENT account swaps the key,
-        // so Flutter tears down the whole Home subtree and every per-screen
-        // cubit/cache of the previous user dies naturally. A guest upgrade
-        // keeps the same userId => same key => nothing is torn down and the
-        // user stays exactly where they were.
-        return KeyedSubtree(
-          key: ValueKey(session.userIdOrNull),
-          child: HomeScreen(
-            isPro: session.isProOrNull == true,
-            onOpenSales: () => _pushScreen(context, const _SalesScreen()),
-            onOpenGive: () => _pushScreen(
-              context,
-              const _SalesScreen(mode: ListingMode.give),
-            ),
-            onOpenBuy: () =>
-                _pushScreen(context, const _SalesScreen(mode: ListingMode.buy)),
-            onOpenPaidModule: (module) => _openPaidModule(context, module),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// Shows first-launch onboarding once, then falls back to the login screen.
-/// The onboarding flag is local to the device, so it also runs before the
-/// anonymous guest session is created.
-class _UnauthenticatedGate extends StatelessWidget {
-  const _UnauthenticatedGate();
-
-  @override
-  Widget build(BuildContext context) {
+    // Onboarding is device-scoped and runs before the session check: a restored
+    // guest session must not hide the first-launch slides.
     return BlocProvider<OnboardingCubit>(
       create: (_) => getIt<OnboardingCubit>(),
       child: BlocBuilder<OnboardingCubit, OnboardingState>(
-        builder: (context, state) {
-          if (state.isLoading) {
+        builder: (context, onboarding) {
+          if (onboarding.isLoading) {
             return const Scaffold(
               body: Center(child: CircularProgressIndicator()),
             );
           }
 
-          if (state.errorKey != null) {
+          if (onboarding.errorKey != null) {
             return _SessionErrorScreen(
-              errorKey: state.errorKey!,
+              errorKey: onboarding.errorKey!,
               onRetry: () => context.read<OnboardingCubit>().retry(),
             );
           }
 
-          if (state.isCompleted) {
-            return const LoginScreen();
+          if (!onboarding.isCompleted) {
+            return const OnboardingScreen();
           }
 
-          return const OnboardingScreen();
+          return BlocBuilder<SessionCubit, SessionState>(
+            builder: (context, session) {
+              if (session.isInitial) {
+                return const Scaffold(
+                  body: Center(child: CircularProgressIndicator()),
+                );
+              }
+
+              if (session.isUnauthenticated) {
+                return const LoginScreen();
+              }
+
+              if (session.errorKeyOrNull != null) {
+                if (session.errorKeyOrNull == 'shared_users_setup_required') {
+                  return const SharedUsersSetupRequiredScreen();
+                }
+
+                return _SessionErrorScreen(
+                  errorKey: session.errorKeyOrNull!,
+                  onRetry: () => context.read<SessionCubit>().refresh(),
+                );
+              }
+
+              // ValueKey(userId): switching to a DIFFERENT account swaps the
+              // key, so Flutter tears down the whole Home subtree and every
+              // per-screen cubit/cache of the previous user dies naturally. A
+              // guest upgrade keeps the same userId => same key => nothing is
+              // torn down and the user stays exactly where they were.
+              return KeyedSubtree(
+                key: ValueKey(session.userIdOrNull),
+                child: HomeScreen(
+                  isPro: session.isProOrNull == true,
+                  onOpenSales: () => _pushScreen(context, const _SalesScreen()),
+                  onOpenGive: () => _pushScreen(
+                    context,
+                    const _SalesScreen(mode: ListingMode.give),
+                  ),
+                  onOpenBuy: () => _pushScreen(
+                    context,
+                    const _SalesScreen(mode: ListingMode.buy),
+                  ),
+                  onOpenPaidModule: (module) =>
+                      _openPaidModule(context, module),
+                ),
+              );
+            },
+          );
         },
       ),
     );
