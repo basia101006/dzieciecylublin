@@ -66,12 +66,16 @@ import 'package:myapp/features/connectivity/presentation/cubit/connectivity_cubi
     as _i165;
 import 'package:myapp/features/listings/data/datasources/listing_data_source.dart'
     as _i837;
+import 'package:myapp/features/listings/data/datasources/listing_engagement_data_source.dart'
+    as _i282;
 import 'package:myapp/features/listings/data/datasources/listing_photo_data_source.dart'
     as _i148;
 import 'package:myapp/features/listings/data/datasources/listing_view_data_source.dart'
     as _i337;
 import 'package:myapp/features/listings/data/datasources/saved_search_data_source.dart'
     as _i731;
+import 'package:myapp/features/listings/data/repositories/listing_engagement_repository.dart'
+    as _i802;
 import 'package:myapp/features/listings/data/repositories/listing_photo_repository.dart'
     as _i830;
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart'
@@ -157,6 +161,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i337.ListingViewDataSource>(
       () => appModule.listingViewDataSource,
     );
+    gh.lazySingleton<_i282.ListingEngagementDataSource>(
+      () => appModule.listingEngagementDataSource,
+    );
     gh.lazySingleton<_i731.SavedSearchDataSource>(
       () => appModule.savedSearchDataSource,
     );
@@ -220,6 +227,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i305.ReviewPresenter>(
       () => _i305.AppReviewPresenter(gh<_i460.SharedPreferences>()),
     );
+    gh.lazySingleton<_i802.ListingEngagementRepository>(
+      () => _i802.ListingEngagementRepositoryImpl(
+        gh<_i282.ListingEngagementDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i953.ListingViewRepository>(
       () => _i953.ListingViewRepositoryImpl(gh<_i337.ListingViewDataSource>()),
     );
@@ -262,6 +274,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i894.SubscriptionRepository>(),
       ),
     );
+    gh.factoryParam<_i172.ListingSearchCubit, _i182.ListingMode, dynamic>(
+      (mode, _) => _i172.ListingSearchCubit(
+        mode,
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
+        gh<_i953.ListingViewRepository>(),
+        gh<_i802.ListingEngagementRepository>(),
+      ),
+    );
     gh.lazySingleton<_i165.ConnectivityCubit>(
       () => _i165.ConnectivityCubit(gh<_i220.ConnectivityRepository>()),
     );
@@ -302,14 +323,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
         gh<_i894.SubscriptionRepository>(),
-      ),
-    );
-    gh.factoryParam<_i172.ListingSearchCubit, _i182.ListingMode, dynamic>(
-      (mode, _) => _i172.ListingSearchCubit(
-        mode,
-        gh<_i526.SessionRepository>(),
-        gh<_i413.ListingRepository>(),
-        gh<_i953.ListingViewRepository>(),
       ),
     );
     gh.lazySingleton<_i463.ProfileCubit>(

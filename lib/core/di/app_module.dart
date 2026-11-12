@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../features/auth/data/datasources/auth_data_source.dart';
 import '../../features/chat/data/datasources/conversation_data_source.dart';
 import '../../features/listings/data/datasources/listing_data_source.dart';
+import '../../features/listings/data/datasources/listing_engagement_data_source.dart';
 import '../../features/listings/data/datasources/listing_photo_data_source.dart';
 import '../../features/listings/data/datasources/listing_view_data_source.dart';
 import '../../features/listings/data/datasources/saved_search_data_source.dart';
@@ -69,6 +70,12 @@ abstract class AppModule {
   ListingViewDataSource get listingViewDataSource => AppConfig.hasSupabaseKeys
       ? SupabaseListingViewDataSource(supabaseClient)
       : PreviewListingViewDataSource();
+
+  @lazySingleton
+  ListingEngagementDataSource get listingEngagementDataSource =>
+      AppConfig.hasSupabaseKeys
+      ? SupabaseListingEngagementDataSource(supabaseClient)
+      : PreviewListingEngagementDataSource();
 
   @lazySingleton
   SavedSearchDataSource get savedSearchDataSource => AppConfig.hasSupabaseKeys

@@ -7,11 +7,13 @@ import 'package:mocktail/mocktail.dart';
 import 'package:myapp/app/session/data/repositories/session_repository.dart';
 import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
+import 'package:myapp/features/listings/data/repositories/listing_engagement_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_view_repository.dart';
 import 'package:myapp/features/listings/models/listing_filters.dart';
 import 'package:myapp/features/listings/models/listing_mode.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
+import 'package:myapp/features/listings/models/listing_reservation.dart';
 import 'package:myapp/features/listings/models/listing_sort_option.dart';
 import 'package:myapp/features/listings/models/listing_view_mode.dart';
 import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.dart';
@@ -23,13 +25,19 @@ class _MockListingRepository extends Mock implements ListingRepository {}
 class _MockListingViewRepository extends Mock
     implements ListingViewRepository {}
 
+class _MockListingEngagementRepository extends Mock
+    implements ListingEngagementRepository {}
+
 void main() {
   late SessionRepository sessionRepository;
   late ListingRepository listingRepository;
   late ListingViewRepository listingViewRepository;
+  late ListingEngagementRepository listingEngagementRepository;
   late StreamController<List<ListingModel>> feedController;
   late StreamController<SessionStatusModel> sessionController;
   late StreamController<Set<String>> viewedController;
+  late StreamController<List<ListingReservation>> reservationsController;
+  late StreamController<Set<String>> watchedController;
 
   const authenticatedStatus = SessionStatusModel.authenticated(
     session: UserSessionModel(
@@ -106,9 +114,13 @@ void main() {
     sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
     listingViewRepository = _MockListingViewRepository();
+    listingEngagementRepository = _MockListingEngagementRepository();
     feedController = StreamController<List<ListingModel>>.broadcast();
     sessionController = StreamController<SessionStatusModel>.broadcast();
     viewedController = StreamController<Set<String>>.broadcast();
+    reservationsController =
+        StreamController<List<ListingReservation>>.broadcast();
+    watchedController = StreamController<Set<String>>.broadcast();
 
     when(
       () => listingRepository.watchNearbyListings(),
@@ -122,12 +134,40 @@ void main() {
     when(
       () => listingViewRepository.markViewed(any(), any()),
     ).thenAnswer((_) async {});
+    when(
+      () => listingEngagementRepository.watchReservations(any()),
+    ).thenAnswer((_) => reservationsController.stream);
+    when(
+      () => listingEngagementRepository.watchWatchedListingIds(any()),
+    ).thenAnswer((_) => watchedController.stream);
+    when(
+      () => listingEngagementRepository.reserve(
+        listingId: any(named: 'listingId'),
+        userId: any(named: 'userId'),
+        reservedUntil: any(named: 'reservedUntil'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => listingEngagementRepository.cancelReservation(
+        listingId: any(named: 'listingId'),
+        userId: any(named: 'userId'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => listingEngagementRepository.setWatched(
+        listingId: any(named: 'listingId'),
+        userId: any(named: 'userId'),
+        watched: any(named: 'watched'),
+      ),
+    ).thenAnswer((_) async {});
   });
 
   tearDown(() async {
     await feedController.close();
     await sessionController.close();
     await viewedController.close();
+    await reservationsController.close();
+    await watchedController.close();
   });
 
   ListingSearchCubit buildCubit() => ListingSearchCubit(
@@ -135,6 +175,7 @@ void main() {
     sessionRepository,
     listingRepository,
     listingViewRepository,
+    listingEngagementRepository,
   );
 
   ListingSearchCubit buildGiveAwayCubit() => ListingSearchCubit(
@@ -142,6 +183,7 @@ void main() {
     sessionRepository,
     listingRepository,
     listingViewRepository,
+    listingEngagementRepository,
   );
 
   ListingSearchCubit buildBuyCubit() => ListingSearchCubit(
@@ -149,6 +191,7 @@ void main() {
     sessionRepository,
     listingRepository,
     listingViewRepository,
+    listingEngagementRepository,
   );
 
   Future<void> authenticate() async {
@@ -571,6 +614,137 @@ void main() {
       expect: () => const [
         ListingSearchState(isLoading: false, errorKey: 'network_error'),
       ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'persists a reservation for the signed-in user',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        cubit.reserveListing('listing-1');
+        await pumpEventQueue();
+      },
+      verify: (_) {
+        verify(
+          () => listingEngagementRepository.reserve(
+            listingId: 'listing-1',
+            userId: 'user-1',
+            reservedUntil: any(named: 'reservedUntil'),
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'persists a cancelled reservation',
+      build: buildCubit,
+      seed: () => ListingSearchState(
+        reservations: {
+          'listing-1': DateTime.now().add(const Duration(hours: 5)),
+        },
+      ),
+      act: (cubit) async {
+        await authenticate();
+        cubit.cancelReservation('listing-1');
+        await pumpEventQueue();
+      },
+      verify: (_) {
+        verify(
+          () => listingEngagementRepository.cancelReservation(
+            listingId: 'listing-1',
+            userId: 'user-1',
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'persists the watchlist toggle',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        cubit.toggleWatched('listing-1');
+        await pumpEventQueue();
+      },
+      verify: (_) {
+        verify(
+          () => listingEngagementRepository.setWatched(
+            listingId: 'listing-1',
+            userId: 'user-1',
+            watched: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'loads persisted reservations for the signed-in user',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        reservationsController.add([
+          ListingReservation(
+            listingId: 'listing-1',
+            reservedUntil: DateTime.now().add(const Duration(hours: 6)),
+          ),
+        ]);
+        await pumpEventQueue();
+      },
+      verify: (cubit) {
+        expect(cubit.state.reservations.keys, ['listing-1']);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'ignores expired reservations from the stream',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        reservationsController.add([
+          ListingReservation(
+            listingId: 'listing-1',
+            reservedUntil: DateTime.now().subtract(const Duration(minutes: 1)),
+          ),
+        ]);
+        await pumpEventQueue();
+      },
+      verify: (cubit) => expect(cubit.state.reservations, isEmpty),
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'loads persisted watched listings for the signed-in user',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        watchedController.add({'listing-1', 'listing-2'});
+        await pumpEventQueue();
+      },
+      expect: () => const [
+        ListingSearchState(watchedIds: {'listing-1', 'listing-2'}),
+      ],
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'reverts a reservation when persisting fails',
+      setUp: () {
+        when(
+          () => listingEngagementRepository.reserve(
+            listingId: any(named: 'listingId'),
+            userId: any(named: 'userId'),
+            reservedUntil: any(named: 'reservedUntil'),
+          ),
+        ).thenThrow(Exception('boom'));
+      },
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        cubit.reserveListing('listing-1');
+        await pumpEventQueue();
+      },
+      verify: (cubit) {
+        expect(cubit.state.reservations, isEmpty);
+        expect(cubit.state.errorKey, 'unknown_error');
+      },
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(

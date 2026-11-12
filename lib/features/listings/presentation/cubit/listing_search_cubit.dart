@@ -8,12 +8,14 @@ import 'package:injectable/injectable.dart';
 import '../../../../app/session/data/repositories/session_repository.dart';
 import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
+import '../../data/repositories/listing_engagement_repository.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../data/repositories/listing_view_repository.dart';
 import '../../models/listing_filters.dart';
 import '../../models/listing_matcher.dart';
 import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
+import '../../models/listing_reservation.dart';
 import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
 
@@ -47,6 +49,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     this._sessionRepository,
     this._listingRepository,
     this._listingViewRepository,
+    this._listingEngagementRepository,
   ) : super(const ListingSearchState()) {
     _subscribeToFeed();
     _sessionSubscription = _sessionRepository.sessionStream.listen(
@@ -61,10 +64,13 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
   final ListingViewRepository _listingViewRepository;
+  final ListingEngagementRepository _listingEngagementRepository;
 
   StreamSubscription<List<ListingModel>>? _feedSubscription;
   StreamSubscription<SessionStatusModel>? _sessionSubscription;
   StreamSubscription<Set<String>>? _viewedSubscription;
+  StreamSubscription<List<ListingReservation>>? _reservationsSubscription;
+  StreamSubscription<Set<String>>? _watchedSubscription;
   List<ListingModel> _allListings = const [];
   String? _userId;
 
@@ -122,27 +128,94 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   static const reservationDuration = Duration(hours: 8);
 
   void reserveListing(String id) {
-    _emitResults(
+    final endsAt = DateTime.now().add(reservationDuration);
+    emit(
       state.copyWith(
-        reservations: {
-          ...state.reservations,
-          id: DateTime.now().add(reservationDuration),
-        },
+        reservations: {...state.reservations, id: endsAt},
+        errorKey: null,
       ),
     );
+    unawaited(_persistReservation(id, endsAt));
+  }
+
+  Future<void> _persistReservation(String id, DateTime endsAt) async {
+    final userId = _userId;
+    if (userId == null) return;
+    try {
+      await _listingEngagementRepository.reserve(
+        listingId: id,
+        userId: userId,
+        reservedUntil: endsAt,
+      );
+    } catch (error) {
+      debugPrint('❌ [ListingSearchCubit] reserve error: $error');
+      if (isClosed) return;
+      emit(
+        state.copyWith(
+          reservations: {...state.reservations}..remove(id),
+          errorKey: mapErrorToKey(error),
+        ),
+      );
+    }
   }
 
   void cancelReservation(String id) {
     if (!state.reservations.containsKey(id)) return;
-    _emitResults(
-      state.copyWith(reservations: {...state.reservations}..remove(id)),
+    emit(
+      state.copyWith(
+        reservations: {...state.reservations}..remove(id),
+        errorKey: null,
+      ),
     );
+    unawaited(_persistReservationCancel(id));
+  }
+
+  Future<void> _persistReservationCancel(String id) async {
+    final userId = _userId;
+    if (userId == null) return;
+    try {
+      await _listingEngagementRepository.cancelReservation(
+        listingId: id,
+        userId: userId,
+      );
+    } catch (error) {
+      debugPrint('❌ [ListingSearchCubit] cancelReservation error: $error');
+      if (isClosed) return;
+      emit(state.copyWith(errorKey: mapErrorToKey(error)));
+    }
   }
 
   void toggleWatched(String id) {
     final watchedIds = {...state.watchedIds};
-    if (!watchedIds.remove(id)) watchedIds.add(id);
-    _emitResults(state.copyWith(watchedIds: watchedIds));
+    final isWatched = !watchedIds.remove(id);
+    if (isWatched) watchedIds.add(id);
+    emit(state.copyWith(watchedIds: watchedIds, errorKey: null));
+    unawaited(_persistWatch(id, isWatched));
+  }
+
+  Future<void> _persistWatch(String id, bool watched) async {
+    final userId = _userId;
+    if (userId == null) return;
+    try {
+      await _listingEngagementRepository.setWatched(
+        listingId: id,
+        userId: userId,
+        watched: watched,
+      );
+    } catch (error) {
+      debugPrint('❌ [ListingSearchCubit] setWatched error: $error');
+      if (isClosed) return;
+      // Revert the optimistic toggle so the icon matches the server state.
+      final watchedIds = {...state.watchedIds};
+      if (watched) {
+        watchedIds.remove(id);
+      } else {
+        watchedIds.add(id);
+      }
+      emit(
+        state.copyWith(watchedIds: watchedIds, errorKey: mapErrorToKey(error)),
+      );
+    }
   }
 
   /// Marks the listing as viewed by the current user. The badge appears
@@ -168,10 +241,22 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     _userId = userId;
     _viewedSubscription?.cancel();
     _viewedSubscription = null;
+    _reservationsSubscription?.cancel();
+    _reservationsSubscription = null;
+    _watchedSubscription?.cancel();
+    _watchedSubscription = null;
 
     if (userId == null) {
-      if (state.viewedIds.isNotEmpty) {
-        emit(state.copyWith(viewedIds: const <String>{}));
+      if (state.viewedIds.isNotEmpty ||
+          state.reservations.isNotEmpty ||
+          state.watchedIds.isNotEmpty) {
+        emit(
+          state.copyWith(
+            viewedIds: const <String>{},
+            reservations: const <String, DateTime>{},
+            watchedIds: const <String>{},
+          ),
+        );
       }
       return;
     }
@@ -185,6 +270,40 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
           },
           onError: (Object error, StackTrace stackTrace) {
             debugPrint('❌ [ListingSearchCubit] viewed stream error: $error');
+          },
+        );
+
+    _reservationsSubscription = _listingEngagementRepository
+        .watchReservations(userId)
+        .listen(
+          (reservations) {
+            final now = DateTime.now();
+            emit(
+              state.copyWith(
+                reservations: {
+                  for (final reservation in reservations)
+                    if (reservation.isActiveAt(now))
+                      reservation.listingId: reservation.reservedUntil,
+                },
+              ),
+            );
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint(
+              '❌ [ListingSearchCubit] reservations stream error: $error',
+            );
+          },
+        );
+
+    _watchedSubscription = _listingEngagementRepository
+        .watchWatchedListingIds(userId)
+        .listen(
+          (ids) {
+            if (setEquals(ids, state.watchedIds)) return;
+            emit(state.copyWith(watchedIds: ids));
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint('❌ [ListingSearchCubit] watched stream error: $error');
           },
         );
   }
@@ -281,6 +400,8 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     _feedSubscription?.cancel();
     _sessionSubscription?.cancel();
     _viewedSubscription?.cancel();
+    _reservationsSubscription?.cancel();
+    _watchedSubscription?.cancel();
     return super.close();
   }
 }
