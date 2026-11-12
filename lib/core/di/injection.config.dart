@@ -20,6 +20,14 @@ import 'package:myapp/app/locale/data/repositories/app_locale_repository.dart'
     as _i910;
 import 'package:myapp/app/locale/presentation/cubit/app_locale_cubit.dart'
     as _i686;
+import 'package:myapp/app/moderation/data/datasources/moderation_data_source.dart'
+    as _i563;
+import 'package:myapp/app/moderation/data/repositories/moderation_repository.dart'
+    as _i217;
+import 'package:myapp/app/moderation/presentation/cubit/blocked_user_cubit.dart'
+    as _i1031;
+import 'package:myapp/app/moderation/presentation/cubit/report_cubit.dart'
+    as _i207;
 import 'package:myapp/app/notifications/presentation/cubit/notifications_cubit.dart'
     as _i463;
 import 'package:myapp/app/paywall/presentation/paywall_presenter.dart' as _i300;
@@ -142,6 +150,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i161.InternetConnection>(
       () => appModule.internetConnection,
     );
+    gh.lazySingleton<_i563.ModerationDataSource>(
+      () => appModule.moderationDataSource,
+    );
     gh.lazySingleton<_i538.AuthDataSource>(() => appModule.authDataSource);
     gh.lazySingleton<_i381.SharedUserDataSource>(
       () => appModule.sharedUserDataSource,
@@ -178,6 +189,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i138.SubscriptionDataSource>(
       () => appModule.subscriptionDataSource,
+    );
+    gh.lazySingleton<_i217.ModerationRepository>(
+      () => _i217.ModerationRepositoryImpl(gh<_i563.ModerationDataSource>()),
     );
     gh.lazySingleton<_i830.ListingPhotoRepository>(
       () =>
@@ -283,6 +297,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i802.ListingEngagementRepository>(),
       ),
     );
+    gh.factory<_i56.ChatCubit>(
+      () => _i56.ChatCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i981.ConversationRepository>(),
+        gh<_i217.ModerationRepository>(),
+      ),
+    );
     gh.lazySingleton<_i165.ConnectivityCubit>(
       () => _i165.ConnectivityCubit(gh<_i220.ConnectivityRepository>()),
     );
@@ -307,16 +328,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i801.NotificationPreferencesRepository>(),
       ),
     );
-    gh.factory<_i56.ChatCubit>(
-      () => _i56.ChatCubit(
-        gh<_i526.SessionRepository>(),
-        gh<_i981.ConversationRepository>(),
-      ),
-    );
     gh.factory<_i515.ListingContactCubit>(
       () => _i515.ListingContactCubit(
         gh<_i526.SessionRepository>(),
         gh<_i981.ConversationRepository>(),
+      ),
+    );
+    gh.factory<_i207.ReportCubit>(
+      () => _i207.ReportCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i217.ModerationRepository>(),
       ),
     );
     gh.factory<_i639.AccountActionsCubit>(
@@ -364,6 +385,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i526.SessionRepository>(),
         gh<_i413.ListingRepository>(),
         gh<_i830.ListingPhotoRepository>(),
+      ),
+    );
+    gh.factoryParam<_i1031.BlockedUserCubit, String, dynamic>(
+      (blockedUserId, _) => _i1031.BlockedUserCubit(
+        blockedUserId,
+        gh<_i526.SessionRepository>(),
+        gh<_i217.ModerationRepository>(),
       ),
     );
     gh.factory<_i11.SavedSearchesCubit>(

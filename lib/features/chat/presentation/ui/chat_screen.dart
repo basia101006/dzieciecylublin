@@ -62,10 +62,17 @@ class _ChatView extends StatelessWidget {
               );
             }
 
-            final current = state.conversations
+            final visible = state.conversations
+                .where(
+                  (conversation) => !state.blockedUserIds.contains(
+                    conversation.peerId(state.userId),
+                  ),
+                )
+                .toList(growable: false);
+            final current = visible
                 .where((conversation) => !conversation.isArchived)
                 .toList(growable: false);
-            final archived = state.conversations
+            final archived = visible
                 .where((conversation) => conversation.isArchived)
                 .toList(growable: false);
 
@@ -121,6 +128,9 @@ class _ConversationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final userId = context.select<ChatCubit, String>(
+      (cubit) => cubit.state.userId,
+    );
     final peerName = conversation.peerName.trim().isEmpty
         ? l10n.chatSellerFallbackName
         : conversation.peerName;
@@ -128,7 +138,10 @@ class _ConversationTile extends StatelessWidget {
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => ChatThreadScreen(conversation: conversation),
+          builder: (_) => ChatThreadScreen(
+            conversation: conversation,
+            peerId: conversation.peerId(userId),
+          ),
         ),
       ),
       child: Container(

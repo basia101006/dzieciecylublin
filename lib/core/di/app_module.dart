@@ -3,6 +3,7 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../app/moderation/data/datasources/moderation_data_source.dart';
 import '../../features/auth/data/datasources/auth_data_source.dart';
 import '../../features/chat/data/datasources/conversation_data_source.dart';
 import '../../features/listings/data/datasources/listing_data_source.dart';
@@ -31,6 +32,11 @@ abstract class AppModule {
 
   @lazySingleton
   InternetConnection get internetConnection => InternetConnection();
+
+  @lazySingleton
+  ModerationDataSource get moderationDataSource => AppConfig.hasSupabaseKeys
+      ? SupabaseModerationDataSource(supabaseClient)
+      : PreviewModerationDataSource();
 
   /// Uses real Supabase when API keys are configured. Before the `supabase`
   /// course stage, falls back to preview sources so Home/auth/profile UI can

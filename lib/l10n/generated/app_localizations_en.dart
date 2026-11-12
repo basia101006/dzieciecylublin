@@ -1682,4 +1682,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationChannelOff => 'Off';
+
+  @override
+  String get reportDialogTitleListing => 'Report listing';
+
+  @override
+  String get reportDialogTitleUser => 'Report user';
+
+  @override
+  String get reportDialogTitleMessage => 'Report message';
+
+  @override
+  String get reportReasonLabel => 'Reason';
+
+  @override
+  String get reportReasonSpam => 'Spam';
+
+  @override
+  String get reportReasonProhibited => 'Prohibited item';
+
+  @override
+  String get reportReasonFraud => 'Fraud';
+
+  @override
+  String get reportReasonOffensive => 'Offensive content';
+
+  @override
+  String get reportReasonOther => 'Other reason';
+
+  @override
+  String get reportDetailsLabel => 'Details (optional)';
+
+  @override
+  String get reportDetailsHint => 'Describe what is wrong';
+
+  @override
+  String get reportSubmitButton => 'Send report';
+
+  @override
+  String get reportSuccess => 'Thank you, the report was sent.';
+
+  @override
+  String get listingShareTooltip => 'Share';
+
+  @override
+  String get listingMoreActionsTooltip => 'More options';
+
+  @override
+  String get listingReportAction => 'Report listing';
+
+  @override
+  String get chatThreadActionsTooltip => 'Conversation options';
+
+  @override
+  String get chatReportPeerAction => 'Report user';
+
+  @override
+  String get chatBlockPeerAction => 'Block';
+
+  @override
+  String get chatUnblockPeerAction => 'Unblock';
+
+  @override
+  String get chatBlockConfirmTitle => 'Block this user?';
+
+  @override
+  String get chatBlockConfirmBody =>
+      'This person will not be able to message you.';
+
+  @override
+  String get chatBlockConfirmButton => 'Block';
+
+  @override
+  String get chatBlockSuccess => 'User blocked.';
+
+  @override
+  String get chatUnblockSuccess => 'User unblocked.';
+
+  @override
+  String get chatDeleteConversationAction => 'Delete conversation';
+
+  @override
+  String get chatDeleteConversationConfirmTitle => 'Delete conversation?';
+
+  @override
+  String get chatDeleteConversationConfirmBody =>
+      'The conversation will disappear from your list. The other person still sees the messages.';
+
+  @override
+  String get chatDeleteConversationConfirmButton => 'Delete';
+
+  @override
+  String get chatDeleteConversationSuccess => 'Conversation deleted.';
+
+  @override
+  String get chatAttachPhotoTooltip => 'Add photo';
+
+  @override
+  String get chatAttachmentUploadFailed => 'Could not send the photo.';
+
+  @override
+  String get chatPhotoMessageLabel => 'Photo';
+
+  @override
+  String get errorMessageBlocked => 'You cannot message this user.';
 }

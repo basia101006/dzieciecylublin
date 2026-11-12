@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:myapp/app/moderation/data/repositories/moderation_repository.dart';
 import 'package:myapp/app/session/data/repositories/session_repository.dart';
 import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
@@ -15,11 +16,15 @@ class _MockSessionRepository extends Mock implements SessionRepository {}
 class _MockConversationRepository extends Mock
     implements ConversationRepository {}
 
+class _MockModerationRepository extends Mock implements ModerationRepository {}
+
 void main() {
   late SessionRepository sessionRepository;
   late ConversationRepository conversationRepository;
+  late ModerationRepository moderationRepository;
   late StreamController<SessionStatusModel> sessionController;
   late StreamController<List<ConversationModel>> conversationsController;
+  late StreamController<Set<String>> blockedUsersController;
 
   const authenticatedStatus = SessionStatusModel.authenticated(
     session: UserSessionModel(
@@ -43,9 +48,11 @@ void main() {
   setUp(() {
     sessionRepository = _MockSessionRepository();
     conversationRepository = _MockConversationRepository();
+    moderationRepository = _MockModerationRepository();
     sessionController = StreamController<SessionStatusModel>.broadcast();
     conversationsController =
         StreamController<List<ConversationModel>>.broadcast();
+    blockedUsersController = StreamController<Set<String>>.broadcast();
 
     when(
       () => sessionRepository.sessionStream,
@@ -53,15 +60,22 @@ void main() {
     when(
       () => conversationRepository.watchConversations(any()),
     ).thenAnswer((_) => conversationsController.stream);
+    when(
+      () => moderationRepository.watchBlockedUserIds(any()),
+    ).thenAnswer((_) => blockedUsersController.stream);
   });
 
   tearDown(() async {
     await sessionController.close();
     await conversationsController.close();
+    await blockedUsersController.close();
   });
 
-  ChatCubit buildCubit() =>
-      ChatCubit(sessionRepository, conversationRepository);
+  ChatCubit buildCubit() => ChatCubit(
+    sessionRepository,
+    conversationRepository,
+    moderationRepository,
+  );
 
   Future<void> authenticate(ChatCubit cubit) async {
     sessionController.add(authenticatedStatus);
@@ -78,8 +92,12 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       },
       expect: () => [
-        const ChatState(isLoading: true),
-        ChatState(isLoading: false, conversations: [conversation]),
+        const ChatState(userId: 'user-1'),
+        ChatState(
+          isLoading: false,
+          userId: 'user-1',
+          conversations: [conversation],
+        ),
       ],
     );
 
@@ -92,8 +110,12 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       },
       expect: () => const [
-        ChatState(isLoading: true),
-        ChatState(isLoading: false, errorKey: 'network_error'),
+        ChatState(userId: 'user-1'),
+        ChatState(
+          isLoading: false,
+          userId: 'user-1',
+          errorKey: 'network_error',
+        ),
       ],
     );
 
@@ -109,9 +131,27 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       },
       expect: () => [
-        const ChatState(isLoading: true),
-        ChatState(isLoading: false, conversations: [conversation]),
+        const ChatState(userId: 'user-1'),
+        ChatState(
+          isLoading: false,
+          userId: 'user-1',
+          conversations: [conversation],
+        ),
         const ChatState(isLoading: false),
+      ],
+    );
+
+    blocTest<ChatCubit, ChatState>(
+      'tracks blocked users so the UI can hide their conversations',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate(cubit);
+        blockedUsersController.add({'blocked-1'});
+        await Future<void>.delayed(Duration.zero);
+      },
+      skip: 1,
+      expect: () => [
+        const ChatState(userId: 'user-1', blockedUserIds: {'blocked-1'}),
       ],
     );
 

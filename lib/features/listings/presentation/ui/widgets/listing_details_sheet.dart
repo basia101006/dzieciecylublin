@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../../app/moderation/models/report_target_type.dart';
+import '../../../../../app/moderation/presentation/ui/report_dialog.dart';
 import '../../../../../core/di/injection.dart';
 import '../../../../../l10n/l10n.dart';
 import '../../../../../shared/error_messages.dart';
@@ -120,6 +123,25 @@ class _ListingDetailsView extends StatelessWidget {
                     ),
                   ),
                   IconButton(
+                    icon: const Icon(Icons.share_outlined),
+                    tooltip: l10n.listingShareTooltip,
+                    onPressed: () => _share(context),
+                  ),
+                  PopupMenuButton<String>(
+                    tooltip: l10n.listingMoreActionsTooltip,
+                    onSelected: (_) => showReportDialog(
+                      context,
+                      targetType: ReportTargetType.listing,
+                      targetId: listing.id,
+                    ),
+                    itemBuilder: (context) => [
+                      PopupMenuItem(
+                        value: 'report',
+                        child: Text(l10n.listingReportAction),
+                      ),
+                    ],
+                  ),
+                  IconButton(
                     icon: const Icon(Icons.close),
                     tooltip: l10n.closeButtonLabel,
                     onPressed: () => Navigator.of(context).pop(),
@@ -168,6 +190,20 @@ class _ListingDetailsView extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _share(BuildContext context) async {
+    final l10n = context.l10n;
+    final priceLine = listing.pricePln > 0
+        ? '\n${l10n.listingPriceLabel(listing.pricePln.toString())}'
+        : '';
+    try {
+      await SharePlus.instance.share(
+        ShareParams(text: '${listing.title}$priceLine\n${listing.district}'),
+      );
+    } catch (error) {
+      debugPrint('❌ [ListingDetailsSheet] share error: $error');
+    }
   }
 }
 

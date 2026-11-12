@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ChatState implements DiagnosticableTreeMixin {
 
- bool get isLoading; List<ConversationModel> get conversations; String? get errorKey;
+ bool get isLoading; String get userId; List<ConversationModel> get conversations; Set<String> get blockedUserIds; String? get errorKey;
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,21 +26,21 @@ $ChatStateCopyWith<ChatState> get copyWith => _$ChatStateCopyWithImpl<ChatState>
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'ChatState'))
-    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('conversations', conversations))..add(DiagnosticsProperty('errorKey', errorKey));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('conversations', conversations))..add(DiagnosticsProperty('blockedUserIds', blockedUserIds))..add(DiagnosticsProperty('errorKey', errorKey));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.conversations, conversations)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.userId, userId) || other.userId == userId)&&const DeepCollectionEquality().equals(other.conversations, conversations)&&const DeepCollectionEquality().equals(other.blockedUserIds, blockedUserIds)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,const DeepCollectionEquality().hash(conversations),errorKey);
+int get hashCode => Object.hash(runtimeType,isLoading,userId,const DeepCollectionEquality().hash(conversations),const DeepCollectionEquality().hash(blockedUserIds),errorKey);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ChatState(isLoading: $isLoading, conversations: $conversations, errorKey: $errorKey)';
+  return 'ChatState(isLoading: $isLoading, userId: $userId, conversations: $conversations, blockedUserIds: $blockedUserIds, errorKey: $errorKey)';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ChatStateCopyWith<$Res>  {
   factory $ChatStateCopyWith(ChatState value, $Res Function(ChatState) _then) = _$ChatStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, List<ConversationModel> conversations, String? errorKey
+ bool isLoading, String userId, List<ConversationModel> conversations, Set<String> blockedUserIds, String? errorKey
 });
 
 
@@ -68,11 +68,13 @@ class _$ChatStateCopyWithImpl<$Res>
 
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? conversations = null,Object? errorKey = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? userId = null,Object? conversations = null,Object? blockedUserIds = null,Object? errorKey = freezed,}) {
   return _then(_self.copyWith(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,conversations: null == conversations ? _self.conversations : conversations // ignore: cast_nullable_to_non_nullable
-as List<ConversationModel>,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
+as bool,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,conversations: null == conversations ? _self.conversations : conversations // ignore: cast_nullable_to_non_nullable
+as List<ConversationModel>,blockedUserIds: null == blockedUserIds ? _self.blockedUserIds : blockedUserIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -158,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  List<ConversationModel> conversations,  String? errorKey)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  String userId,  List<ConversationModel> conversations,  Set<String> blockedUserIds,  String? errorKey)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChatState() when $default != null:
-return $default(_that.isLoading,_that.conversations,_that.errorKey);case _:
+return $default(_that.isLoading,_that.userId,_that.conversations,_that.blockedUserIds,_that.errorKey);case _:
   return orElse();
 
 }
@@ -179,10 +181,10 @@ return $default(_that.isLoading,_that.conversations,_that.errorKey);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  List<ConversationModel> conversations,  String? errorKey)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  String userId,  List<ConversationModel> conversations,  Set<String> blockedUserIds,  String? errorKey)  $default,) {final _that = this;
 switch (_that) {
 case _ChatState():
-return $default(_that.isLoading,_that.conversations,_that.errorKey);case _:
+return $default(_that.isLoading,_that.userId,_that.conversations,_that.blockedUserIds,_that.errorKey);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +201,10 @@ return $default(_that.isLoading,_that.conversations,_that.errorKey);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  List<ConversationModel> conversations,  String? errorKey)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  String userId,  List<ConversationModel> conversations,  Set<String> blockedUserIds,  String? errorKey)?  $default,) {final _that = this;
 switch (_that) {
 case _ChatState() when $default != null:
-return $default(_that.isLoading,_that.conversations,_that.errorKey);case _:
+return $default(_that.isLoading,_that.userId,_that.conversations,_that.blockedUserIds,_that.errorKey);case _:
   return null;
 
 }
@@ -214,15 +216,23 @@ return $default(_that.isLoading,_that.conversations,_that.errorKey);case _:
 
 
 class _ChatState with DiagnosticableTreeMixin implements ChatState {
-  const _ChatState({this.isLoading = true, final  List<ConversationModel> conversations = const <ConversationModel>[], this.errorKey}): _conversations = conversations;
+  const _ChatState({this.isLoading = true, this.userId = '', final  List<ConversationModel> conversations = const <ConversationModel>[], final  Set<String> blockedUserIds = const <String>{}, this.errorKey}): _conversations = conversations,_blockedUserIds = blockedUserIds;
   
 
 @override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  String userId;
  final  List<ConversationModel> _conversations;
 @override@JsonKey() List<ConversationModel> get conversations {
   if (_conversations is EqualUnmodifiableListView) return _conversations;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_conversations);
+}
+
+ final  Set<String> _blockedUserIds;
+@override@JsonKey() Set<String> get blockedUserIds {
+  if (_blockedUserIds is EqualUnmodifiableSetView) return _blockedUserIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_blockedUserIds);
 }
 
 @override final  String? errorKey;
@@ -238,21 +248,21 @@ _$ChatStateCopyWith<_ChatState> get copyWith => __$ChatStateCopyWithImpl<_ChatSt
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'ChatState'))
-    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('conversations', conversations))..add(DiagnosticsProperty('errorKey', errorKey));
+    ..add(DiagnosticsProperty('isLoading', isLoading))..add(DiagnosticsProperty('userId', userId))..add(DiagnosticsProperty('conversations', conversations))..add(DiagnosticsProperty('blockedUserIds', blockedUserIds))..add(DiagnosticsProperty('errorKey', errorKey));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other._conversations, _conversations)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChatState&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.userId, userId) || other.userId == userId)&&const DeepCollectionEquality().equals(other._conversations, _conversations)&&const DeepCollectionEquality().equals(other._blockedUserIds, _blockedUserIds)&&(identical(other.errorKey, errorKey) || other.errorKey == errorKey));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isLoading,const DeepCollectionEquality().hash(_conversations),errorKey);
+int get hashCode => Object.hash(runtimeType,isLoading,userId,const DeepCollectionEquality().hash(_conversations),const DeepCollectionEquality().hash(_blockedUserIds),errorKey);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ChatState(isLoading: $isLoading, conversations: $conversations, errorKey: $errorKey)';
+  return 'ChatState(isLoading: $isLoading, userId: $userId, conversations: $conversations, blockedUserIds: $blockedUserIds, errorKey: $errorKey)';
 }
 
 
@@ -263,7 +273,7 @@ abstract mixin class _$ChatStateCopyWith<$Res> implements $ChatStateCopyWith<$Re
   factory _$ChatStateCopyWith(_ChatState value, $Res Function(_ChatState) _then) = __$ChatStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, List<ConversationModel> conversations, String? errorKey
+ bool isLoading, String userId, List<ConversationModel> conversations, Set<String> blockedUserIds, String? errorKey
 });
 
 
@@ -280,11 +290,13 @@ class __$ChatStateCopyWithImpl<$Res>
 
 /// Create a copy of ChatState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? conversations = null,Object? errorKey = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? userId = null,Object? conversations = null,Object? blockedUserIds = null,Object? errorKey = freezed,}) {
   return _then(_ChatState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,conversations: null == conversations ? _self._conversations : conversations // ignore: cast_nullable_to_non_nullable
-as List<ConversationModel>,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
+as bool,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,conversations: null == conversations ? _self._conversations : conversations // ignore: cast_nullable_to_non_nullable
+as List<ConversationModel>,blockedUserIds: null == blockedUserIds ? _self._blockedUserIds : blockedUserIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,errorKey: freezed == errorKey ? _self.errorKey : errorKey // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

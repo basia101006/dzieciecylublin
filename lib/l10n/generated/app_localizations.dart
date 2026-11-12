@@ -3175,6 +3175,210 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Wyłączone'**
   String get notificationChannelOff;
+
+  /// No description provided for @reportDialogTitleListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zgłoś ogłoszenie'**
+  String get reportDialogTitleListing;
+
+  /// No description provided for @reportDialogTitleUser.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zgłoś użytkownika'**
+  String get reportDialogTitleUser;
+
+  /// No description provided for @reportDialogTitleMessage.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zgłoś wiadomość'**
+  String get reportDialogTitleMessage;
+
+  /// No description provided for @reportReasonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Powód'**
+  String get reportReasonLabel;
+
+  /// No description provided for @reportReasonSpam.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spam'**
+  String get reportReasonSpam;
+
+  /// No description provided for @reportReasonProhibited.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zabroniony przedmiot'**
+  String get reportReasonProhibited;
+
+  /// No description provided for @reportReasonFraud.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oszustwo'**
+  String get reportReasonFraud;
+
+  /// No description provided for @reportReasonOffensive.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nieodpowiednie treści'**
+  String get reportReasonOffensive;
+
+  /// No description provided for @reportReasonOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Inny powód'**
+  String get reportReasonOther;
+
+  /// No description provided for @reportDetailsLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szczegóły (opcjonalnie)'**
+  String get reportDetailsLabel;
+
+  /// No description provided for @reportDetailsHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opisz, co jest nie tak'**
+  String get reportDetailsHint;
+
+  /// No description provided for @reportSubmitButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij zgłoszenie'**
+  String get reportSubmitButton;
+
+  /// No description provided for @reportSuccess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziękujemy, zgłoszenie zostało wysłane.'**
+  String get reportSuccess;
+
+  /// No description provided for @listingShareTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępnij'**
+  String get listingShareTooltip;
+
+  /// No description provided for @listingMoreActionsTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Więcej opcji'**
+  String get listingMoreActionsTooltip;
+
+  /// No description provided for @listingReportAction.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zgłoś ogłoszenie'**
+  String get listingReportAction;
+
+  /// No description provided for @chatThreadActionsTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opcje rozmowy'**
+  String get chatThreadActionsTooltip;
+
+  /// No description provided for @chatReportPeerAction.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zgłoś użytkownika'**
+  String get chatReportPeerAction;
+
+  /// No description provided for @chatBlockPeerAction.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zablokuj'**
+  String get chatBlockPeerAction;
+
+  /// No description provided for @chatUnblockPeerAction.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odblokuj'**
+  String get chatUnblockPeerAction;
+
+  /// No description provided for @chatBlockConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zablokować użytkownika?'**
+  String get chatBlockConfirmTitle;
+
+  /// No description provided for @chatBlockConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ta osoba nie będzie mogła wysyłać Ci wiadomości.'**
+  String get chatBlockConfirmBody;
+
+  /// No description provided for @chatBlockConfirmButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zablokuj'**
+  String get chatBlockConfirmButton;
+
+  /// No description provided for @chatBlockSuccess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użytkownik zablokowany.'**
+  String get chatBlockSuccess;
+
+  /// No description provided for @chatUnblockSuccess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użytkownik odblokowany.'**
+  String get chatUnblockSuccess;
+
+  /// No description provided for @chatDeleteConversationAction.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń rozmowę'**
+  String get chatDeleteConversationAction;
+
+  /// No description provided for @chatDeleteConversationConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć rozmowę?'**
+  String get chatDeleteConversationConfirmTitle;
+
+  /// No description provided for @chatDeleteConversationConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozmowa zniknie z Twojej listy. Druga osoba nadal widzi wiadomości.'**
+  String get chatDeleteConversationConfirmBody;
+
+  /// No description provided for @chatDeleteConversationConfirmButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń'**
+  String get chatDeleteConversationConfirmButton;
+
+  /// No description provided for @chatDeleteConversationSuccess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozmowa usunięta.'**
+  String get chatDeleteConversationSuccess;
+
+  /// No description provided for @chatAttachPhotoTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj zdjęcie'**
+  String get chatAttachPhotoTooltip;
+
+  /// No description provided for @chatAttachmentUploadFailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wysłać zdjęcia.'**
+  String get chatAttachmentUploadFailed;
+
+  /// No description provided for @chatPhotoMessageLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdjęcie'**
+  String get chatPhotoMessageLabel;
+
+  /// No description provided for @errorMessageBlocked.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie możesz wysłać wiadomości do tego użytkownika.'**
+  String get errorMessageBlocked;
 }
 
 class _AppLocalizationsDelegate

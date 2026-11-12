@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../app/moderation/data/repositories/moderation_repository.dart';
 import '../../../../app/session/data/repositories/session_repository.dart';
 import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
@@ -17,7 +18,9 @@ part 'chat_cubit.freezed.dart';
 abstract class ChatState with _$ChatState {
   const factory ChatState({
     @Default(true) bool isLoading,
+    @Default('') String userId,
     @Default(<ConversationModel>[]) List<ConversationModel> conversations,
+    @Default(<String>{}) Set<String> blockedUserIds,
     String? errorKey,
   }) = _ChatState;
 }
@@ -26,8 +29,11 @@ abstract class ChatState with _$ChatState {
 /// the session stream so the chat list always reflects the signed-in account.
 @injectable
 class ChatCubit extends Cubit<ChatState> {
-  ChatCubit(this._sessionRepository, this._conversationRepository)
-    : super(const ChatState()) {
+  ChatCubit(
+    this._sessionRepository,
+    this._conversationRepository,
+    this._moderationRepository,
+  ) : super(const ChatState()) {
     _sessionSubscription = _sessionRepository.sessionStream.listen(
       _onSessionChanged,
       onError: (Object error, StackTrace stackTrace) {
@@ -39,9 +45,11 @@ class ChatCubit extends Cubit<ChatState> {
 
   final SessionRepository _sessionRepository;
   final ConversationRepository _conversationRepository;
+  final ModerationRepository _moderationRepository;
 
   StreamSubscription<SessionStatusModel>? _sessionSubscription;
   StreamSubscription<List<ConversationModel>>? _conversationsSubscription;
+  StreamSubscription<Set<String>>? _blockedSubscription;
   String? _userId;
 
   void _onSessionChanged(SessionStatusModel status) {
@@ -56,13 +64,17 @@ class ChatCubit extends Cubit<ChatState> {
     _userId = userId;
     _conversationsSubscription?.cancel();
     _conversationsSubscription = null;
+    _blockedSubscription?.cancel();
+    _blockedSubscription = null;
 
     if (userId == null) {
       emit(const ChatState(isLoading: false));
       return;
     }
 
+    emit(state.copyWith(userId: userId));
     _subscribeToConversations(userId);
+    _subscribeToBlockedUsers(userId);
   }
 
   void _subscribeToConversations(String userId) {
@@ -82,11 +94,22 @@ class ChatCubit extends Cubit<ChatState> {
           onError: (Object error, StackTrace stackTrace) {
             debugPrint('❌ [ChatCubit] conversations stream error: $error');
             emit(
-              state.copyWith(
-                isLoading: false,
-                errorKey: mapErrorToKey(error),
-              ),
+              state.copyWith(isLoading: false, errorKey: mapErrorToKey(error)),
             );
+          },
+        );
+  }
+
+  void _subscribeToBlockedUsers(String userId) {
+    _blockedSubscription = _moderationRepository
+        .watchBlockedUserIds(userId)
+        .listen(
+          (ids) {
+            if (setEquals(ids, state.blockedUserIds)) return;
+            emit(state.copyWith(blockedUserIds: ids));
+          },
+          onError: (Object error, StackTrace stackTrace) {
+            debugPrint('❌ [ChatCubit] blocked users stream error: $error');
           },
         );
   }
@@ -105,6 +128,7 @@ class ChatCubit extends Cubit<ChatState> {
   Future<void> close() {
     _sessionSubscription?.cancel();
     _conversationsSubscription?.cancel();
+    _blockedSubscription?.cancel();
     return super.close();
   }
 }

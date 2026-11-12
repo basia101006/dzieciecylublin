@@ -1692,4 +1692,109 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notificationChannelOff => 'Wyłączone';
+
+  @override
+  String get reportDialogTitleListing => 'Zgłoś ogłoszenie';
+
+  @override
+  String get reportDialogTitleUser => 'Zgłoś użytkownika';
+
+  @override
+  String get reportDialogTitleMessage => 'Zgłoś wiadomość';
+
+  @override
+  String get reportReasonLabel => 'Powód';
+
+  @override
+  String get reportReasonSpam => 'Spam';
+
+  @override
+  String get reportReasonProhibited => 'Zabroniony przedmiot';
+
+  @override
+  String get reportReasonFraud => 'Oszustwo';
+
+  @override
+  String get reportReasonOffensive => 'Nieodpowiednie treści';
+
+  @override
+  String get reportReasonOther => 'Inny powód';
+
+  @override
+  String get reportDetailsLabel => 'Szczegóły (opcjonalnie)';
+
+  @override
+  String get reportDetailsHint => 'Opisz, co jest nie tak';
+
+  @override
+  String get reportSubmitButton => 'Wyślij zgłoszenie';
+
+  @override
+  String get reportSuccess => 'Dziękujemy, zgłoszenie zostało wysłane.';
+
+  @override
+  String get listingShareTooltip => 'Udostępnij';
+
+  @override
+  String get listingMoreActionsTooltip => 'Więcej opcji';
+
+  @override
+  String get listingReportAction => 'Zgłoś ogłoszenie';
+
+  @override
+  String get chatThreadActionsTooltip => 'Opcje rozmowy';
+
+  @override
+  String get chatReportPeerAction => 'Zgłoś użytkownika';
+
+  @override
+  String get chatBlockPeerAction => 'Zablokuj';
+
+  @override
+  String get chatUnblockPeerAction => 'Odblokuj';
+
+  @override
+  String get chatBlockConfirmTitle => 'Zablokować użytkownika?';
+
+  @override
+  String get chatBlockConfirmBody =>
+      'Ta osoba nie będzie mogła wysyłać Ci wiadomości.';
+
+  @override
+  String get chatBlockConfirmButton => 'Zablokuj';
+
+  @override
+  String get chatBlockSuccess => 'Użytkownik zablokowany.';
+
+  @override
+  String get chatUnblockSuccess => 'Użytkownik odblokowany.';
+
+  @override
+  String get chatDeleteConversationAction => 'Usuń rozmowę';
+
+  @override
+  String get chatDeleteConversationConfirmTitle => 'Usunąć rozmowę?';
+
+  @override
+  String get chatDeleteConversationConfirmBody =>
+      'Rozmowa zniknie z Twojej listy. Druga osoba nadal widzi wiadomości.';
+
+  @override
+  String get chatDeleteConversationConfirmButton => 'Usuń';
+
+  @override
+  String get chatDeleteConversationSuccess => 'Rozmowa usunięta.';
+
+  @override
+  String get chatAttachPhotoTooltip => 'Dodaj zdjęcie';
+
+  @override
+  String get chatAttachmentUploadFailed => 'Nie udało się wysłać zdjęcia.';
+
+  @override
+  String get chatPhotoMessageLabel => 'Zdjęcie';
+
+  @override
+  String get errorMessageBlocked =>
+      'Nie możesz wysłać wiadomości do tego użytkownika.';
 }
