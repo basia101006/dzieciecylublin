@@ -7,6 +7,7 @@ import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../../../shared/lublin_districts.dart';
 import '../cubit/profile_cubit.dart';
+import 'widgets/profile_surface.dart';
 
 const List<String> _avatarEmojis = [
   '🌸',
@@ -98,8 +99,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
     final email = context.watch<SessionCubit>().state.emailOrNull;
 
     return BlocConsumer<ProfileCubit, ProfileState>(
-      listenWhen: (previous, current) =>
-          current.successKey == 'profile_saved',
+      listenWhen: (previous, current) => current.successKey == 'profile_saved',
       listener: (context, state) {
         final messenger = ScaffoldMessenger.of(context);
         context.read<ProfileCubit>().clearFeedback();
@@ -120,124 +120,99 @@ class _EditProfileViewState extends State<_EditProfileView> {
             if (!context.mounted || !shouldDiscard) return;
             Navigator.of(context).pop();
           },
-          child: GestureDetector(
-            onTap: () => FocusScope.of(context).unfocus(),
-            child: Scaffold(
-              appBar: AppBar(title: Text(l10n.editProfileTitle)),
-              body: SafeArea(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(24),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 420),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            l10n.personalDataSectionTitle,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 16),
-                          _AvatarPicker(
-                            value: _avatarEmoji,
-                            isEnabled: !isSaving,
-                            onChanged: (value) =>
-                                setState(() => _avatarEmoji = value),
-                          ),
-                          const SizedBox(height: 16),
-                          _GenderSelector(
-                            value: _gender,
-                            isEnabled: !isSaving,
-                            onChanged: (value) =>
-                                setState(() => _gender = value),
-                          ),
-                          const SizedBox(height: 16),
-                          TextField(
-                            controller: _firstNameController,
-                            enabled: !isSaving,
-                            keyboardType: TextInputType.name,
-                            textCapitalization: TextCapitalization.words,
-                            textInputAction: TextInputAction.next,
-                            decoration: InputDecoration(
-                              labelText: l10n.firstNameFieldLabel,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          TextField(
-                            controller: _lastNameController,
-                            enabled: !isSaving,
-                            keyboardType: TextInputType.name,
-                            textCapitalization: TextCapitalization.words,
-                            textInputAction: TextInputAction.next,
-                            decoration: InputDecoration(
-                              labelText: l10n.lastNameFieldLabel,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          _DistrictDropdown(
-                            value: _district,
-                            isEnabled: !isSaving,
-                            onChanged: (value) =>
-                                setState(() => _district = value),
-                          ),
-                          const SizedBox(height: 16),
-                          TextField(
-                            controller: _phoneController,
-                            enabled: !isSaving,
-                            keyboardType: TextInputType.phone,
-                            textInputAction: TextInputAction.next,
-                            decoration: InputDecoration(
-                              labelText: l10n.phoneFieldLabel,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          _ReadOnlyEmailField(
-                            value: email ?? '',
-                            hint: l10n.profileEmailReadOnlyHint,
-                          ),
-                          const SizedBox(height: 16),
-                          TextField(
-                            controller: _childrenController,
-                            enabled: !isSaving,
-                            keyboardType: TextInputType.text,
-                            textCapitalization: TextCapitalization.sentences,
-                            textInputAction: TextInputAction.done,
-                            maxLines: 3,
-                            decoration: InputDecoration(
-                              labelText: l10n.childrenFieldLabel,
-                              hintText: l10n.childrenFieldHint,
-                              alignLabelWithHint: true,
-                            ),
-                          ),
-                          if (state.errorKey != null) ...[
-                            const SizedBox(height: 16),
-                            SelectableText(
-                              messageForErrorKey(l10n, state.errorKey),
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.error,
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: isSaving ? null : () => _save(context),
-                            child: isSaving
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(l10n.saveProfileButtonLabel),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+          child: ProfileContentScaffold(
+            title: l10n.editProfileTitle,
+            maxWidth: 440,
+            children: [
+              Text(
+                l10n.personalDataSectionTitle,
+                style: const TextStyle(
+                  color: Colors.black87,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-            ),
+              const SizedBox(height: 12),
+              ProfileCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _AvatarPicker(
+                      value: _avatarEmoji,
+                      isEnabled: !isSaving,
+                      onChanged: (value) =>
+                          setState(() => _avatarEmoji = value),
+                    ),
+                    const SizedBox(height: 20),
+                    _GenderSelector(
+                      value: _gender,
+                      isEnabled: !isSaving,
+                      onChanged: (value) => setState(() => _gender = value),
+                    ),
+                    const SizedBox(height: 20),
+                    ProfileTextField(
+                      controller: _firstNameController,
+                      label: l10n.firstNameFieldLabel,
+                      enabled: !isSaving,
+                      keyboardType: TextInputType.name,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 16),
+                    ProfileTextField(
+                      controller: _lastNameController,
+                      label: l10n.lastNameFieldLabel,
+                      enabled: !isSaving,
+                      keyboardType: TextInputType.name,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 16),
+                    _DistrictDropdown(
+                      value: _district,
+                      isEnabled: !isSaving,
+                      onChanged: (value) => setState(() => _district = value),
+                    ),
+                    const SizedBox(height: 16),
+                    ProfileTextField(
+                      controller: _phoneController,
+                      label: l10n.phoneFieldLabel,
+                      enabled: !isSaving,
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 16),
+                    _ReadOnlyEmailField(
+                      value: email ?? '',
+                      hint: l10n.profileEmailReadOnlyHint,
+                    ),
+                    const SizedBox(height: 16),
+                    ProfileTextField(
+                      controller: _childrenController,
+                      label: l10n.childrenFieldLabel,
+                      hint: l10n.childrenFieldHint,
+                      enabled: !isSaving,
+                      keyboardType: TextInputType.text,
+                      textCapitalization: TextCapitalization.sentences,
+                      textInputAction: TextInputAction.done,
+                      maxLines: 3,
+                    ),
+                  ],
+                ),
+              ),
+              if (state.errorKey != null) ...[
+                const SizedBox(height: 16),
+                ProfileInlineError(
+                  message: messageForErrorKey(l10n, state.errorKey),
+                ),
+              ],
+              const SizedBox(height: 24),
+              ProfileActionButton(
+                label: l10n.saveProfileButtonLabel,
+                isLoading: isSaving,
+                onPressed: () => _save(context),
+              ),
+            ],
           ),
         );
       },
@@ -271,6 +246,9 @@ class _EditProfileViewState extends State<_EditProfileView> {
     final result = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(profileCardRadius),
+        ),
         title: Text(context.l10n.discardChangesTitle),
         content: Text(context.l10n.discardChangesBody),
         actions: [
@@ -280,6 +258,10 @@ class _EditProfileViewState extends State<_EditProfileView> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             child: Text(context.l10n.discardButtonLabel),
           ),
         ],
@@ -308,26 +290,33 @@ class _AvatarPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.avatarFieldLabel),
+        Text(
+          l10n.avatarFieldLabel,
+          style: const TextStyle(
+            color: Colors.black87,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
             for (final emoji in _avatarEmojis)
-              ChoiceChip(
-                label: Text(emoji, style: const TextStyle(fontSize: 22)),
+              ProfileChoiceChip(
+                label: emoji,
                 selected: value == emoji,
-                onSelected: isEnabled
-                    ? (_) => onChanged(emoji)
-                    : null,
+                isEnabled: isEnabled,
+                isEmoji: true,
+                onSelected: (_) => onChanged(emoji),
               ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Text(
           l10n.avatarFieldHint,
-          style: Theme.of(context).textTheme.bodySmall,
+          style: const TextStyle(color: Colors.grey, fontSize: 12),
         ),
       ],
     );
@@ -352,20 +341,29 @@ class _GenderSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.profileGenderLabel),
+        Text(
+          l10n.profileGenderLabel,
+          style: const TextStyle(
+            color: Colors.black87,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
           children: [
-            ChoiceChip(
-              label: Text(l10n.profileGenderFemale),
+            ProfileChoiceChip(
+              label: l10n.profileGenderFemale,
               selected: value == 'female',
-              onSelected: isEnabled ? (_) => onChanged('female') : null,
+              isEnabled: isEnabled,
+              onSelected: (_) => onChanged('female'),
             ),
-            ChoiceChip(
-              label: Text(l10n.profileGenderMale),
+            ProfileChoiceChip(
+              label: l10n.profileGenderMale,
               selected: value == 'male',
-              onSelected: isEnabled ? (_) => onChanged('male') : null,
+              isEnabled: isEnabled,
+              onSelected: (_) => onChanged('male'),
             ),
           ],
         ),
@@ -391,7 +389,7 @@ class _DistrictDropdown extends StatelessWidget {
 
     return DropdownButtonFormField<String>(
       initialValue: value.isEmpty ? null : value,
-      decoration: InputDecoration(labelText: l10n.districtFieldLabel),
+      decoration: profileInputDecoration(label: l10n.districtFieldLabel),
       items: [
         for (final district in lublinDistricts)
           DropdownMenuItem(value: district, child: Text(district)),
@@ -417,14 +415,13 @@ class _ReadOnlyEmailField extends StatelessWidget {
     final l10n = context.l10n;
 
     return InputDecorator(
-      decoration: InputDecoration(
-        labelText: l10n.emailFieldLabel,
+      decoration: profileInputDecoration(
+        label: l10n.emailFieldLabel,
         helperText: hint,
-        helperMaxLines: 2,
       ),
       child: Text(
         value.isEmpty ? l10n.profileNotProvided : value,
-        style: Theme.of(context).textTheme.bodyMedium,
+        style: const TextStyle(color: Colors.black87, fontSize: 15),
       ),
     );
   }

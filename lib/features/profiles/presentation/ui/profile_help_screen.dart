@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/l10n.dart';
+import 'widgets/profile_surface.dart';
 
 class ProfileHelpScreen extends StatelessWidget {
   const ProfileHelpScreen({super.key});
@@ -39,30 +40,21 @@ class ProfileHelpScreen extends StatelessWidget {
       ),
     ];
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.profileHelp)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l10n.profileHelpIntro,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  const SizedBox(height: 16),
-                  for (final faq in faqs)
-                    _FaqTile(question: faq.question, answer: faq.answer),
-                ],
-              ),
-            ),
+    return ProfileContentScaffold(
+      title: l10n.profileHelp,
+      children: [
+        Text(
+          l10n.profileHelpIntro,
+          style: const TextStyle(
+            color: Colors.black87,
+            fontSize: 15,
+            height: 1.55,
           ),
         ),
-      ),
+        const SizedBox(height: 12),
+        for (final faq in faqs)
+          _FaqTile(question: faq.question, answer: faq.answer),
+      ],
     );
   }
 }
@@ -75,20 +67,35 @@ class _FaqTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child: Card(
-        elevation: 0,
-        color: theme.colorScheme.surfaceContainerHighest,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: ExpansionTile(
-          title: Text(question, style: theme.textTheme.titleMedium),
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          children: [Text(answer, style: theme.textTheme.bodyLarge)],
+      child: ProfileCard(
+        padding: EdgeInsets.zero,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(profileCardRadius),
+          child: ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: 20),
+            childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            title: Text(
+              question,
+              style: const TextStyle(
+                color: Colors.black87,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            children: [
+              Text(
+                answer,
+                style: const TextStyle(
+                  color: Colors.black87,
+                  fontSize: 14,
+                  height: 1.5,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -20,6 +20,7 @@ import 'profile_info_screen.dart';
 import 'profile_privacy_screen.dart';
 import 'profile_settings_screen.dart';
 import 'profile_terms_screen.dart';
+import 'widgets/profile_surface.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -114,19 +115,18 @@ class _ProfileViewState extends State<_ProfileView> {
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
+          backgroundColor: profileBackground,
           appBar: AppBar(
-            backgroundColor: Theme.of(context).colorScheme.surface,
-            foregroundColor: Theme.of(context).colorScheme.onSurface,
-            title: Text(
-              l10n.profileTitle,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
-            ),
+            backgroundColor: Colors.transparent,
+            foregroundColor: Colors.black87,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            title: Text(l10n.profileTitle),
           ),
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 520),
@@ -141,7 +141,7 @@ class _ProfileViewState extends State<_ProfileView> {
                           final activeAccountAction = accountState.activeAction;
                           final isInteractionLocked =
                               isSavingName || activeAccountAction != null;
-                          // Free-tier CTA gates on a RESOLVED `false` — the
+                          // Free-tier CTA gates on a RESOLVED `false` - the
                           // undetermined (`null`) window right after sign-in
                           // must show neither "Buy Pro" nor Pro-only UI.
                           final canBuyPro =
@@ -153,7 +153,7 @@ class _ProfileViewState extends State<_ProfileView> {
                             children: [
                               if (session.shouldShowProtectProBanner) ...[
                                 const _ProtectProBanner(),
-                                const SizedBox(height: 24),
+                                const SizedBox(height: 20),
                               ],
                               _ProfileHeader(
                                 firstName: firstName,
@@ -168,80 +168,55 @@ class _ProfileViewState extends State<_ProfileView> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 24),
                               if (profileState.errorKey != null) ...[
-                                SelectableText(
-                                  messageForErrorKey(
+                                const SizedBox(height: 16),
+                                ProfileInlineError(
+                                  message: messageForErrorKey(
                                     l10n,
                                     profileState.errorKey,
                                   ),
-                                  style: TextStyle(
-                                    color: Theme.of(context).colorScheme.error,
-                                  ),
                                 ),
-                                const SizedBox(height: 16),
                               ],
                               if (accountState.errorKey != null) ...[
                                 const SizedBox(height: 16),
-                                SelectableText(
-                                  messageForErrorKey(
+                                ProfileInlineError(
+                                  message: messageForErrorKey(
                                     l10n,
                                     accountState.errorKey,
                                   ),
-                                  style: TextStyle(
-                                    color: Theme.of(context).colorScheme.error,
-                                  ),
                                 ),
                               ],
-                              const SizedBox(height: 24),
+                              const SizedBox(height: 20),
                               _ProfileMenuCard(
                                 isEnabled: !isInteractionLocked,
                                 isAnonymousUser: session.isAnonymousUser,
                                 activeAccountAction: activeAccountAction,
                               ),
-                              const SizedBox(height: 32),
-                              if (session.isAnonymousUser && canBuyPro) ...[
-                                TextButton.icon(
-                                  style: TextButton.styleFrom(
-                                    minimumSize: const Size.fromHeight(56),
-                                  ),
+                              const SizedBox(height: 24),
+                              if (canBuyPro) ...[
+                                ProfileActionButton(
+                                  label: l10n.buyProButtonLabel,
+                                  icon: Icons.workspace_premium_outlined,
                                   onPressed: !isInteractionLocked
                                       ? () => context
                                             .read<AccountActionsCubit>()
                                             .requestProPurchase()
                                       : null,
-                                  icon: const Icon(
-                                    Icons.workspace_premium_outlined,
-                                  ),
-                                  label: Text(l10n.buyProButtonLabel),
                                 ),
                                 const SizedBox(height: 12),
-                              ],
-                              if (!session.isAnonymousUser) ...[
-                                if (canBuyPro) ...[
-                                  FilledButton.icon(
-                                    style: FilledButton.styleFrom(
-                                      minimumSize: const Size.fromHeight(60),
-                                    ),
-                                    onPressed: !isInteractionLocked
-                                        ? () => context
-                                              .read<AccountActionsCubit>()
-                                              .requestProPurchase()
-                                        : null,
-                                    icon: const Icon(
-                                      Icons.workspace_premium_outlined,
-                                    ),
-                                    label: Text(l10n.buyProButtonLabel),
-                                  ),
-                                  const SizedBox(height: 12),
-                                ],
                               ],
                               // Explicit restore mechanism (App Store
                               // Guideline 3.1.1) for users who reinstall and
                               // never open the paywall. Available to guests
                               // and registered users alike.
                               if (RevenueCatConfig.isEnabled) ...[
-                                OutlinedButton.icon(
+                                ProfileActionButton(
+                                  label: l10n.restorePurchasesButtonLabel,
+                                  icon: Icons.restore,
+                                  tone: ProfileActionTone.secondary,
+                                  isLoading:
+                                      activeAccountAction ==
+                                      AccountAction.restorePurchases,
                                   onPressed: !isInteractionLocked
                                       ? () => context
                                             .read<AccountActionsCubit>()
@@ -249,38 +224,40 @@ class _ProfileViewState extends State<_ProfileView> {
                                               session.userIdOrNull,
                                             )
                                       : null,
-                                  icon:
-                                      activeAccountAction ==
-                                          AccountAction.restorePurchases
-                                      ? const SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                          ),
-                                        )
-                                      : const Icon(Icons.restore),
-                                  label: Text(l10n.restorePurchasesButtonLabel),
                                 ),
                                 const SizedBox(height: 12),
                               ],
-                              const SizedBox(height: 8),
-                              TextButton(
-                                onPressed: !isInteractionLocked
-                                    ? () => Navigator.of(context).push<void>(
-                                        MaterialPageRoute<void>(
-                                          builder: (_) =>
-                                              const DeleteAccountConfirmationScreen(),
-                                        ),
-                                      )
-                                    : null,
-                                child: Text(l10n.deleteAccountButtonLabel),
+                              SizedBox(
+                                height: 48,
+                                child: TextButton(
+                                  onPressed: !isInteractionLocked
+                                      ? () => Navigator.of(context).push<void>(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) =>
+                                                const DeleteAccountConfirmationScreen(),
+                                          ),
+                                        )
+                                      : null,
+                                  style: TextButton.styleFrom(
+                                    foregroundColor: Theme.of(
+                                      context,
+                                    ).colorScheme.error,
+                                    textStyle: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  child: Text(l10n.deleteAccountButtonLabel),
+                                ),
                               ),
                               if (kDebugMode) ...[
                                 const Divider(height: 48),
                                 _ProfileSummary(session: session),
                                 const SizedBox(height: 12),
-                                OutlinedButton.icon(
+                                ProfileActionButton(
+                                  label: l10n.developerToolsTitle,
+                                  icon: Icons.developer_mode,
+                                  tone: ProfileActionTone.secondary,
                                   onPressed: !isInteractionLocked
                                       ? () => Navigator.of(context).push<void>(
                                           MaterialPageRoute<void>(
@@ -289,8 +266,6 @@ class _ProfileViewState extends State<_ProfileView> {
                                           ),
                                         )
                                       : null,
-                                  icon: const Icon(Icons.developer_mode),
-                                  label: Text(l10n.developerToolsTitle),
                                 ),
                               ],
                             ],
@@ -327,7 +302,6 @@ class _ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final lastName = profile?.lastName ?? '';
     final fullName = [
       firstName,
@@ -340,38 +314,33 @@ class _ProfileHeader extends StatelessWidget {
     );
     final notProvided = l10n.profileNotProvided;
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x11000000),
-            blurRadius: 16,
-            offset: Offset(0, 6),
-          ),
-        ],
-      ),
+    return ProfileCard(
       child: Column(
         children: [
           CircleAvatar(
-            radius: 40,
-            backgroundColor: theme.colorScheme.primaryContainer,
-            child: Text(avatar, style: const TextStyle(fontSize: 34)),
+            radius: 44,
+            backgroundColor: Colors.blue.shade50,
+            child: avatar.isEmpty
+                ? Icon(Icons.person, size: 42, color: Colors.blue.shade300)
+                : Text(avatar, style: const TextStyle(fontSize: 38)),
           ),
           const SizedBox(height: 12),
           Text(
             fullName.isEmpty ? notProvided : fullName,
             textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall,
+            style: const TextStyle(
+              color: Colors.black87,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
           ),
-          const SizedBox(height: 16),
-          _InfoRow(
-            icon: Icons.email_outlined,
-            label: l10n.emailFieldLabel,
-            value: email ?? notProvided,
+          const SizedBox(height: 4),
+          Text(
+            email ?? notProvided,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.grey, fontSize: 13),
           ),
+          const SizedBox(height: 20),
           _InfoRow(
             icon: Icons.phone_outlined,
             label: l10n.phoneFieldLabel,
@@ -388,10 +357,11 @@ class _ProfileHeader extends StatelessWidget {
             value: _orNotProvided(profile?.childrenInfo, notProvided),
           ),
           const SizedBox(height: 16),
-          FilledButton.icon(
+          ProfileActionButton(
+            label: l10n.profileEditButtonLabel,
+            icon: Icons.edit_outlined,
+            tone: ProfileActionTone.secondary,
             onPressed: isEditEnabled ? onEdit : null,
-            icon: const Icon(Icons.edit_outlined),
-            label: Text(l10n.profileEditButtonLabel),
           ),
         ],
       ),
@@ -415,7 +385,7 @@ class _ProfileHeader extends StatelessWidget {
         .map((part) => part.trim()[0].toUpperCase())
         .join();
 
-    return initials.isEmpty ? '👤' : initials;
+    return initials;
   }
 }
 
@@ -432,14 +402,12 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
+          Icon(icon, size: 20, color: Colors.grey),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -447,11 +415,17 @@ class _InfoRow extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                  style: const TextStyle(color: Colors.grey, fontSize: 12),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    color: Colors.black87,
+                    fontSize: 14,
+                    height: 1.35,
                   ),
                 ),
-                Text(value, style: theme.textTheme.bodyMedium),
               ],
             ),
           ),
@@ -475,13 +449,9 @@ class _ProfileMenuCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(20),
-      ),
+    return ProfileCard(
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         children: [
           _ProfileMenuTile(
@@ -573,9 +543,26 @@ class _ProfileMenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-      leading: Icon(icon),
-      title: Text(label),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      minVerticalPadding: 12,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: Colors.blue.shade50,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, size: 20, color: profileAccent),
+      ),
+      title: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.black87,
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
       trailing: isBusy
           ? const SizedBox(
               width: 20,
@@ -583,7 +570,7 @@ class _ProfileMenuTile extends StatelessWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             )
           : showChevron
-          ? const Icon(Icons.chevron_right)
+          ? const Icon(Icons.chevron_right, color: Colors.grey)
           : null,
       onTap: isEnabled ? onTap : null,
     );
@@ -599,36 +586,31 @@ class _ProfileSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.sessionDisplayName(session),
-              style: Theme.of(context).textTheme.headlineSmall,
+    return ProfileCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.sessionDisplayName(session),
+            style: const TextStyle(
+              color: Colors.black87,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
             ),
-            const SizedBox(height: 12),
-            SelectableText(l10n.sessionUserId(session.userIdOrNull ?? '-')),
-            const SizedBox(height: 8),
-            SelectableText(l10n.sessionEmail(session.emailOrNull ?? '-')),
-            const SizedBox(height: 8),
-            SelectableText(
-              l10n.sessionAccountType(context.accountTypeLabel(session)),
-            ),
-            const SizedBox(height: 8),
-            SelectableText(
-              l10n.sessionPro(
-                context.optionalBooleanLabel(session.isProOrNull),
-              ),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 12),
+          SelectableText(l10n.sessionUserId(session.userIdOrNull ?? '-')),
+          const SizedBox(height: 8),
+          SelectableText(l10n.sessionEmail(session.emailOrNull ?? '-')),
+          const SizedBox(height: 8),
+          SelectableText(
+            l10n.sessionAccountType(context.accountTypeLabel(session)),
+          ),
+          const SizedBox(height: 8),
+          SelectableText(
+            l10n.sessionPro(context.optionalBooleanLabel(session.isProOrNull)),
+          ),
+        ],
       ),
     );
   }
@@ -639,36 +621,12 @@ class _ProtectProBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = context.l10n;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.protectProBannerTitle,
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.onErrorContainer,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.protectProBannerBody,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onErrorContainer,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return ProfileWarningCard(
+      title: l10n.protectProBannerTitle,
+      body: l10n.protectProBannerBody,
+      icon: Icons.workspace_premium_outlined,
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'widgets/profile_surface.dart';
+
 class ProfileInfoScreen extends StatelessWidget {
   const ProfileInfoScreen({super.key, required this.title, required this.body});
 
@@ -8,19 +10,20 @@ class ProfileInfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Text(body, style: Theme.of(context).textTheme.bodyLarge),
+    return ProfileContentScaffold(
+      title: title,
+      children: [
+        ProfileCard(
+          child: Text(
+            body,
+            style: const TextStyle(
+              color: Colors.black87,
+              fontSize: 15,
+              height: 1.55,
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

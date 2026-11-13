@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../l10n/l10n.dart';
+import 'widgets/profile_surface.dart';
 
 class ProfileTermsScreen extends StatelessWidget {
   const ProfileTermsScreen({super.key});
@@ -37,29 +38,20 @@ class ProfileTermsScreen extends StatelessWidget {
       ),
     ];
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.profileTerms)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.profileTermsIntro,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  for (final section in sections)
-                    _TermsSection(title: section.title, body: section.body),
-                ],
-              ),
-            ),
+    return ProfileContentScaffold(
+      title: l10n.profileTerms,
+      children: [
+        Text(
+          l10n.profileTermsIntro,
+          style: const TextStyle(
+            color: Colors.black87,
+            fontSize: 15,
+            height: 1.55,
           ),
         ),
-      ),
+        for (final section in sections)
+          _TermsSection(title: section.title, body: section.body),
+      ],
     );
   }
 }
@@ -72,17 +64,31 @@ class _TermsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Padding(
-      padding: const EdgeInsets.only(top: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Text(body, style: theme.textTheme.bodyLarge),
-        ],
+      padding: const EdgeInsets.only(top: 12),
+      child: ProfileCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.black87,
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              body,
+              style: const TextStyle(
+                color: Colors.black87,
+                fontSize: 14,
+                height: 1.5,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

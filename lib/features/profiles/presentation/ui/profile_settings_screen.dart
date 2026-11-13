@@ -9,6 +9,7 @@ import '../../../../features/notifications/presentation/cubit/notification_prefe
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import 'widgets/profile_section_card.dart';
+import 'widgets/profile_surface.dart';
 
 class ProfileSettingsScreen extends StatelessWidget {
   const ProfileSettingsScreen({super.key});
@@ -34,32 +35,19 @@ class _ProfileSettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.profileSettings)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ProfileSectionCard(
-                    title: l10n.profileLanguageSectionTitle,
-                    child: const _AppLanguageDropdown(isEnabled: true),
-                  ),
-                  const SizedBox(height: 16),
-                  ProfileSectionCard(
-                    title: l10n.notificationsSettingsTitle,
-                    child: const _NotificationSettings(isEnabled: true),
-                  ),
-                ],
-              ),
-            ),
-          ),
+    return ProfileContentScaffold(
+      title: l10n.profileSettings,
+      children: [
+        ProfileSectionCard(
+          title: l10n.profileLanguageSectionTitle,
+          child: const _AppLanguageDropdown(isEnabled: true),
         ),
-      ),
+        const SizedBox(height: 16),
+        ProfileSectionCard(
+          title: l10n.notificationsSettingsTitle,
+          child: const _NotificationSettings(isEnabled: true),
+        ),
+      ],
     );
   }
 }
@@ -82,20 +70,8 @@ class _AppLanguageDropdown extends StatelessWidget {
           children: [
             DropdownButtonFormField<AppLocaleOptionModel>(
               initialValue: state.selectedOption,
-              decoration: InputDecoration(
+              decoration: profileInputDecoration(
                 helperText: l10n.profileLanguageSectionDescription,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-                labelStyle: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
               ),
               items: [
                 DropdownMenuItem(
@@ -119,17 +95,16 @@ class _AppLanguageDropdown extends StatelessWidget {
                   : null,
             ),
             if (state.selectedOption == AppLocaleOptionModel.system) ...[
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               Text(
                 l10n.languageOptionSystemDescription,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: const TextStyle(color: Colors.grey, fontSize: 12),
               ),
             ],
             if (state.errorKey != null) ...[
-              const SizedBox(height: 8),
-              SelectableText(
-                messageForErrorKey(l10n, state.errorKey),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              const SizedBox(height: 12),
+              ProfileInlineError(
+                message: messageForErrorKey(l10n, state.errorKey),
               ),
             ],
           ],
@@ -161,9 +136,13 @@ class _NotificationSettings extends StatelessWidget {
           children: [
             Text(
               l10n.notificationsSettingsDescription,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: const TextStyle(
+                color: Colors.grey,
+                fontSize: 13,
+                height: 1.4,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             _ChannelDropdown(
               label: l10n.notificationsMessagesLabel,
               value: state.preferences.messages,
@@ -192,10 +171,9 @@ class _NotificationSettings extends StatelessWidget {
               onChanged: cubit.setReservations,
             ),
             if (state.errorKey != null) ...[
-              const SizedBox(height: 8),
-              SelectableText(
-                messageForErrorKey(l10n, state.errorKey!),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              const SizedBox(height: 12),
+              ProfileInlineError(
+                message: messageForErrorKey(l10n, state.errorKey!),
               ),
             ],
           ],
@@ -224,14 +202,7 @@ class _ChannelDropdown extends StatelessWidget {
 
     return DropdownButtonFormField<NotificationChannel>(
       initialValue: value,
-      decoration: InputDecoration(
-        labelText: label,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(20),
-          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
-        ),
-      ),
+      decoration: profileInputDecoration(label: label),
       items: [
         DropdownMenuItem(
           value: NotificationChannel.inApp,
