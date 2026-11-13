@@ -6,6 +6,8 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../cubit/forgot_password_cubit.dart';
+import '../widgets/auth_form.dart';
+import '../widgets/auth_scaffold.dart';
 import '../widgets/guest_password_reset_warning.dart';
 import 'reset_password_screen.dart';
 
@@ -69,84 +71,51 @@ class _ForgotPasswordViewState extends State<_ForgotPasswordView> {
           ),
         );
       },
-      child: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: Scaffold(
-          appBar: AppBar(title: Text(l10n.forgotPasswordScreenTitle)),
-          body: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
-                    builder: (context, state) {
-                      final isLoading = state.isLoading;
-
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (session.isAuthenticated &&
-                              session.isAnonymousUser) ...[
-                            const GuestPasswordResetWarning(),
-                            const SizedBox(height: 24),
-                          ],
-                          Text(
-                            l10n.forgotPasswordTitle,
-                            style: Theme.of(context).textTheme.headlineSmall,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            l10n.forgotPasswordBody,
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                          const SizedBox(height: 24),
-                          TextField(
-                            controller: _emailController,
-                            focusNode: _emailFocusNode,
-                            enabled: !isLoading,
-                            keyboardType: TextInputType.emailAddress,
-                            textCapitalization: TextCapitalization.none,
-                            autofillHints: const [AutofillHints.email],
-                            decoration: InputDecoration(
-                              labelText: l10n.emailFieldLabel,
-                            ),
-                            textInputAction: TextInputAction.done,
-                            onSubmitted: (_) => _submit(context),
-                          ),
-                          if (state.errorKey != null) ...[
-                            const SizedBox(height: 16),
-                            SelectableText(
-                              messageForErrorKey(l10n, state.errorKey),
-                              style: TextStyle(
-                                color: Theme.of(context).colorScheme.error,
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: isLoading
-                                ? null
-                                : () => _submit(context),
-                            child: isLoading
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : Text(l10n.sendResetCodeButtonLabel),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ),
+      child: AuthScaffold(
+        appBarTitle: l10n.forgotPasswordScreenTitle,
+        children: [
+          if (session.isAuthenticated && session.isAnonymousUser) ...[
+            const GuestPasswordResetWarning(),
+            const SizedBox(height: 24),
+          ],
+          AuthHeader(
+            title: l10n.forgotPasswordTitle,
+            body: l10n.forgotPasswordBody,
           ),
-        ),
+          const SizedBox(height: 24),
+          BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
+            builder: (context, state) {
+              final isLoading = state.isLoading;
+
+              return AuthFormCard(
+                children: [
+                  AuthTextField(
+                    controller: _emailController,
+                    focusNode: _emailFocusNode,
+                    label: l10n.emailFieldLabel,
+                    enabled: !isLoading,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _submit(context),
+                  ),
+                  if (state.errorKey != null) ...[
+                    const SizedBox(height: 12),
+                    AuthInlineError(
+                      message: messageForErrorKey(l10n, state.errorKey),
+                    ),
+                  ],
+                  const SizedBox(height: 20),
+                  AuthPrimaryButton(
+                    label: l10n.sendResetCodeButtonLabel,
+                    isLoading: isLoading,
+                    onPressed: () => _submit(context),
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
       ),
     );
   }

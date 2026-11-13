@@ -6,6 +6,8 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../cubit/reset_password_cubit.dart';
+import '../widgets/auth_form.dart';
+import '../widgets/auth_scaffold.dart';
 import '../widgets/guest_password_reset_warning.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
@@ -80,119 +82,79 @@ class _ResetPasswordViewState extends State<_ResetPasswordView> {
         );
         context.read<ResetPasswordCubit>().clearFeedback();
       },
-      child: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: Scaffold(
-          appBar: AppBar(title: Text(l10n.resetPasswordScreenTitle)),
-          body: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: BlocBuilder<ResetPasswordCubit, ResetPasswordState>(
-                    builder: (context, state) {
-                      final isLoading = state.isLoading;
+      child: BlocBuilder<ResetPasswordCubit, ResetPasswordState>(
+        builder: (context, state) {
+          final isLoading = state.isLoading;
 
-                      return PopScope(
-                        canPop: !isLoading,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (session.isAuthenticated &&
-                                session.isAnonymousUser) ...[
-                              const GuestPasswordResetWarning(),
-                              const SizedBox(height: 24),
-                            ],
-                            Text(
-                              l10n.resetPasswordTitle,
-                              style: Theme.of(context).textTheme.headlineSmall,
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              l10n.resetPasswordBody(widget.email),
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                            const SizedBox(height: 24),
-                            TextField(
-                              controller: _codeController,
-                              focusNode: _codeFocusNode,
-                              enabled: !isLoading,
-                              keyboardType: TextInputType.text,
-                              textCapitalization: TextCapitalization.none,
-                              autofillHints: const [AutofillHints.oneTimeCode],
-                              decoration: InputDecoration(
-                                labelText: l10n.resetCodeFieldLabel,
-                              ),
-                              textInputAction: TextInputAction.next,
-                              onSubmitted: (_) =>
-                                  _passwordFocusNode.requestFocus(),
-                            ),
-                            const SizedBox(height: 16),
-                            TextField(
-                              controller: _passwordController,
-                              focusNode: _passwordFocusNode,
-                              enabled: !isLoading,
-                              keyboardType: TextInputType.visiblePassword,
-                              textCapitalization: TextCapitalization.none,
-                              autofillHints: const [AutofillHints.newPassword],
-                              obscureText: true,
-                              decoration: InputDecoration(
-                                labelText: l10n.passwordFieldLabel,
-                              ),
-                              textInputAction: TextInputAction.next,
-                              onSubmitted: (_) =>
-                                  _confirmPasswordFocusNode.requestFocus(),
-                            ),
-                            const SizedBox(height: 16),
-                            TextField(
-                              controller: _confirmPasswordController,
-                              focusNode: _confirmPasswordFocusNode,
-                              enabled: !isLoading,
-                              keyboardType: TextInputType.visiblePassword,
-                              textCapitalization: TextCapitalization.none,
-                              autofillHints: const [AutofillHints.newPassword],
-                              obscureText: true,
-                              decoration: InputDecoration(
-                                labelText: l10n.confirmPasswordFieldLabel,
-                              ),
-                              textInputAction: TextInputAction.done,
-                              onSubmitted: (_) => _submit(context),
-                            ),
-                            if (state.errorKey != null) ...[
-                              const SizedBox(height: 16),
-                              SelectableText(
-                                messageForErrorKey(l10n, state.errorKey),
-                                style: TextStyle(
-                                  color: Theme.of(context).colorScheme.error,
-                                ),
-                              ),
-                            ],
-                            const SizedBox(height: 24),
-                            FilledButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () => _submit(context),
-                              child: isLoading
-                                  ? const SizedBox(
-                                      width: 20,
-                                      height: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                      ),
-                                    )
-                                  : Text(l10n.resetPasswordButtonLabel),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+          return PopScope(
+            canPop: !isLoading,
+            child: AuthScaffold(
+              appBarTitle: l10n.resetPasswordScreenTitle,
+              children: [
+                if (session.isAuthenticated && session.isAnonymousUser) ...[
+                  const GuestPasswordResetWarning(),
+                  const SizedBox(height: 24),
+                ],
+                AuthHeader(
+                  title: l10n.resetPasswordTitle,
+                  body: l10n.resetPasswordBody(widget.email),
                 ),
-              ),
+                const SizedBox(height: 24),
+                AuthFormCard(
+                  children: [
+                    AuthTextField(
+                      controller: _codeController,
+                      focusNode: _codeFocusNode,
+                      label: l10n.resetCodeFieldLabel,
+                      enabled: !isLoading,
+                      keyboardType: TextInputType.text,
+                      autofillHints: const [AutofillHints.oneTimeCode],
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) => _passwordFocusNode.requestFocus(),
+                    ),
+                    const SizedBox(height: 16),
+                    AuthTextField(
+                      controller: _passwordController,
+                      focusNode: _passwordFocusNode,
+                      label: l10n.passwordFieldLabel,
+                      enabled: !isLoading,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofillHints: const [AutofillHints.newPassword],
+                      obscureText: true,
+                      textInputAction: TextInputAction.next,
+                      onSubmitted: (_) =>
+                          _confirmPasswordFocusNode.requestFocus(),
+                    ),
+                    const SizedBox(height: 16),
+                    AuthTextField(
+                      controller: _confirmPasswordController,
+                      focusNode: _confirmPasswordFocusNode,
+                      label: l10n.confirmPasswordFieldLabel,
+                      enabled: !isLoading,
+                      keyboardType: TextInputType.visiblePassword,
+                      autofillHints: const [AutofillHints.newPassword],
+                      obscureText: true,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _submit(context),
+                    ),
+                    if (state.errorKey != null) ...[
+                      const SizedBox(height: 12),
+                      AuthInlineError(
+                        message: messageForErrorKey(l10n, state.errorKey),
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    AuthPrimaryButton(
+                      label: l10n.resetPasswordButtonLabel,
+                      isLoading: isLoading,
+                      onPressed: () => _submit(context),
+                    ),
+                  ],
+                ),
+              ],
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
