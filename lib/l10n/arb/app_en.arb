@@ -664,5 +664,13 @@
   "onboardingSlide3Body": "With Pro you unlock Chatter, Local Shops, Attractions, Healthcare, Nannies, Events, Tutoring, Education and Extracurricular Activities.",
   "onboardingSlide4Title": "Stay in the loop",
   "onboardingSlide4Body": "Follow searches and get notified when something for you appears.",
-  "listingSubcategoryPolishOnlyNote": "Subcategory names are currently available in Polish only."
+  "listingSubcategoryPolishOnlyNote": "Subcategory names are currently available in Polish only.",
+  "listingReservationActiveNotice": "This item is reserved until {time}. Buying and pickup unlock when the reservation ends.",
+  "@listingReservationActiveNotice": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -650,7 +650,12 @@ class _ResultsArea extends StatelessWidget {
         reservationEndsAt: state.reservations[listing.id],
         onOpen: () {
           unawaited(cubit.markViewed(listing.id));
-          showListingDetailsSheet(context, listing, showPrice: showPrice);
+          showListingDetailsSheet(
+            context,
+            listing,
+            showPrice: showPrice,
+            reservationEndsAt: state.reservations[listing.id],
+          );
         },
         onToggleWatched: () => cubit.toggleWatched(listing.id),
         onReserve: () => cubit.reserveListing(listing.id),

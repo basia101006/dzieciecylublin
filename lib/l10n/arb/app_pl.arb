@@ -699,5 +699,13 @@
   "onboardingSlide3Body": "Po opłacie Pro odblokujesz: Pogaduchy, Sklepy Stacjonarne, Atrakcje, Opiekę Zdrowotną, Nianie, Wydarzenia, Korepetycje, Edukację i Zajęcia Dodatkowe.",
   "onboardingSlide4Title": "Bądź na bieżąco",
   "onboardingSlide4Body": "Obserwuj wyszukiwania i dostawaj powiadomienia, gdy pojawi się coś dla Ciebie.",
-  "listingSubcategoryPolishOnlyNote": "Nazwy podkategorii są na razie dostępne tylko po polsku."
+  "listingSubcategoryPolishOnlyNote": "Nazwy podkategorii są na razie dostępne tylko po polsku.",
+  "listingReservationActiveNotice": "Przedmiot jest zarezerwowany do {time}. Kupno i odbiór będą dostępne po zakończeniu rezerwacji.",
+  "@listingReservationActiveNotice": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

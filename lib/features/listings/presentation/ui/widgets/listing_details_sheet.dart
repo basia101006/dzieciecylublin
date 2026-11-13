@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -22,6 +24,7 @@ Future<void> showListingDetailsSheet(
   BuildContext context,
   ListingModel listing, {
   bool showPrice = true,
+  DateTime? reservationEndsAt,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -31,7 +34,11 @@ Future<void> showListingDetailsSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
-    builder: (_) => ListingDetailsSheet(listing: listing, showPrice: showPrice),
+    builder: (_) => ListingDetailsSheet(
+      listing: listing,
+      showPrice: showPrice,
+      reservationEndsAt: reservationEndsAt,
+    ),
   );
 }
 
@@ -41,6 +48,7 @@ class ListingDetailsSheet extends StatelessWidget {
     required this.listing,
     this.showPrice = true,
     this.isFullScreen = false,
+    this.reservationEndsAt,
   });
 
   final ListingModel listing;
@@ -50,6 +58,10 @@ class ListingDetailsSheet extends StatelessWidget {
 
   /// Full-screen mode is used when the sheet is pushed as a page (deep link).
   final bool isFullScreen;
+
+  /// Set while the current user holds an active reservation. The primary
+  /// buy/give action stays hidden until this moment passes.
+  final DateTime? reservationEndsAt;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +76,7 @@ class ListingDetailsSheet extends StatelessWidget {
         listing: listing,
         showPrice: showPrice,
         isFullScreen: isFullScreen,
+        reservationEndsAt: reservationEndsAt,
       ),
     );
   }
@@ -74,11 +87,13 @@ class _ListingDetailsView extends StatelessWidget {
     required this.listing,
     required this.showPrice,
     required this.isFullScreen,
+    required this.reservationEndsAt,
   });
 
   final ListingModel listing;
   final bool showPrice;
   final bool isFullScreen;
+  final DateTime? reservationEndsAt;
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +181,11 @@ class _ListingDetailsView extends StatelessWidget {
                     ],
                     _DetailsWrap(listing: listing),
                     const SizedBox(height: 20),
-                    _ContactActions(listing: listing, showPrice: showPrice),
+                    _ContactActions(
+                      listing: listing,
+                      showPrice: showPrice,
+                      reservationEndsAt: reservationEndsAt,
+                    ),
                     if (listing.description.trim().isNotEmpty) ...[
                       const SizedBox(height: 20),
                       _SectionTitle(l10n.listingFormDescriptionLabel),
@@ -207,11 +226,61 @@ class _ListingDetailsView extends StatelessWidget {
   }
 }
 
-class _ContactActions extends StatelessWidget {
-  const _ContactActions({required this.listing, required this.showPrice});
+class _ContactActions extends StatefulWidget {
+  const _ContactActions({
+    required this.listing,
+    required this.showPrice,
+    required this.reservationEndsAt,
+  });
 
   final ListingModel listing;
   final bool showPrice;
+  final DateTime? reservationEndsAt;
+
+  @override
+  State<_ContactActions> createState() => _ContactActionsState();
+}
+
+class _ContactActionsState extends State<_ContactActions> {
+  Timer? _expiryTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _scheduleExpiry();
+  }
+
+  @override
+  void didUpdateWidget(_ContactActions oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.reservationEndsAt != widget.reservationEndsAt) {
+      _expiryTimer?.cancel();
+      _scheduleExpiry();
+    }
+  }
+
+  @override
+  void dispose() {
+    _expiryTimer?.cancel();
+    super.dispose();
+  }
+
+  /// Rebuilds exactly when the reservation ends so the buy/give action comes
+  /// back without requiring the user to reopen the sheet.
+  void _scheduleExpiry() {
+    final endsAt = widget.reservationEndsAt;
+    if (endsAt == null) return;
+
+    final remaining = endsAt.difference(DateTime.now());
+    if (remaining <= Duration.zero) return;
+
+    _expiryTimer = Timer(remaining, () {
+      if (mounted) setState(() {});
+    });
+  }
+
+  bool get _isReserved =>
+      widget.reservationEndsAt?.isAfter(DateTime.now()) ?? false;
 
   @override
   Widget build(BuildContext context) {
@@ -220,19 +289,29 @@ class _ContactActions extends StatelessWidget {
 
     return BlocBuilder<ListingContactCubit, ListingContactState>(
       builder: (context, state) {
-        final action = _primaryAction(context);
+        final action = _isReserved ? null : _primaryAction(context);
+        final endsAt = widget.reservationEndsAt;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (_isReserved && endsAt != null) ...[
+              Text(
+                l10n.listingReservationActiveNotice(
+                  DateFormat.Hm().format(endsAt),
+                ),
+                style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
+              ),
+              const SizedBox(height: 10),
+            ],
             if (action != null) ...[
               FilledButton.icon(
                 onPressed: state.isSending
                     ? null
                     : () => cubit.sendBuyNowMessage(
-                        sellerId: listing.sellerId,
-                        listingId: listing.id,
-                        listingTitle: listing.title,
+                        sellerId: widget.listing.sellerId,
+                        listingId: widget.listing.id,
+                        listingTitle: widget.listing.title,
                         message: action.message,
                       ),
                 icon: state.isSending
@@ -263,14 +342,14 @@ class _ContactActions extends StatelessWidget {
                   icon: const Icon(Icons.chat_outlined),
                   label: Text(l10n.listingContactChatButton),
                 ),
-                if (listing.phone.trim().isNotEmpty) ...[
+                if (widget.listing.phone.trim().isNotEmpty) ...[
                   OutlinedButton.icon(
-                    onPressed: () => _launchPhone(listing.phone),
+                    onPressed: () => _launchPhone(widget.listing.phone),
                     icon: const Icon(Icons.call_outlined),
                     label: Text(l10n.listingContactCallButton),
                   ),
                   OutlinedButton.icon(
-                    onPressed: () => _launchSms(listing.phone),
+                    onPressed: () => _launchSms(widget.listing.phone),
                     icon: const Icon(Icons.sms_outlined),
                     label: Text(l10n.listingContactSmsButton),
                   ),
@@ -291,17 +370,17 @@ class _ContactActions extends StatelessWidget {
   }
 
   ({String label, String message})? _primaryAction(BuildContext context) {
-    if (listing.status != ListingStatus.active) return null;
+    if (widget.listing.status != ListingStatus.active) return null;
 
     final l10n = context.l10n;
-    if (listing.isWanted) {
+    if (widget.listing.isWanted) {
       return (
         label: l10n.listingHaveItButton,
         message: l10n.listingHaveItMessage,
       );
     }
 
-    if (showPrice) {
+    if (widget.showPrice) {
       return (
         label: l10n.listingBuyNowButton,
         message: l10n.listingBuyNowMessage,

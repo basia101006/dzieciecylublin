@@ -3451,6 +3451,12 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nazwy podkategorii są na razie dostępne tylko po polsku.'**
   String get listingSubcategoryPolishOnlyNote;
+
+  /// No description provided for @listingReservationActiveNotice.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przedmiot jest zarezerwowany do {time}. Kupno i odbiór będą dostępne po zakończeniu rezerwacji.'**
+  String listingReservationActiveNotice(String time);
 }
 
 class _AppLocalizationsDelegate

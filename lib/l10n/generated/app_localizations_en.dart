@@ -1827,4 +1827,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingSubcategoryPolishOnlyNote =>
       'Subcategory names are currently available in Polish only.';
+
+  @override
+  String listingReservationActiveNotice(String time) {
+    return 'This item is reserved until $time. Buying and pickup unlock when the reservation ends.';
+  }
 }
