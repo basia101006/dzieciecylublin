@@ -6,8 +6,8 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 ## Aktualny stan
 
-- Aktualny etap: `limits`
-- Ostatni zakończony etap: `onboarding`
+- Aktualny etap: `supabase`
+- Ostatni zakończony etap: `redesign`
 
 ## Etapy
 
