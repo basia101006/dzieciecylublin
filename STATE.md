@@ -6,8 +6,8 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 ## Aktualny stan
 
-- Aktualny etap: `supabase`
-- Ostatni zakończony etap: `redesign`
+- Aktualny etap: `plan`
+- Ostatni zakończony etap: `supabase`
 
 ## Etapy
 
@@ -17,7 +17,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | `done` | `home` | `docs/commands/02_home.md` |
 | `done` | `redesign` | `docs/commands/03_redesign.md` |
 | `done` | `register_screen` | - |
-| `not-started` | `supabase` | `docs/commands/04_supabase.md` |
+| `done` | `supabase` | `docs/commands/04_supabase.md` |
 | `not-started` | `plan` | `docs/commands/05_plan.md` |
 | `not-started` | `build` | `docs/commands/06_build.md` |
 | `not-started` | `test` | `docs/commands/07_test.md` |
