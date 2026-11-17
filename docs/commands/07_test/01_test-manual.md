@@ -5,7 +5,27 @@ Testuję gotową aplikację manualnie według najważniejszych scenariuszy przed
 
 ## SCENARIUSZE TESTOWE
 
-<!-- Ten plan zostanie wypełniony przez krok 04_plan -->
+1. **Pierwsze uruchomienie i gość** — przejdź onboarding, sprawdź Welcome z dwiema akcjami i wejdź jako gość. Na Home potwierdź trzy tryby (Sprzedam, Oddam, Kupię), brak rejestracji na ekranie logowania oraz pełny dostęp gościa. Błąd sieci przy tworzeniu sesji ma być inline na Welcome z retry.
+
+2. **Logowanie istniejącego konta** — zaloguj się poprawnie, sprawdź wejście do Home, wyloguj się i zaloguj ponownie. Błędne hasło ma pozostać na ekranie jako błąd inline. Sprawdź, że logowanie nie oferuje rejestracji ani wejścia jako gość.
+
+3. **Feed i wyszukiwanie** — w każdym trybie sprawdź listę, wyszukiwanie, filtr kategorii i dzielnicy, sortowanie oraz przełącznik widoku. Sprawdź empty state, błąd ładowania z retry, zapis wyszukiwania i obserwowanie ogłoszenia. Potwierdź brak odległości i sortowania „najbliżej”.
+
+4. **Dodawanie i edycja ogłoszenia** — dodaj ogłoszenie z wymaganymi polami i zdjęciami, sprawdź walidację, blokadę zapisu, sukces i pojawienie się ogłoszenia w feedzie. Spróbuj wyjść z niezapisanymi zmianami, a następnie edytuj ogłoszenie i usuń istniejące zdjęcie.
+
+5. **Moje ogłoszenia i arkusze** — sprawdź zakładki aktywnych, zakończonych i zarezerwowanych ogłoszeń, empty state oraz akcje zakończenia i usunięcia. Otwórz obserwowane, rezerwacje i zapisane wyszukiwania; sprawdź usuwanie i komunikaty błędów przy niepustych listach.
+
+6. **Szczegóły ogłoszenia i kontakt** — sprawdź zdjęcia, cenę/za darmo, dzielnicę i opis. Użyj czatu, telefonu i SMS, zarezerwuj ogłoszenie, dodaj do obserwowanych i zgłoś treść. Błędy akcji mają być widoczne inline, bez zamykania szczegółów.
+
+7. **Czat i załączniki** — otwórz rozmowę z ogłoszenia i z listy czatu, wyślij tekst i zdjęcie oraz sprawdź aktualizację u drugiego użytkownika bez ręcznego odświeżania. Załącznik musi działać przez prywatny bucket i podpisany URL. Sprawdź inline błąd wysyłki/uploadu, blokowanie, zgłoszenie, archiwizację i usunięcie rozmowy.
+
+8. **Powiadomienia i ustawienia** — wywołaj powiadomienie wiadomością lub obserwowanym ogłoszeniem, sprawdź badge, oznaczenie jako przeczytane i „oznacz wszystkie”. Kliknięcie ma otwierać właściwy wątek lub ogłoszenie. Sprawdź błąd przy niepustej liście oraz ustawienia tylko „W aplikacji” i „Wyłączone”.
+
+9. **Profil i rejestracja gościa** — edytuj imię, dzielnicę, telefon i dzieci, zmień język oraz sprawdź zapis ustawień. Zarejestruj konto gościa z profilu i potwierdź, że pozostaje ten sam `user.id`, dane i ogłoszenia. Sprawdź ostrzeżenie o przełączeniu konta oraz trwałość danych po restarcie aplikacji.
+
+10. **Usunięcie konta** — uruchom preflight usunięcia konta, sprawdź ostrzeżenia o innych aplikacjach i potwierdź usunięcie. Po sukcesie aplikacja ma wrócić do Welcome, a pliki użytkownika z bucketów ogłoszeń i czatu mają zostać usunięte.
+
+11. **Release i warunki brzegowe** — uruchom release z kluczami Supabase i sprawdź podstawowy golden path. Uruchom release bez kluczy: ma pojawić się `MissingSupabaseKeysScreen`, bez danych preview. Sprawdź offline banner, retry po odzyskaniu sieci, wygaśniętą sesję oraz próbę wiadomości do zablokowanego użytkownika.
 
 ## KROKI DO WYKONANIA:
 1. Przedstaw mi scenariusze testowe z sekcji powyżej.
