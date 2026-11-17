@@ -43,7 +43,7 @@ W trybie sekwencyjnym wykonaj tylko biezacy krok, zacommituj go, zaktualizuj sta
 
 | # | Krok | Status | Zaleznosc | parallel-safe |
 | --- | --- | --- | --- | --- |
-| 01 | [Bezpieczenstwo Supabase](06_build/01_build-supabase-security.md) | NOT_STARTED | brak | Nie |
+| 01 | [Bezpieczenstwo Supabase](06_build/01_build-supabase-security.md) | DONE | brak | Nie |
 | 02 | [Usuniecie odleglosci](06_build/02_build-remove-distance.md) | NOT_STARTED | 01 | Nie |
 | 03 | [Podpisane zalaczniki czatu](06_build/03_build-chat-signed-urls.md) | NOT_STARTED | 01 | Nie |
 | 04 | [Prywatny storage czatu](06_build/04_build-private-chat-storage.md) | NOT_STARTED | 03 | Nie |
@@ -69,7 +69,7 @@ Po zakonczeniu kroku zmien jego status na `DONE` w powyzszej tabeli i dopisz kro
 
 | Data | Krok | Notatka |
 | --- | --- | --- |
-| - | - | Build nie rozpoczety |
+| 2026-11-17 | 01 | RLS, granty, indeksy i advisors zweryfikowane |
 
 ## Wspolne decyzje architektoniczne i kontrakty
 
