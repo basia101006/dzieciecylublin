@@ -1868,12 +1868,6 @@ abstract class AppLocalizations {
   /// **'Usuń z obserwowanych'**
   String get sellUnwatchTooltip;
 
-  /// No description provided for @sellDistanceLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'{distance} km'**
-  String sellDistanceLabel(String distance);
-
   /// No description provided for @filtersTitle.
   ///
   /// In pl, this message translates to:
@@ -1981,12 +1975,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Od najdroższych'**
   String get sortMostExpensive;
-
-  /// No description provided for @sortNearest.
-  ///
-  /// In pl, this message translates to:
-  /// **'Najbliżej mnie'**
-  String get sortNearest;
 
   /// No description provided for @genderGirl.
   ///

@@ -125,7 +125,7 @@ void main() {
       () => savedSearchRepository.watchSavedSearches(any()),
     ).thenAnswer((_) => searchesController.stream);
     when(
-      () => listingRepository.watchNearbyListings(),
+      () => listingRepository.watchActiveListings(),
     ).thenAnswer((_) => listingsController.stream);
     when(
       () => listingRepository.watchUserListings(any()),

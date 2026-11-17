@@ -170,7 +170,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
           },
         );
 
-    _listingsSubscription = _listingRepository.watchNearbyListings().listen(
+    _listingsSubscription = _listingRepository.watchActiveListings().listen(
       (listings) {
         _listings = listings;
         _evaluateListings();

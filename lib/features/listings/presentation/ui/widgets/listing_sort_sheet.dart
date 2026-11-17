@@ -53,7 +53,6 @@ class ListingSortSheet extends StatelessWidget {
       ListingSortOption.newest => Icons.schedule,
       ListingSortOption.cheapest => Icons.arrow_downward,
       ListingSortOption.mostExpensive => Icons.arrow_upward,
-      ListingSortOption.nearest => Icons.near_me_outlined,
     };
   }
 }

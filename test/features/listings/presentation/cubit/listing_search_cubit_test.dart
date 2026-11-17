@@ -54,7 +54,6 @@ void main() {
     title: 'Wózek dziecięcy 3w1',
     pricePln: 350,
     district: 'Śródmieście',
-    distanceKm: 0.4,
     createdAt: DateTime(2026, 10, 20),
     gender: 'unisex',
     category: 'strollers',
@@ -65,7 +64,6 @@ void main() {
     title: 'Sukienka w kwiaty',
     pricePln: 35,
     district: 'Bronowice',
-    distanceKm: 2.2,
     createdAt: DateTime(2026, 10, 25),
     gender: 'girl',
     color: 'pink',
@@ -80,7 +78,6 @@ void main() {
     description: 'Duży zestaw klocków dla chłopca',
     pricePln: 45,
     district: 'LSM',
-    distanceKm: 1.1,
     createdAt: DateTime(2026, 10, 28),
     gender: 'boy',
     category: 'toys',
@@ -92,7 +89,6 @@ void main() {
     title: 'Śpioszki dla niemowlaka',
     pricePln: 0,
     district: 'Rury',
-    distanceKm: 0.9,
     createdAt: DateTime(2026, 10, 30),
     gender: 'unisex',
     category: 'clothes',
@@ -103,7 +99,6 @@ void main() {
     title: 'Kupię wózek spacerowy',
     pricePln: 300,
     district: 'LSM',
-    distanceKm: 1.3,
     createdAt: DateTime(2026, 10, 29),
     gender: 'unisex',
     category: 'strollers',
@@ -123,7 +118,7 @@ void main() {
     watchedController = StreamController<Set<String>>.broadcast();
 
     when(
-      () => listingRepository.watchNearbyListings(),
+      () => listingRepository.watchActiveListings(),
     ).thenAnswer((_) => feedController.stream);
     when(
       () => sessionRepository.sessionStream,
@@ -209,11 +204,11 @@ void main() {
 
   group('ListingSearchCubit', () {
     blocTest<ListingSearchCubit, ListingSearchState>(
-      'sorts nearby listings by distance by default',
+      'sorts listings by newest by default',
       build: buildCubit,
       act: loadFeed,
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
       ],
     );
 
@@ -261,7 +256,7 @@ void main() {
         cubit.setQuery('SUKIENKA');
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           query: 'SUKIENKA',
@@ -278,7 +273,7 @@ void main() {
         cubit.setQuery('LSM');
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(isLoading: false, query: 'LSM', results: [far]),
       ],
     );
@@ -291,7 +286,7 @@ void main() {
         cubit.setQuery('KLOCKÓW');
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(isLoading: false, query: 'KLOCKÓW', results: [far]),
       ],
     );
@@ -310,7 +305,7 @@ void main() {
         );
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           filters: const ListingFilters(
@@ -331,7 +326,7 @@ void main() {
         cubit.setFilters(const ListingFilters(priceFrom: 40, priceTo: 50));
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           filters: const ListingFilters(priceFrom: 40, priceTo: 50),
@@ -348,7 +343,7 @@ void main() {
         cubit.setSort(ListingSortOption.cheapest);
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           sort: ListingSortOption.cheapest,
@@ -360,12 +355,20 @@ void main() {
     blocTest<ListingSearchCubit, ListingSearchState>(
       'sorts results from newest to oldest',
       build: buildCubit,
+      seed: () => const ListingSearchState(
+        isLoading: false,
+        sort: ListingSortOption.cheapest,
+      ),
       act: (cubit) async {
         await loadFeed(cubit);
         cubit.setSort(ListingSortOption.newest);
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(
+          isLoading: false,
+          sort: ListingSortOption.cheapest,
+          results: [middle, far, nearest],
+        ),
         ListingSearchState(
           isLoading: false,
           sort: ListingSortOption.newest,
@@ -391,7 +394,7 @@ void main() {
           filters: const ListingFilters(genders: {'girl'}),
           results: [middle],
         ),
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
       ],
     );
 
@@ -403,11 +406,11 @@ void main() {
         cubit.setViewMode(ListingViewMode.list);
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           viewMode: ListingViewMode.list,
-          results: [nearest, far, middle],
+          results: [far, middle, nearest],
         ),
       ],
     );
@@ -422,7 +425,7 @@ void main() {
         cubit.searchByPhoto(photoBytes, 'pink');
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           filters: const ListingFilters(colors: {'pink'}),
@@ -451,7 +454,7 @@ void main() {
           photoBytes: photoBytes,
           results: [middle],
         ),
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
       ],
     );
 
@@ -468,7 +471,7 @@ void main() {
         final remaining = endsAt!.difference(DateTime.now());
         expect(remaining, greaterThan(const Duration(hours: 7, minutes: 59)));
         expect(remaining, lessThanOrEqualTo(const Duration(hours: 8)));
-        expect(cubit.state.results, [nearest, far, middle]);
+        expect(cubit.state.results, [far, middle, nearest]);
       },
     );
 
@@ -489,9 +492,9 @@ void main() {
         ListingSearchState(
           isLoading: false,
           reservations: {'listing-1': reservedUntil},
-          results: [nearest, far, middle],
+          results: [far, middle, nearest],
         ),
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
       ],
     );
 
@@ -505,21 +508,21 @@ void main() {
         cubit.toggleWatched('listing-1');
       },
       expect: () => [
-        ListingSearchState(isLoading: false, results: [nearest, far, middle]),
+        ListingSearchState(isLoading: false, results: [far, middle, nearest]),
         ListingSearchState(
           isLoading: false,
           watchedIds: {'listing-1'},
-          results: [nearest, far, middle],
+          results: [far, middle, nearest],
         ),
         ListingSearchState(
           isLoading: false,
           watchedIds: {'listing-1', 'listing-2'},
-          results: [nearest, far, middle],
+          results: [far, middle, nearest],
         ),
         ListingSearchState(
           isLoading: false,
           watchedIds: {'listing-2'},
-          results: [nearest, far, middle],
+          results: [far, middle, nearest],
         ),
       ],
     );
@@ -755,7 +758,7 @@ void main() {
         await Future<void>.delayed(Duration.zero);
       },
       verify: (_) {
-        verify(() => listingRepository.watchNearbyListings()).called(2);
+        verify(() => listingRepository.watchActiveListings()).called(2);
       },
     );
   });

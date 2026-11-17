@@ -976,11 +976,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellUnwatchTooltip => 'Usuń z obserwowanych';
 
   @override
-  String sellDistanceLabel(String distance) {
-    return '$distance km';
-  }
-
-  @override
   String get filtersTitle => 'Filtry';
 
   @override
@@ -1035,9 +1030,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sortMostExpensive => 'Od najdroższych';
-
-  @override
-  String get sortNearest => 'Najbliżej mnie';
 
   @override
   String get genderGirl => 'Dla dziewczynki';

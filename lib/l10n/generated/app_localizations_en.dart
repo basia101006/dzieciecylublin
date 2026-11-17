@@ -972,11 +972,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellUnwatchTooltip => 'Remove from watched';
 
   @override
-  String sellDistanceLabel(String distance) {
-    return '$distance km';
-  }
-
-  @override
   String get filtersTitle => 'Filters';
 
   @override
@@ -1031,9 +1026,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sortMostExpensive => 'Most expensive first';
-
-  @override
-  String get sortNearest => 'Nearest to me';
 
   @override
   String get genderGirl => 'For girls';

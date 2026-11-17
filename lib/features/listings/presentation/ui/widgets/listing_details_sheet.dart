@@ -593,19 +593,13 @@ class _LocationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final distance = NumberFormat(
-      '0.0',
-      Localizations.localeOf(context).languageCode,
-    ).format(listing.distanceKm);
-
     return Row(
       children: [
         const Icon(Icons.place_outlined, size: 16, color: Colors.grey),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
-            '${listing.district} • ${l10n.sellDistanceLabel(distance)}',
+            listing.district,
             style: const TextStyle(fontSize: 13, color: Colors.black54),
           ),
         ),

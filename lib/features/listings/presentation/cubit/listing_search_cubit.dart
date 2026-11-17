@@ -27,7 +27,7 @@ abstract class ListingSearchState with _$ListingSearchState {
     @Default(true) bool isLoading,
     @Default('') String query,
     @Default(ListingFilters()) ListingFilters filters,
-    @Default(ListingSortOption.nearest) ListingSortOption sort,
+    @Default(ListingSortOption.newest) ListingSortOption sort,
     @Default(ListingViewMode.gallery) ListingViewMode viewMode,
     @Default(<ListingModel>[]) List<ListingModel> results,
     Uint8List? photoBytes,
@@ -40,8 +40,8 @@ abstract class ListingSearchState with _$ListingSearchState {
 
 /// Per-screen cubit for the marketplace feed. Keeps the raw feed in memory and
 /// recomputes the visible results whenever the query, filters or sort change.
-/// Results default to "nearest first", which is the expected order for local
-/// pickup-only listings.
+/// Results default to "newest first", which is the expected order for a local
+/// pickup-only marketplace.
 @injectable
 class ListingSearchCubit extends Cubit<ListingSearchState> {
   ListingSearchCubit(
@@ -333,7 +333,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   void _subscribeToFeed() {
     _feedSubscription?.cancel();
     emit(state.copyWith(isLoading: true, errorKey: null));
-    _feedSubscription = _listingRepository.watchNearbyListings().listen(
+    _feedSubscription = _listingRepository.watchActiveListings().listen(
       (listings) {
         _allListings = listings;
         _emitResults(state);
@@ -384,9 +384,6 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
       ListingSortOption.cheapest => (a, b) => a.pricePln.compareTo(b.pricePln),
       ListingSortOption.mostExpensive => (a, b) => b.pricePln.compareTo(
         a.pricePln,
-      ),
-      ListingSortOption.nearest => (a, b) => a.distanceKm.compareTo(
-        b.distanceKm,
       ),
     };
   }

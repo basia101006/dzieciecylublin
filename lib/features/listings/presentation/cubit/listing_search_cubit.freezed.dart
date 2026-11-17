@@ -231,7 +231,7 @@ return $default(_that.isLoading,_that.query,_that.filters,_that.sort,_that.viewM
 
 
 class _ListingSearchState with DiagnosticableTreeMixin implements ListingSearchState {
-  const _ListingSearchState({this.isLoading = true, this.query = '', this.filters = const ListingFilters(), this.sort = ListingSortOption.nearest, this.viewMode = ListingViewMode.gallery, final  List<ListingModel> results = const <ListingModel>[], this.photoBytes, final  Map<String, DateTime> reservations = const <String, DateTime>{}, final  Set<String> watchedIds = const <String>{}, final  Set<String> viewedIds = const <String>{}, this.errorKey}): _results = results,_reservations = reservations,_watchedIds = watchedIds,_viewedIds = viewedIds;
+  const _ListingSearchState({this.isLoading = true, this.query = '', this.filters = const ListingFilters(), this.sort = ListingSortOption.newest, this.viewMode = ListingViewMode.gallery, final  List<ListingModel> results = const <ListingModel>[], this.photoBytes, final  Map<String, DateTime> reservations = const <String, DateTime>{}, final  Set<String> watchedIds = const <String>{}, final  Set<String> viewedIds = const <String>{}, this.errorKey}): _results = results,_reservations = reservations,_watchedIds = watchedIds,_viewedIds = viewedIds;
   
 
 @override@JsonKey() final  bool isLoading;

@@ -8,7 +8,7 @@ import '../datasources/listing_data_source.dart';
 abstract class ListingRepository {
   Stream<List<ListingModel>> watchUserListings(String userId);
 
-  Stream<List<ListingModel>> watchNearbyListings();
+  Stream<List<ListingModel>> watchActiveListings();
 
   Future<ListingModel> fetchListing(String listingId);
 
@@ -42,13 +42,13 @@ class ListingRepositoryImpl implements ListingRepository {
   }
 
   @override
-  Stream<List<ListingModel>> watchNearbyListings() {
+  Stream<List<ListingModel>> watchActiveListings() {
     try {
-      return _dataSource.watchNearbyListings().map(
+      return _dataSource.watchActiveListings().map(
         (rows) => rows.map(_mapListing).toList(growable: false),
       );
     } catch (error) {
-      debugPrint('❌ [ListingRepository] watchNearbyListings error: $error');
+      debugPrint('❌ [ListingRepository] watchActiveListings error: $error');
       rethrow;
     }
   }
@@ -139,7 +139,6 @@ class ListingRepositoryImpl implements ListingRepository {
       subcategory: raw['subcategory'] as String? ?? '',
       isNew: raw['is_new'] as bool? ?? false,
       isWanted: raw['is_wanted'] as bool? ?? false,
-      distanceKm: (raw['distance_km'] as num?)?.toDouble() ?? 0,
       description: raw['description'] as String? ?? '',
       phone: raw['phone'] as String? ?? '',
       brand: raw['brand'] as String? ?? '',

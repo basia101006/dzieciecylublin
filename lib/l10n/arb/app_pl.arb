@@ -368,14 +368,6 @@
   "sellCancelReservationTooltip": "Anuluj rezerwację",
   "sellWatchTooltip": "Dodaj do obserwowanych",
   "sellUnwatchTooltip": "Usuń z obserwowanych",
-  "sellDistanceLabel": "{distance} km",
-  "@sellDistanceLabel": {
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
   "filtersTitle": "Filtry",
   "filtersApplyButton": "Zastosuj",
   "filtersResetButton": "Wyczyść",
@@ -401,7 +393,6 @@
   "sortNewest": "Od najnowszych",
   "sortCheapest": "Od najtańszych",
   "sortMostExpensive": "Od najdroższych",
-  "sortNearest": "Najbliżej mnie",
   "genderGirl": "Dla dziewczynki",
   "genderBoy": "Dla chłopca",
   "genderUnisex": "Uniwersalne",

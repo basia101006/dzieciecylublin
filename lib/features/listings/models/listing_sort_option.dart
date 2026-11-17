@@ -1,1 +1,1 @@
-enum ListingSortOption { newest, cheapest, mostExpensive, nearest }
+enum ListingSortOption { newest, cheapest, mostExpensive }

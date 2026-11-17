@@ -9,7 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 abstract class ListingDataSource {
   Stream<List<Map<String, dynamic>>> watchUserListings(String userId);
 
-  Stream<List<Map<String, dynamic>>> watchNearbyListings();
+  Stream<List<Map<String, dynamic>>> watchActiveListings();
 
   Future<Map<String, dynamic>> fetchListing(String listingId);
 
@@ -49,8 +49,8 @@ class SupabaseListingDataSource implements ListingDataSource {
   }
 
   @override
-  Stream<List<Map<String, dynamic>>> watchNearbyListings() {
-    debugPrint('ℹ️ [ListingDataSource] watchNearbyListings');
+  Stream<List<Map<String, dynamic>>> watchActiveListings() {
+    debugPrint('ℹ️ [ListingDataSource] watchActiveListings');
     return _supabaseClient
         .from(_table)
         .stream(primaryKey: ['id'])
@@ -166,7 +166,7 @@ class SupabaseListingDataSource implements ListingDataSource {
 class PreviewListingDataSource implements ListingDataSource {
   PreviewListingDataSource() {
     _rows.addAll(
-      _initialNearbyListings().map(
+      _initialActiveListings().map(
         (row) => <String, dynamic>{'phone': '512 345 678', ...row},
       ),
     );
@@ -193,8 +193,8 @@ class PreviewListingDataSource implements ListingDataSource {
   }
 
   @override
-  Stream<List<Map<String, dynamic>>> watchNearbyListings() {
-    debugPrint('ℹ️ [PreviewListingDataSource] watchNearbyListings');
+  Stream<List<Map<String, dynamic>>> watchActiveListings() {
+    debugPrint('ℹ️ [PreviewListingDataSource] watchActiveListings');
     return _rowsSubject.stream.map((rows) {
       final active = rows
           .where((row) => row['status'] == 'active')
@@ -225,7 +225,6 @@ class PreviewListingDataSource implements ListingDataSource {
       'is_new': true,
       'views': 0,
       'watched_count': 0,
-      'distance_km': 0.2,
       'created_at': now.toIso8601String(),
       ...fields,
     };
@@ -341,7 +340,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'description': 'Wózek w dobrym stanie, gotowy do dalszej jazdy.',
         'phone': '512 345 678',
         'is_new': false,
-        'distance_km': 0.4,
         'views': 128,
         'watched_count': 14,
         'photo_count': 4,
@@ -360,7 +358,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'description': 'Komplet klocków LEGO Duplo, brakujące elementy: brak.',
         'phone': '512 345 678',
         'is_new': true,
-        'distance_km': 0.8,
         'views': 54,
         'watched_count': 6,
         'photo_count': 3,
@@ -379,7 +376,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'description': 'Fotelik sprzedany, dziękuję za zainteresowanie.',
         'phone': '512 345 678',
         'is_new': false,
-        'distance_km': 1.7,
         'views': 210,
         'watched_count': 3,
         'photo_count': 2,
@@ -399,7 +395,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'description': 'Zestaw zabawek drewnianych, zarezerwowany dla Marty.',
         'phone': '512 345 678',
         'is_new': false,
-        'distance_km': 1.1,
         'views': 76,
         'watched_count': 9,
         'photo_count': 5,
@@ -418,7 +413,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'description': 'Rower dziecięcy z bocznymi kółkami, stan dobry.',
         'phone': '512 345 678',
         'is_new': false,
-        'distance_km': 2.0,
         'views': 12,
         'watched_count': 1,
         'photo_count': 2,
@@ -427,7 +421,7 @@ class PreviewListingDataSource implements ListingDataSource {
     ];
   }
 
-  static List<Map<String, dynamic>> _initialNearbyListings() {
+  static List<Map<String, dynamic>> _initialActiveListings() {
     final now = DateTime.now();
 
     return [
@@ -443,7 +437,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'strollers',
         'is_new': false,
-        'distance_km': 0.4,
         'created_at': now.subtract(const Duration(days: 2)).toIso8601String(),
       },
       {
@@ -458,7 +451,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'toys',
         'is_new': true,
-        'distance_km': 0.8,
         'created_at': now.subtract(const Duration(days: 1)).toIso8601String(),
       },
       {
@@ -473,7 +465,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'carSeats',
         'is_new': false,
-        'distance_km': 1.7,
         'created_at': now.subtract(const Duration(days: 4)).toIso8601String(),
       },
       {
@@ -488,7 +479,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'toys',
         'is_new': true,
-        'distance_km': 1.1,
         'created_at': now.subtract(const Duration(hours: 3)).toIso8601String(),
       },
       {
@@ -503,7 +493,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '98',
         'category': 'girlsClothes',
         'is_new': true,
-        'distance_km': 2.2,
         'created_at': now.subtract(const Duration(hours: 5)).toIso8601String(),
       },
       {
@@ -518,7 +507,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '110',
         'category': 'boysClothes',
         'is_new': false,
-        'distance_km': 2.9,
         'created_at': now.subtract(const Duration(days: 7)).toIso8601String(),
       },
       {
@@ -533,7 +521,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'furniture',
         'is_new': false,
-        'distance_km': 3.4,
         'created_at': now.subtract(const Duration(days: 10)).toIso8601String(),
       },
       {
@@ -548,7 +535,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'schoolSupplies',
         'is_new': true,
-        'distance_km': 1.5,
         'created_at': now.subtract(const Duration(hours: 12)).toIso8601String(),
       },
       {
@@ -563,7 +549,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'bikes',
         'is_new': false,
-        'distance_km': 4.1,
         'created_at': now.subtract(const Duration(days: 6)).toIso8601String(),
       },
       {
@@ -578,7 +563,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '62',
         'category': 'babyAccessories',
         'is_new': true,
-        'distance_km': 0.9,
         'created_at': now.subtract(const Duration(hours: 2)).toIso8601String(),
       },
       {
@@ -593,7 +577,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '50',
         'category': 'boysClothes',
         'is_new': false,
-        'distance_km': 3.8,
         'created_at': now.subtract(const Duration(days: 15)).toIso8601String(),
       },
       {
@@ -608,7 +591,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'toys',
         'is_new': false,
-        'distance_km': 4.6,
         'created_at': now.subtract(const Duration(days: 8)).toIso8601String(),
       },
       {
@@ -623,7 +605,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '68',
         'category': 'babyAccessories',
         'is_new': false,
-        'distance_km': 0.7,
         'created_at': now.subtract(const Duration(hours: 4)).toIso8601String(),
       },
       {
@@ -638,7 +619,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'schoolSupplies',
         'is_new': false,
-        'distance_km': 1.9,
         'created_at': now.subtract(const Duration(days: 1)).toIso8601String(),
       },
       {
@@ -653,7 +633,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'size': '',
         'category': 'furniture',
         'is_new': false,
-        'distance_km': 2.6,
         'created_at': now.subtract(const Duration(days: 3)).toIso8601String(),
       },
       {
@@ -669,7 +648,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'strollers',
         'is_new': false,
         'is_wanted': true,
-        'distance_km': 0.5,
         'created_at': now.subtract(const Duration(hours: 6)).toIso8601String(),
       },
       {
@@ -685,7 +663,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'carSeats',
         'is_new': false,
         'is_wanted': true,
-        'distance_km': 1.3,
         'created_at': now.subtract(const Duration(days: 1)).toIso8601String(),
       },
       {
@@ -701,7 +678,6 @@ class PreviewListingDataSource implements ListingDataSource {
         'category': 'boysClothes',
         'is_new': false,
         'is_wanted': true,
-        'distance_km': 2.4,
         'created_at': now.subtract(const Duration(days: 2)).toIso8601String(),
       },
     ];

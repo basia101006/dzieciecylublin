@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../../l10n/l10n.dart';
 import '../../../models/listing_model.dart';
@@ -105,7 +104,6 @@ class _GalleryCard extends StatelessWidget {
                   _PriceText(pricePln: listing.pricePln),
                   const SizedBox(height: 4),
                 ],
-                _DistanceRow(distanceKm: listing.distanceKm),
               ],
             ),
           ),
@@ -163,7 +161,6 @@ class _ListCard extends StatelessWidget {
                     _PriceText(pricePln: listing.pricePln),
                     const SizedBox(height: 4),
                   ],
-                  _DistanceRow(distanceKm: listing.distanceKm),
                 ],
               ),
             ),
@@ -220,7 +217,6 @@ class _MosaicCard extends StatelessWidget {
                   _PriceText(pricePln: listing.pricePln, fontSize: 13),
                   const SizedBox(height: 2),
                 ],
-                _DistanceRow(distanceKm: listing.distanceKm, fontSize: 10),
               ],
             ),
           ),
@@ -586,32 +582,6 @@ class _PriceText extends StatelessWidget {
         fontWeight: FontWeight.bold,
         color: Colors.blue,
       ),
-    );
-  }
-}
-
-class _DistanceRow extends StatelessWidget {
-  const _DistanceRow({required this.distanceKm, this.fontSize = 12});
-
-  final double distanceKm;
-  final double fontSize;
-
-  @override
-  Widget build(BuildContext context) {
-    final formatted = NumberFormat(
-      '0.0',
-      Localizations.localeOf(context).languageCode,
-    ).format(distanceKm);
-
-    return Row(
-      children: [
-        Icon(Icons.near_me_outlined, size: fontSize, color: Colors.grey),
-        const SizedBox(width: 4),
-        Text(
-          context.l10n.sellDistanceLabel(formatted),
-          style: TextStyle(fontSize: fontSize, color: Colors.grey),
-        ),
-      ],
     );
   }
 }

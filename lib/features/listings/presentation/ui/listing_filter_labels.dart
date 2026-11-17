@@ -89,6 +89,5 @@ String listingSortLabel(AppLocalizations l10n, ListingSortOption option) {
     ListingSortOption.newest => l10n.sortNewest,
     ListingSortOption.cheapest => l10n.sortCheapest,
     ListingSortOption.mostExpensive => l10n.sortMostExpensive,
-    ListingSortOption.nearest => l10n.sortNearest,
   };
 }
