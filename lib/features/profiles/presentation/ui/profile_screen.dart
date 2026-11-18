@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/developer/ui/developer_screen.dart';
-import '../../../../app/paywall/presentation/paywall_presenter.dart';
 import '../../../../app/profile/presentation/cubit/account_actions_cubit.dart';
 import '../../../../app/profile/presentation/ui/delete_account_confirmation_screen.dart';
 import '../../../../app/session/presentation/cubit/session_cubit.dart';
 import '../../../../app/session/presentation/session_localizations.dart';
-import '../../../../core/config/revenuecat_config.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
@@ -55,64 +53,15 @@ class _ProfileViewState extends State<_ProfileView> {
     final firstName = session.sharedUserOrNull?.firstName ?? '';
     final l10n = context.l10n;
 
-    return MultiBlocListener(
-      listeners: [
-        BlocListener<ProfileCubit, ProfileState>(
-          listener: (context, state) {
-            if (state.successKey == 'profile_saved') {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.profileSavedSnackbar)),
-              );
-              context.read<ProfileCubit>().clearFeedback();
-            }
-          },
-        ),
-        BlocListener<AccountActionsCubit, AccountActionsState>(
-          listener: (context, state) async {
-            if (state.successKey == 'pro_enabled') {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(l10n.proEnabledSnackbar)));
-              context.read<AccountActionsCubit>().clearFeedback();
-            }
-
-            if (state.successKey == 'purchases_restored') {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.purchasesRestoredSnackbar)),
-              );
-              context.read<AccountActionsCubit>().clearFeedback();
-            }
-
-            final effect = state.effect;
-            if (effect case AccountActionsEffectOpenPaywall()) {
-              final result = await getIt<PaywallPresenter>().presentIfNeeded(
-                context: context,
-              );
-              if (!context.mounted) return;
-              switch (result) {
-                case PaywallPresentationResult.purchased:
-                case PaywallPresentationResult.restored:
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.proEnabledSnackbar)),
-                  );
-                case PaywallPresentationResult.error:
-                  context.read<AccountActionsCubit>().setPaywallError(
-                    'purchase_error',
-                  );
-                case PaywallPresentationResult.identityNotReady:
-                  context.read<AccountActionsCubit>().setPaywallError(
-                    'purchase_identity_not_ready',
-                  );
-                case PaywallPresentationResult.notPresented:
-                case PaywallPresentationResult.cancelled:
-                case PaywallPresentationResult.placeholderShown:
-                  break;
-              }
-              context.read<AccountActionsCubit>().clearEffect();
-            }
-          },
-        ),
-      ],
+    return BlocListener<ProfileCubit, ProfileState>(
+      listener: (context, state) {
+        if (state.successKey == 'profile_saved') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.profileSavedSnackbar)),
+          );
+          context.read<ProfileCubit>().clearFeedback();
+        }
+      },
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Scaffold(
@@ -142,20 +91,9 @@ class _ProfileViewState extends State<_ProfileView> {
                           final activeAccountAction = accountState.activeAction;
                           final isInteractionLocked =
                               isSavingName || activeAccountAction != null;
-                          // Free-tier CTA gates on a RESOLVED `false` - the
-                          // undetermined (`null`) window right after sign-in
-                          // must show neither "Buy Pro" nor Pro-only UI.
-                          final canBuyPro =
-                              RevenueCatConfig.isEnabled &&
-                              session.isProOrNull == false &&
-                              session.userIdOrNull != null;
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              if (session.shouldShowProtectProBanner) ...[
-                                const _ProtectProBanner(),
-                                const SizedBox(height: 20),
-                              ],
                               _ProfileHeader(
                                 firstName: firstName,
                                 profile: profileState.profile,
@@ -194,40 +132,6 @@ class _ProfileViewState extends State<_ProfileView> {
                                 activeAccountAction: activeAccountAction,
                               ),
                               const SizedBox(height: 24),
-                              if (canBuyPro) ...[
-                                ProfileActionButton(
-                                  label: l10n.buyProButtonLabel,
-                                  icon: Icons.workspace_premium_outlined,
-                                  onPressed: !isInteractionLocked
-                                      ? () => context
-                                            .read<AccountActionsCubit>()
-                                            .requestProPurchase()
-                                      : null,
-                                ),
-                                const SizedBox(height: 12),
-                              ],
-                              // Explicit restore mechanism (App Store
-                              // Guideline 3.1.1) for users who reinstall and
-                              // never open the paywall. Available to guests
-                              // and registered users alike.
-                              if (RevenueCatConfig.isEnabled) ...[
-                                ProfileActionButton(
-                                  label: l10n.restorePurchasesButtonLabel,
-                                  icon: Icons.restore,
-                                  tone: ProfileActionTone.secondary,
-                                  isLoading:
-                                      activeAccountAction ==
-                                      AccountAction.restorePurchases,
-                                  onPressed: !isInteractionLocked
-                                      ? () => context
-                                            .read<AccountActionsCubit>()
-                                            .restorePurchases(
-                                              session.userIdOrNull,
-                                            )
-                                      : null,
-                                ),
-                                const SizedBox(height: 12),
-                              ],
                               SizedBox(
                                 height: 48,
                                 child: TextButton(
@@ -622,27 +526,8 @@ class _ProfileSummary extends StatelessWidget {
           SelectableText(
             l10n.sessionAccountType(context.accountTypeLabel(session)),
           ),
-          const SizedBox(height: 8),
-          SelectableText(
-            l10n.sessionPro(context.optionalBooleanLabel(session.isProOrNull)),
-          ),
         ],
       ),
-    );
-  }
-}
-
-class _ProtectProBanner extends StatelessWidget {
-  const _ProtectProBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return ProfileWarningCard(
-      title: l10n.protectProBannerTitle,
-      body: l10n.protectProBannerBody,
-      icon: Icons.workspace_premium_outlined,
     );
   }
 }

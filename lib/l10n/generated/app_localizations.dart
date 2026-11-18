@@ -170,24 +170,6 @@ abstract class AppLocalizations {
   /// **'Problem z połączeniem. Spróbuj ponownie.'**
   String get errorNetwork;
 
-  /// No description provided for @errorPurchase.
-  ///
-  /// In pl, this message translates to:
-  /// **'Nie udało się dokończyć zakupu. Spróbuj ponownie.'**
-  String get errorPurchase;
-
-  /// No description provided for @errorPurchaseRestoreFailed.
-  ///
-  /// In pl, this message translates to:
-  /// **'Nie udało się przywrócić zakupów. Spróbuj ponownie.'**
-  String get errorPurchaseRestoreFailed;
-
-  /// No description provided for @errorPurchaseIdentityNotReady.
-  ///
-  /// In pl, this message translates to:
-  /// **'Nie udało się zweryfikować Twojego konta do zakupów. Spróbuj ponownie.'**
-  String get errorPurchaseIdentityNotReady;
-
   /// No description provided for @errorDeleteAccountSetupRequired.
   ///
   /// In pl, this message translates to:
@@ -326,24 +308,6 @@ abstract class AppLocalizations {
   /// **'Free'**
   String get freeLabel;
 
-  /// No description provided for @upgradeToProButtonLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Upgrade to Pro'**
-  String get upgradeToProButtonLabel;
-
-  /// No description provided for @proActiveButtonLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Pro aktywne'**
-  String get proActiveButtonLabel;
-
-  /// No description provided for @homeRevenueCatKeysMissingBody.
-  ///
-  /// In pl, this message translates to:
-  /// **'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikację ponownie, zanim przetestujesz paywall.'**
-  String get homeRevenueCatKeysMissingBody;
-
   /// No description provided for @currentSessionTitle.
   ///
   /// In pl, this message translates to:
@@ -361,12 +325,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Typ konta: {value}'**
   String sessionAccountType(Object value);
-
-  /// No description provided for @sessionPro.
-  ///
-  /// In pl, this message translates to:
-  /// **'Pro: {value}'**
-  String sessionPro(Object value);
 
   /// No description provided for @sessionEmail.
   ///
@@ -533,7 +491,7 @@ abstract class AppLocalizations {
   /// No description provided for @switchAccountWarningBody.
   ///
   /// In pl, this message translates to:
-  /// **'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa i Pro nie łączą się automatycznie.'**
+  /// **'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa nie są łączone automatycznie.'**
   String get switchAccountWarningBody;
 
   /// No description provided for @passwordResetGuestWarningTitle.
@@ -545,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordResetGuestWarningBody.
   ///
   /// In pl, this message translates to:
-  /// **'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa i Pro nie łączą się automatycznie.'**
+  /// **'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa nie są łączone automatycznie.'**
   String get passwordResetGuestWarningBody;
 
   /// No description provided for @registerScreenTitle.
@@ -587,7 +545,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerLoginInsteadHint.
   ///
   /// In pl, this message translates to:
-  /// **'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.'**
+  /// **'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa nie są łączone automatycznie.'**
   String get registerLoginInsteadHint;
 
   /// No description provided for @registerLoginInsteadButtonLabel.
@@ -794,18 +752,6 @@ abstract class AppLocalizations {
   /// **'Kup Pro'**
   String get buyProButtonLabel;
 
-  /// No description provided for @restorePurchasesButtonLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Przywróć zakupy'**
-  String get restorePurchasesButtonLabel;
-
-  /// No description provided for @purchasesRestoredSnackbar.
-  ///
-  /// In pl, this message translates to:
-  /// **'Zakupy przywrócone'**
-  String get purchasesRestoredSnackbar;
-
   /// No description provided for @proPlaceholderTitle.
   ///
   /// In pl, this message translates to:
@@ -854,18 +800,6 @@ abstract class AppLocalizations {
   /// **'Zamknij'**
   String get closeButtonLabel;
 
-  /// No description provided for @protectProBannerTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'Zabezpiecz dostęp do Pro'**
-  String get protectProBannerTitle;
-
-  /// No description provided for @protectProBannerBody.
-  ///
-  /// In pl, this message translates to:
-  /// **'To konto gościa ma już Pro. Zarejestruj to konto, aby nie stracić dostępu w przyszłości.'**
-  String get protectProBannerBody;
-
   /// No description provided for @developerDiagnosticsTitle.
   ///
   /// In pl, this message translates to:
@@ -877,30 +811,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Użyj tego ekranu, aby sprawdzić lokalną konfigurację aplikacji i status integracji.'**
   String get developerDiagnosticsBody;
-
-  /// No description provided for @revenueCatDisconnectedTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'RevenueCat nie jest podłączony'**
-  String get revenueCatDisconnectedTitle;
-
-  /// No description provided for @revenueCatDisconnectedBody.
-  ///
-  /// In pl, this message translates to:
-  /// **'Dodaj klucze RevenueCat do config/api-keys.json, gdy będziesz gotowy testować subskrypcje.'**
-  String get revenueCatDisconnectedBody;
-
-  /// No description provided for @revenueCatDebugMissingTestStoreTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'Brakuje klucza Test Store'**
-  String get revenueCatDebugMissingTestStoreTitle;
-
-  /// No description provided for @revenueCatDebugMissingTestStoreBody.
-  ///
-  /// In pl, this message translates to:
-  /// **'Buildy debug używają klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikację ponownie.'**
-  String get revenueCatDebugMissingTestStoreBody;
 
   /// No description provided for @sessionSectionTitle.
   ///
@@ -925,12 +835,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Dostęp do limitów'**
   String get limitAccessLabel;
-
-  /// No description provided for @proLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Pro'**
-  String get proLabel;
 
   /// No description provided for @userIdLabel.
   ///
@@ -968,107 +872,11 @@ abstract class AppLocalizations {
   /// **'Supabase URL'**
   String get supabaseUrlLabel;
 
-  /// No description provided for @revenueCatSectionTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'RevenueCat'**
-  String get revenueCatSectionTitle;
-
-  /// No description provided for @supportedPlatformLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Wspierana platforma'**
-  String get supportedPlatformLabel;
-
-  /// No description provided for @platformKeyConfiguredLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Klucz platformy skonfigurowany'**
-  String get platformKeyConfiguredLabel;
-
-  /// No description provided for @testStoreKeyConfiguredLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Klucz Test Store skonfigurowany'**
-  String get testStoreKeyConfiguredLabel;
-
-  /// No description provided for @sdkActiveLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'SDK aktywne'**
-  String get sdkActiveLabel;
-
-  /// No description provided for @activeKeyTypeLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Typ aktywnego klucza'**
-  String get activeKeyTypeLabel;
-
-  /// No description provided for @activeSdkKeyLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Aktywny klucz SDK'**
-  String get activeSdkKeyLabel;
-
-  /// No description provided for @activeKeyTypeMissing.
-  ///
-  /// In pl, this message translates to:
-  /// **'Brak'**
-  String get activeKeyTypeMissing;
-
-  /// No description provided for @activeKeyTypeTestStore.
-  ///
-  /// In pl, this message translates to:
-  /// **'Test Store'**
-  String get activeKeyTypeTestStore;
-
-  /// No description provided for @activeKeyTypeAppStore.
-  ///
-  /// In pl, this message translates to:
-  /// **'App Store'**
-  String get activeKeyTypeAppStore;
-
-  /// No description provided for @activeKeyTypeGooglePlay.
-  ///
-  /// In pl, this message translates to:
-  /// **'Google Play'**
-  String get activeKeyTypeGooglePlay;
-
-  /// No description provided for @proSourceLabel.
-  ///
-  /// In pl, this message translates to:
-  /// **'Źródło Pro'**
-  String get proSourceLabel;
-
-  /// No description provided for @proSourceRevenueCat.
-  ///
-  /// In pl, this message translates to:
-  /// **'RevenueCat'**
-  String get proSourceRevenueCat;
-
-  /// No description provided for @proSourceDeveloperOverride.
-  ///
-  /// In pl, this message translates to:
-  /// **'Developer override'**
-  String get proSourceDeveloperOverride;
-
   /// No description provided for @missingValueLabel.
   ///
   /// In pl, this message translates to:
   /// **'brak'**
   String get missingValueLabel;
-
-  /// No description provided for @debugForceProTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'Debug: wymuś status Pro'**
-  String get debugForceProTitle;
-
-  /// No description provided for @debugForceProSubtitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'Działa tylko bez aktywnego RevenueCat i tylko w debugowym narzędziu.'**
-  String get debugForceProSubtitle;
 
   /// No description provided for @storeScreenshotsSectionTitle.
   ///
@@ -2957,7 +2765,7 @@ abstract class AppLocalizations {
   /// No description provided for @profilePrivacySharingBody.
   ///
   /// In pl, this message translates to:
-  /// **'Nie sprzedajemy danych. Korzystamy z dostawców infrastruktury (Supabase) oraz płatności (RevenueCat, App Store, Google Play). Dane mogą być ujawnione, gdy wymaga tego prawo.'**
+  /// **'Nie sprzedajemy danych. Korzystamy z dostawcy infrastruktury (Supabase). Dane mogą być ujawnione, gdy wymaga tego prawo.'**
   String get profilePrivacySharingBody;
 
   /// No description provided for @profilePrivacyRightsTitle.
@@ -3419,7 +3227,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide3Body.
   ///
   /// In pl, this message translates to:
-  /// **'Po opłacie Pro odblokujesz: Pogaduchy, Sklepy Stacjonarne, Atrakcje, Opiekę Zdrowotną, Nianie, Wydarzenia, Korepetycje, Edukację i Zajęcia Dodatkowe.'**
+  /// **'Kupuj, sprzedawaj i oddawaj rzeczy dla dzieci w swojej dzielnicy. Dodawaj ogłoszenia i kontaktuj się z Mamami z Lublina.'**
   String get onboardingSlide3Body;
 
   /// No description provided for @onboardingSlide4Title.

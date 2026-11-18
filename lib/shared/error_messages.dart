@@ -66,10 +66,6 @@ String mapErrorToKey(Object error) {
     return 'message_blocked_by_recipient';
   }
 
-  if (message.contains('purchase')) {
-    return 'purchase_error';
-  }
-
   if (message.contains('delete_account_setup_required')) {
     return 'delete_account_setup_required';
   }
@@ -118,9 +114,6 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'password_too_short' => l10n.errorPasswordTooShort,
     'passwords_do_not_match' => l10n.errorPasswordsDoNotMatch,
     'network_error' => l10n.errorNetwork,
-    'purchase_error' => l10n.errorPurchase,
-    'purchase_restore_failed' => l10n.errorPurchaseRestoreFailed,
-    'purchase_identity_not_ready' => l10n.errorPurchaseIdentityNotReady,
     'delete_account_setup_required' => l10n.errorDeleteAccountSetupRequired,
     'delete_account_failed' => l10n.errorDeleteAccountFailed,
     'shared_users_setup_required' => l10n.errorSharedUsersSetupRequired,

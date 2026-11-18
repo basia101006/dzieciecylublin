@@ -51,17 +51,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorNetwork => 'Connection problem. Try again.';
 
   @override
-  String get errorPurchase => 'Could not complete the purchase. Try again.';
-
-  @override
-  String get errorPurchaseRestoreFailed =>
-      'Could not restore your purchases. Try again.';
-
-  @override
-  String get errorPurchaseIdentityNotReady =>
-      'Couldn\'t verify your account for purchases. Please try again.';
-
-  @override
   String get errorDeleteAccountSetupRequired =>
       'Delete account still requires additional Supabase setup.';
 
@@ -139,16 +128,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freeLabel => 'Free';
 
   @override
-  String get upgradeToProButtonLabel => 'Upgrade to Pro';
-
-  @override
-  String get proActiveButtonLabel => 'Pro active';
-
-  @override
-  String get homeRevenueCatKeysMissingBody =>
-      'Add RevenueCat keys to config/api-keys.json and restart the app before testing the paywall.';
-
-  @override
   String get currentSessionTitle => 'Current session';
 
   @override
@@ -159,11 +138,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sessionAccountType(Object value) {
     return 'Account type: $value';
-  }
-
-  @override
-  String sessionPro(Object value) {
-    return 'Pro: $value';
   }
 
   @override
@@ -260,14 +234,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get switchAccountWarningBody =>
-      'Logging in here will switch you from the current guest account to another account. Guest data and Pro access are not merged automatically.';
+      'Logging in here will switch you from the current guest account to another account. Guest data is not merged automatically.';
 
   @override
   String get passwordResetGuestWarningTitle => 'You\'re switching accounts';
 
   @override
   String get passwordResetGuestWarningBody =>
-      'Completing the password reset will switch you from the current guest account to the account linked to this email address. Guest data and Pro access are not merged automatically.';
+      'Completing the password reset will switch you from the current guest account to the account linked to this email address. Guest data is not merged automatically.';
 
   @override
   String get registerScreenTitle => 'Sign up';
@@ -291,7 +265,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerLoginInsteadHint =>
-      'You can log in to that account instead. Logging in will switch you away from the current guest account — guest data and Pro access are not merged automatically.';
+      'You can log in to that account instead. Logging in will switch you away from the current guest account — guest data is not merged automatically.';
 
   @override
   String get registerLoginInsteadButtonLabel => 'Log in to this account';
@@ -402,12 +376,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buyProButtonLabel => 'Buy Pro';
 
   @override
-  String get restorePurchasesButtonLabel => 'Restore purchases';
-
-  @override
-  String get purchasesRestoredSnackbar => 'Purchases restored';
-
-  @override
   String get proPlaceholderTitle => 'Pro purchases are not connected yet';
 
   @override
@@ -434,33 +402,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get closeButtonLabel => 'Close';
 
   @override
-  String get protectProBannerTitle => 'Protect access to Pro';
-
-  @override
-  String get protectProBannerBody =>
-      'This guest account already has Pro. Register this account so you do not lose access in the future.';
-
-  @override
   String get developerDiagnosticsTitle => 'Debug-only diagnostics';
 
   @override
   String get developerDiagnosticsBody =>
       'Use this screen to inspect the local app configuration and integration status.';
-
-  @override
-  String get revenueCatDisconnectedTitle => 'RevenueCat is not connected';
-
-  @override
-  String get revenueCatDisconnectedBody =>
-      'Add RevenueCat keys to config/api-keys.json when you\'re ready to test subscriptions.';
-
-  @override
-  String get revenueCatDebugMissingTestStoreTitle =>
-      'Test Store key is missing';
-
-  @override
-  String get revenueCatDebugMissingTestStoreBody =>
-      'Debug builds use the RevenueCat Test Store key. Add REVENUECAT_TEST_STORE_API_KEY to config/api-keys.json and restart the app.';
 
   @override
   String get sessionSectionTitle => 'Session';
@@ -473,9 +419,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get limitAccessLabel => 'Limit access';
-
-  @override
-  String get proLabel => 'Pro';
 
   @override
   String get userIdLabel => 'User ID';
@@ -496,56 +439,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supabaseUrlLabel => 'Supabase URL';
 
   @override
-  String get revenueCatSectionTitle => 'RevenueCat';
-
-  @override
-  String get supportedPlatformLabel => 'Supported platform';
-
-  @override
-  String get platformKeyConfiguredLabel => 'Platform key configured';
-
-  @override
-  String get testStoreKeyConfiguredLabel => 'Test Store key configured';
-
-  @override
-  String get sdkActiveLabel => 'SDK active';
-
-  @override
-  String get activeKeyTypeLabel => 'Active key type';
-
-  @override
-  String get activeSdkKeyLabel => 'Active SDK key';
-
-  @override
-  String get activeKeyTypeMissing => 'Missing';
-
-  @override
-  String get activeKeyTypeTestStore => 'Test Store';
-
-  @override
-  String get activeKeyTypeAppStore => 'App Store';
-
-  @override
-  String get activeKeyTypeGooglePlay => 'Google Play';
-
-  @override
-  String get proSourceLabel => 'Pro source';
-
-  @override
-  String get proSourceRevenueCat => 'RevenueCat';
-
-  @override
-  String get proSourceDeveloperOverride => 'Developer override';
-
-  @override
   String get missingValueLabel => 'missing';
-
-  @override
-  String get debugForceProTitle => 'Debug: force Pro status';
-
-  @override
-  String get debugForceProSubtitle =>
-      'Works only without active RevenueCat and only in the debug tool.';
 
   @override
   String get storeScreenshotsSectionTitle => 'Store screenshots';
@@ -1552,7 +1446,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilePrivacySharingBody =>
-      'We do not sell data. We use infrastructure providers (Supabase) and payment providers (RevenueCat, App Store, Google Play). Data may be disclosed when required by law.';
+      'We do not sell data. We use Supabase as our infrastructure provider. Data may be disclosed when required by law.';
 
   @override
   String get profilePrivacyRightsTitle => '5. Your rights';
@@ -1807,7 +1701,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingSlide3Body =>
-      'With Pro you unlock Chatter, Local Shops, Attractions, Healthcare, Nannies, Events, Tutoring, Education and Extracurricular Activities.';
+      'Buy, sell and give away kids\' items in your district. Post listings and connect with moms from Lublin.';
 
   @override
   String get onboardingSlide4Title => 'Stay in the loop';

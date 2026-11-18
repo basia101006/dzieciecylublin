@@ -52,18 +52,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get errorNetwork => 'Problem z połączeniem. Spróbuj ponownie.';
 
   @override
-  String get errorPurchase =>
-      'Nie udało się dokończyć zakupu. Spróbuj ponownie.';
-
-  @override
-  String get errorPurchaseRestoreFailed =>
-      'Nie udało się przywrócić zakupów. Spróbuj ponownie.';
-
-  @override
-  String get errorPurchaseIdentityNotReady =>
-      'Nie udało się zweryfikować Twojego konta do zakupów. Spróbuj ponownie.';
-
-  @override
   String get errorDeleteAccountSetupRequired =>
       'Delete account wymaga jeszcze dokończenia setupu w Supabase.';
 
@@ -141,16 +129,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get freeLabel => 'Free';
 
   @override
-  String get upgradeToProButtonLabel => 'Upgrade to Pro';
-
-  @override
-  String get proActiveButtonLabel => 'Pro aktywne';
-
-  @override
-  String get homeRevenueCatKeysMissingBody =>
-      'Dodaj klucze RevenueCat do config/api-keys.json i uruchom aplikację ponownie, zanim przetestujesz paywall.';
-
-  @override
   String get currentSessionTitle => 'Aktualna sesja';
 
   @override
@@ -161,11 +139,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String sessionAccountType(Object value) {
     return 'Typ konta: $value';
-  }
-
-  @override
-  String sessionPro(Object value) {
-    return 'Pro: $value';
   }
 
   @override
@@ -262,14 +235,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get switchAccountWarningBody =>
-      'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa i Pro nie łączą się automatycznie.';
+      'Logowanie w tym miejscu przełączy Cię z obecnego konta gościa na inne konto. Dane gościa nie są łączone automatycznie.';
 
   @override
   String get passwordResetGuestWarningTitle => 'Przełączasz konto';
 
   @override
   String get passwordResetGuestWarningBody =>
-      'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa i Pro nie łączą się automatycznie.';
+      'Dokończenie resetu hasła przełączy Cię z obecnego konta gościa na konto powiązane z tym adresem e-mail. Dane gościa nie są łączone automatycznie.';
 
   @override
   String get registerScreenTitle => 'Rejestracja';
@@ -293,7 +266,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get registerLoginInsteadHint =>
-      'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa i Pro nie łączą się automatycznie.';
+      'Możesz zamiast tego zalogować się na to konto. Logowanie przełączy Cię z obecnego konta gościa — dane gościa nie są łączone automatycznie.';
 
   @override
   String get registerLoginInsteadButtonLabel => 'Zaloguj się na to konto';
@@ -404,12 +377,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get buyProButtonLabel => 'Kup Pro';
 
   @override
-  String get restorePurchasesButtonLabel => 'Przywróć zakupy';
-
-  @override
-  String get purchasesRestoredSnackbar => 'Zakupy przywrócone';
-
-  @override
   String get proPlaceholderTitle => 'Zakupy Pro nie są jeszcze podłączone';
 
   @override
@@ -436,33 +403,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get closeButtonLabel => 'Zamknij';
 
   @override
-  String get protectProBannerTitle => 'Zabezpiecz dostęp do Pro';
-
-  @override
-  String get protectProBannerBody =>
-      'To konto gościa ma już Pro. Zarejestruj to konto, aby nie stracić dostępu w przyszłości.';
-
-  @override
   String get developerDiagnosticsTitle => 'Diagnostyka tylko dla debug';
 
   @override
   String get developerDiagnosticsBody =>
       'Użyj tego ekranu, aby sprawdzić lokalną konfigurację aplikacji i status integracji.';
-
-  @override
-  String get revenueCatDisconnectedTitle => 'RevenueCat nie jest podłączony';
-
-  @override
-  String get revenueCatDisconnectedBody =>
-      'Dodaj klucze RevenueCat do config/api-keys.json, gdy będziesz gotowy testować subskrypcje.';
-
-  @override
-  String get revenueCatDebugMissingTestStoreTitle =>
-      'Brakuje klucza Test Store';
-
-  @override
-  String get revenueCatDebugMissingTestStoreBody =>
-      'Buildy debug używają klucza RevenueCat Test Store. Dodaj REVENUECAT_TEST_STORE_API_KEY do config/api-keys.json i uruchom aplikację ponownie.';
 
   @override
   String get sessionSectionTitle => 'Sesja';
@@ -475,9 +420,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get limitAccessLabel => 'Dostęp do limitów';
-
-  @override
-  String get proLabel => 'Pro';
 
   @override
   String get userIdLabel => 'ID użytkownika';
@@ -498,56 +440,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get supabaseUrlLabel => 'Supabase URL';
 
   @override
-  String get revenueCatSectionTitle => 'RevenueCat';
-
-  @override
-  String get supportedPlatformLabel => 'Wspierana platforma';
-
-  @override
-  String get platformKeyConfiguredLabel => 'Klucz platformy skonfigurowany';
-
-  @override
-  String get testStoreKeyConfiguredLabel => 'Klucz Test Store skonfigurowany';
-
-  @override
-  String get sdkActiveLabel => 'SDK aktywne';
-
-  @override
-  String get activeKeyTypeLabel => 'Typ aktywnego klucza';
-
-  @override
-  String get activeSdkKeyLabel => 'Aktywny klucz SDK';
-
-  @override
-  String get activeKeyTypeMissing => 'Brak';
-
-  @override
-  String get activeKeyTypeTestStore => 'Test Store';
-
-  @override
-  String get activeKeyTypeAppStore => 'App Store';
-
-  @override
-  String get activeKeyTypeGooglePlay => 'Google Play';
-
-  @override
-  String get proSourceLabel => 'Źródło Pro';
-
-  @override
-  String get proSourceRevenueCat => 'RevenueCat';
-
-  @override
-  String get proSourceDeveloperOverride => 'Developer override';
-
-  @override
   String get missingValueLabel => 'brak';
-
-  @override
-  String get debugForceProTitle => 'Debug: wymuś status Pro';
-
-  @override
-  String get debugForceProSubtitle =>
-      'Działa tylko bez aktywnego RevenueCat i tylko w debugowym narzędziu.';
 
   @override
   String get storeScreenshotsSectionTitle => 'Store screenshots';
@@ -1557,7 +1450,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profilePrivacySharingBody =>
-      'Nie sprzedajemy danych. Korzystamy z dostawców infrastruktury (Supabase) oraz płatności (RevenueCat, App Store, Google Play). Dane mogą być ujawnione, gdy wymaga tego prawo.';
+      'Nie sprzedajemy danych. Korzystamy z dostawcy infrastruktury (Supabase). Dane mogą być ujawnione, gdy wymaga tego prawo.';
 
   @override
   String get profilePrivacyRightsTitle => '5. Twoje prawa';
@@ -1818,7 +1711,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onboardingSlide3Body =>
-      'Po opłacie Pro odblokujesz: Pogaduchy, Sklepy Stacjonarne, Atrakcje, Opiekę Zdrowotną, Nianie, Wydarzenia, Korepetycje, Edukację i Zajęcia Dodatkowe.';
+      'Kupuj, sprzedawaj i oddawaj rzeczy dla dzieci w swojej dzielnicy. Dodawaj ogłoszenia i kontaktuj się z Mamami z Lublina.';
 
   @override
   String get onboardingSlide4Title => 'Bądź na bieżąco';

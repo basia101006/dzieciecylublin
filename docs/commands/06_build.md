@@ -49,7 +49,7 @@ W trybie sekwencyjnym wykonaj tylko biezacy krok, zacommituj go, zaktualizuj sta
 | 04 | [Prywatny storage czatu](06_build/04_build-private-chat-storage.md) | DONE | 03 | Nie |
 | 05 | [Welcome i auth](06_build/05_build-welcome-auth.md) | DONE | brak kodu z 01-04 | Nie |
 | 06 | [Home marketplace](06_build/06_build-home-marketplace-scope.md) | DONE | 05 | Nie |
-| 07 | [Usuniecie platnego planu z UI](06_build/07_build-remove-paid-plan-ui.md) | NOT_STARTED | 06 | Nie |
+| 07 | [Usuniecie platnego planu z UI](06_build/07_build-remove-paid-plan-ui.md) | DONE | 06 | Nie |
 | 08 | [Usuniecie generatora AI](06_build/08_build-remove-ai-description.md) | NOT_STARTED | 07 | Nie |
 | 09 | [Usuniecie kanalu e-mail](06_build/09_build-remove-email-channel.md) | NOT_STARTED | 08 | Nie |
 | 10 | [Klucze listings i stany bledow](06_build/10_build-listing-keys-and-polish.md) | NOT_STARTED | 09 | Nie |
@@ -75,6 +75,7 @@ Po zakonczeniu kroku zmien jego status na `DONE` w powyzszej tabeli i dopisz kro
 | 2026-11-18 | 04 | prywatny bucket czatu, cleanup plikow przy delete account |
 | 2026-11-18 | 05 | Welcome bez rejestracji, rejestracja tylko z profilu |
 | 2026-11-18 | 06 | Home ograniczony do trzech trybów marketplace |
+| 2026-11-18 | 07 | Płatny plan usunięty z profilu, developer tools i ARB |
 
 ## Wspolne decyzje architektoniczne i kontrakty
 
