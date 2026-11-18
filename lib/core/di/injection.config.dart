@@ -40,6 +40,8 @@ import 'package:myapp/app/session/data/repositories/session_repository.dart'
     as _i526;
 import 'package:myapp/app/session/presentation/cubit/session_cubit.dart'
     as _i934;
+import 'package:myapp/core/account/account_files_data_source.dart' as _i793;
+import 'package:myapp/core/account/account_files_repository.dart' as _i56;
 import 'package:myapp/core/di/app_module.dart' as _i832;
 import 'package:myapp/features/auth/data/datasources/auth_data_source.dart'
     as _i538;
@@ -156,6 +158,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i161.InternetConnection>(
       () => appModule.internetConnection,
     );
+    gh.lazySingleton<_i793.AccountFilesDataSource>(
+      () => appModule.accountFilesDataSource,
+    );
     gh.lazySingleton<_i563.ModerationDataSource>(
       () => appModule.moderationDataSource,
     );
@@ -215,6 +220,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i460.SavedSearchRepository>(
       () => _i460.SavedSearchRepositoryImpl(gh<_i731.SavedSearchDataSource>()),
+    );
+    gh.lazySingleton<_i56.AccountFilesRepository>(
+      () => _i56.AccountFilesRepositoryImpl(gh<_i793.AccountFilesDataSource>()),
     );
     gh.lazySingleton<_i636.SharedUserRepository>(
       () => _i636.SharedUserRepositoryImpl(gh<_i381.SharedUserDataSource>()),
@@ -349,16 +357,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i981.ConversationRepository>(),
       ),
     );
-    gh.factory<_i207.ReportCubit>(
-      () => _i207.ReportCubit(
-        gh<_i526.SessionRepository>(),
-        gh<_i217.ModerationRepository>(),
-      ),
-    );
     gh.factory<_i639.AccountActionsCubit>(
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
         gh<_i894.SubscriptionRepository>(),
+        gh<_i56.AccountFilesRepository>(),
+      ),
+    );
+    gh.factory<_i207.ReportCubit>(
+      () => _i207.ReportCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i217.ModerationRepository>(),
       ),
     );
     gh.lazySingleton<_i463.ProfileCubit>(

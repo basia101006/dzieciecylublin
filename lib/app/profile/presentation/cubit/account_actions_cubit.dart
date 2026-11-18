@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../core/account/account_files_repository.dart';
 import '../../../../features/auth/data/repositories/auth_repository.dart';
 import '../../../../features/subscription/data/repositories/subscription_repository.dart';
 import '../../../../shared/error_messages.dart';
@@ -34,11 +35,15 @@ abstract class AccountActionsState with _$AccountActionsState {
 
 @injectable
 class AccountActionsCubit extends Cubit<AccountActionsState> {
-  AccountActionsCubit(this._authRepository, this._subscriptionRepository)
-    : super(const AccountActionsState());
+  AccountActionsCubit(
+    this._authRepository,
+    this._subscriptionRepository,
+    this._accountFilesRepository,
+  ) : super(const AccountActionsState());
 
   final AuthRepository _authRepository;
   final SubscriptionRepository _subscriptionRepository;
+  final AccountFilesRepository _accountFilesRepository;
 
   Future<void> signOut() async {
     if (state.activeAction != null) return;
@@ -78,6 +83,20 @@ class AccountActionsCubit extends Cubit<AccountActionsState> {
     );
 
     try {
+      // Files must go before the account row, because the shared delete-account
+      // function removes auth.users and cascades data, but leaves Storage
+      // objects orphaned. Cleanup never blocks the deletion itself.
+      final userId = _authRepository.currentPrincipal?.userId;
+      if (userId != null && userId.isNotEmpty) {
+        try {
+          await _accountFilesRepository.deleteUserFiles(userId);
+        } catch (error) {
+          debugPrint(
+            '❌ [AccountActionsCubit] account files cleanup error: $error',
+          );
+        }
+      }
+
       await _authRepository.deleteAccount();
       await _authRepository.signOut();
       // Account deletion ends the session, so the owning screen can disappear

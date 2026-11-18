@@ -1,10 +1,12 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:myapp/app/profile/presentation/cubit/account_actions_cubit.dart';
+import 'package:myapp/core/account/account_files_repository.dart';
 import 'package:myapp/features/auth/data/repositories/auth_repository.dart';
+import 'package:myapp/features/auth/models/auth_principal_model.dart';
 import 'package:myapp/features/subscription/data/repositories/subscription_repository.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
@@ -12,13 +14,21 @@ class _MockAuthRepository extends Mock implements AuthRepository {}
 class _MockSubscriptionRepository extends Mock
     implements SubscriptionRepository {}
 
+class _MockAccountFilesRepository extends Mock
+    implements AccountFilesRepository {}
+
 void main() {
   late AuthRepository authRepository;
   late SubscriptionRepository subscriptionRepository;
+  late AccountFilesRepository accountFilesRepository;
 
   setUp(() {
     authRepository = _MockAuthRepository();
     subscriptionRepository = _MockSubscriptionRepository();
+    accountFilesRepository = _MockAccountFilesRepository();
+    when(
+      () => accountFilesRepository.deleteUserFiles(any()),
+    ).thenAnswer((_) async {});
   });
 
   group('AccountActionsCubit', () {
@@ -27,7 +37,11 @@ void main() {
       setUp: () {
         when(() => authRepository.signOut()).thenAnswer((_) async {});
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.signOut(),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.signOut),
@@ -45,7 +59,11 @@ void main() {
           () => authRepository.signOut(),
         ).thenThrow(Exception('network unavailable'));
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.signOut(),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.signOut),
@@ -59,7 +77,75 @@ void main() {
         when(() => authRepository.deleteAccount()).thenAnswer((_) async {});
         when(() => authRepository.signOut()).thenAnswer((_) async {});
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
+      act: (cubit) => cubit.deleteAccount(),
+      expect: () => const [
+        AccountActionsState(activeAction: AccountAction.deleteAccount),
+        AccountActionsState(successKey: 'account_deleted'),
+      ],
+      verify: (_) {
+        verify(() => authRepository.deleteAccount()).called(1);
+        verify(() => authRepository.signOut()).called(1);
+      },
+    );
+
+    blocTest<AccountActionsCubit, AccountActionsState>(
+      'deletes the current user files before deleting the account',
+      setUp: () {
+        when(() => authRepository.currentPrincipal).thenReturn(
+          const AuthPrincipalModel(
+            userId: 'user-1',
+            email: null,
+            isAnonymous: false,
+          ),
+        );
+        when(() => authRepository.deleteAccount()).thenAnswer((_) async {});
+        when(() => authRepository.signOut()).thenAnswer((_) async {});
+      },
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
+      act: (cubit) => cubit.deleteAccount(),
+      expect: () => const [
+        AccountActionsState(activeAction: AccountAction.deleteAccount),
+        AccountActionsState(successKey: 'account_deleted'),
+      ],
+      verify: (_) {
+        verifyInOrder([
+          () => accountFilesRepository.deleteUserFiles('user-1'),
+          () => authRepository.deleteAccount(),
+          () => authRepository.signOut(),
+        ]);
+      },
+    );
+
+    blocTest<AccountActionsCubit, AccountActionsState>(
+      'still deletes the account when the files cleanup fails',
+      setUp: () {
+        when(() => authRepository.currentPrincipal).thenReturn(
+          const AuthPrincipalModel(
+            userId: 'user-1',
+            email: null,
+            isAnonymous: false,
+          ),
+        );
+        when(
+          () => accountFilesRepository.deleteUserFiles('user-1'),
+        ).thenThrow(Exception('storage unavailable'));
+        when(() => authRepository.deleteAccount()).thenAnswer((_) async {});
+        when(() => authRepository.signOut()).thenAnswer((_) async {});
+      },
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.deleteAccount(),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.deleteAccount),
@@ -78,7 +164,11 @@ void main() {
           () => authRepository.deleteAccount(),
         ).thenThrow(Exception('network unavailable'));
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.deleteAccount(),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.deleteAccount),
@@ -92,7 +182,11 @@ void main() {
 
     blocTest<AccountActionsCubit, AccountActionsState>(
       'emits openPaywall effect when pro purchase is requested',
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.requestProPurchase(),
       expect: () => [
         const AccountActionsState(effect: AccountActionsEffect.openPaywall()),
@@ -109,7 +203,11 @@ void main() {
           ),
         ).thenAnswer((_) async {});
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) =>
           cubit.setDeveloperProOverride(userId: 'user-id', isPro: true),
       expect: () => const [
@@ -136,7 +234,11 @@ void main() {
           () => subscriptionRepository.restorePurchases(),
         ).thenAnswer((_) async {});
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.restorePurchases('user-1'),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.restorePurchases),
@@ -157,7 +259,11 @@ void main() {
           () => subscriptionRepository.restorePurchases(),
         ).thenThrow(Exception('store unavailable'));
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.restorePurchases('user-1'),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.restorePurchases),
@@ -172,7 +278,11 @@ void main() {
           () => subscriptionRepository.ensureRevenueCatIdentity(any()),
         ).thenAnswer((_) async => false);
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.restorePurchases('user-1'),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.restorePurchases),
@@ -185,7 +295,11 @@ void main() {
 
     blocTest<AccountActionsCubit, AccountActionsState>(
       'guards restore when there is no current user id',
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) => cubit.restorePurchases(null),
       expect: () => const [
         AccountActionsState(activeAction: AccountAction.restorePurchases),
@@ -212,7 +326,11 @@ void main() {
           () => subscriptionRepository.restorePurchases(),
         ).thenAnswer((_) async {});
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) async {
         final first = cubit.restorePurchases('user-1');
         final second = cubit.restorePurchases('user-1');
@@ -241,7 +359,11 @@ void main() {
           () => subscriptionRepository.restorePurchases(),
         ).thenAnswer((_) async {});
       },
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       act: (cubit) {
         final future = cubit.restorePurchases('user-1');
         cubit.close();
@@ -254,7 +376,11 @@ void main() {
 
     blocTest<AccountActionsCubit, AccountActionsState>(
       'clears effect without touching other fields',
-      build: () => AccountActionsCubit(authRepository, subscriptionRepository),
+      build: () => AccountActionsCubit(
+        authRepository,
+        subscriptionRepository,
+        accountFilesRepository,
+      ),
       seed: () =>
           const AccountActionsState(effect: AccountActionsEffect.openPaywall()),
       act: (cubit) => cubit.clearEffect(),

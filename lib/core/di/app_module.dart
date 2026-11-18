@@ -18,6 +18,7 @@ import '../../features/profiles/data/datasources/shared_user_data_source.dart';
 import '../../features/profiles/data/datasources/user_profile_data_source.dart';
 import '../../features/subscription/data/datasources/revenuecat_subscription_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_data_source.dart';
+import '../account/account_files_data_source.dart';
 import '../config/app_config.dart';
 import '../config/revenuecat_config.dart';
 
@@ -32,6 +33,12 @@ abstract class AppModule {
 
   @lazySingleton
   InternetConnection get internetConnection => InternetConnection();
+
+  @lazySingleton
+  AccountFilesDataSource get accountFilesDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewAccountFilesDataSource()
+      : SupabaseAccountFilesDataSource(supabaseClient);
 
   @lazySingleton
   ModerationDataSource get moderationDataSource => AppConfig.hasSupabaseKeys
