@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/di/injection.dart';
 import '../../features/auth/presentation/ui/welcome_screen.dart';
 import '../../features/chat/presentation/ui/chat_screen.dart';
-import '../../features/home/models/home_module.dart';
 import '../../features/home/ui/home_screen.dart';
 import '../../features/listings/models/listing_mode.dart';
 import '../../features/listings/presentation/ui/my_listings_screen.dart';
@@ -14,10 +13,8 @@ import '../../features/onboarding/presentation/ui/onboarding_screen.dart';
 import '../../features/profiles/presentation/ui/profile_screen.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/error_messages.dart';
-import '../modules/ui/module_coming_soon_screen.dart';
 import '../notifications/presentation/cubit/notifications_cubit.dart';
 import '../notifications/ui/notifications_screen.dart';
-import '../paywall/presentation/paywall_presenter.dart';
 import '../session/presentation/cubit/session_cubit.dart';
 import '../ui/shared_users_setup_required_screen.dart';
 
@@ -81,7 +78,6 @@ class AppGate extends StatelessWidget {
               return KeyedSubtree(
                 key: ValueKey(session.userIdOrNull),
                 child: HomeScreen(
-                  isPro: session.isProOrNull == true,
                   onOpenSales: () => _pushScreen(context, const _SalesScreen()),
                   onOpenGive: () => _pushScreen(
                     context,
@@ -91,8 +87,6 @@ class AppGate extends StatelessWidget {
                     context,
                     const _SalesScreen(mode: ListingMode.buy),
                   ),
-                  onOpenPaidModule: (module) =>
-                      _openPaidModule(context, module),
                 ),
               );
             },
@@ -127,32 +121,6 @@ class _SalesScreen extends StatelessWidget {
       },
     );
   }
-}
-
-/// Opens a paid module behind the single `pro` entitlement. The paywall is
-/// shown only when the session is not Pro yet; a completed purchase or restore
-/// opens the module immediately without waiting for the session stream.
-Future<void> _openPaidModule(BuildContext context, HomeModule module) async {
-  if (module.isComingSoon) {
-    _pushScreen(context, ModuleComingSoonScreen(module: module));
-    return;
-  }
-
-  final session = context.read<SessionCubit>().state;
-  if (!canOpenModule(module, session.isProOrNull)) {
-    final result = await getIt<PaywallPresenter>().presentIfNeeded(
-      context: context,
-    );
-    if (!context.mounted) return;
-
-    final unlocked =
-        result == PaywallPresentationResult.purchased ||
-        result == PaywallPresentationResult.restored;
-    if (!unlocked) return;
-  }
-
-  if (!context.mounted) return;
-  _pushScreen(context, ModuleComingSoonScreen(module: module));
 }
 
 /// Pushes a feature screen on the root navigator so it covers the whole app.
