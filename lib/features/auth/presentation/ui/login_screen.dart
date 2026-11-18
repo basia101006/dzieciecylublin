@@ -6,12 +6,10 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../cubit/login_cubit.dart';
-import '../cubit/welcome_cubit.dart';
 import '../widgets/auth_form.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_warning_card.dart';
 import 'forgot_password_screen.dart';
-import 'register_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -22,7 +20,6 @@ class LoginScreen extends StatelessWidget {
       providers: [
         BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
         BlocProvider<LoginCubit>(create: (_) => getIt<LoginCubit>()),
-        BlocProvider<WelcomeCubit>(create: (_) => getIt<WelcomeCubit>()),
       ],
       child: const _LoginView(),
     );
@@ -91,6 +88,7 @@ class _LoginViewState extends State<_LoginView> {
             return AuthFormCard(
               children: [
                 AuthTextField(
+                  key: const ValueKey('login-email'),
                   controller: _emailController,
                   focusNode: _emailFocusNode,
                   label: l10n.emailFieldLabel,
@@ -102,6 +100,7 @@ class _LoginViewState extends State<_LoginView> {
                 ),
                 const SizedBox(height: 16),
                 AuthTextField(
+                  key: const ValueKey('login-password'),
                   controller: _passwordController,
                   focusNode: _passwordFocusNode,
                   label: l10n.passwordFieldLabel,
@@ -138,6 +137,7 @@ class _LoginViewState extends State<_LoginView> {
                 ],
                 const SizedBox(height: 20),
                 AuthPrimaryButton(
+                  key: const ValueKey('login-submit'),
                   label: l10n.loginButtonLabel,
                   isLoading: isLoading,
                   onPressed: () => _submit(context),
@@ -146,21 +146,6 @@ class _LoginViewState extends State<_LoginView> {
             );
           },
         ),
-        if (!session.isAuthenticated) ...[
-          const SizedBox(height: 16),
-          AuthSecondaryButton(
-            label: l10n.registerButtonLabel,
-            onPressed: () => Navigator.of(context).push<void>(
-              MaterialPageRoute<void>(builder: (_) => const RegisterScreen()),
-            ),
-          ),
-          const SizedBox(height: 8),
-          _ContinueAsGuestButton(
-            loginIsLoading: context.select<LoginCubit, bool>(
-              (cubit) => cubit.state.isLoading,
-            ),
-          ),
-        ],
       ],
     );
   }
@@ -170,58 +155,6 @@ class _LoginViewState extends State<_LoginView> {
     context.read<LoginCubit>().login(
       email: _emailController.text,
       password: _passwordController.text,
-    );
-  }
-}
-
-class _ContinueAsGuestButton extends StatelessWidget {
-  const _ContinueAsGuestButton({required this.loginIsLoading});
-
-  final bool loginIsLoading;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return BlocBuilder<WelcomeCubit, WelcomeState>(
-      builder: (context, state) {
-        final isBusy = loginIsLoading || state.isLoading;
-
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (state.errorKey != null) ...[
-              AuthInlineError(
-                message: messageForErrorKey(l10n, state.errorKey!),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-            ],
-            SizedBox(
-              height: 48,
-              child: TextButton(
-                onPressed: isBusy
-                    ? null
-                    : () => context.read<WelcomeCubit>().continueAsGuest(),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.black87,
-                  textStyle: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                child: state.isLoading
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Text(l10n.continueAsGuestButtonLabel),
-              ),
-            ),
-          ],
-        );
-      },
     );
   }
 }

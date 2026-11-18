@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/di/injection.dart';
-import '../../features/auth/presentation/ui/login_screen.dart';
+import '../../features/auth/presentation/ui/welcome_screen.dart';
 import '../../features/chat/presentation/ui/chat_screen.dart';
 import '../../features/home/models/home_module.dart';
 import '../../features/home/ui/home_screen.dart';
@@ -59,7 +59,7 @@ class AppGate extends StatelessWidget {
               }
 
               if (session.isUnauthenticated) {
-                return const LoginScreen();
+                return const WelcomeScreen();
               }
 
               if (session.errorKeyOrNull != null) {

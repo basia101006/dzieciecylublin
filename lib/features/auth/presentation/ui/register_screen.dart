@@ -92,6 +92,7 @@ class _RegisterViewState extends State<_RegisterView> {
               return AuthFormCard(
                 children: [
                   AuthTextField(
+                    key: const ValueKey('register-email'),
                     controller: _emailController,
                     focusNode: _emailFocusNode,
                     label: l10n.emailFieldLabel,
@@ -103,6 +104,7 @@ class _RegisterViewState extends State<_RegisterView> {
                   ),
                   const SizedBox(height: 16),
                   AuthTextField(
+                    key: const ValueKey('register-password'),
                     controller: _passwordController,
                     focusNode: _passwordFocusNode,
                     label: l10n.passwordFieldLabel,
@@ -138,6 +140,7 @@ class _RegisterViewState extends State<_RegisterView> {
                   ],
                   const SizedBox(height: 20),
                   AuthPrimaryButton(
+                    key: const ValueKey('register-submit'),
                     label: l10n.registerButtonLabel,
                     isLoading: isLoading,
                     onPressed: () => _submit(context),

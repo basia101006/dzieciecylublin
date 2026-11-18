@@ -12,6 +12,7 @@ import '../../../../core/config/revenuecat_config.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
+import '../../../auth/presentation/ui/register_screen.dart';
 import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
 import 'edit_profile_screen.dart';
@@ -454,6 +455,20 @@ class _ProfileMenuCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         children: [
+          // Guests have no email/password yet - this is the only entry point
+          // to the account upgrade that keeps the same `user.id`.
+          if (isAnonymousUser)
+            _ProfileMenuTile(
+              key: const ValueKey('profile-register'),
+              icon: Icons.verified_user_outlined,
+              label: l10n.secureGuestAccountTitle,
+              isEnabled: isEnabled,
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => const RegisterScreen(),
+                ),
+              ),
+            ),
           _ProfileMenuTile(
             icon: Icons.settings_outlined,
             label: l10n.profileSettings,
@@ -531,6 +546,7 @@ class _ProfileMenuTile extends StatelessWidget {
     required this.onTap,
     this.isBusy = false,
     this.showChevron = true,
+    super.key,
   });
 
   final IconData icon;

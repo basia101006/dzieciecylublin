@@ -47,7 +47,7 @@ W trybie sekwencyjnym wykonaj tylko biezacy krok, zacommituj go, zaktualizuj sta
 | 02 | [Usuniecie odleglosci](06_build/02_build-remove-distance.md) | DONE | 01 | Nie |
 | 03 | [Podpisane zalaczniki czatu](06_build/03_build-chat-signed-urls.md) | DONE | 01 | Nie |
 | 04 | [Prywatny storage czatu](06_build/04_build-private-chat-storage.md) | DONE | 03 | Nie |
-| 05 | [Welcome i auth](06_build/05_build-welcome-auth.md) | NOT_STARTED | brak kodu z 01-04 | Nie |
+| 05 | [Welcome i auth](06_build/05_build-welcome-auth.md) | DONE | brak kodu z 01-04 | Nie |
 | 06 | [Home marketplace](06_build/06_build-home-marketplace-scope.md) | NOT_STARTED | 05 | Nie |
 | 07 | [Usuniecie platnego planu z UI](06_build/07_build-remove-paid-plan-ui.md) | NOT_STARTED | 06 | Nie |
 | 08 | [Usuniecie generatora AI](06_build/08_build-remove-ai-description.md) | NOT_STARTED | 07 | Nie |
@@ -73,6 +73,7 @@ Po zakonczeniu kroku zmien jego status na `DONE` w powyzszej tabeli i dopisz kro
 | 2026-11-17 | 02 | distanceKm usuniete z modelu, UI, testow i Supabase |
 | 2026-11-18 | 03 | czat przechowuje sciezki, UI uzywa podpisanych URL-i |
 | 2026-11-18 | 04 | prywatny bucket czatu, cleanup plikow przy delete account |
+| 2026-11-18 | 05 | Welcome bez rejestracji, rejestracja tylko z profilu |
 
 ## Wspolne decyzje architektoniczne i kontrakty
 
