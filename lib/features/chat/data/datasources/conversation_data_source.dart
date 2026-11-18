@@ -22,7 +22,7 @@ abstract class ConversationDataSource {
     required String conversationId,
     required String senderId,
     required String message,
-    String attachmentUrl = '',
+    String attachmentPath = '',
   });
 
   Future<void> markConversationRead({
@@ -35,11 +35,19 @@ abstract class ConversationDataSource {
     required String userId,
   });
 
+  /// Uploads the attachment and returns its path inside the bucket, not a
+  /// public URL: the bucket is private and the UI needs a signed URL.
   Future<String> uploadAttachment({
     required String userId,
     required String conversationId,
     required Uint8List bytes,
     required String fileExtension,
+  });
+
+  /// Returns a temporary URL for an attachment path.
+  Future<String> createSignedUrl(
+    String path, {
+    Duration expiresIn = const Duration(hours: 1),
   });
 }
 
@@ -146,7 +154,7 @@ class SupabaseConversationDataSource implements ConversationDataSource {
     required String conversationId,
     required String senderId,
     required String message,
-    String attachmentUrl = '',
+    String attachmentPath = '',
   }) async {
     final now = DateTime.now().toUtc().toIso8601String();
     try {
@@ -154,7 +162,7 @@ class SupabaseConversationDataSource implements ConversationDataSource {
         'conversation_id': conversationId,
         'sender_id': senderId,
         'body': message,
-        'attachment_url': attachmentUrl,
+        'attachment_url': attachmentPath,
         'created_at': now,
       });
       final conversation = await _supabaseClient
@@ -264,11 +272,24 @@ class SupabaseConversationDataSource implements ConversationDataSource {
                   : 'image/$safeExtension',
             ),
           );
-      return _supabaseClient.storage
-          .from(_attachmentsBucket)
-          .getPublicUrl(path);
+      return path;
     } catch (error) {
       debugPrint('❌ [ConversationDataSource] uploadAttachment error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> createSignedUrl(
+    String path, {
+    Duration expiresIn = const Duration(hours: 1),
+  }) async {
+    try {
+      return await _supabaseClient.storage
+          .from(_attachmentsBucket)
+          .createSignedUrl(path, expiresIn.inSeconds);
+    } catch (error) {
+      debugPrint('❌ [ConversationDataSource] createSignedUrl error: $error');
       rethrow;
     }
   }
@@ -427,7 +448,7 @@ class PreviewConversationDataSource implements ConversationDataSource {
     required String conversationId,
     required String senderId,
     required String message,
-    String attachmentUrl = '',
+    String attachmentPath = '',
   }) async {
     final now = DateTime.now().toIso8601String();
     for (final controller in _controllers.values) {
@@ -457,7 +478,7 @@ class PreviewConversationDataSource implements ConversationDataSource {
       'conversation_id': conversationId,
       'sender_id': senderId,
       'body': message,
-      'attachment_url': attachmentUrl,
+      'attachment_url': attachmentPath,
       'created_at': now,
     });
     _messagesFor(conversationId).add(messages);
@@ -492,6 +513,15 @@ class PreviewConversationDataSource implements ConversationDataSource {
     required String fileExtension,
   }) async {
     return '';
+  }
+
+  /// Preview has no storage, so the path is what the UI can render.
+  @override
+  Future<String> createSignedUrl(
+    String path, {
+    Duration expiresIn = const Duration(hours: 1),
+  }) async {
+    return path;
   }
 
   @override

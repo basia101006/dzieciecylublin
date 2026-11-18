@@ -163,7 +163,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
 
     emit(state.copyWith(isSending: true, sendErrorKey: null));
     try {
-      final url = await _conversationRepository.uploadAttachment(
+      final path = await _conversationRepository.uploadAttachment(
         userId: userId,
         conversationId: conversationId,
         bytes: bytes,
@@ -173,7 +173,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
         conversationId: conversationId,
         senderId: userId,
         message: '',
-        attachmentUrl: url,
+        attachmentPath: path,
       );
       if (!isClosed) emit(state.copyWith(isSending: false));
       return true;
@@ -190,6 +190,12 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
       }
       return false;
     }
+  }
+
+  /// Shown inline when the picker or byte read fails before an upload starts.
+  void reportAttachmentError() {
+    if (isClosed) return;
+    emit(state.copyWith(sendErrorKey: 'chat_attachment_upload_failed'));
   }
 
   Future<void> deleteConversation() async {

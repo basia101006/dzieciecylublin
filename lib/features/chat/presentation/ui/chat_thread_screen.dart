@@ -136,6 +136,9 @@ class _ChatThreadView extends StatelessWidget {
                           ScrollViewKeyboardDismissBehavior.onDrag,
                       itemCount: messages.length,
                       itemBuilder: (context, index) => _MessageBubble(
+                        key: ValueKey(
+                          'chat-thread-message-${messages[index].id}',
+                        ),
                         message: messages[index],
                         isMine: messages[index].senderId == state.userId,
                       ),
@@ -180,9 +183,7 @@ class _ChatThreadView extends StatelessWidget {
     } catch (error) {
       debugPrint('❌ [ChatThreadScreen] pickPhoto error: $error');
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.chatAttachmentUploadFailed)),
-      );
+      context.read<ChatThreadCubit>().reportAttachmentError();
     }
   }
 }
@@ -210,6 +211,7 @@ class _ThreadActions extends StatelessWidget {
               ),
               PopupMenuItem(
                 value: 'block',
+                key: ValueKey('chat-block-$peerId'),
                 child: Text(
                   state.isBlocked
                       ? l10n.chatUnblockPeerAction
@@ -220,6 +222,7 @@ class _ThreadActions extends StatelessWidget {
             ],
             PopupMenuItem(
               value: 'delete',
+              key: ValueKey('chat-delete-${conversation.id}'),
               child: Text(l10n.chatDeleteConversationAction),
             ),
           ],
@@ -335,7 +338,11 @@ class _BlockedUserErrorBanner extends StatelessWidget {
 }
 
 class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({required this.message, required this.isMine});
+  const _MessageBubble({
+    super.key,
+    required this.message,
+    required this.isMine,
+  });
 
   final ChatMessageModel message;
   final bool isMine;
@@ -469,12 +476,14 @@ class _MessageComposerState extends State<_MessageComposer> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               IconButton(
+                key: const ValueKey('chat-attach'),
                 tooltip: l10n.chatAttachPhotoTooltip,
                 onPressed: widget.isSending ? null : widget.onPickPhoto,
                 icon: const Icon(Icons.add_photo_alternate_outlined),
               ),
               Expanded(
                 child: TextField(
+                  key: const ValueKey('chat-input'),
                   controller: _controller,
                   enabled: !widget.isSending,
                   minLines: 1,
@@ -502,6 +511,7 @@ class _MessageComposerState extends State<_MessageComposer> {
                   final canSend =
                       value.text.trim().isNotEmpty && !widget.isSending;
                   return IconButton.filled(
+                    key: const ValueKey('chat-send'),
                     tooltip: l10n.chatSendTooltip,
                     onPressed: canSend ? _send : null,
                     icon: widget.isSending

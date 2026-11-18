@@ -45,7 +45,7 @@ W trybie sekwencyjnym wykonaj tylko biezacy krok, zacommituj go, zaktualizuj sta
 | --- | --- | --- | --- | --- |
 | 01 | [Bezpieczenstwo Supabase](06_build/01_build-supabase-security.md) | DONE | brak | Nie |
 | 02 | [Usuniecie odleglosci](06_build/02_build-remove-distance.md) | DONE | 01 | Nie |
-| 03 | [Podpisane zalaczniki czatu](06_build/03_build-chat-signed-urls.md) | NOT_STARTED | 01 | Nie |
+| 03 | [Podpisane zalaczniki czatu](06_build/03_build-chat-signed-urls.md) | DONE | 01 | Nie |
 | 04 | [Prywatny storage czatu](06_build/04_build-private-chat-storage.md) | NOT_STARTED | 03 | Nie |
 | 05 | [Welcome i auth](06_build/05_build-welcome-auth.md) | NOT_STARTED | brak kodu z 01-04 | Nie |
 | 06 | [Home marketplace](06_build/06_build-home-marketplace-scope.md) | NOT_STARTED | 05 | Nie |
@@ -71,6 +71,7 @@ Po zakonczeniu kroku zmien jego status na `DONE` w powyzszej tabeli i dopisz kro
 | --- | --- | --- |
 | 2026-11-17 | 01 | RLS, granty, indeksy i advisors zweryfikowane |
 | 2026-11-17 | 02 | distanceKm usuniete z modelu, UI, testow i Supabase |
+| 2026-11-18 | 03 | czat przechowuje sciezki, UI uzywa podpisanych URL-i |
 
 ## Wspolne decyzje architektoniczne i kontrakty
 

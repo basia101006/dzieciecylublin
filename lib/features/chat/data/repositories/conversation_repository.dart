@@ -22,7 +22,7 @@ abstract class ConversationRepository {
     required String conversationId,
     required String senderId,
     required String message,
-    String attachmentUrl = '',
+    String attachmentPath = '',
   });
 
   Future<void> markConversationRead({
@@ -43,11 +43,29 @@ abstract class ConversationRepository {
   });
 }
 
+class _SignedUrlEntry {
+  const _SignedUrlEntry(this.url, this.expiresAt);
+
+  final String url;
+  final DateTime expiresAt;
+
+  bool get isExpired => DateTime.now().isAfter(expiresAt);
+}
+
 @LazySingleton(as: ConversationRepository)
 class ConversationRepositoryImpl implements ConversationRepository {
   ConversationRepositoryImpl(this._dataSource);
 
+  // Signed URLs stay valid for an hour; the cache drops them five minutes
+  // earlier so a URL cannot expire while it is being displayed.
+  static const _signedUrlCacheTtl = Duration(minutes: 55);
+  static const _signedUrlCacheLimit = 256;
+
   final ConversationDataSource _dataSource;
+
+  /// Insertion-ordered, so the oldest entry is evicted first when the cap is
+  /// reached. Only non-empty paths are cached.
+  final Map<String, _SignedUrlEntry> _signedUrlCache = {};
 
   @override
   Stream<List<ConversationModel>> watchConversations(String userId) {
@@ -70,7 +88,9 @@ class ConversationRepositoryImpl implements ConversationRepository {
     try {
       return _dataSource
           .watchMessages(conversationId)
-          .map((rows) => rows.map(_mapMessage).toList(growable: false));
+          .asyncMap(
+            (rows) => Future.wait(rows.map(_mapMessage)),
+          );
     } catch (error) {
       debugPrint('❌ [ConversationRepository] watchMessages error: $error');
       rethrow;
@@ -104,14 +124,14 @@ class ConversationRepositoryImpl implements ConversationRepository {
     required String conversationId,
     required String senderId,
     required String message,
-    String attachmentUrl = '',
+    String attachmentPath = '',
   }) async {
     try {
       await _dataSource.sendMessageToConversation(
         conversationId: conversationId,
         senderId: senderId,
         message: message,
-        attachmentUrl: attachmentUrl,
+        attachmentPath: attachmentPath,
       );
     } catch (error) {
       debugPrint(
@@ -205,16 +225,40 @@ class ConversationRepositoryImpl implements ConversationRepository {
     );
   }
 
-  ChatMessageModel _mapMessage(Map<String, dynamic> raw) {
+  Future<ChatMessageModel> _mapMessage(Map<String, dynamic> raw) async {
+    final path = raw['attachment_url'] as String? ?? '';
     return ChatMessageModel(
       id: raw['id'] as String? ?? '',
       conversationId: raw['conversation_id'] as String? ?? '',
       senderId: raw['sender_id'] as String? ?? '',
       body: raw['body'] as String? ?? '',
-      attachmentUrl: raw['attachment_url'] as String? ?? '',
+      // The column keeps the storage path; the model exposes a URL the UI can
+      // render, so a private bucket works without leaking a permanent link.
+      attachmentUrl: path.isEmpty ? '' : await _signedUrlFor(path),
       createdAt:
           DateTime.tryParse(raw['created_at'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
     );
+  }
+
+  Future<String> _signedUrlFor(String path) async {
+    _signedUrlCache.removeWhere((_, entry) => entry.isExpired);
+    final cached = _signedUrlCache[path];
+    if (cached != null) return cached.url;
+
+    try {
+      final url = await _dataSource.createSignedUrl(path);
+      _signedUrlCache[path] = _SignedUrlEntry(
+        url,
+        DateTime.now().add(_signedUrlCacheTtl),
+      );
+      if (_signedUrlCache.length > _signedUrlCacheLimit) {
+        _signedUrlCache.remove(_signedUrlCache.keys.first);
+      }
+      return url;
+    } catch (error) {
+      debugPrint('❌ [ConversationRepository] createSignedUrl error: $error');
+      rethrow;
+    }
   }
 }

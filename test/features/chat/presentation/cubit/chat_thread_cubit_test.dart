@@ -60,7 +60,7 @@ void main() {
         conversationId: any(named: 'conversationId'),
         senderId: any(named: 'senderId'),
         message: any(named: 'message'),
-        attachmentUrl: any(named: 'attachmentUrl'),
+        attachmentPath: any(named: 'attachmentPath'),
       ),
     ).thenAnswer((_) async {});
     when(
@@ -70,7 +70,7 @@ void main() {
         bytes: any(named: 'bytes'),
         fileExtension: any(named: 'fileExtension'),
       ),
-    ).thenAnswer((_) async => 'https://example.com/photo.jpg');
+    ).thenAnswer((_) async => 'user-1/conversation-1/photo.jpg');
     when(
       () => conversationRepository.deleteConversation(
         conversationId: any(named: 'conversationId'),
@@ -194,9 +194,30 @@ void main() {
             conversationId: 'conversation-1',
             senderId: 'user-1',
             message: '',
-            attachmentUrl: 'https://example.com/photo.jpg',
+            attachmentPath: 'user-1/conversation-1/photo.jpg',
           ),
         ).called(1);
+      },
+    );
+
+    blocTest<ChatThreadCubit, ChatThreadState>(
+      'reportAttachmentError shows the upload failure inline',
+      build: buildCubit,
+      act: (cubit) async {
+        await cubit.stream.firstWhere((state) => !state.isLoading);
+        cubit.reportAttachmentError();
+      },
+      verify: (cubit) {
+        expect(cubit.state.sendErrorKey, 'chat_attachment_upload_failed');
+        expect(cubit.state.isSending, isFalse);
+        verifyNever(
+          () => conversationRepository.uploadAttachment(
+            userId: any(named: 'userId'),
+            conversationId: any(named: 'conversationId'),
+            bytes: any(named: 'bytes'),
+            fileExtension: any(named: 'fileExtension'),
+          ),
+        );
       },
     );
 
