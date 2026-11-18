@@ -602,8 +602,6 @@
   "notificationsWatchedLabel": "Nowe dodania do obserwowanych",
   "notificationsReservationsLabel": "Nowe rezerwacje",
   "notificationChannelInApp": "W aplikacji",
-  "notificationChannelEmail": "E-mail",
-  "notificationChannelBoth": "W aplikacji i e-mail",
   "notificationChannelOff": "Wyłączone",
   "reportDialogTitleListing": "Zgłoś ogłoszenie",
   "reportDialogTitleUser": "Zgłoś użytkownika",

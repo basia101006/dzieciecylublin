@@ -225,12 +225,12 @@ void main() {
     );
 
     blocTest<NotificationsCubit, NotificationsState>(
-      'respects an e-mail-only listings channel',
+      'respects a disabled listings channel',
       build: buildCubit,
       act: (cubit) async {
         await signIn();
         preferencesController.add(
-          const NotificationPreferences(listings: NotificationChannel.email),
+          const NotificationPreferences(listings: NotificationChannel.off),
         );
         await settle();
         searchesController.add([search]);

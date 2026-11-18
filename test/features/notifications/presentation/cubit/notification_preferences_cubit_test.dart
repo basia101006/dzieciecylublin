@@ -75,15 +75,15 @@ void main() {
         await signIn();
         preferencesController.add(
           const NotificationPreferences(
-            messages: NotificationChannel.both,
-            listings: NotificationChannel.email,
+            messages: NotificationChannel.off,
+            listings: NotificationChannel.inApp,
           ),
         );
         await Future<void>.delayed(Duration.zero);
       },
       verify: (cubit) {
-        expect(cubit.state.preferences.messages, NotificationChannel.both);
-        expect(cubit.state.preferences.listings, NotificationChannel.email);
+        expect(cubit.state.preferences.messages, NotificationChannel.off);
+        expect(cubit.state.preferences.listings, NotificationChannel.inApp);
         expect(cubit.state.isLoading, isFalse);
       },
     );
@@ -93,14 +93,14 @@ void main() {
       build: buildCubit,
       act: (cubit) async {
         await signIn();
-        final saved = await cubit.setMessages(NotificationChannel.email);
+        final saved = await cubit.setMessages(NotificationChannel.off);
         expect(saved, isTrue);
       },
       verify: (_) {
         verify(
           () => preferencesRepository.savePreferences(
             userId,
-            const NotificationPreferences(messages: NotificationChannel.email),
+            const NotificationPreferences(messages: NotificationChannel.off),
           ),
         ).called(1);
       },
@@ -111,7 +111,7 @@ void main() {
       build: buildCubit,
       act: (cubit) async {
         await signIn();
-        final saved = await cubit.setReservations(NotificationChannel.both);
+        final saved = await cubit.setReservations(NotificationChannel.off);
         expect(saved, isTrue);
       },
       verify: (_) {
@@ -119,7 +119,7 @@ void main() {
           () => preferencesRepository.savePreferences(
             userId,
             const NotificationPreferences(
-              reservations: NotificationChannel.both,
+              reservations: NotificationChannel.off,
             ),
           ),
         ).called(1);

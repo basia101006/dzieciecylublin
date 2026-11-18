@@ -2936,18 +2936,6 @@ abstract class AppLocalizations {
   /// **'W aplikacji'**
   String get notificationChannelInApp;
 
-  /// No description provided for @notificationChannelEmail.
-  ///
-  /// In pl, this message translates to:
-  /// **'E-mail'**
-  String get notificationChannelEmail;
-
-  /// No description provided for @notificationChannelBoth.
-  ///
-  /// In pl, this message translates to:
-  /// **'W aplikacji i e-mail'**
-  String get notificationChannelBoth;
-
   /// No description provided for @notificationChannelOff.
   ///
   /// In pl, this message translates to:

@@ -574,8 +574,6 @@
   "notificationsWatchedLabel": "New watchers",
   "notificationsReservationsLabel": "New reservations",
   "notificationChannelInApp": "In app",
-  "notificationChannelEmail": "Email",
-  "notificationChannelBoth": "In app and email",
   "notificationChannelOff": "Off",
   "reportDialogTitleListing": "Report listing",
   "reportDialogTitleUser": "Report user",

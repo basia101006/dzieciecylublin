@@ -60,17 +60,15 @@ class NotificationPreferencesRepositoryImpl
   String _channelToRow(NotificationChannel channel) {
     return switch (channel) {
       NotificationChannel.inApp => 'inApp',
-      NotificationChannel.email => 'email',
-      NotificationChannel.both => 'both',
       NotificationChannel.off => 'off',
     };
   }
 
   NotificationChannel _channelFromRow(String? raw) {
+    // Legacy rows may still hold the removed e-mail channels: "both" kept
+    // in-app delivery, while "email" leaves no channel at all.
     return switch (raw) {
-      'email' => NotificationChannel.email,
-      'both' => NotificationChannel.both,
-      'off' => NotificationChannel.off,
+      'off' || 'email' => NotificationChannel.off,
       _ => NotificationChannel.inApp,
     };
   }

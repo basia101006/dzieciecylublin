@@ -1551,12 +1551,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationChannelInApp => 'In app';
 
   @override
-  String get notificationChannelEmail => 'Email';
-
-  @override
-  String get notificationChannelBoth => 'In app and email';
-
-  @override
   String get notificationChannelOff => 'Off';
 
   @override

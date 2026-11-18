@@ -143,32 +143,37 @@ class _NotificationSettings extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            _ChannelDropdown(
+            _ChannelSwitch(
               label: l10n.notificationsMessagesLabel,
-              value: state.preferences.messages,
+              value: state.preferences.inAppMessages,
               isEnabled: canEdit,
-              onChanged: cubit.setMessages,
+              onChanged: (value) => cubit.setMessages(
+                value ? NotificationChannel.inApp : NotificationChannel.off,
+              ),
             ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
+            _ChannelSwitch(
               label: l10n.notificationsListingsLabel,
-              value: state.preferences.listings,
+              value: state.preferences.inAppListings,
               isEnabled: canEdit,
-              onChanged: cubit.setListings,
+              onChanged: (value) => cubit.setListings(
+                value ? NotificationChannel.inApp : NotificationChannel.off,
+              ),
             ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
+            _ChannelSwitch(
               label: l10n.notificationsWatchedLabel,
-              value: state.preferences.watched,
+              value: state.preferences.inAppWatched,
               isEnabled: canEdit,
-              onChanged: cubit.setWatched,
+              onChanged: (value) => cubit.setWatched(
+                value ? NotificationChannel.inApp : NotificationChannel.off,
+              ),
             ),
-            const SizedBox(height: 12),
-            _ChannelDropdown(
+            _ChannelSwitch(
               label: l10n.notificationsReservationsLabel,
-              value: state.preferences.reservations,
+              value: state.preferences.inAppReservations,
               isEnabled: canEdit,
-              onChanged: cubit.setReservations,
+              onChanged: (value) => cubit.setReservations(
+                value ? NotificationChannel.inApp : NotificationChannel.off,
+              ),
             ),
             if (state.errorKey != null) ...[
               const SizedBox(height: 12),
@@ -183,8 +188,8 @@ class _NotificationSettings extends StatelessWidget {
   }
 }
 
-class _ChannelDropdown extends StatelessWidget {
-  const _ChannelDropdown({
+class _ChannelSwitch extends StatelessWidget {
+  const _ChannelSwitch({
     required this.label,
     required this.value,
     required this.isEnabled,
@@ -192,41 +197,17 @@ class _ChannelDropdown extends StatelessWidget {
   });
 
   final String label;
-  final NotificationChannel value;
+  final bool value;
   final bool isEnabled;
-  final ValueChanged<NotificationChannel> onChanged;
+  final ValueChanged<bool> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return DropdownButtonFormField<NotificationChannel>(
-      initialValue: value,
-      decoration: profileInputDecoration(label: label),
-      items: [
-        DropdownMenuItem(
-          value: NotificationChannel.inApp,
-          child: Text(l10n.notificationChannelInApp),
-        ),
-        DropdownMenuItem(
-          value: NotificationChannel.email,
-          child: Text(l10n.notificationChannelEmail),
-        ),
-        DropdownMenuItem(
-          value: NotificationChannel.both,
-          child: Text(l10n.notificationChannelBoth),
-        ),
-        DropdownMenuItem(
-          value: NotificationChannel.off,
-          child: Text(l10n.notificationChannelOff),
-        ),
-      ],
-      onChanged: isEnabled
-          ? (channel) {
-              if (channel == null) return;
-              onChanged(channel);
-            }
-          : null,
+    return SwitchListTile.adaptive(
+      contentPadding: EdgeInsets.zero,
+      title: Text(label),
+      value: value,
+      onChanged: isEnabled ? onChanged : null,
     );
   }
 }
