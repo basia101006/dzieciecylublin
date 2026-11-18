@@ -1104,16 +1104,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe the item, its condition and pickup details...';
 
   @override
-  String get listingFormGenerateDescription => 'Generate AI description';
-
-  @override
-  String get listingFormGeneratingDescription => 'Generating description...';
-
-  @override
-  String get listingFormAiHint =>
-      'The description is created from the title, photos and item details. You can edit it afterwards.';
-
-  @override
   String get listingFormDistrictLabel => 'District';
 
   @override

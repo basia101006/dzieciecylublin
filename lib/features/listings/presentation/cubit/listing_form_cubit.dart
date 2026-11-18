@@ -8,7 +8,6 @@ import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
 import '../../data/repositories/listing_photo_repository.dart';
 import '../../data/repositories/listing_repository.dart';
-import '../../models/listing_description_generator.dart';
 import '../../models/listing_draft.dart';
 import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
@@ -31,7 +30,6 @@ abstract class ListingFormState with _$ListingFormState {
     @Default(<String>[]) List<String> existingPhotoUrls,
     @Default(false) bool isEditing,
     @Default(ListingMode.sell) ListingMode mode,
-    @Default(false) bool isGeneratingDescription,
     @Default(false) bool isSaving,
     @Default(false) bool isSaved,
     String? errorKey,
@@ -145,48 +143,6 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     if (index < 0 || index >= state.existingPhotoUrls.length) return;
     final urls = [...state.existingPhotoUrls]..removeAt(index);
     emit(state.copyWith(existingPhotoUrls: urls));
-  }
-
-  /// Preview stand-in for the AI backend: composes a description from the
-  /// fields already entered and a short simulated latency.
-  Future<void> generateDescription() async {
-    if (state.isGeneratingDescription || state.isSaving) return;
-
-    emit(state.copyWith(isGeneratingDescription: true, errorKey: null));
-    try {
-      await Future<void>.delayed(const Duration(milliseconds: 700));
-      if (isClosed) return;
-
-      final description = buildAiListingDescription(
-        title: state.title,
-        category: state.category,
-        condition: state.condition,
-        brand: state.brand,
-        district: state.district,
-        pricePln: state.mode == ListingMode.sell
-            ? int.tryParse(state.price.trim()) ?? 0
-            : 0,
-        mode: state.mode,
-        photoCount: state.photos.length,
-      );
-      emit(
-        state.copyWith(
-          description: description,
-          isGeneratingDescription: false,
-        ),
-      );
-    } catch (error, stackTrace) {
-      debugPrint('❌ [ListingFormCubit] generateDescription error: $error');
-      debugPrintStack(stackTrace: stackTrace);
-      if (!isClosed) {
-        emit(
-          state.copyWith(
-            isGeneratingDescription: false,
-            errorKey: mapErrorToKey(error),
-          ),
-        );
-      }
-    }
   }
 
   Future<void> save() async {

@@ -2144,24 +2144,6 @@ abstract class AppLocalizations {
   /// **'Opisz przedmiot, jego stan i sposób odbioru...'**
   String get listingFormDescriptionHint;
 
-  /// No description provided for @listingFormGenerateDescription.
-  ///
-  /// In pl, this message translates to:
-  /// **'Wygeneruj opis AI'**
-  String get listingFormGenerateDescription;
-
-  /// No description provided for @listingFormGeneratingDescription.
-  ///
-  /// In pl, this message translates to:
-  /// **'Generowanie opisu...'**
-  String get listingFormGeneratingDescription;
-
-  /// No description provided for @listingFormAiHint.
-  ///
-  /// In pl, this message translates to:
-  /// **'Opis powstanie na podstawie tytułu, zdjęć i informacji o przedmiocie. Możesz go później edytować.'**
-  String get listingFormAiHint;
-
   /// No description provided for @listingFormDistrictLabel.
   ///
   /// In pl, this message translates to:

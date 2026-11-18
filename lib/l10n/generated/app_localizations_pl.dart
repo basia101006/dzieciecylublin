@@ -1107,16 +1107,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Opisz przedmiot, jego stan i sposób odbioru...';
 
   @override
-  String get listingFormGenerateDescription => 'Wygeneruj opis AI';
-
-  @override
-  String get listingFormGeneratingDescription => 'Generowanie opisu...';
-
-  @override
-  String get listingFormAiHint =>
-      'Opis powstanie na podstawie tytułu, zdjęć i informacji o przedmiocie. Możesz go później edytować.';
-
-  @override
   String get listingFormDistrictLabel => 'Dzielnica';
 
   @override

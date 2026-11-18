@@ -678,29 +678,6 @@ class _BasicFieldsSection extends StatelessWidget {
           ),
           onChanged: cubit.descriptionChanged,
         ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          onPressed: isBusy || state.isGeneratingDescription
-              ? null
-              : cubit.generateDescription,
-          icon: state.isGeneratingDescription
-              ? const SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(Icons.auto_awesome, size: 18),
-          label: Text(
-            state.isGeneratingDescription
-                ? l10n.listingFormGeneratingDescription
-                : l10n.listingFormGenerateDescription,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          l10n.listingFormAiHint,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
       ],
     );
   }

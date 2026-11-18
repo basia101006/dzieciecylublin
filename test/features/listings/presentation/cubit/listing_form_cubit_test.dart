@@ -171,26 +171,6 @@ void main() {
     );
 
     blocTest<ListingFormCubit, ListingFormState>(
-      'generateDescription fills the description from the form fields',
-      build: buildCubit,
-      act: (cubit) async {
-        cubit.titleChanged('Wózek dziecięcy');
-        cubit.categoryChanged('strollers');
-        cubit.conditionChanged('good');
-        cubit.brandChanged('Kinderkraft');
-        cubit.districtChanged('LSM');
-        cubit.priceChanged('250');
-        await cubit.generateDescription();
-      },
-      verify: (cubit) {
-        expect(cubit.state.isGeneratingDescription, isFalse);
-        expect(cubit.state.description, contains('Wózek dziecięcy'));
-        expect(cubit.state.description, contains('250 zł'));
-        expect(cubit.state.description, contains('LSM'));
-      },
-    );
-
-    blocTest<ListingFormCubit, ListingFormState>(
       'addPhotos keeps at most five photos',
       build: buildCubit,
       act: (cubit) {
