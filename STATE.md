@@ -20,7 +20,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | `done` | `supabase` | `docs/commands/04_supabase.md` |
 | `done` | `plan` | `docs/commands/05_plan.md` |
 | `done` | `build` | `docs/commands/06_build.md` |
-| `not-started` | `test` | `docs/commands/07_test.md` |
+| `in-progress` | `test` | `docs/commands/07_test.md` |
 | `not-started` | `publish` | `docs/commands/08_publish.md` |
 | `done` | `onboarding` | `docs/commands/09_onboarding.md` |
 | `in-progress` | `limits` | `docs/commands/10_limits.md` |
