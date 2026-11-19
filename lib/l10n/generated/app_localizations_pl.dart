@@ -1550,12 +1550,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get notificationsReservationsLabel => 'Nowe rezerwacje';
 
   @override
-  String get notificationChannelInApp => 'W aplikacji';
-
-  @override
-  String get notificationChannelOff => 'Wyłączone';
-
-  @override
   String get reportDialogTitleListing => 'Zgłoś ogłoszenie';
 
   @override

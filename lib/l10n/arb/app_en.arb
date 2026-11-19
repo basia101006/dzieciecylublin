@@ -571,8 +571,6 @@
   "notificationsListingsLabel": "New listings from watched searches",
   "notificationsWatchedLabel": "New watchers",
   "notificationsReservationsLabel": "New reservations",
-  "notificationChannelInApp": "In app",
-  "notificationChannelOff": "Off",
   "reportDialogTitleListing": "Report listing",
   "reportDialogTitleUser": "Report user",
   "reportDialogTitleMessage": "Report message",

@@ -2918,18 +2918,6 @@ abstract class AppLocalizations {
   /// **'Nowe rezerwacje'**
   String get notificationsReservationsLabel;
 
-  /// No description provided for @notificationChannelInApp.
-  ///
-  /// In pl, this message translates to:
-  /// **'W aplikacji'**
-  String get notificationChannelInApp;
-
-  /// No description provided for @notificationChannelOff.
-  ///
-  /// In pl, this message translates to:
-  /// **'Wyłączone'**
-  String get notificationChannelOff;
-
   /// No description provided for @reportDialogTitleListing.
   ///
   /// In pl, this message translates to:

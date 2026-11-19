@@ -1541,12 +1541,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsReservationsLabel => 'New reservations';
 
   @override
-  String get notificationChannelInApp => 'In app';
-
-  @override
-  String get notificationChannelOff => 'Off';
-
-  @override
   String get reportDialogTitleListing => 'Report listing';
 
   @override
