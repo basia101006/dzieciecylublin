@@ -25,6 +25,7 @@ class NotificationsScreen extends StatelessWidget {
             builder: (context, state) {
               if (state.unreadCount == 0) return const SizedBox.shrink();
               return IconButton(
+                key: const ValueKey('notifications-mark-all'),
                 icon: const Icon(Icons.done_all),
                 tooltip: l10n.notificationsMarkAllRead,
                 onPressed: () =>
@@ -53,12 +54,14 @@ class NotificationsScreen extends StatelessWidget {
             }
 
             return ListView.separated(
+              key: const ValueKey('notifications-list'),
               padding: const EdgeInsets.all(16),
               itemCount: state.notifications.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final notification = state.notifications[index];
                 return _NotificationTile(
+                  key: ValueKey('notifications-item-${notification.id}'),
                   notification: notification,
                   onTap: () => _openNotification(context, notification),
                 );
@@ -102,7 +105,11 @@ class NotificationsScreen extends StatelessWidget {
 }
 
 class _NotificationTile extends StatelessWidget {
-  const _NotificationTile({required this.notification, required this.onTap});
+  const _NotificationTile({
+    super.key,
+    required this.notification,
+    required this.onTap,
+  });
 
   final AppNotification notification;
   final VoidCallback onTap;
@@ -239,6 +246,7 @@ class _NotificationsEmpty extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Center(
+      key: const ValueKey('notifications-empty'),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -273,6 +281,7 @@ class _NotificationsError extends StatelessWidget {
     final l10n = context.l10n;
 
     return Center(
+      key: const ValueKey('notifications-error'),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -281,6 +290,7 @@ class _NotificationsError extends StatelessWidget {
             SelectableText(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
             FilledButton(
+              key: const ValueKey('notifications-retry'),
               onPressed: onRetry,
               child: Text(l10n.retryButtonLabel),
             ),

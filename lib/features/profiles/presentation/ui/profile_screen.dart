@@ -135,6 +135,7 @@ class _ProfileViewState extends State<_ProfileView> {
                               SizedBox(
                                 height: 48,
                                 child: TextButton(
+                                  key: const ValueKey('profile-delete'),
                                   onPressed: !isInteractionLocked
                                       ? () => Navigator.of(context).push<void>(
                                           MaterialPageRoute<void>(
@@ -263,6 +264,7 @@ class _ProfileHeader extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ProfileActionButton(
+            key: const ValueKey('profile-edit'),
             label: l10n.profileEditButtonLabel,
             icon: Icons.edit_outlined,
             tone: ProfileActionTone.secondary,
@@ -374,6 +376,7 @@ class _ProfileMenuCard extends StatelessWidget {
               ),
             ),
           _ProfileMenuTile(
+            key: const ValueKey('profile-settings'),
             icon: Icons.settings_outlined,
             label: l10n.profileSettings,
             isEnabled: isEnabled,
@@ -384,6 +387,7 @@ class _ProfileMenuCard extends StatelessWidget {
             ),
           ),
           _ProfileMenuTile(
+            key: const ValueKey('profile-help'),
             icon: Icons.help_outline,
             label: l10n.profileHelp,
             isEnabled: isEnabled,
@@ -394,6 +398,7 @@ class _ProfileMenuCard extends StatelessWidget {
             ),
           ),
           _ProfileMenuTile(
+            key: const ValueKey('profile-terms'),
             icon: Icons.description_outlined,
             label: l10n.profileTerms,
             isEnabled: isEnabled,
@@ -404,6 +409,7 @@ class _ProfileMenuCard extends StatelessWidget {
             ),
           ),
           _ProfileMenuTile(
+            key: const ValueKey('profile-privacy'),
             icon: Icons.privacy_tip_outlined,
             label: l10n.profilePrivacy,
             isEnabled: isEnabled,
@@ -414,6 +420,7 @@ class _ProfileMenuCard extends StatelessWidget {
             ),
           ),
           _ProfileMenuTile(
+            key: const ValueKey('profile-about'),
             icon: Icons.info_outline,
             label: l10n.profileAbout,
             isEnabled: isEnabled,
@@ -429,6 +436,7 @@ class _ProfileMenuCard extends StatelessWidget {
           ),
           if (!isAnonymousUser)
             _ProfileMenuTile(
+              key: const ValueKey('profile-logout'),
               icon: Icons.logout,
               label: l10n.profileLogout,
               isEnabled: isEnabled,

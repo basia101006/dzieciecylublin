@@ -115,6 +115,7 @@ class _ChatThreadView extends StatelessWidget {
 
                     if (state.messages.isEmpty) {
                       return Center(
+                        key: const ValueKey('chat-thread-empty'),
                         child: Padding(
                           padding: const EdgeInsets.all(24),
                           child: Text(
@@ -201,12 +202,14 @@ class _ThreadActions extends StatelessWidget {
     return BlocBuilder<BlockedUserCubit, BlockedUserState>(
       builder: (context, state) {
         return PopupMenuButton<String>(
+          key: const ValueKey('chat-actions'),
           tooltip: l10n.chatThreadActionsTooltip,
           onSelected: (action) => _handle(context, action),
           itemBuilder: (context) => [
             if (peerId.isNotEmpty) ...[
               PopupMenuItem(
                 value: 'report',
+                key: ValueKey('chat-report-$peerId'),
                 child: Text(l10n.chatReportPeerAction),
               ),
               PopupMenuItem(
@@ -465,6 +468,7 @@ class _MessageComposerState extends State<_MessageComposer> {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: SelectableText(
+                key: const ValueKey('chat-thread-send-error'),
                 messageForErrorKey(l10n, errorKey),
                 style: TextStyle(
                   fontSize: 12,
@@ -543,6 +547,7 @@ class _ThreadError extends StatelessWidget {
     final l10n = context.l10n;
 
     return Center(
+      key: const ValueKey('chat-thread-error'),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -554,6 +559,7 @@ class _ThreadError extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
+              key: const ValueKey('chat-thread-retry'),
               onPressed: onRetry,
               child: Text(l10n.retryButtonLabel),
             ),

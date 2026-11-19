@@ -69,6 +69,7 @@ class _AppLanguageDropdown extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             DropdownButtonFormField<AppLocaleOptionModel>(
+              key: const ValueKey('settings-language'),
               initialValue: state.selectedOption,
               decoration: profileInputDecoration(
                 helperText: l10n.profileLanguageSectionDescription,
@@ -144,6 +145,7 @@ class _NotificationSettings extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             _ChannelSwitch(
+              key: const ValueKey('settings-channel-messages'),
               label: l10n.notificationsMessagesLabel,
               value: state.preferences.inAppMessages,
               isEnabled: canEdit,
@@ -152,6 +154,7 @@ class _NotificationSettings extends StatelessWidget {
               ),
             ),
             _ChannelSwitch(
+              key: const ValueKey('settings-channel-listings'),
               label: l10n.notificationsListingsLabel,
               value: state.preferences.inAppListings,
               isEnabled: canEdit,
@@ -160,6 +163,7 @@ class _NotificationSettings extends StatelessWidget {
               ),
             ),
             _ChannelSwitch(
+              key: const ValueKey('settings-channel-watched'),
               label: l10n.notificationsWatchedLabel,
               value: state.preferences.inAppWatched,
               isEnabled: canEdit,
@@ -168,6 +172,7 @@ class _NotificationSettings extends StatelessWidget {
               ),
             ),
             _ChannelSwitch(
+              key: const ValueKey('settings-channel-reservations'),
               label: l10n.notificationsReservationsLabel,
               value: state.preferences.inAppReservations,
               isEnabled: canEdit,
@@ -190,6 +195,7 @@ class _NotificationSettings extends StatelessWidget {
 
 class _ChannelSwitch extends StatelessWidget {
   const _ChannelSwitch({
+    super.key,
     required this.label,
     required this.value,
     required this.isEnabled,

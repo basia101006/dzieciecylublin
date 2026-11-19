@@ -53,7 +53,7 @@ W trybie sekwencyjnym wykonaj tylko biezacy krok, zacommituj go, zaktualizuj sta
 | 08 | [Usuniecie generatora AI](06_build/08_build-remove-ai-description.md) | DONE | 07 | Nie |
 | 09 | [Usuniecie kanalu e-mail](06_build/09_build-remove-email-channel.md) | DONE | 08 | Nie |
 | 10 | [Klucze listings i stany bledow](06_build/10_build-listing-keys-and-polish.md) | DONE | 09 | Nie |
-| 11 | [Klucze czatu, powiadomien i profilu](06_build/11_build-chat-notifications-profile-keys.md) | NOT_STARTED | 10 | Nie |
+| 11 | [Klucze czatu, powiadomien i profilu](06_build/11_build-chat-notifications-profile-keys.md) | DONE | 10 | Nie |
 | 12 | [Release guard i konfiguracja](06_build/12_build-config-release-guard.md) | NOT_STARTED | 11 | Nie |
 | 13 | [Finalizacja builda](06_build/13_build-finalize.md) | NOT_STARTED | 12 | Nie |
 
@@ -79,6 +79,7 @@ Po zakonczeniu kroku zmien jego status na `DONE` w powyzszej tabeli i dopisz kro
 | 2026-11-18 | 08 | Generator opisu AI usunięty z formularza i Cubita |
 | 2026-11-18 | 09 | Kanał e-mail usunięty; preferencje tylko inApp/off |
 | 2026-11-18 | 10 | Klucze feedu, szczegółów, formularza i moich ogłoszeń; empty/error polish |
+| 2026-11-18 | 11 | Klucze czatu, powiadomień i profilu; błąd zdjęcia inline |
 
 ## Wspolne decyzje architektoniczne i kontrakty
 

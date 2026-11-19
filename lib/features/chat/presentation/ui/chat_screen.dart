@@ -44,8 +44,14 @@ class _ChatView extends StatelessWidget {
             unselectedLabelColor: Colors.black54,
             indicatorColor: Colors.blue,
             tabs: [
-              Tab(text: l10n.chatTabCurrent),
-              Tab(text: l10n.chatTabTrash),
+              Tab(
+                key: const ValueKey('chat-tab-current'),
+                text: l10n.chatTabCurrent,
+              ),
+              Tab(
+                key: const ValueKey('chat-tab-trash'),
+                text: l10n.chatTabTrash,
+              ),
             ],
           ),
         ),
@@ -81,10 +87,12 @@ class _ChatView extends StatelessWidget {
                 _ConversationList(
                   conversations: current,
                   emptyText: l10n.chatEmptyCurrent,
+                  emptyKey: const ValueKey('chat-empty-current'),
                 ),
                 _ConversationList(
                   conversations: archived,
                   emptyText: l10n.chatEmptyTrash,
+                  emptyKey: const ValueKey('chat-empty-trash'),
                 ),
               ],
             );
@@ -99,29 +107,33 @@ class _ConversationList extends StatelessWidget {
   const _ConversationList({
     required this.conversations,
     required this.emptyText,
+    required this.emptyKey,
   });
 
   final List<ConversationModel> conversations;
   final String emptyText;
+  final Key emptyKey;
 
   @override
   Widget build(BuildContext context) {
     if (conversations.isEmpty) {
-      return _EmptyConversations(text: emptyText);
+      return _EmptyConversations(key: emptyKey, text: emptyText);
     }
 
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: conversations.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (context, index) =>
-          _ConversationTile(conversation: conversations[index]),
+      itemBuilder: (context, index) => _ConversationTile(
+        key: ValueKey('chat-conversation-${conversations[index].id}'),
+        conversation: conversations[index],
+      ),
     );
   }
 }
 
 class _ConversationTile extends StatelessWidget {
-  const _ConversationTile({required this.conversation});
+  const _ConversationTile({super.key, required this.conversation});
 
   final ConversationModel conversation;
 
@@ -291,7 +303,7 @@ class _UnreadBadge extends StatelessWidget {
 }
 
 class _EmptyConversations extends StatelessWidget {
-  const _EmptyConversations({required this.text});
+  const _EmptyConversations({super.key, required this.text});
 
   final String text;
 
@@ -328,6 +340,7 @@ class _ChatError extends StatelessWidget {
     final l10n = context.l10n;
 
     return Center(
+      key: const ValueKey('chat-error'),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -339,6 +352,7 @@ class _ChatError extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
+              key: const ValueKey('chat-retry'),
               onPressed: onRetry,
               child: Text(l10n.retryButtonLabel),
             ),
