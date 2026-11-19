@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -186,8 +187,10 @@ class _ListingFormViewState extends State<_ListingFormView> {
                               ),
                             ],
                             const SizedBox(height: 24),
-                            FilledButton(
-                              onPressed: isBusy ? null : () => _save(context),
+            FilledButton(
+              key: const ValueKey('form-save'),
+              onPressed: isBusy ? null : () => _save(context),
+
                               child: isBusy
                                   ? const SizedBox(
                                       width: 20,
@@ -322,7 +325,8 @@ class _ListingFormViewState extends State<_ListingFormView> {
         state.condition != _initialState.condition ||
         state.brand != _initialState.brand ||
         state.district != _initialState.district ||
-        state.photos.length != _initialState.photos.length;
+        state.photos.length != _initialState.photos.length ||
+        !listEquals(state.existingPhotoUrls, _initialState.existingPhotoUrls);
   }
 
   Future<bool> _confirmDiscardChanges(BuildContext context) async {
@@ -420,6 +424,7 @@ class _PhotosSection extends StatelessWidget {
             itemBuilder: (context, index) {
               if (index < existingPhotoUrls.length) {
                 return _ExistingPhotoTile(
+                  key: ValueKey('form-photo-$index'),
                   url: existingPhotoUrls[index],
                   isEnabled: isEnabled,
                   onRemove: () => onRemoveExisting(index),
@@ -428,12 +433,17 @@ class _PhotosSection extends StatelessWidget {
               final newIndex = index - existingPhotoUrls.length;
               if (newIndex < photos.length) {
                 return _PhotoTile(
+                  key: ValueKey('form-photo-$index'),
                   bytes: photos[newIndex],
                   isEnabled: isEnabled,
                   onRemove: () => onRemove(newIndex),
                 );
               }
-              return _AddPhotoTile(isEnabled: isEnabled, onTap: onAdd);
+              return _AddPhotoTile(
+                key: const ValueKey('form-photo-add'),
+                isEnabled: isEnabled,
+                onTap: onAdd,
+              );
             },
           ),
         ),
@@ -450,7 +460,12 @@ class _PhotosSection extends StatelessWidget {
 }
 
 class _AddPhotoTile extends StatelessWidget {
-  const _AddPhotoTile({required this.isEnabled, required this.onTap});
+  const _AddPhotoTile({
+    super.key,
+    required this.isEnabled,
+    required this.onTap,
+  });
+
 
   final bool isEnabled;
   final VoidCallback onTap;
@@ -491,6 +506,7 @@ class _AddPhotoTile extends StatelessWidget {
 
 class _PhotoTile extends StatelessWidget {
   const _PhotoTile({
+    super.key,
     required this.bytes,
     required this.isEnabled,
     required this.onRemove,
@@ -537,6 +553,7 @@ class _PhotoTile extends StatelessWidget {
 
 class _ExistingPhotoTile extends StatelessWidget {
   const _ExistingPhotoTile({
+    super.key,
     required this.url,
     required this.isEnabled,
     required this.onRemove,
@@ -598,6 +615,7 @@ class _BasicFieldsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TextField(
+          key: const ValueKey('form-title'),
           controller: titleController,
           enabled: !isBusy,
           textCapitalization: TextCapitalization.sentences,
@@ -610,6 +628,7 @@ class _BasicFieldsSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         _DropdownField(
+          key: const ValueKey('form-category'),
           label: l10n.listingFormCategoryLabel,
           value: state.category.isEmpty ? null : state.category,
           items: [
@@ -665,6 +684,7 @@ class _BasicFieldsSection extends StatelessWidget {
         ],
         const SizedBox(height: 16),
         TextField(
+          key: const ValueKey('form-description'),
           controller: descriptionController,
           enabled: !isBusy,
           keyboardType: TextInputType.multiline,
@@ -705,6 +725,7 @@ class _DetailsFieldsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _DropdownField(
+          key: const ValueKey('form-district'),
           label: l10n.listingFormDistrictLabel,
           value: state.district.isEmpty ? null : state.district,
           items: [
@@ -729,6 +750,7 @@ class _DetailsFieldsSection extends StatelessWidget {
         const SizedBox(height: 16),
         if (state.mode == ListingMode.sell) ...[
           TextField(
+            key: const ValueKey('form-price'),
             controller: priceController,
             enabled: !isBusy,
             keyboardType: TextInputType.number,

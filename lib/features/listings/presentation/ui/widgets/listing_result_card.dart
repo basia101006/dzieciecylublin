@@ -10,6 +10,7 @@ enum ListingResultLayout { gallery, list, mosaic }
 
 class ListingCardActions {
   const ListingCardActions({
+    required this.listingId,
     required this.isWatched,
     required this.isViewed,
     required this.reservationEndsAt,
@@ -20,6 +21,9 @@ class ListingCardActions {
     this.showPrice = true,
   });
 
+  /// Identifies the listing behind the card so overlay actions can expose
+  /// stable keys.
+  final String listingId;
   final bool isWatched;
   final bool isViewed;
   final DateTime? reservationEndsAt;
@@ -458,6 +462,7 @@ class _WatchButton extends StatelessWidget {
     final l10n = context.l10n;
 
     return _RoundOverlayButton(
+      key: ValueKey('feed-watch-${actions.listingId}'),
       tooltip: actions.isWatched
           ? l10n.sellUnwatchTooltip
           : l10n.sellWatchTooltip,
@@ -473,6 +478,7 @@ class _WatchButton extends StatelessWidget {
 
 class _RoundOverlayButton extends StatelessWidget {
   const _RoundOverlayButton({
+    super.key,
     required this.tooltip,
     required this.onTap,
     required this.child,

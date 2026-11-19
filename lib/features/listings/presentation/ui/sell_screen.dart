@@ -335,6 +335,7 @@ class _SellViewState extends State<_SellView> {
               onRetry: () => context.read<ListingSearchCubit>().retry(),
               onClearFilters: () =>
                   context.read<ListingSearchCubit>().clearFilters(),
+              onAddListing: _openAddListing,
             ),
           ),
         ],
@@ -387,6 +388,7 @@ class _SearchRow extends StatelessWidget {
       children: [
         Expanded(
           child: TextField(
+            key: const ValueKey('feed-search'),
             controller: controller,
             onChanged: onChanged,
             keyboardType: TextInputType.text,
@@ -429,6 +431,7 @@ class _SearchRow extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         IconButton(
+          key: const ValueKey('feed-save-search'),
           icon: isSavingSearch
               ? const SizedBox(
                   width: 20,
@@ -494,6 +497,7 @@ class _FilterButton extends StatelessWidget {
           color: Colors.white,
           shape: const CircleBorder(),
           child: IconButton(
+            key: const ValueKey('feed-filter'),
             icon: const Icon(Icons.tune),
             tooltip: context.l10n.sellFilterTooltip,
             onPressed: onPressed,
@@ -549,6 +553,7 @@ class _ResultsToolbar extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
+              key: const ValueKey('feed-sort'),
               onPressed: onOpenSort,
               icon: const Icon(Icons.sort, size: 20),
               label: Text(listingSortLabel(l10n, sort)),
@@ -556,6 +561,7 @@ class _ResultsToolbar extends StatelessWidget {
           ),
         ),
         SegmentedButton<ListingViewMode>(
+          key: const ValueKey('feed-view-toggle'),
           showSelectedIcon: false,
           segments: [
             ButtonSegment(
@@ -616,12 +622,14 @@ class _ResultsArea extends StatelessWidget {
     required this.showPrice,
     required this.onRetry,
     required this.onClearFilters,
+    required this.onAddListing,
   });
 
   final ListingSearchState state;
   final bool showPrice;
   final VoidCallback onRetry;
   final VoidCallback onClearFilters;
+  final VoidCallback onAddListing;
 
   @override
   Widget build(BuildContext context) {
@@ -638,6 +646,7 @@ class _ResultsArea extends StatelessWidget {
     if (state.results.isEmpty) {
       return _EmptyResults(
         onClearFilters: state.filters.isEmpty ? null : onClearFilters,
+        onAddListing: onAddListing,
       );
     }
 
@@ -645,6 +654,7 @@ class _ResultsArea extends StatelessWidget {
 
     ListingCardActions actionsFor(ListingModel listing) {
       return ListingCardActions(
+        listingId: listing.id,
         isWatched: state.watchedIds.contains(listing.id),
         isViewed: state.viewedIds.contains(listing.id),
         reservationEndsAt: state.reservations[listing.id],
@@ -655,6 +665,8 @@ class _ResultsArea extends StatelessWidget {
             listing,
             showPrice: showPrice,
             reservationEndsAt: state.reservations[listing.id],
+            isWatched: state.watchedIds.contains(listing.id),
+            onToggleWatched: () => cubit.toggleWatched(listing.id),
           );
         },
         onToggleWatched: () => cubit.toggleWatched(listing.id),
@@ -666,6 +678,10 @@ class _ResultsArea extends StatelessWidget {
 
     return Column(
       children: [
+        // Keep the previous results visible when a refresh fails, but surface
+        // the error so the user can retry instead of seeing stale data only.
+        if (state.errorKey != null)
+          _ResultsErrorBanner(errorKey: state.errorKey!, onRetry: onRetry),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           child: Row(
@@ -757,6 +773,7 @@ class _ListResults extends StatelessWidget {
       itemCount: results.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) => ListingResultCard(
+        key: ValueKey('feed-card-${results[index].id}'),
         listing: results[index],
         layout: ListingResultLayout.list,
         actions: actionsFor(results[index]),
@@ -793,6 +810,7 @@ class _GridResults extends StatelessWidget {
       ),
       itemCount: results.length,
       itemBuilder: (context, index) => ListingResultCard(
+        key: ValueKey('feed-card-${results[index].id}'),
         listing: results[index],
         layout: layout,
         actions: actionsFor(results[index]),
@@ -802,15 +820,17 @@ class _GridResults extends StatelessWidget {
 }
 
 class _EmptyResults extends StatelessWidget {
-  const _EmptyResults({this.onClearFilters});
+  const _EmptyResults({this.onClearFilters, required this.onAddListing});
 
   final VoidCallback? onClearFilters;
+  final VoidCallback onAddListing;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
 
     return Center(
+      key: const ValueKey('feed-empty'),
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(
@@ -832,8 +852,15 @@ class _EmptyResults extends StatelessWidget {
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 13, color: Colors.black54),
             ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              key: const ValueKey('feed-empty-add'),
+              onPressed: onAddListing,
+              icon: const Icon(Icons.add_circle_outline, size: 18),
+              label: Text(l10n.sellNavAddListing),
+            ),
             if (onClearFilters != null) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
               OutlinedButton(
                 onPressed: onClearFilters,
                 child: Text(l10n.sellClearFiltersButton),
@@ -841,6 +868,48 @@ class _EmptyResults extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Compact error banner shown above results that are still on screen, so a
+/// failed refresh does not wipe out usable data.
+class _ResultsErrorBanner extends StatelessWidget {
+  const _ResultsErrorBanner({required this.errorKey, required this.onRetry});
+
+  final String errorKey;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.error;
+
+    return Container(
+      key: const ValueKey('feed-error'),
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.error_outline, color: color, size: 20),
+          const SizedBox(width: 8),
+          Expanded(
+            child: SelectableText(
+              messageForErrorKey(context.l10n, errorKey),
+              style: TextStyle(fontSize: 13, color: color),
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('feed-retry'),
+            onPressed: onRetry,
+            child: Text(context.l10n.retryButtonLabel),
+          ),
+        ],
       ),
     );
   }
@@ -857,6 +926,7 @@ class _SearchError extends StatelessWidget {
     final l10n = context.l10n;
 
     return Center(
+      key: const ValueKey('feed-error'),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -868,6 +938,7 @@ class _SearchError extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
+              key: const ValueKey('feed-retry'),
               onPressed: onRetry,
               child: Text(l10n.retryButtonLabel),
             ),

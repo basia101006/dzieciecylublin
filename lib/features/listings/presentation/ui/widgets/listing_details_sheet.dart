@@ -25,6 +25,8 @@ Future<void> showListingDetailsSheet(
   ListingModel listing, {
   bool showPrice = true,
   DateTime? reservationEndsAt,
+  bool? isWatched,
+  VoidCallback? onToggleWatched,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -38,6 +40,8 @@ Future<void> showListingDetailsSheet(
       listing: listing,
       showPrice: showPrice,
       reservationEndsAt: reservationEndsAt,
+      isWatched: isWatched,
+      onToggleWatched: onToggleWatched,
     ),
   );
 }
@@ -49,6 +53,8 @@ class ListingDetailsSheet extends StatelessWidget {
     this.showPrice = true,
     this.isFullScreen = false,
     this.reservationEndsAt,
+    this.isWatched,
+    this.onToggleWatched,
   });
 
   final ListingModel listing;
@@ -62,6 +68,11 @@ class ListingDetailsSheet extends StatelessWidget {
   /// Set while the current user holds an active reservation. The primary
   /// buy/give action stays hidden until this moment passes.
   final DateTime? reservationEndsAt;
+
+  /// Watch state is only available where the caller owns the search state
+  /// (the feed). Deep links open the sheet without these callbacks.
+  final bool? isWatched;
+  final VoidCallback? onToggleWatched;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +88,8 @@ class ListingDetailsSheet extends StatelessWidget {
         showPrice: showPrice,
         isFullScreen: isFullScreen,
         reservationEndsAt: reservationEndsAt,
+        isWatched: isWatched,
+        onToggleWatched: onToggleWatched,
       ),
     );
   }
@@ -88,12 +101,16 @@ class _ListingDetailsView extends StatelessWidget {
     required this.showPrice,
     required this.isFullScreen,
     required this.reservationEndsAt,
+    required this.isWatched,
+    required this.onToggleWatched,
   });
 
   final ListingModel listing;
   final bool showPrice;
   final bool isFullScreen;
   final DateTime? reservationEndsAt;
+  final bool? isWatched;
+  final VoidCallback? onToggleWatched;
 
   @override
   Widget build(BuildContext context) {
@@ -137,12 +154,27 @@ class _ListingDetailsView extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (onToggleWatched != null)
+                    IconButton(
+                      key: const ValueKey('details-watch'),
+                      icon: Icon(
+                        isWatched ?? false
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        color: isWatched ?? false ? Colors.red : null,
+                      ),
+                      tooltip: isWatched ?? false
+                          ? l10n.sellUnwatchTooltip
+                          : l10n.sellWatchTooltip,
+                      onPressed: onToggleWatched,
+                    ),
                   IconButton(
                     icon: const Icon(Icons.share_outlined),
                     tooltip: l10n.listingShareTooltip,
                     onPressed: () => _share(context),
                   ),
                   PopupMenuButton<String>(
+                    key: const ValueKey('details-report'),
                     tooltip: l10n.listingMoreActionsTooltip,
                     onSelected: (_) => showReportDialog(
                       context,
@@ -306,6 +338,7 @@ class _ContactActionsState extends State<_ContactActions> {
             ],
             if (action != null) ...[
               FilledButton.icon(
+                key: const ValueKey('details-reserve'),
                 onPressed: state.isSending
                     ? null
                     : () => cubit.sendBuyNowMessage(
@@ -330,6 +363,7 @@ class _ContactActionsState extends State<_ContactActions> {
               runSpacing: 10,
               children: [
                 OutlinedButton.icon(
+                  key: const ValueKey('details-chat'),
                   onPressed: () {
                     final navigator = Navigator.of(context);
                     navigator.pop();
@@ -344,11 +378,13 @@ class _ContactActionsState extends State<_ContactActions> {
                 ),
                 if (widget.listing.phone.trim().isNotEmpty) ...[
                   OutlinedButton.icon(
+                    key: const ValueKey('details-call'),
                     onPressed: () => _launchPhone(widget.listing.phone),
                     icon: const Icon(Icons.call_outlined),
                     label: Text(l10n.listingContactCallButton),
                   ),
                   OutlinedButton.icon(
+                    key: const ValueKey('details-sms'),
                     onPressed: () => _launchSms(widget.listing.phone),
                     icon: const Icon(Icons.sms_outlined),
                     label: Text(l10n.listingContactSmsButton),
@@ -428,6 +464,7 @@ class _PhotoGallery extends StatelessWidget {
         itemCount: urls.length,
         separatorBuilder: (_, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) => ClipRRect(
+          key: ValueKey('details-photo-$index'),
           borderRadius: BorderRadius.circular(16),
           child: ListingPhotoImage(url: urls[index], width: 220),
         ),

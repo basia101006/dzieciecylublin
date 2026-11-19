@@ -47,9 +47,18 @@ class _MyListingsView extends StatelessWidget {
             unselectedLabelColor: Colors.black54,
             indicatorColor: Colors.blue,
             tabs: [
-              Tab(text: l10n.myListingsTabActive),
-              Tab(text: l10n.myListingsTabFinished),
-              Tab(text: l10n.myListingsTabReserved),
+              Tab(
+                key: const ValueKey('my-listings-tab-active'),
+                text: l10n.myListingsTabActive,
+              ),
+              Tab(
+                key: const ValueKey('my-listings-tab-finished'),
+                text: l10n.myListingsTabFinished,
+              ),
+              Tab(
+                key: const ValueKey('my-listings-tab-reserved'),
+                text: l10n.myListingsTabReserved,
+              ),
             ],
           ),
         ),
@@ -287,7 +296,7 @@ class _MyListingsBody extends StatelessWidget {
       );
     }
 
-    return TabBarView(
+    final tabView = TabBarView(
       children: [
         _ListingList(
           listings: _byStatus(state.listings, ListingStatus.active),
@@ -304,6 +313,19 @@ class _MyListingsBody extends StatelessWidget {
           emptyText: l10n.myListingsEmptyReserved,
           onAction: onAction,
         ),
+      ],
+    );
+
+    // A failed reload must not hide the listings already loaded, so the error
+    // is shown as a banner above the tabs instead of replacing the content.
+    return Column(
+      children: [
+        if (state.errorKey != null)
+          _MyListingsErrorBanner(
+            errorKey: state.errorKey!,
+            onRetry: () => context.read<MyListingsCubit>().retry(),
+          ),
+        Expanded(child: tabView),
       ],
     );
   }
@@ -329,6 +351,7 @@ class _ActionErrorBanner extends StatelessWidget {
     final color = Theme.of(context).colorScheme.error;
 
     return Container(
+      key: const ValueKey('my-listings-action-error'),
       width: double.infinity,
       color: color.withValues(alpha: 0.08),
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
@@ -346,6 +369,43 @@ class _ActionErrorBanner extends StatelessWidget {
             onPressed: onClose,
             icon: const Icon(Icons.close, size: 18),
             color: color,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Reload failure shown above already loaded listings.
+class _MyListingsErrorBanner extends StatelessWidget {
+  const _MyListingsErrorBanner({required this.errorKey, required this.onRetry});
+
+  final String errorKey;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.error;
+
+    return Container(
+      key: const ValueKey('my-listings-error'),
+      width: double.infinity,
+      color: color.withValues(alpha: 0.08),
+      padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+      child: Row(
+        children: [
+          Icon(Icons.error_outline, color: color, size: 20),
+          const SizedBox(width: 8),
+          Expanded(
+            child: SelectableText(
+              messageForErrorKey(context.l10n, errorKey),
+              style: TextStyle(fontSize: 13, color: color),
+            ),
+          ),
+          TextButton(
+            key: const ValueKey('my-listings-retry'),
+            onPressed: onRetry,
+            child: Text(context.l10n.retryButtonLabel),
           ),
         ],
       ),
@@ -375,6 +435,7 @@ class _ListingList extends StatelessWidget {
       itemCount: listings.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) => _ListingCard(
+        key: ValueKey('my-listings-card-${listings[index].id}'),
         listing: listings[index],
         onAction: (action) => onAction(listings[index], action),
       ),
@@ -383,7 +444,11 @@ class _ListingList extends StatelessWidget {
 }
 
 class _ListingCard extends StatelessWidget {
-  const _ListingCard({required this.listing, required this.onAction});
+  const _ListingCard({
+    super.key,
+    required this.listing,
+    required this.onAction,
+  });
 
   final ListingModel listing;
   final ValueChanged<_ListingAction> onAction;
@@ -514,6 +579,7 @@ class _ListingMenu extends StatelessWidget {
     final isFinished = listing.status == ListingStatus.finished;
 
     return PopupMenuButton<_ListingAction>(
+      key: ValueKey('my-listings-action-${listing.id}'),
       tooltip: l10n.myListingsActionsTooltip,
       icon: const Icon(Icons.more_vert, size: 20, color: Colors.black54),
       onSelected: onAction,
@@ -658,6 +724,7 @@ class _ListingsError extends StatelessWidget {
     final l10n = context.l10n;
 
     return Center(
+      key: const ValueKey('my-listings-error'),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -669,6 +736,7 @@ class _ListingsError extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             FilledButton(
+              key: const ValueKey('my-listings-retry'),
               onPressed: onRetry,
               child: Text(l10n.retryButtonLabel),
             ),
