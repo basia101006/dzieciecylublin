@@ -9,6 +9,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get appName => 'Kids\' Lublin';
+
+  @override
   String get localizationBootstrap => 'App localization is configured.';
 
   @override

@@ -9,6 +9,9 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
+  String get appName => 'Dziecięcy Lublin';
+
+  @override
   String get localizationBootstrap =>
       'Lokalizacja aplikacji jest skonfigurowana.';
 

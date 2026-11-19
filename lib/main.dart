@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/app.dart';
+import 'app/ui/missing_supabase_keys_app.dart';
 import 'core/config/api_keys.dart';
 import 'core/config/app_config.dart';
 import 'core/config/revenuecat_config.dart';
@@ -30,6 +31,11 @@ void main() {
           '❌ [GlobalError] FlutterError: ${details.exception}\n${details.stack}',
         );
       };
+
+      if (AppConfig.requiresSupabaseSetup) {
+        runApp(const MissingSupabaseKeysApp());
+        return;
+      }
 
       if (AppConfig.hasSupabaseKeys) {
         await Supabase.initialize(

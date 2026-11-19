@@ -41,75 +41,83 @@ abstract class AppModule {
       : SupabaseAccountFilesDataSource(supabaseClient);
 
   @lazySingleton
-  ModerationDataSource get moderationDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseModerationDataSource(supabaseClient)
-      : PreviewModerationDataSource();
+  ModerationDataSource get moderationDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewModerationDataSource()
+      : SupabaseModerationDataSource(supabaseClient);
 
   /// Uses real Supabase when API keys are configured. Before the `supabase`
   /// course stage, falls back to preview sources so Home/auth/profile UI can
   /// be tested without backend setup.
   @lazySingleton
-  AuthDataSource get authDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseAuthDataSource(supabaseClient)
-      : PreviewAuthDataSource();
+  AuthDataSource get authDataSource => AppConfig.usesPreviewDataSources
+      ? PreviewAuthDataSource()
+      : SupabaseAuthDataSource(supabaseClient);
 
   @lazySingleton
-  SharedUserDataSource get sharedUserDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseSharedUserDataSource(supabaseClient)
-      : PreviewSharedUserDataSource();
+  SharedUserDataSource get sharedUserDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewSharedUserDataSource()
+      : SupabaseSharedUserDataSource(supabaseClient);
 
   @lazySingleton
   SharedUserAppsDataSource get sharedUserAppsDataSource =>
-      AppConfig.hasSupabaseKeys
-      ? SupabaseSharedUserAppsDataSource(supabaseClient)
-      : PreviewSharedUserAppsDataSource();
+      AppConfig.usesPreviewDataSources
+      ? PreviewSharedUserAppsDataSource()
+      : SupabaseSharedUserAppsDataSource(supabaseClient);
 
   @lazySingleton
-  UserProfileDataSource get userProfileDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseUserProfileDataSource(supabaseClient)
-      : PreviewUserProfileDataSource();
+  UserProfileDataSource get userProfileDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewUserProfileDataSource()
+      : SupabaseUserProfileDataSource(supabaseClient);
 
   @lazySingleton
-  ListingDataSource get listingDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseListingDataSource(supabaseClient)
-      : PreviewListingDataSource();
+  ListingDataSource get listingDataSource => AppConfig.usesPreviewDataSources
+      ? PreviewListingDataSource()
+      : SupabaseListingDataSource(supabaseClient);
 
   @lazySingleton
-  ListingPhotoDataSource get listingPhotoDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseListingPhotoDataSource(supabaseClient)
-      : PreviewListingPhotoDataSource();
+  ListingPhotoDataSource get listingPhotoDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewListingPhotoDataSource()
+      : SupabaseListingPhotoDataSource(supabaseClient);
 
   @lazySingleton
-  ListingViewDataSource get listingViewDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseListingViewDataSource(supabaseClient)
-      : PreviewListingViewDataSource();
+  ListingViewDataSource get listingViewDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewListingViewDataSource()
+      : SupabaseListingViewDataSource(supabaseClient);
 
   @lazySingleton
   ListingEngagementDataSource get listingEngagementDataSource =>
-      AppConfig.hasSupabaseKeys
-      ? SupabaseListingEngagementDataSource(supabaseClient)
-      : PreviewListingEngagementDataSource();
+      AppConfig.usesPreviewDataSources
+      ? PreviewListingEngagementDataSource()
+      : SupabaseListingEngagementDataSource(supabaseClient);
 
   @lazySingleton
-  SavedSearchDataSource get savedSearchDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseSavedSearchDataSource(supabaseClient)
-      : PreviewSavedSearchDataSource();
+  SavedSearchDataSource get savedSearchDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewSavedSearchDataSource()
+      : SupabaseSavedSearchDataSource(supabaseClient);
 
   @lazySingleton
-  NotificationDataSource get notificationDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseNotificationDataSource(supabaseClient)
-      : PreviewNotificationDataSource();
+  NotificationDataSource get notificationDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewNotificationDataSource()
+      : SupabaseNotificationDataSource(supabaseClient);
 
   @lazySingleton
   NotificationPreferencesDataSource get notificationPreferencesDataSource =>
-      AppConfig.hasSupabaseKeys
-      ? SupabaseNotificationPreferencesDataSource(supabaseClient)
-      : PreviewNotificationPreferencesDataSource();
+      AppConfig.usesPreviewDataSources
+      ? PreviewNotificationPreferencesDataSource()
+      : SupabaseNotificationPreferencesDataSource(supabaseClient);
 
   @lazySingleton
-  ConversationDataSource get conversationDataSource => AppConfig.hasSupabaseKeys
-      ? SupabaseConversationDataSource(supabaseClient)
-      : PreviewConversationDataSource();
+  ConversationDataSource get conversationDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewConversationDataSource()
+      : SupabaseConversationDataSource(supabaseClient);
 
   /// Uses real RevenueCat when API keys are configured, otherwise falls back
   /// to [FakeSubscriptionDataSource] for development.

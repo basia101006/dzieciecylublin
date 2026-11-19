@@ -98,6 +98,12 @@ abstract class AppLocalizations {
     Locale('pl'),
   ];
 
+  /// No description provided for @appName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziecięcy Lublin'**
+  String get appName;
+
   /// Technical placeholder used to bootstrap Flutter localization before migrating existing UI strings.
   ///
   /// In pl, this message translates to:
