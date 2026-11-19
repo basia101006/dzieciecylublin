@@ -588,9 +588,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homeCategorySalesPlatform => 'Platforma Sprzedażowa';
 
   @override
-  String get homeModuleComingSoonBadge => 'Wkrótce';
-
-  @override
   String get homeCategoryAttractions => 'Atrakcje';
 
   @override
@@ -616,13 +613,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get homeCategoryNannies => 'Nianie';
-
-  @override
-  String get moduleComingSoonTitle => 'Moduł w przygotowaniu';
-
-  @override
-  String get moduleComingSoonBody =>
-      'Ten moduł pojawi się wkrótce. Dziękujemy za wsparcie!';
 
   @override
   String get homeSellDialogTitle => 'Platforma Sprzedażowa';

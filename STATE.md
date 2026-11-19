@@ -6,8 +6,8 @@ Aktualizuj go tylko na starcie i końcu etapu.
 
 ## Aktualny stan
 
-- Aktualny etap: `build`
-- Ostatni zakończony etap: `plan`
+- Aktualny etap: `test`
+- Ostatni zakończony etap: `build`
 
 ## Etapy
 
@@ -19,7 +19,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | `done` | `register_screen` | - |
 | `done` | `supabase` | `docs/commands/04_supabase.md` |
 | `done` | `plan` | `docs/commands/05_plan.md` |
-| `not-started` | `build` | `docs/commands/06_build.md` |
+| `done` | `build` | `docs/commands/06_build.md` |
 | `not-started` | `test` | `docs/commands/07_test.md` |
 | `not-started` | `publish` | `docs/commands/08_publish.md` |
 | `done` | `onboarding` | `docs/commands/09_onboarding.md` |

@@ -220,7 +220,6 @@
     "description": "Persistent banner shown at the top of the screen when the device has no internet access."
   },
   "homeCategorySalesPlatform": "Sales Platform",
-  "homeModuleComingSoonBadge": "Soon",
   "homeCategoryAttractions": "Attractions",
   "homeCategoryEvents": "Events",
   "homeCategoryEducation": "Education",
@@ -230,8 +229,6 @@
   "homeCategoryTutoring": "Tutoring",
   "homeCategoryExtracurricular": "Extracurricular Activities",
   "homeCategoryNannies": "Nannies",
-  "moduleComingSoonTitle": "Module coming soon",
-  "moduleComingSoonBody": "This module will be available soon. Thanks for your support!",
   "homeSellDialogTitle": "Sales Platform",
   "homeSellDialogChooseOption": "Choose an option:",
   "homeSellOptionSell": "Sell",

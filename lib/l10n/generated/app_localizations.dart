@@ -1136,12 +1136,6 @@ abstract class AppLocalizations {
   /// **'Platforma Sprzedażowa'**
   String get homeCategorySalesPlatform;
 
-  /// No description provided for @homeModuleComingSoonBadge.
-  ///
-  /// In pl, this message translates to:
-  /// **'Wkrótce'**
-  String get homeModuleComingSoonBadge;
-
   /// No description provided for @homeCategoryAttractions.
   ///
   /// In pl, this message translates to:
@@ -1195,18 +1189,6 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nianie'**
   String get homeCategoryNannies;
-
-  /// No description provided for @moduleComingSoonTitle.
-  ///
-  /// In pl, this message translates to:
-  /// **'Moduł w przygotowaniu'**
-  String get moduleComingSoonTitle;
-
-  /// No description provided for @moduleComingSoonBody.
-  ///
-  /// In pl, this message translates to:
-  /// **'Ten moduł pojawi się wkrótce. Dziękujemy za wsparcie!'**
-  String get moduleComingSoonBody;
 
   /// No description provided for @homeSellDialogTitle.
   ///
