@@ -24,6 +24,11 @@ abstract class AuthDataSource {
     required String password,
   });
 
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+  });
+
   Future<void> upgradeAnonymousWithEmail({
     required String email,
     required String password,
@@ -175,6 +180,29 @@ class SupabaseAuthDataSource implements AuthDataSource {
       password: password,
     );
     debugPrint('✅ [AuthDataSource] signInWithEmail succeeded email=$email');
+  }
+
+  /// Creates a brand-new account straight from the signed-out login flow.
+  /// Guest upgrades use [upgradeAnonymousWithEmail] instead so their data is
+  /// kept. A missing session means the project requires e-mail confirmation;
+  /// the app has no confirmation screen, so surface that as an error.
+  @override
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    debugPrint('🔵 [AuthDataSource] signUpWithEmail started email=$email');
+    final response = await _supabaseClient.auth.signUp(
+      email: email,
+      password: password,
+    );
+
+    if (response.session == null &&
+        _supabaseClient.auth.currentSession == null) {
+      throw StateError('email_confirmation_required');
+    }
+
+    debugPrint('✅ [AuthDataSource] signUpWithEmail succeeded email=$email');
   }
 
   @override
@@ -354,6 +382,22 @@ class PreviewAuthDataSource implements AuthDataSource {
       'is_anonymous': false,
     });
     debugPrint('✅ [PreviewAuthDataSource] signInWithEmail succeeded');
+  }
+
+  @override
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    debugPrint(
+      '🔵 [PreviewAuthDataSource] signUpWithEmail started email=$email',
+    );
+    _setPrincipal({
+      'user_id': 'preview-registered-user',
+      'email': email,
+      'is_anonymous': false,
+    });
+    debugPrint('✅ [PreviewAuthDataSource] signUpWithEmail succeeded');
   }
 
   @override

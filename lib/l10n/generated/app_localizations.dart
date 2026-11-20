@@ -572,6 +572,18 @@ abstract class AppLocalizations {
   /// **'Pro aktywowane'**
   String get proEnabledSnackbar;
 
+  /// No description provided for @createAccountButtonLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz konto'**
+  String get createAccountButtonLabel;
+
+  /// No description provided for @loginNoAccountHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze konta?'**
+  String get loginNoAccountHint;
+
   /// No description provided for @profileTitle.
   ///
   /// In pl, this message translates to:

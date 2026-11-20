@@ -123,6 +123,8 @@
   "registerLoginInsteadButtonLabel": "Log in to this account",
   "profileSavedSnackbar": "Profile saved",
   "proEnabledSnackbar": "Pro enabled",
+  "createAccountButtonLabel": "Create account",
+  "loginNoAccountHint": "No account yet?",
   "profileTitle": "Profile",
   "profileLanguageSectionTitle": "App language",
   "profileLanguageSectionDescription": "Choose whether the app should use the device language, Polish, or English.",

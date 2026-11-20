@@ -30,11 +30,23 @@ class RegisterCubit extends Cubit<RegisterState> {
 
     emit(state.copyWith(isLoading: true, errorKey: null));
 
+    // A guest registering from the profile upgrades the same `user.id`; a
+    // signed-out user creating an account from login gets a brand-new user.
+    final isGuestUpgrade =
+        _authRepository.currentPrincipal?.isAnonymous ?? false;
+
     try {
-      await _authRepository.upgradeAnonymousWithEmail(
-        email: email.trim(),
-        password: password,
-      );
+      if (isGuestUpgrade) {
+        await _authRepository.upgradeAnonymousWithEmail(
+          email: email.trim(),
+          password: password,
+        );
+      } else {
+        await _authRepository.registerWithEmail(
+          email: email.trim(),
+          password: password,
+        );
+      }
       // The upgrade changes session details and can close this screen before
       // the repository call finishes.
       if (isClosed) return;

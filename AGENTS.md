@@ -68,10 +68,10 @@ Pracuj tylko na branchu, który jest aktualnie checkoutowany. Nigdy sam nie twó
 # Auth
 
 Brak sesji zawsze prowadzi do `Welcome`.
-`Welcome` ma tylko `Log in to existing account` albo `Continue as guest`.
+`Welcome` ma `Log in to existing account`, `Continue as guest` i `Create account`.
 `Continue as guest` prowadzi do flow z `signInAnonymously()` auth w `Supabase`.
-Nie ma tutaj klasycznej rejestracji.
-Flow wyglądający dla usera "jak rejestracja" jest dostępny z profilu i upgrade'uje bieżącego anonymous usera na tym samym `user.id` za pomocą `auth.updateUser()`.
+`Create account` z `Welcome`/logowania tworzy nowe konto e-mail/hasło przez `auth.signUp()` (Supabase ma wyłączone potwierdzanie e-mail).
+Guest może też "zabezpieczyć" swoje konto z profilu; to upgrade bieżącego anonymous usera na tym samym `user.id` za pomocą `auth.updateUser()`.
 `Log in to existing account` z konta guest to account switch, nie merge.
 Guest może kupić `Pro`.
 Dla `RevenueCat` używaj `Supabase user.id` jako `appUserID` od pierwszej sesji, także dla guest.

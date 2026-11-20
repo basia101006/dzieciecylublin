@@ -32,6 +32,14 @@ abstract class AuthRepository {
     required String password,
   });
 
+  /// Creates a new account from the signed-out login flow. Guests registering
+  /// from their profile must use [upgradeAnonymousWithEmail] so their data is
+  /// preserved on the same `user.id`.
+  Future<void> registerWithEmail({
+    required String email,
+    required String password,
+  });
+
   Future<void> deleteAccount();
 
   Future<void> signOut();
@@ -166,6 +174,22 @@ class AuthRepositoryImpl implements AuthRepository {
         }
       }
       debugPrint('❌ [AuthRepository] upgradeAnonymousWithEmail error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> registerWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      debugPrint('🔵 [AuthRepository] registerWithEmail started email=$email');
+      await _authDataSource.signUpWithEmail(email: email, password: password);
+      debugPrint('✅ [AuthRepository] registerWithEmail succeeded email=$email');
+      await _bootstrapCurrentUser();
+    } catch (error) {
+      debugPrint('❌ [AuthRepository] registerWithEmail error: $error');
       rethrow;
     }
   }

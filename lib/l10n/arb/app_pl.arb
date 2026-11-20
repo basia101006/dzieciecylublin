@@ -123,6 +123,8 @@
   "registerLoginInsteadButtonLabel": "Zaloguj się na to konto",
   "profileSavedSnackbar": "Profil zapisany",
   "proEnabledSnackbar": "Pro aktywowane",
+  "createAccountButtonLabel": "Utwórz konto",
+  "loginNoAccountHint": "Nie masz jeszcze konta?",
   "profileTitle": "Profil",
   "profileLanguageSectionTitle": "Język aplikacji",
   "profileLanguageSectionDescription": "Wybierz, czy aplikacja ma używać języka urządzenia, polskiego czy angielskiego.",

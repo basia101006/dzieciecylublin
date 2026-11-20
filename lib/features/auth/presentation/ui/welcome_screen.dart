@@ -8,9 +8,10 @@ import '../cubit/welcome_cubit.dart';
 import '../widgets/auth_form.dart';
 import '../widgets/auth_scaffold.dart';
 import 'login_screen.dart';
+import 'register_screen.dart';
 
-/// Entry point without a session: sign in to an existing account or continue
-/// as a guest. Registration lives on the profile, as a guest account upgrade.
+/// Entry point without a session: log in, create a new account, or continue
+/// as a guest. Guests can also upgrade their account later from the profile.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -59,6 +60,22 @@ class _WelcomeView extends StatelessWidget {
               onPressed: isLoading
                   ? null
                   : () => context.read<WelcomeCubit>().continueAsGuest(),
+            ),
+            const SizedBox(height: 12),
+            TextButton(
+              key: const ValueKey('welcome-register'),
+              onPressed: isLoading
+                  ? null
+                  : () => Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const RegisterScreen(),
+                      ),
+                    ),
+              style: TextButton.styleFrom(
+                foregroundColor: authAccent,
+                textStyle: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              child: Text(l10n.createAccountButtonLabel),
             ),
             if (errorKey != null) ...[
               const SizedBox(height: 16),

@@ -280,6 +280,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proEnabledSnackbar => 'Pro enabled';
 
   @override
+  String get createAccountButtonLabel => 'Create account';
+
+  @override
+  String get loginNoAccountHint => 'No account yet?';
+
+  @override
   String get profileTitle => 'Profile';
 
   @override

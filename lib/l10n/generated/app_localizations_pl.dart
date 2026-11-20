@@ -281,6 +281,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get proEnabledSnackbar => 'Pro aktywowane';
 
   @override
+  String get createAccountButtonLabel => 'Utwórz konto';
+
+  @override
+  String get loginNoAccountHint => 'Nie masz jeszcze konta?';
+
+  @override
   String get profileTitle => 'Profil';
 
   @override

@@ -10,6 +10,7 @@ import '../widgets/auth_form.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/auth_warning_card.dart';
 import 'forgot_password_screen.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -85,8 +86,10 @@ class _LoginViewState extends State<_LoginView> {
           builder: (context, state) {
             final isLoading = state.isLoading;
 
-            return AuthFormCard(
+            return Column(
               children: [
+                AuthFormCard(
+                  children: [
                 AuthTextField(
                   key: const ValueKey('login-email'),
                   controller: _emailController,
@@ -141,6 +144,35 @@ class _LoginViewState extends State<_LoginView> {
                   label: l10n.loginButtonLabel,
                   isLoading: isLoading,
                   onPressed: () => _submit(context),
+                ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 4,
+                  children: [
+                    Text(
+                      l10n.loginNoAccountHint,
+                      style: const TextStyle(color: Colors.grey, fontSize: 13),
+                    ),
+                    TextButton(
+                      key: const ValueKey('login-register-link'),
+                      onPressed: isLoading
+                          ? null
+                          : () => Navigator.of(context).push<void>(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const RegisterScreen(),
+                              ),
+                            ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: authAccent,
+                        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      child: Text(l10n.createAccountButtonLabel),
+                    ),
+                  ],
                 ),
               ],
             );
