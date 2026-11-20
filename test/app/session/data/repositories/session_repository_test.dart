@@ -161,6 +161,12 @@ class _FakeAuthRepository implements AuthRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<void> registerWithEmail({
+    required String email,
+    required String password,
+  }) => throw UnimplementedError();
+
+  @override
   Future<void> sendPasswordResetCode({required String email}) =>
       throw UnimplementedError();
 

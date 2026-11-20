@@ -32,6 +32,60 @@ void main() {
     ).thenAnswer((_) async {});
   });
 
+  group('registerWithEmail', () {
+    test('signs up and bootstraps the new user', () async {
+      when(
+        () => dataSource.signUpWithEmail(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenAnswer((_) async {});
+      when(() => dataSource.currentPrincipal).thenReturn({
+        'user_id': 'registered-1',
+        'email': 'mama@example.com',
+        'is_anonymous': false,
+      });
+
+      await repository.registerWithEmail(
+        email: 'mama@example.com',
+        password: 'secret123',
+      );
+
+      verify(
+        () => dataSource.signUpWithEmail(
+          email: 'mama@example.com',
+          password: 'secret123',
+        ),
+      ).called(1);
+      verify(
+        () => bootstrapRepository.bootstrapCurrentUser(userId: 'registered-1'),
+      ).called(1);
+    });
+
+    test('rethrows sign-up errors without bootstrapping', () async {
+      when(
+        () => dataSource.signUpWithEmail(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenThrow(Exception('already registered'));
+
+      await expectLater(
+        repository.registerWithEmail(
+          email: 'mama@example.com',
+          password: 'secret123',
+        ),
+        throwsException,
+      );
+
+      verifyNever(
+        () => bootstrapRepository.bootstrapCurrentUser(
+          userId: any(named: 'userId'),
+        ),
+      );
+    });
+  });
+
   group('upgradeAnonymousWithEmail', () {
     test(
       'creates a guest session first when registration starts signed out',

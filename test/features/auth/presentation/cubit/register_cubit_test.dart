@@ -4,16 +4,24 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:myapp/features/auth/data/repositories/auth_repository.dart';
+import 'package:myapp/features/auth/models/auth_principal_model.dart';
 import 'package:myapp/features/auth/presentation/cubit/register_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
+
+const _guestPrincipal = AuthPrincipalModel(
+  userId: 'guest-1',
+  email: null,
+  isAnonymous: true,
+);
 
 void main() {
   late AuthRepository authRepository;
 
   setUp(() {
     authRepository = _MockAuthRepository();
+    when(() => authRepository.currentPrincipal).thenReturn(_guestPrincipal);
   });
 
   group('RegisterCubit', () {
@@ -83,6 +91,37 @@ void main() {
         RegisterState(isLoading: true),
         RegisterState(errorKey: 'password_too_short'),
       ],
+    );
+
+    blocTest<RegisterCubit, RegisterState>(
+      'creates a new account when registering from a signed-out session',
+      setUp: () {
+        when(() => authRepository.currentPrincipal).thenReturn(null);
+        when(
+          () => authRepository.registerWithEmail(
+            email: any(named: 'email'),
+            password: any(named: 'password'),
+          ),
+        ).thenAnswer((_) async {});
+      },
+      build: () => RegisterCubit(authRepository),
+      act: (cubit) =>
+          cubit.register(email: ' user@example.com ', password: 'secret123'),
+      expect: () => const [RegisterState(isLoading: true), RegisterState()],
+      verify: (_) {
+        verify(
+          () => authRepository.registerWithEmail(
+            email: 'user@example.com',
+            password: 'secret123',
+          ),
+        ).called(1);
+        verifyNever(
+          () => authRepository.upgradeAnonymousWithEmail(
+            email: any(named: 'email'),
+            password: any(named: 'password'),
+          ),
+        );
+      },
     );
 
     blocTest<_CompletingRegisterCubit, RegisterState>(
