@@ -386,5 +386,38 @@ void main() {
         ).called(1);
       },
     );
+
+    blocTest<NotificationsCubit, NotificationsState>(
+      'notifies about a reservation when listings load before preferences',
+      build: buildCubit,
+      act: (cubit) async {
+        await signIn();
+        // The real app starts both streams together; the listings emission
+        // usually wins the race, so it must still seed the baseline.
+        ownListingsController.add([listing]);
+        await settle();
+        preferencesController.add(
+          const NotificationPreferences(
+            reservations: NotificationChannel.inApp,
+          ),
+        );
+        await settle();
+        ownListingsController.add([
+          listing.copyWith(
+            status: ListingStatus.reserved,
+            reservedForName: 'Marta',
+          ),
+        ]);
+        await settle();
+      },
+      verify: (_) {
+        verify(
+          () => notificationRepository.addNotification(
+            userId,
+            any(that: notificationWithId('reservation-listing-1-Marta')),
+          ),
+        ).called(1);
+      },
+    );
   });
 }
