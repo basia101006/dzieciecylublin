@@ -277,13 +277,18 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   /// counters never produce retroactive notifications.
   void _evaluateOwnListings(List<ListingModel> listings) {
     final userId = _userId;
-    if (userId == null || !_preferencesLoaded) return;
+    if (userId == null) return;
 
     final previous = _ownListingsBaseline;
     _ownListingsBaseline = {
       for (final listing in listings) listing.id: listing,
     };
     if (previous.isEmpty) return;
+
+    // Preferences resolve asynchronously and may arrive after the first
+    // listings emission. Keep the baseline fresh regardless so the first real
+    // change is compared instead of being swallowed as a new baseline.
+    if (!_preferencesLoaded) return;
 
     for (final listing in listings) {
       final before = previous[listing.id];
