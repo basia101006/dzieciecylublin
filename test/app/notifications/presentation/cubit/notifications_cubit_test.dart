@@ -7,8 +7,6 @@ import 'package:myapp/app/notifications/presentation/cubit/notifications_cubit.d
 import 'package:myapp/app/session/data/repositories/session_repository.dart';
 import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
-import 'package:myapp/features/chat/data/repositories/conversation_repository.dart';
-import 'package:myapp/features/chat/models/conversation_model.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
@@ -32,24 +30,18 @@ class _MockSavedSearchRepository extends Mock
 
 class _MockListingRepository extends Mock implements ListingRepository {}
 
-class _MockConversationRepository extends Mock
-    implements ConversationRepository {}
-
 void main() {
   late SessionRepository sessionRepository;
   late NotificationRepository notificationRepository;
   late NotificationPreferencesRepository preferencesRepository;
   late SavedSearchRepository savedSearchRepository;
   late ListingRepository listingRepository;
-  late ConversationRepository conversationRepository;
 
   late StreamController<SessionStatusModel> sessionController;
   late StreamController<List<AppNotification>> notificationsController;
   late StreamController<NotificationPreferences> preferencesController;
   late StreamController<List<SavedSearch>> searchesController;
   late StreamController<List<ListingModel>> listingsController;
-  late StreamController<List<ListingModel>> ownListingsController;
-  late StreamController<List<ConversationModel>> conversationsController;
 
   const userId = 'user-1';
   final now = DateTime(2026, 10, 31, 12);
@@ -74,14 +66,6 @@ void main() {
     district: 'LSM',
     createdAt: now.subtract(const Duration(days: 1)),
   );
-  final conversation = ConversationModel(
-    id: 'conv-1',
-    peerName: 'Marta',
-    listingTitle: 'Wózek dziecięcy',
-    lastMessage: 'Czy jest dostępny?',
-    lastMessageAt: now.subtract(const Duration(hours: 1)),
-    unreadCount: 2,
-  );
 
   setUpAll(() {
     registerFallbackValue(
@@ -99,7 +83,6 @@ void main() {
     preferencesRepository = _MockNotificationPreferencesRepository();
     savedSearchRepository = _MockSavedSearchRepository();
     listingRepository = _MockListingRepository();
-    conversationRepository = _MockConversationRepository();
 
     sessionController = StreamController<SessionStatusModel>.broadcast();
     notificationsController =
@@ -108,9 +91,6 @@ void main() {
         StreamController<NotificationPreferences>.broadcast();
     searchesController = StreamController<List<SavedSearch>>.broadcast();
     listingsController = StreamController<List<ListingModel>>.broadcast();
-    ownListingsController = StreamController<List<ListingModel>>.broadcast();
-    conversationsController =
-        StreamController<List<ConversationModel>>.broadcast();
 
     when(
       () => sessionRepository.sessionStream,
@@ -127,12 +107,6 @@ void main() {
     when(
       () => listingRepository.watchActiveListings(),
     ).thenAnswer((_) => listingsController.stream);
-    when(
-      () => listingRepository.watchUserListings(any()),
-    ).thenAnswer((_) => ownListingsController.stream);
-    when(
-      () => conversationRepository.watchConversations(any()),
-    ).thenAnswer((_) => conversationsController.stream);
 
     when(
       () => notificationRepository.addNotification(any(), any()),
@@ -151,8 +125,6 @@ void main() {
     await preferencesController.close();
     await searchesController.close();
     await listingsController.close();
-    await ownListingsController.close();
-    await conversationsController.close();
   });
 
   NotificationsCubit buildCubit() => NotificationsCubit(
@@ -161,7 +133,6 @@ void main() {
     preferencesRepository,
     savedSearchRepository,
     listingRepository,
-    conversationRepository,
   );
 
   Future<void> signIn() async {
@@ -244,40 +215,6 @@ void main() {
     );
 
     blocTest<NotificationsCubit, NotificationsState>(
-      'notifies about unread messages',
-      build: buildCubit,
-      act: (cubit) async {
-        await signIn();
-        preferencesController.add(
-          const NotificationPreferences(messages: NotificationChannel.inApp),
-        );
-        await settle();
-        conversationsController.add([conversation]);
-        await settle();
-      },
-      verify: (_) {
-        verify(
-          () => notificationRepository.addNotification(
-            userId,
-            any(
-              that: isA<AppNotification>()
-                  .having(
-                    (notification) => notification.type,
-                    'type',
-                    AppNotificationType.message,
-                  )
-                  .having(
-                    (notification) => notification.id,
-                    'id',
-                    startsWith('message-conv-1-'),
-                  ),
-            ),
-          ),
-        ).called(1);
-      },
-    );
-
-    blocTest<NotificationsCubit, NotificationsState>(
       'exposes the unread count from the notification stream',
       build: buildCubit,
       act: (cubit) async {
@@ -315,109 +252,5 @@ void main() {
       },
     );
 
-    blocTest<NotificationsCubit, NotificationsState>(
-      'notifies when a listing gets a new watcher',
-      build: buildCubit,
-      act: (cubit) async {
-        await signIn();
-        preferencesController.add(
-          const NotificationPreferences(watched: NotificationChannel.inApp),
-        );
-        await settle();
-        ownListingsController.add([listing.copyWith(watchedCount: 5)]);
-        await settle();
-        ownListingsController.add([listing.copyWith(watchedCount: 6)]);
-        await settle();
-      },
-      verify: (_) {
-        verify(
-          () => notificationRepository.addNotification(
-            userId,
-            any(that: notificationWithId('watched-listing-1-6')),
-          ),
-        ).called(1);
-      },
-    );
-
-    blocTest<NotificationsCubit, NotificationsState>(
-      'does not notify about the existing watched count on first load',
-      build: buildCubit,
-      act: (cubit) async {
-        await signIn();
-        preferencesController.add(
-          const NotificationPreferences(watched: NotificationChannel.inApp),
-        );
-        await settle();
-        ownListingsController.add([listing.copyWith(watchedCount: 99)]);
-        await settle();
-      },
-      verify: (_) {
-        verifyNever(() => notificationRepository.addNotification(any(), any()));
-      },
-    );
-
-    blocTest<NotificationsCubit, NotificationsState>(
-      'notifies when a listing becomes reserved',
-      build: buildCubit,
-      act: (cubit) async {
-        await signIn();
-        preferencesController.add(
-          const NotificationPreferences(
-            reservations: NotificationChannel.inApp,
-          ),
-        );
-        await settle();
-        ownListingsController.add([listing]);
-        await settle();
-        ownListingsController.add([
-          listing.copyWith(
-            status: ListingStatus.reserved,
-            reservedForName: 'Marta',
-          ),
-        ]);
-        await settle();
-      },
-      verify: (_) {
-        verify(
-          () => notificationRepository.addNotification(
-            userId,
-            any(that: notificationWithId('reservation-listing-1-Marta')),
-          ),
-        ).called(1);
-      },
-    );
-
-    blocTest<NotificationsCubit, NotificationsState>(
-      'notifies about a reservation when listings load before preferences',
-      build: buildCubit,
-      act: (cubit) async {
-        await signIn();
-        // The real app starts both streams together; the listings emission
-        // usually wins the race, so it must still seed the baseline.
-        ownListingsController.add([listing]);
-        await settle();
-        preferencesController.add(
-          const NotificationPreferences(
-            reservations: NotificationChannel.inApp,
-          ),
-        );
-        await settle();
-        ownListingsController.add([
-          listing.copyWith(
-            status: ListingStatus.reserved,
-            reservedForName: 'Marta',
-          ),
-        ]);
-        await settle();
-      },
-      verify: (_) {
-        verify(
-          () => notificationRepository.addNotification(
-            userId,
-            any(that: notificationWithId('reservation-listing-1-Marta')),
-          ),
-        ).called(1);
-      },
-    );
   });
 }

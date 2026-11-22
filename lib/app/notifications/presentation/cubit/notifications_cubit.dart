@@ -5,8 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../../features/chat/data/repositories/conversation_repository.dart';
-import '../../../../features/chat/models/conversation_model.dart';
 import '../../../../features/listings/data/repositories/listing_repository.dart';
 import '../../../../features/listings/data/repositories/saved_search_repository.dart';
 import '../../../../features/listings/models/listing_matcher.dart';
@@ -33,9 +31,10 @@ abstract class NotificationsState with _$NotificationsState {
 }
 
 /// Global notification orchestrator. It owns no feature UI: it listens to the
-/// session, watched searches, the listings feed and conversations, then writes
-/// in-app notifications through the notification repository. E-mail delivery
-/// is intentionally out of scope here and will be handled by the backend.
+/// session, watched searches and the active listings feed to create
+/// "listing matches" for the current user. Messages, reservations and new
+/// watchers are written by database triggers so they also reach users who are
+/// offline when the event happens.
 @LazySingleton()
 class NotificationsCubit extends Cubit<NotificationsState> {
   NotificationsCubit(
@@ -44,12 +43,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     this._preferencesRepository,
     this._savedSearchRepository,
     this._listingRepository,
-    this._conversationRepository,
   ) : super(const NotificationsState()) {
     _sessionSubscription = _sessionRepository.sessionStream.listen(
       _onSessionChanged,
       onError: (Object error, StackTrace stackTrace) {
-        debugPrint('❌ [NotificationsCubit] session stream error: $error');
+        debugPrint('��� [NotificationsCubit] session stream error: $error');
         emit(state.copyWith(isLoading: false, errorKey: mapErrorToKey(error)));
       },
     );
@@ -60,21 +58,17 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   final NotificationPreferencesRepository _preferencesRepository;
   final SavedSearchRepository _savedSearchRepository;
   final ListingRepository _listingRepository;
-  final ConversationRepository _conversationRepository;
 
   StreamSubscription<SessionStatusModel>? _sessionSubscription;
   StreamSubscription<List<AppNotification>>? _notificationsSubscription;
   StreamSubscription<NotificationPreferences>? _preferencesSubscription;
   StreamSubscription<List<SavedSearch>>? _savedSearchesSubscription;
   StreamSubscription<List<ListingModel>>? _listingsSubscription;
-  StreamSubscription<List<ListingModel>>? _ownListingsSubscription;
-  StreamSubscription<List<ConversationModel>>? _conversationsSubscription;
 
   String? _userId;
   NotificationPreferences _preferences = const NotificationPreferences();
   List<SavedSearch> _savedSearches = const [];
   List<ListingModel> _listings = const [];
-  Map<String, ListingModel> _ownListingsBaseline = const {};
   bool _preferencesLoaded = false;
 
   /// Deterministic ids already written (or already present in the store), so
@@ -95,7 +89,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _knownIds.clear();
     _savedSearches = const [];
     _listings = const [];
-    _ownListingsBaseline = const {};
     _preferences = const NotificationPreferences();
     _preferencesLoaded = false;
 
@@ -176,31 +169,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         _evaluateListings();
       },
       onError: (Object error, StackTrace stackTrace) {
-        debugPrint('❌ [NotificationsCubit] listings stream error: $error');
+        debugPrint('��� [NotificationsCubit] listings stream error: $error');
       },
     );
-
-    _ownListingsSubscription = _listingRepository
-        .watchUserListings(userId)
-        .listen(
-          _evaluateOwnListings,
-          onError: (Object error, StackTrace stackTrace) {
-            debugPrint(
-              '❌ [NotificationsCubit] own listings stream error: $error',
-            );
-          },
-        );
-
-    _conversationsSubscription = _conversationRepository
-        .watchConversations(userId)
-        .listen(
-          _evaluateConversations,
-          onError: (Object error, StackTrace stackTrace) {
-            debugPrint(
-              '❌ [NotificationsCubit] conversations stream error: $error',
-            );
-          },
-        );
   }
 
   void _evaluateListings() {
@@ -238,104 +209,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             ),
           ),
         );
-      }
-    }
-  }
-
-  void _evaluateConversations(List<ConversationModel> conversations) {
-    final userId = _userId;
-    if (userId == null || !_preferencesLoaded || !_preferences.inAppMessages) {
-      return;
-    }
-
-    for (final conversation in conversations) {
-      if (conversation.isArchived || conversation.unreadCount <= 0) continue;
-
-      final id =
-          'message-${conversation.id}-'
-          '${conversation.lastMessageAt.millisecondsSinceEpoch}';
-      if (!_knownIds.add(id)) continue;
-
-      unawaited(
-        _persist(
-          userId,
-          AppNotification(
-            id: id,
-            type: AppNotificationType.message,
-            createdAt: conversation.lastMessageAt,
-            peerName: conversation.peerName,
-            listingTitle: conversation.listingTitle,
-            conversationId: conversation.id,
-          ),
-        ),
-      );
-    }
-  }
-
-  /// Watches the user's own listings to notify about new watchers and new
-  /// reservations. The first emission only establishes a baseline so existing
-  /// counters never produce retroactive notifications.
-  void _evaluateOwnListings(List<ListingModel> listings) {
-    final userId = _userId;
-    if (userId == null) return;
-
-    final previous = _ownListingsBaseline;
-    _ownListingsBaseline = {
-      for (final listing in listings) listing.id: listing,
-    };
-    if (previous.isEmpty) return;
-
-    // Preferences resolve asynchronously and may arrive after the first
-    // listings emission. Keep the baseline fresh regardless so the first real
-    // change is compared instead of being swallowed as a new baseline.
-    if (!_preferencesLoaded) return;
-
-    for (final listing in listings) {
-      final before = previous[listing.id];
-      if (before == null) continue;
-
-      if (_preferences.inAppWatched &&
-          listing.watchedCount > before.watchedCount) {
-        final id = 'watched-${listing.id}-${listing.watchedCount}';
-        if (_knownIds.add(id)) {
-          unawaited(
-            _persist(
-              userId,
-              AppNotification(
-                id: id,
-                type: AppNotificationType.listingWatched,
-                createdAt: DateTime.now(),
-                listingTitle: listing.title,
-                listingId: listing.id,
-              ),
-            ),
-          );
-        }
-      }
-
-      final becameReserved =
-          listing.status == ListingStatus.reserved &&
-          before.status != ListingStatus.reserved;
-      if (_preferences.inAppReservations && becameReserved) {
-        final reservedForName = listing.reservedForName ?? '';
-        final id =
-            'reservation-${listing.id}-'
-            '${reservedForName.isEmpty ? 'unknown' : reservedForName}';
-        if (_knownIds.add(id)) {
-          unawaited(
-            _persist(
-              userId,
-              AppNotification(
-                id: id,
-                type: AppNotificationType.reservation,
-                createdAt: DateTime.now(),
-                peerName: reservedForName,
-                listingTitle: listing.title,
-                listingId: listing.id,
-              ),
-            ),
-          );
-        }
       }
     }
   }
@@ -392,10 +265,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     _savedSearchesSubscription = null;
     _listingsSubscription?.cancel();
     _listingsSubscription = null;
-    _ownListingsSubscription?.cancel();
-    _ownListingsSubscription = null;
-    _conversationsSubscription?.cancel();
-    _conversationsSubscription = null;
   }
 
   @override

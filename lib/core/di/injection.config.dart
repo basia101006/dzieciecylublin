@@ -330,6 +330,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i165.ConnectivityCubit>(
       () => _i165.ConnectivityCubit(gh<_i220.ConnectivityRepository>()),
     );
+    gh.lazySingleton<_i463.NotificationsCubit>(
+      () => _i463.NotificationsCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i45.NotificationRepository>(),
+        gh<_i801.NotificationPreferencesRepository>(),
+        gh<_i460.SavedSearchRepository>(),
+        gh<_i413.ListingRepository>(),
+      ),
+    );
     gh.factory<_i798.ForgotPasswordCubit>(
       () => _i798.ForgotPasswordCubit(gh<_i37.AuthRepository>()),
     );
@@ -379,16 +388,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i934.SessionCubit>(
       () => _i934.SessionCubit(gh<_i526.SessionRepository>()),
-    );
-    gh.lazySingleton<_i463.NotificationsCubit>(
-      () => _i463.NotificationsCubit(
-        gh<_i526.SessionRepository>(),
-        gh<_i45.NotificationRepository>(),
-        gh<_i801.NotificationPreferencesRepository>(),
-        gh<_i460.SavedSearchRepository>(),
-        gh<_i413.ListingRepository>(),
-        gh<_i981.ConversationRepository>(),
-      ),
     );
     gh.factoryParam<_i759.ChatThreadCubit, String, dynamic>(
       (conversationId, _) => _i759.ChatThreadCubit(
