@@ -2144,6 +2144,24 @@ abstract class AppLocalizations {
   /// **'Opisz przedmiot, jego stan i sposób odbioru...'**
   String get listingFormDescriptionHint;
 
+  /// No description provided for @listingFormSuggestButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproponuj kategorię i opis'**
+  String get listingFormSuggestButton;
+
+  /// No description provided for @listingFormSuggestionUnavailable.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podpowiedzi AI są chwilowo niedostępne. Spróbuj ponownie później.'**
+  String get listingFormSuggestionUnavailable;
+
+  /// No description provided for @listingFormSuggestionRateLimited.
+  ///
+  /// In pl, this message translates to:
+  /// **'Za dużo prób podpowiedzi. Odczekaj chwilę i spróbuj ponownie.'**
+  String get listingFormSuggestionRateLimited;
+
   /// No description provided for @listingFormDistrictLabel.
   ///
   /// In pl, this message translates to:

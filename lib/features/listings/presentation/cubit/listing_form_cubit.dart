@@ -8,6 +8,7 @@ import '../../../../app/session/models/session_status_model.dart';
 import '../../../../shared/error_messages.dart';
 import '../../data/repositories/listing_photo_repository.dart';
 import '../../data/repositories/listing_repository.dart';
+import '../../data/repositories/listing_suggestion_repository.dart';
 import '../../models/listing_draft.dart';
 import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
@@ -31,6 +32,7 @@ abstract class ListingFormState with _$ListingFormState {
     @Default(false) bool isEditing,
     @Default(ListingMode.sell) ListingMode mode,
     @Default(false) bool isSaving,
+    @Default(false) bool isSuggesting,
     @Default(false) bool isSaved,
     String? errorKey,
   }) = _ListingFormState;
@@ -45,11 +47,13 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     this._sessionRepository,
     this._listingRepository,
     this._photoRepository,
+    this._suggestionRepository,
   ) : super(const ListingFormState());
 
   final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
   final ListingPhotoRepository _photoRepository;
+  final ListingSuggestionRepository _suggestionRepository;
 
   String? _editingId;
   List<String> _originalPhotoUrls = const [];
@@ -121,6 +125,54 @@ class ListingFormCubit extends Cubit<ListingFormState> {
 
   void brandChanged(String value) =>
       emit(state.copyWith(brand: value, errorKey: null));
+
+  /// Asks the AI for a category and description based on the title. Fields the
+  /// user already filled are never overwritten.
+  Future<void> suggest() async {
+    if (state.isSuggesting || state.isSaving) return;
+    final title = state.title.trim();
+    if (title.isEmpty) return;
+
+    emit(state.copyWith(isSuggesting: true, errorKey: null));
+    try {
+      final suggestion = await _suggestionRepository.suggest(
+        title: title,
+        mode: state.mode,
+      );
+      if (isClosed) return;
+      final fillCategory = state.category.isEmpty;
+      emit(
+        state.copyWith(
+          isSuggesting: false,
+          category: fillCategory ? suggestion.category : state.category,
+          subcategory: fillCategory ? suggestion.subcategory : state.subcategory,
+          description: state.description.trim().isEmpty
+              ? suggestion.description
+              : state.description,
+        ),
+      );
+    } on StateError catch (error) {
+      debugPrint('❌ [ListingFormCubit] suggest error: ${error.message}');
+      if (isClosed) return;
+      final key = switch (error.message) {
+        'suggestion_rate_limited' =>
+          'listing_form_suggestion_rate_limited',
+        _ => 'listing_form_suggestion_unavailable',
+      };
+      emit(state.copyWith(isSuggesting: false, errorKey: key));
+    } catch (error, stackTrace) {
+      debugPrint('❌ [ListingFormCubit] suggest error: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (!isClosed) {
+        emit(
+          state.copyWith(
+            isSuggesting: false,
+            errorKey: 'listing_form_suggestion_unavailable',
+          ),
+        );
+      }
+    }
+  }
 
   void addPhotos(List<Uint8List> photos) {
     if (photos.isEmpty) return;

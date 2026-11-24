@@ -1103,6 +1103,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe the item, its condition and pickup details...';
 
   @override
+  String get listingFormSuggestButton => 'Suggest category and description';
+
+  @override
+  String get listingFormSuggestionUnavailable =>
+      'AI suggestions are unavailable right now. Please try again later.';
+
+  @override
+  String get listingFormSuggestionRateLimited =>
+      'Too many suggestion attempts. Wait a moment and try again.';
+
+  @override
   String get listingFormDistrictLabel => 'District';
 
   @override

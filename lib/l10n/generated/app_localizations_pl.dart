@@ -1106,6 +1106,17 @@ class AppLocalizationsPl extends AppLocalizations {
       'Opisz przedmiot, jego stan i sposób odbioru...';
 
   @override
+  String get listingFormSuggestButton => 'Zaproponuj kategorię i opis';
+
+  @override
+  String get listingFormSuggestionUnavailable =>
+      'Podpowiedzi AI są chwilowo niedostępne. Spróbuj ponownie później.';
+
+  @override
+  String get listingFormSuggestionRateLimited =>
+      'Za dużo prób podpowiedzi. Odczekaj chwilę i spróbuj ponownie.';
+
+  @override
   String get listingFormDistrictLabel => 'Dzielnica';
 
   @override

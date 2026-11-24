@@ -133,6 +133,10 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'listing_form_phone_required' => l10n.listingFormErrorPhoneRequired,
     'listing_form_price_required' => l10n.listingFormErrorPriceRequired,
     'listing_form_price_invalid' => l10n.listingFormErrorPriceInvalid,
+    'listing_form_suggestion_unavailable' =>
+      l10n.listingFormSuggestionUnavailable,
+    'listing_form_suggestion_rate_limited' =>
+      l10n.listingFormSuggestionRateLimited,
     'unknown_error' || null => l10n.errorUnknown,
     _ => l10n.errorWithKey(errorKey),
   };

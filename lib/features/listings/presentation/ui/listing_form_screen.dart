@@ -87,7 +87,7 @@ class _ListingFormViewState extends State<_ListingFormView> {
         messenger.showSnackBar(SnackBar(content: Text(message)));
       },
       builder: (context, state) {
-        final isBusy = state.isSaving;
+        final isBusy = state.isSaving || state.isSuggesting;
 
         return BlocListener<ListingFormCubit, ListingFormState>(
           listenWhen: (previous, current) =>
@@ -626,7 +626,25 @@ class _BasicFieldsSection extends StatelessWidget {
           ),
           onChanged: cubit.titleChanged,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 4),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            key: const ValueKey('form-suggest'),
+            onPressed: isBusy || state.title.trim().isEmpty
+                ? null
+                : () => cubit.suggest(),
+            icon: state.isSuggesting
+                ? const SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.auto_awesome, size: 18),
+            label: Text(l10n.listingFormSuggestButton),
+          ),
+        ),
+        const SizedBox(height: 8),
         _DropdownField(
           key: const ValueKey('form-category'),
           label: l10n.listingFormCategoryLabel,

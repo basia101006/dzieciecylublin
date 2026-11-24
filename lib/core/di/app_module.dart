@@ -9,6 +9,7 @@ import '../../features/chat/data/datasources/conversation_data_source.dart';
 import '../../features/listings/data/datasources/listing_data_source.dart';
 import '../../features/listings/data/datasources/listing_engagement_data_source.dart';
 import '../../features/listings/data/datasources/listing_photo_data_source.dart';
+import '../../features/listings/data/datasources/listing_suggestion_data_source.dart';
 import '../../features/listings/data/datasources/listing_view_data_source.dart';
 import '../../features/listings/data/datasources/saved_search_data_source.dart';
 import '../../features/notifications/data/datasources/notification_data_source.dart';
@@ -82,6 +83,12 @@ abstract class AppModule {
       AppConfig.usesPreviewDataSources
       ? PreviewListingPhotoDataSource()
       : SupabaseListingPhotoDataSource(supabaseClient);
+
+  @lazySingleton
+  ListingSuggestionDataSource get listingSuggestionDataSource =>
+      AppConfig.usesPreviewDataSources
+      ? PreviewListingSuggestionDataSource()
+      : SupabaseListingSuggestionDataSource(supabaseClient);
 
   @lazySingleton
   ListingViewDataSource get listingViewDataSource =>
