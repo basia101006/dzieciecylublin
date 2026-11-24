@@ -202,7 +202,19 @@ class SupabaseAuthDataSource implements AuthDataSource {
       throw StateError('email_confirmation_required');
     }
 
+    await _sendWelcomeEmail();
     debugPrint('✅ [AuthDataSource] signUpWithEmail succeeded email=$email');
+  }
+
+  /// Best effort: the account already exists, so a mail outage must not fail
+  /// registration. The edge function reads the recipient from the session and
+  /// keeps its own provider credentials, so no address is sent from here.
+  Future<void> _sendWelcomeEmail() async {
+    try {
+      await _supabaseClient.functions.invoke('send-welcome-email');
+    } catch (error) {
+      debugPrint('❌ [AuthDataSource] sendWelcomeEmail error: $error');
+    }
   }
 
   @override
