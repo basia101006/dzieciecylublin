@@ -8,9 +8,11 @@ import 'package:myapp/app/session/models/session_status_model.dart';
 import 'package:myapp/app/session/models/user_session_model.dart';
 import 'package:myapp/features/listings/data/repositories/listing_photo_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
+import 'package:myapp/features/listings/data/repositories/listing_suggestion_repository.dart';
 import 'package:myapp/features/listings/models/listing_draft.dart';
 import 'package:myapp/features/listings/models/listing_mode.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
+import 'package:myapp/features/listings/models/listing_suggestion.dart';
 import 'package:myapp/features/listings/presentation/cubit/listing_form_cubit.dart';
 
 class _MockSessionRepository extends Mock implements SessionRepository {}
@@ -19,6 +21,9 @@ class _MockListingRepository extends Mock implements ListingRepository {}
 
 class _MockListingPhotoRepository extends Mock
     implements ListingPhotoRepository {}
+
+class _MockListingSuggestionRepository extends Mock
+    implements ListingSuggestionRepository {}
 
 const _authenticatedStatus = SessionStatusModel.authenticated(
   session: UserSessionModel(
@@ -46,8 +51,10 @@ void main() {
   late SessionRepository sessionRepository;
   late ListingRepository listingRepository;
   late ListingPhotoRepository photoRepository;
+  late ListingSuggestionRepository suggestionRepository;
 
   setUpAll(() {
+    registerFallbackValue(ListingMode.sell);
     registerFallbackValue(
       const ListingDraft(
         title: 'title',
@@ -68,6 +75,7 @@ void main() {
     sessionRepository = _MockSessionRepository();
     listingRepository = _MockListingRepository();
     photoRepository = _MockListingPhotoRepository();
+    suggestionRepository = _MockListingSuggestionRepository();
 
     when(() => sessionRepository.current).thenReturn(_authenticatedStatus);
     when(
@@ -79,8 +87,12 @@ void main() {
     when(() => photoRepository.deletePhotos(any())).thenAnswer((_) async {});
   });
 
-  ListingFormCubit buildCubit() =>
-      ListingFormCubit(sessionRepository, listingRepository, photoRepository);
+  ListingFormCubit buildCubit() => ListingFormCubit(
+    sessionRepository,
+    listingRepository,
+    photoRepository,
+    suggestionRepository,
+  );
 
   void fillRequiredFields(ListingFormCubit cubit) {
     cubit.titleChanged('Wózek dziecięcy');
@@ -452,6 +464,138 @@ void main() {
         expect(cubit.state.isSaved, isFalse);
         expect(cubit.state.isSaving, isFalse);
         expect(cubit.state.errorKey, 'network_error');
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'suggest fills an empty category and description',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => suggestionRepository.suggest(
+            title: any(named: 'title'),
+            mode: any(named: 'mode'),
+          ),
+        ).thenAnswer(
+          (_) async => const ListingSuggestion(
+            category: 'strollers',
+            subcategory: '3w1',
+            description: 'Wózek w dobrym stanie, odbiór w Lublinie.',
+          ),
+        );
+      },
+      act: (cubit) async {
+        cubit.titleChanged('Wózek 3w1');
+        await cubit.suggest();
+      },
+      verify: (cubit) {
+        verify(
+          () => suggestionRepository.suggest(
+            title: 'Wózek 3w1',
+            mode: ListingMode.sell,
+          ),
+        ).called(1);
+        expect(cubit.state.isSuggesting, isFalse);
+        expect(cubit.state.category, 'strollers');
+        expect(cubit.state.subcategory, '3w1');
+        expect(
+          cubit.state.description,
+          'Wózek w dobrym stanie, odbiór w Lublinie.',
+        );
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'suggest keeps what the user already typed',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => suggestionRepository.suggest(
+            title: any(named: 'title'),
+            mode: any(named: 'mode'),
+          ),
+        ).thenAnswer(
+          (_) async => const ListingSuggestion(
+            category: 'toys',
+            description: 'Propozycja AI.',
+          ),
+        );
+      },
+      act: (cubit) async {
+        cubit.titleChanged('Klocki LEGO');
+        cubit.categoryChanged('other');
+        cubit.descriptionChanged('Mój własny opis.');
+        await cubit.suggest();
+      },
+      verify: (cubit) {
+        expect(cubit.state.category, 'other');
+        expect(cubit.state.description, 'Mój własny opis.');
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'suggest does nothing without a title',
+      build: buildCubit,
+      act: (cubit) => cubit.suggest(),
+      verify: (cubit) {
+        verifyNever(
+          () => suggestionRepository.suggest(
+            title: any(named: 'title'),
+            mode: any(named: 'mode'),
+          ),
+        );
+        expect(cubit.state.isSuggesting, isFalse);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'suggest reports an unavailable provider',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => suggestionRepository.suggest(
+            title: any(named: 'title'),
+            mode: any(named: 'mode'),
+          ),
+        ).thenAnswer(
+          (_) async => throw StateError('suggestion_not_configured'),
+        );
+      },
+      act: (cubit) async {
+        cubit.titleChanged('Wózek 3w1');
+        await cubit.suggest();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSuggesting, isFalse);
+        expect(
+          cubit.state.errorKey,
+          'listing_form_suggestion_unavailable',
+        );
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'suggest reports a rate limit separately',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => suggestionRepository.suggest(
+            title: any(named: 'title'),
+            mode: any(named: 'mode'),
+          ),
+        ).thenAnswer(
+          (_) async => throw StateError('suggestion_rate_limited'),
+        );
+      },
+      act: (cubit) async {
+        cubit.titleChanged('Wózek 3w1');
+        await cubit.suggest();
+      },
+      verify: (cubit) {
+        expect(
+          cubit.state.errorKey,
+          'listing_form_suggestion_rate_limited',
+        );
       },
     );
   });
