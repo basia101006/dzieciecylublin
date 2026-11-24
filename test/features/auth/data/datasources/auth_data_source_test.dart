@@ -9,11 +9,16 @@ class _MockSupabaseClient extends Mock implements SupabaseClient {}
 
 class _MockGoTrueClient extends Mock implements GoTrueClient {}
 
+class _MockFunctionsClient extends Mock implements FunctionsClient {}
+
 class _FakeUserResponse extends Fake implements UserResponse {}
+
+class _FakeFunctionResponse extends Fake implements FunctionResponse {}
 
 void main() {
   late SupabaseClient supabaseClient;
   late GoTrueClient auth;
+  late FunctionsClient functions;
   late StreamController<AuthState> authStateController;
   late SupabaseAuthDataSource dataSource;
 
@@ -43,6 +48,19 @@ void main() {
     tokenType: 'bearer',
     user: recoveredUser,
   );
+  final registeredUser = User(
+    id: 'registered-1',
+    appMetadata: const {},
+    userMetadata: const {},
+    aud: 'authenticated',
+    createdAt: '2026-01-01T00:00:00Z',
+    email: 'mama@example.com',
+  );
+  final registeredSession = Session(
+    accessToken: 'registered-token',
+    tokenType: 'bearer',
+    user: registeredUser,
+  );
 
   User? currentUser;
   Session? currentSession;
@@ -56,6 +74,7 @@ void main() {
   setUp(() {
     supabaseClient = _MockSupabaseClient();
     auth = _MockGoTrueClient();
+    functions = _MockFunctionsClient();
     // Sync controller so suspended auth events hit the filter while the
     // suspension window is still open, like gotrue's synchronous notify.
     authStateController = StreamController<AuthState>.broadcast(sync: true);
@@ -63,6 +82,10 @@ void main() {
     currentSession = guestSession;
 
     when(() => supabaseClient.auth).thenReturn(auth);
+    when(() => supabaseClient.functions).thenReturn(functions);
+    when(
+      () => functions.invoke(any()),
+    ).thenAnswer((_) async => _FakeFunctionResponse());
     when(
       () => auth.onAuthStateChange,
     ).thenAnswer((_) => authStateController.stream);
@@ -267,5 +290,72 @@ void main() {
         ]);
       },
     );
+  });
+
+  group('SupabaseAuthDataSource.signUpWithEmail', () {
+    setUp(() {
+      when(
+        () => auth.signUp(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenAnswer((_) async {
+        currentUser = registeredUser;
+        currentSession = registeredSession;
+        return AuthResponse(session: registeredSession);
+      });
+    });
+
+    test('sends the welcome mail for the new account', () async {
+      await dataSource.signUpWithEmail(
+        email: 'mama@example.com',
+        password: 'secret123',
+      );
+
+      verify(() => functions.invoke('send-welcome-email')).called(1);
+    });
+
+    test('keeps the account when the welcome mail fails', () async {
+      when(() => functions.invoke(any())).thenThrow(
+        const FunctionException(status: 503, details: 'email_not_configured'),
+      );
+
+      await dataSource.signUpWithEmail(
+        email: 'mama@example.com',
+        password: 'secret123',
+      );
+
+      verify(() => functions.invoke('send-welcome-email')).called(1);
+    });
+
+    test('skips the welcome mail when e-mail confirmation is required',
+        () async {
+      when(
+        () => auth.signUp(
+          email: any(named: 'email'),
+          password: any(named: 'password'),
+        ),
+      ).thenAnswer((_) async {
+        currentUser = null;
+        currentSession = null;
+        return AuthResponse();
+      });
+
+      await expectLater(
+        dataSource.signUpWithEmail(
+          email: 'mama@example.com',
+          password: 'secret123',
+        ),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            'email_confirmation_required',
+          ),
+        ),
+      );
+
+      verifyNever(() => functions.invoke(any()));
+    });
   });
 }
