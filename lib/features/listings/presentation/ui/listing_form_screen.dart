@@ -610,6 +610,12 @@ class _BasicFieldsSection extends StatelessWidget {
     final l10n = context.l10n;
     final cubit = context.read<ListingFormCubit>();
     final subcategoryPaths = listingSubcategoryPaths(state.category);
+    final categories = listingCategoryOptions.toList()
+      ..sort(
+        (a, b) => _categorySortKey(listingCategoryLabel(l10n, a)).compareTo(
+          _categorySortKey(listingCategoryLabel(l10n, b)),
+        ),
+      );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -650,7 +656,7 @@ class _BasicFieldsSection extends StatelessWidget {
           label: l10n.listingFormCategoryLabel,
           value: state.category.isEmpty ? null : state.category,
           items: [
-            for (final category in listingCategoryOptions)
+            for (final category in categories)
               DropdownMenuItem(
                 value: category,
                 child: Text(listingCategoryLabel(l10n, category)),
@@ -842,4 +848,25 @@ class _DropdownField extends StatelessWidget {
           : null,
     );
   }
+}
+
+/// Lowercases and folds Polish diacritics so category labels sort the way a
+/// Polish reader expects (e.g. "Kąpiel" before "Książeczki").
+String _categorySortKey(String label) {
+  const diacritics = {
+    'ą': 'a',
+    'ć': 'c',
+    'ę': 'e',
+    'ł': 'l',
+    'ń': 'n',
+    'ó': 'o',
+    'ś': 's',
+    'ź': 'z',
+    'ż': 'z',
+  };
+  final buffer = StringBuffer();
+  for (final char in label.toLowerCase().split('')) {
+    buffer.write(diacritics[char] ?? char);
+  }
+  return buffer.toString();
 }
