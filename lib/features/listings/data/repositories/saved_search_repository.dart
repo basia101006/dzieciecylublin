@@ -42,7 +42,6 @@ class SavedSearchRepositoryImpl implements SavedSearchRepository {
   }) async {
     try {
       await _dataSource.createSavedSearch(userId, {
-        'id': '$userId-${DateTime.now().microsecondsSinceEpoch}',
         'query': query.trim(),
         'filters': savedSearchFiltersToJson(filters),
         'created_at': DateTime.now().toUtc().toIso8601String(),

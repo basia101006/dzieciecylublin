@@ -83,7 +83,13 @@ class PreviewSavedSearchDataSource implements SavedSearchDataSource {
     Map<String, dynamic> fields,
   ) async {
     final controller = _controllerFor(userId);
-    controller.add([...controller.value, Map<String, dynamic>.from(fields)]);
+    final row = Map<String, dynamic>.from(fields)
+      ..['id'] = 'saved-search-${DateTime.now().microsecondsSinceEpoch}'
+      ..putIfAbsent(
+        'created_at',
+        () => DateTime.now().toUtc().toIso8601String(),
+      );
+    controller.add([...controller.value, row]);
   }
 
   @override
