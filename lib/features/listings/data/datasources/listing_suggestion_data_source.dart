@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../models/listing_categories.dart';
+
 /// Talks to the `suggest-listing` edge function, which keeps the AI provider
 /// key server-side. Returns the raw suggestion payload so the repository can
 /// validate it against the local category taxonomy.
@@ -25,7 +27,16 @@ class SupabaseListingSuggestionDataSource
     try {
       final response = await _supabaseClient.functions.invoke(
         'suggest-listing',
-        body: {'title': title, 'mode': mode},
+        body: {
+          'title': title,
+          'mode': mode,
+          // The taxonomy lives in the app, so the function only sees the
+          // allowed paths and cannot invent subcategories.
+          'subcategories': {
+            for (final category in listingCategoryOptions)
+              category: listingSubcategoryPaths(category),
+          },
+        },
       );
       final data = response.data;
       if (data is! Map) {
@@ -63,6 +74,6 @@ class PreviewListingSuggestionDataSource
       'buy' => 'Poszukuję: $title. Oferty z Lublina mile widziane.',
       _ => '$title. Stan dobry, odbiór w Lublinie.',
     };
-    return {'category': 'other', 'description': description};
+    return {'category': 'other', 'subcategory': '', 'description': description};
   }
 }
