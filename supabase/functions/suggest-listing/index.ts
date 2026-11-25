@@ -100,38 +100,43 @@ Deno.serve(async (req: Request) => {
     return json({ error: "invalid_mode" }, 422);
   }
 
-  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash";
+  // Flash 3.7/3.8 currently answer 503/timeouts far too often on the free
+  // tier, so 3.6 Flash is the default until capacity stabilises. Owners can
+  // override the model via the GEMINI_MODEL secret.
+  const model = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.6-flash";
+
+  const requestBody = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: buildPrompt(title, mode) }] }],
+    generationConfig: {
+      temperature: 0.4,
+      maxOutputTokens: 1024,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: "OBJECT",
+        properties: {
+          category: {
+            type: "STRING",
+            enum: Object.keys(CATEGORY_LABELS),
+          },
+          description: { type: "STRING" },
+        },
+        required: ["category", "description"],
+      },
+    },
+  });
+
   const endpoint =
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-
-  let geminiResponse: Response;
+  let geminiResponse: Response | undefined;
   try {
     geminiResponse = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: buildPrompt(title, mode) }] }],
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 400,
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              category: {
-                type: "STRING",
-                enum: Object.keys(CATEGORY_LABELS),
-              },
-              description: { type: "STRING" },
-            },
-            required: ["category", "description"],
-          },
-        },
-      }),
+      signal: AbortSignal.timeout(30000),
+      body: requestBody,
     });
   } catch (error) {
-    console.error(`suggest-listing: Gemini request failed: ${error}`);
+    console.error(`suggest-listing: ${model} request failed: ${error}`);
     return json({ error: "suggestion_failed" }, 502);
   }
 
@@ -147,9 +152,16 @@ Deno.serve(async (req: Request) => {
   }
 
   const gemini = await geminiResponse.json();
-  const text = gemini?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const parts = gemini?.candidates?.[0]?.content?.parts ?? [];
+  const text = parts.find((part: { text?: unknown; thought?: unknown }) =>
+    typeof part?.text === "string" && !part.thought
+  )?.text;
   if (typeof text !== "string") {
-    console.error("suggest-listing: empty Gemini candidate");
+    console.error(
+      `suggest-listing: empty Gemini candidate ${
+        JSON.stringify(gemini).slice(0, 1500)
+      }`,
+    );
     return json({ error: "suggestion_failed" }, 502);
   }
 
@@ -174,3 +186,4 @@ Deno.serve(async (req: Request) => {
 
   return json({ category, description }, 200);
 });
+
