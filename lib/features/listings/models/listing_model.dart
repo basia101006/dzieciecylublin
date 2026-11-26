@@ -32,6 +32,8 @@ abstract class ListingModel with _$ListingModel {
     @Default('') String phone,
     @Default('') String brand,
     @Default('') String condition,
+    @Default('') String defects,
+    @Default('') String swapFor,
     @Default(0) int photoCount,
     @Default(<String>[]) List<String> photoUrls,
     @Default(0) int views,

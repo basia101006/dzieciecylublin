@@ -10,6 +10,7 @@ import '../../data/repositories/listing_photo_repository.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../data/repositories/listing_suggestion_repository.dart';
 import '../../models/listing_draft.dart';
+import '../../models/listing_filter_options.dart';
 import '../../models/listing_mode.dart';
 import '../../models/listing_model.dart';
 
@@ -27,6 +28,9 @@ abstract class ListingFormState with _$ListingFormState {
     @Default('') String subcategory,
     @Default('') String condition,
     @Default('') String brand,
+    @Default(false) bool isCustomBrand,
+    @Default('') String defects,
+    @Default('') String swapFor,
     @Default(<Uint8List>[]) List<Uint8List> photos,
     @Default(<String>[]) List<String> existingPhotoUrls,
     @Default(false) bool isEditing,
@@ -87,6 +91,13 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         subcategory: listing.subcategory,
         condition: listing.condition,
         brand: listing.brand,
+        // A saved brand that is not in the fixed list was typed by the user,
+        // so the form must reopen in the free-text mode.
+        isCustomBrand:
+            listing.brand.isNotEmpty &&
+            !listingBrandOptions.contains(listing.brand),
+        defects: listing.defects,
+        swapFor: listing.swapFor,
         existingPhotoUrls: listing.photoUrls,
       ),
     );
@@ -123,8 +134,24 @@ class ListingFormCubit extends Cubit<ListingFormState> {
   void conditionChanged(String value) =>
       emit(state.copyWith(condition: value, errorKey: null));
 
-  void brandChanged(String value) =>
-      emit(state.copyWith(brand: value, errorKey: null));
+  void brandChanged(String value) {
+    // "Other brand" switches the dropdown to free text; the typed value is
+    // stored instead of the placeholder slug.
+    if (value == 'other') {
+      emit(state.copyWith(brand: '', isCustomBrand: true, errorKey: null));
+      return;
+    }
+    emit(state.copyWith(brand: value, isCustomBrand: false, errorKey: null));
+  }
+
+  void customBrandChanged(String value) =>
+      emit(state.copyWith(brand: value, isCustomBrand: true, errorKey: null));
+
+  void defectsChanged(String value) =>
+      emit(state.copyWith(defects: value, errorKey: null));
+
+  void swapForChanged(String value) =>
+      emit(state.copyWith(swapFor: value, errorKey: null));
 
   /// Asks the AI for a category and description based on the title. Fields the
   /// user already filled are never overwritten.
@@ -232,6 +259,8 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         subcategory: state.subcategory,
         condition: state.condition,
         brand: state.brand,
+        defects: state.defects.trim(),
+        swapFor: state.swapFor.trim(),
         phone: state.phone.trim(),
         color: '',
         photoCount: photoUrls.length,

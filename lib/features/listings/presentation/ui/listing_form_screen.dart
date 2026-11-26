@@ -47,6 +47,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
   late final TextEditingController _descriptionController;
   late final TextEditingController _phoneController;
   late final TextEditingController _priceController;
+  late final TextEditingController _brandController;
+  late final TextEditingController _defectsController;
+  late final TextEditingController _swapController;
   late final ListingFormState _initialState;
 
   bool _photoPickFailed = false;
@@ -61,6 +64,11 @@ class _ListingFormViewState extends State<_ListingFormView> {
     );
     _phoneController = TextEditingController(text: _initialState.phone);
     _priceController = TextEditingController(text: _initialState.price);
+    _brandController = TextEditingController(
+      text: _initialState.isCustomBrand ? _initialState.brand : '',
+    );
+    _defectsController = TextEditingController(text: _initialState.defects);
+    _swapController = TextEditingController(text: _initialState.swapFor);
   }
 
   @override
@@ -69,6 +77,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
     _descriptionController.dispose();
     _phoneController.dispose();
     _priceController.dispose();
+    _brandController.dispose();
+    _defectsController.dispose();
+    _swapController.dispose();
     super.dispose();
   }
 
@@ -91,15 +102,28 @@ class _ListingFormViewState extends State<_ListingFormView> {
 
         return BlocListener<ListingFormCubit, ListingFormState>(
           listenWhen: (previous, current) =>
-              current.description != previous.description,
+              current.description != previous.description ||
+              current.isCustomBrand != previous.isCustomBrand ||
+              current.brand != previous.brand,
           listener: (context, state) {
-            if (_descriptionController.text == state.description) return;
-            _descriptionController.value = TextEditingValue(
-              text: state.description,
-              selection: TextSelection.collapsed(
-                offset: state.description.length,
-              ),
-            );
+            if (_descriptionController.text != state.description) {
+              _descriptionController.value = TextEditingValue(
+                text: state.description,
+                selection: TextSelection.collapsed(
+                  offset: state.description.length,
+                ),
+              );
+            }
+            // Switching to "Other brand" clears the field; typing in it keeps
+            // the controller as the source so the cursor does not jump.
+            if (state.isCustomBrand && _brandController.text != state.brand) {
+              _brandController.value = TextEditingValue(
+                text: state.brand,
+                selection: TextSelection.collapsed(
+                  offset: state.brand.length,
+                ),
+              );
+            }
           },
           child: PopScope(
             canPop: !_hasUnsavedChanges() && !isBusy,
@@ -174,6 +198,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
                                 state: state,
                                 phoneController: _phoneController,
                                 priceController: _priceController,
+                                brandController: _brandController,
+                                defectsController: _defectsController,
+                                swapController: _swapController,
                                 isBusy: isBusy,
                               ),
                             ),
@@ -324,6 +351,8 @@ class _ListingFormViewState extends State<_ListingFormView> {
         state.subcategory != _initialState.subcategory ||
         state.condition != _initialState.condition ||
         state.brand != _initialState.brand ||
+        state.defects != _initialState.defects ||
+        state.swapFor != _initialState.swapFor ||
         state.district != _initialState.district ||
         state.photos.length != _initialState.photos.length ||
         !listEquals(state.existingPhotoUrls, _initialState.existingPhotoUrls);
@@ -732,12 +761,18 @@ class _DetailsFieldsSection extends StatelessWidget {
     required this.state,
     required this.phoneController,
     required this.priceController,
+    required this.brandController,
+    required this.defectsController,
+    required this.swapController,
     required this.isBusy,
   });
 
   final ListingFormState state;
   final TextEditingController phoneController;
   final TextEditingController priceController;
+  final TextEditingController brandController;
+  final TextEditingController defectsController;
+  final TextEditingController swapController;
   final bool isBusy;
 
   @override
@@ -801,7 +836,9 @@ class _DetailsFieldsSection extends StatelessWidget {
         const SizedBox(height: 16),
         _DropdownField(
           label: l10n.listingFormBrandLabel,
-          value: state.brand.isEmpty ? null : state.brand,
+          value: state.isCustomBrand
+              ? 'other'
+              : (state.brand.isEmpty ? null : state.brand),
           items: [
             for (final brand in listingBrandOptions)
               DropdownMenuItem(
@@ -812,6 +849,52 @@ class _DetailsFieldsSection extends StatelessWidget {
           isEnabled: !isBusy,
           onChanged: cubit.brandChanged,
         ),
+        if (state.isCustomBrand) ...[
+          const SizedBox(height: 16),
+          TextField(
+            key: const ValueKey('form-brand-custom'),
+            controller: brandController,
+            enabled: !isBusy,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.listingFormBrandCustomLabel,
+              hintText: l10n.listingFormBrandCustomHint,
+            ),
+            onChanged: cubit.customBrandChanged,
+          ),
+        ],
+        const SizedBox(height: 16),
+        TextField(
+          key: const ValueKey('form-defects'),
+          controller: defectsController,
+          enabled: !isBusy,
+          keyboardType: TextInputType.multiline,
+          textCapitalization: TextCapitalization.sentences,
+          minLines: 1,
+          maxLines: 4,
+          decoration: InputDecoration(
+            labelText: l10n.listingFormDefectsLabel,
+            hintText: l10n.listingFormDefectsHint,
+            alignLabelWithHint: true,
+          ),
+          onChanged: cubit.defectsChanged,
+        ),
+        if (state.mode == ListingMode.give) ...[
+          const SizedBox(height: 16),
+          TextField(
+            key: const ValueKey('form-swap'),
+            controller: swapController,
+            enabled: !isBusy,
+            textCapitalization: TextCapitalization.sentences,
+            textInputAction: TextInputAction.next,
+            decoration: InputDecoration(
+              labelText: l10n.listingFormSwapLabel,
+              hintText: l10n.listingFormSwapHint,
+            ),
+            onChanged: cubit.swapForChanged,
+          ),
+        ],
       ],
     );
   }

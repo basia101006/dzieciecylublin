@@ -2198,6 +2198,42 @@ abstract class AppLocalizations {
   /// **'Marka'**
   String get listingFormBrandLabel;
 
+  /// No description provided for @listingFormBrandCustomLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz markę'**
+  String get listingFormBrandCustomLabel;
+
+  /// No description provided for @listingFormBrandCustomHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. Kubota'**
+  String get listingFormBrandCustomHint;
+
+  /// No description provided for @listingFormDefectsLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wady'**
+  String get listingFormDefectsLabel;
+
+  /// No description provided for @listingFormDefectsHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. rysa na obudowie, brakujące elementy...'**
+  String get listingFormDefectsHint;
+
+  /// No description provided for @listingFormSwapLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wymiana za'**
+  String get listingFormSwapLabel;
+
+  /// No description provided for @listingFormSwapHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. klocki LEGO, puzzle...'**
+  String get listingFormSwapHint;
+
   /// No description provided for @listingFormSave.
   ///
   /// In pl, this message translates to:
@@ -2681,7 +2717,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileTermsLiabilityBody.
   ///
   /// In pl, this message translates to:
-  /// **'Aplikacja łączy użytkowników i nie jest stroną transakcji. Za zgodność ogłoszenia z rzeczywistością, jakość przedmiotu i przebieg przekazania odpowiadają użytkownicy. Korzystasz z aplikacji na własną odpowiedzialność, z zachowaniem ostrożności.'**
+  /// **'Aplikacja łączy użytkowników i nie jest stroną transakcji. Za zgodność ogłoszenia z rzeczywistością, jakość przedmiotu i przebieg przekazania odpowiadają użytkownicy. Jako twórca aplikacji nie ponoszę odpowiedzialności za treść ogłoszeń, przebieg transakcji ani szkody wynikające z kontaktów między użytkownikami. Korzystasz z aplikacji na własną odpowiedzialność, z zachowaniem ostrożności.'**
   String get profileTermsLiabilityBody;
 
   /// No description provided for @profileTermsChangesTitle.

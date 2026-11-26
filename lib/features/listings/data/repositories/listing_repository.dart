@@ -143,6 +143,8 @@ class ListingRepositoryImpl implements ListingRepository {
       phone: raw['phone'] as String? ?? '',
       brand: raw['brand'] as String? ?? '',
       condition: raw['condition'] as String? ?? '',
+      defects: raw['defects'] as String? ?? '',
+      swapFor: raw['swap_for'] as String? ?? '',
       photoCount: (raw['photo_count'] as num?)?.toInt() ?? 0,
       photoUrls:
           (raw['photo_urls'] as List?)?.whereType<String>().toList(

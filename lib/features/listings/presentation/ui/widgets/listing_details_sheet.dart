@@ -231,6 +231,32 @@ class _ListingDetailsView extends StatelessWidget {
                         ),
                       ),
                     ],
+                    if (listing.defects.trim().isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      _SectionTitle(l10n.listingFormDefectsLabel),
+                      const SizedBox(height: 8),
+                      SelectableText(
+                        listing.defects,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          height: 1.45,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
+                    if (listing.swapFor.trim().isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      _SectionTitle(l10n.listingFormSwapLabel),
+                      const SizedBox(height: 8),
+                      SelectableText(
+                        listing.swapFor,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          height: 1.45,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     _LocationRow(listing: listing),
                   ],

@@ -9,6 +9,8 @@ class ListingDraft {
     this.subcategory = '',
     required this.condition,
     required this.brand,
+    this.defects = '',
+    this.swapFor = '',
     required this.phone,
     required this.color,
     required this.photoCount,
@@ -24,6 +26,8 @@ class ListingDraft {
   final String subcategory;
   final String condition;
   final String brand;
+  final String defects;
+  final String swapFor;
   final String phone;
   final String color;
   final int photoCount;
@@ -42,6 +46,8 @@ class ListingDraft {
       'subcategory': subcategory,
       'condition': condition,
       'brand': brand,
+      'defects': defects,
+      'swap_for': swapFor,
       'phone': phone,
       'color': color,
       'photo_count': photoCount,

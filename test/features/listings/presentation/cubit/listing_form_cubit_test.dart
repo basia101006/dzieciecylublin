@@ -259,7 +259,7 @@ void main() {
         cubit.titleChanged('Kupię wózek spacerowy');
         cubit.categoryChanged('strollers');
         cubit.conditionChanged('good');
-        cubit.brandChanged('other');
+        cubit.brandChanged('H&M');
         cubit.districtChanged('LSM');
         cubit.phoneChanged('512 345 678');
         await cubit.save();
@@ -596,6 +596,77 @@ void main() {
           cubit.state.errorKey,
           'listing_form_suggestion_rate_limited',
         );
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save stores a manually typed brand, defects and swap request',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => listingRepository.createListing(any(), any()),
+        ).thenAnswer((_) async => _listing);
+      },
+      act: (cubit) async {
+        cubit.initialize(null, mode: ListingMode.give);
+        cubit.titleChanged('Klocki');
+        cubit.categoryChanged('toys');
+        cubit.conditionChanged('good');
+        cubit.brandChanged('other');
+        cubit.customBrandChanged('Kubota');
+        cubit.districtChanged('LSM');
+        cubit.phoneChanged('512 345 678');
+        cubit.defectsChanged('Rysa na obudowie');
+        cubit.swapForChanged('Puzzle');
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isTrue);
+        final draft =
+            verify(
+                  () => listingRepository.createListing('user-1', captureAny()),
+                ).captured.single
+                as ListingDraft;
+        expect(draft.brand, 'Kubota');
+        expect(draft.defects, 'Rysa na obudowie');
+        expect(draft.swapFor, 'Puzzle');
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'brandChanged to other clears the previous brand',
+      build: buildCubit,
+      act: (cubit) {
+        cubit.brandChanged('H&M');
+        cubit.brandChanged('other');
+      },
+      verify: (cubit) {
+        expect(cubit.state.brand, isEmpty);
+        expect(cubit.state.isCustomBrand, isTrue);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'initialize opens a saved unknown brand in the custom field',
+      build: buildCubit,
+      act: (cubit) => cubit.initialize(
+        const ListingModel(
+          id: 'custom-1',
+          title: 'Wózek',
+          pricePln: 0,
+          district: 'LSM',
+          category: 'strollers',
+          condition: 'good',
+          brand: 'Kubota',
+          defects: 'Brak folii',
+          swapFor: 'Klocki',
+        ),
+      ),
+      verify: (cubit) {
+        expect(cubit.state.isCustomBrand, isTrue);
+        expect(cubit.state.brand, 'Kubota');
+        expect(cubit.state.defects, 'Brak folii');
+        expect(cubit.state.swapFor, 'Klocki');
       },
     );
   });

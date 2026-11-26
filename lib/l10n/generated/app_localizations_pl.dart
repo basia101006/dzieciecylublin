@@ -1135,6 +1135,25 @@ class AppLocalizationsPl extends AppLocalizations {
   String get listingFormBrandLabel => 'Marka';
 
   @override
+  String get listingFormBrandCustomLabel => 'Wpisz markę';
+
+  @override
+  String get listingFormBrandCustomHint => 'np. Kubota';
+
+  @override
+  String get listingFormDefectsLabel => 'Wady';
+
+  @override
+  String get listingFormDefectsHint =>
+      'np. rysa na obudowie, brakujące elementy...';
+
+  @override
+  String get listingFormSwapLabel => 'Wymiana za';
+
+  @override
+  String get listingFormSwapHint => 'np. klocki LEGO, puzzle...';
+
+  @override
   String get listingFormSave => 'Zapisz ogłoszenie';
 
   @override
@@ -1401,7 +1420,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profileTermsLiabilityBody =>
-      'Aplikacja łączy użytkowników i nie jest stroną transakcji. Za zgodność ogłoszenia z rzeczywistością, jakość przedmiotu i przebieg przekazania odpowiadają użytkownicy. Korzystasz z aplikacji na własną odpowiedzialność, z zachowaniem ostrożności.';
+      'Aplikacja łączy użytkowników i nie jest stroną transakcji. Za zgodność ogłoszenia z rzeczywistością, jakość przedmiotu i przebieg przekazania odpowiadają użytkownicy. Jako twórca aplikacji nie ponoszę odpowiedzialności za treść ogłoszeń, przebieg transakcji ani szkody wynikające z kontaktów między użytkownikami. Korzystasz z aplikacji na własną odpowiedzialność, z zachowaniem ostrożności.';
 
   @override
   String get profileTermsChangesTitle => '8. Zmiany regulaminu i kontakt';

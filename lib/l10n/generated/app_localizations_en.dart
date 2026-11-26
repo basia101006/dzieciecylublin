@@ -1132,6 +1132,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingFormBrandLabel => 'Brand';
 
   @override
+  String get listingFormBrandCustomLabel => 'Enter the brand';
+
+  @override
+  String get listingFormBrandCustomHint => 'e.g. Kubota';
+
+  @override
+  String get listingFormDefectsLabel => 'Defects';
+
+  @override
+  String get listingFormDefectsHint =>
+      'e.g. a scratch on the casing, missing parts...';
+
+  @override
+  String get listingFormSwapLabel => 'Swap for';
+
+  @override
+  String get listingFormSwapHint => 'e.g. LEGO bricks, puzzles...';
+
+  @override
   String get listingFormSave => 'Save listing';
 
   @override
@@ -1397,7 +1416,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileTermsLiabilityBody =>
-      'The app connects users and is not a party to any transaction. Users are responsible for the accuracy of listings, the quality of items, and the handover. You use the app at your own responsibility and with due caution.';
+      'The app connects users and is not a party to any transaction. Users are responsible for the accuracy of listings, the quality of items, and the handover. As the app creator I am not liable for listing content, the course of transactions, or any damage resulting from contacts between users. You use the app at your own responsibility and with due caution.';
 
   @override
   String get profileTermsChangesTitle => '8. Changes and contact';
