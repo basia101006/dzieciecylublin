@@ -2822,6 +2822,102 @@ abstract class AppLocalizations {
   /// **'Autorka: Barbara Lato'**
   String get profileAboutAuthor;
 
+  /// No description provided for @profileAdminBroadcast.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij wiadomość do użytkowników'**
+  String get profileAdminBroadcast;
+
+  /// No description provided for @adminBroadcastTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiadomość od twórcy'**
+  String get adminBroadcastTitle;
+
+  /// No description provided for @adminBroadcastIntro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiadomość pojawi się w powiadomieniach wybranych użytkowników.'**
+  String get adminBroadcastIntro;
+
+  /// No description provided for @adminBroadcastMessageLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Treść wiadomości'**
+  String get adminBroadcastMessageLabel;
+
+  /// No description provided for @adminBroadcastMessageHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Napisz wiadomość do Mam z Lublina...'**
+  String get adminBroadcastMessageHint;
+
+  /// No description provided for @adminBroadcastAudienceLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odbiorcy'**
+  String get adminBroadcastAudienceLabel;
+
+  /// No description provided for @adminBroadcastAudienceAll.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszyscy użytkownicy'**
+  String get adminBroadcastAudienceAll;
+
+  /// No description provided for @adminBroadcastAudienceDistrict.
+  ///
+  /// In pl, this message translates to:
+  /// **'Użytkownicy z wybranej dzielnicy'**
+  String get adminBroadcastAudienceDistrict;
+
+  /// No description provided for @adminBroadcastAudienceCategory.
+  ///
+  /// In pl, this message translates to:
+  /// **'Osoby obserwujące kategorię'**
+  String get adminBroadcastAudienceCategory;
+
+  /// No description provided for @adminBroadcastDistrictLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzielnica'**
+  String get adminBroadcastDistrictLabel;
+
+  /// No description provided for @adminBroadcastCategoryLabel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kategoria'**
+  String get adminBroadcastCategoryLabel;
+
+  /// No description provided for @adminBroadcastSend.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij wiadomość'**
+  String get adminBroadcastSend;
+
+  /// No description provided for @adminBroadcastSuccess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiadomość została wysłana.'**
+  String get adminBroadcastSuccess;
+
+  /// No description provided for @adminBroadcastForbidden.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ta sekcja jest dostępna tylko dla twórcy aplikacji.'**
+  String get adminBroadcastForbidden;
+
+  /// No description provided for @adminBroadcastMessageRequired.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz treść wiadomości.'**
+  String get adminBroadcastMessageRequired;
+
+  /// No description provided for @adminBroadcastAudienceRequired.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz dzielnicę lub kategorię.'**
+  String get adminBroadcastAudienceRequired;
+
   /// No description provided for @profilePrivacy.
   ///
   /// In pl, this message translates to:
@@ -3013,6 +3109,12 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nowa rezerwacja'**
   String get notificationsReservationTitle;
+
+  /// No description provided for @notificationsBroadcastTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiadomość od twórcy aplikacji'**
+  String get notificationsBroadcastTitle;
 
   /// No description provided for @notificationsReservationBody.
   ///

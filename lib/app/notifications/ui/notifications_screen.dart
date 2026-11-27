@@ -140,6 +140,7 @@ class _NotificationTile extends StatelessWidget {
                   Icons.bookmark_add_outlined,
                 AppNotificationType.reservation =>
                   Icons.event_available_outlined,
+                AppNotificationType.broadcast => Icons.campaign_outlined,
               }, color: theme.colorScheme.primary),
               const SizedBox(width: 12),
               Expanded(
@@ -195,6 +196,7 @@ class _NotificationTile extends StatelessWidget {
       AppNotificationType.listingWatched =>
         l10n.notificationsListingWatchedTitle,
       AppNotificationType.reservation => l10n.notificationsReservationTitle,
+      AppNotificationType.broadcast => l10n.notificationsBroadcastTitle,
     };
   }
 
@@ -215,6 +217,7 @@ class _NotificationTile extends StatelessWidget {
             ? l10n.notificationsReservationUnknownName
             : notification.peerName,
       ),
+      AppNotificationType.broadcast => notification.searchQuery,
     };
   }
 

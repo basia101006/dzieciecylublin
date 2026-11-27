@@ -137,6 +137,9 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
       l10n.listingFormSuggestionUnavailable,
     'listing_form_suggestion_rate_limited' =>
       l10n.listingFormSuggestionRateLimited,
+    'admin_broadcast_forbidden' => l10n.adminBroadcastForbidden,
+    'admin_broadcast_message_required' => l10n.adminBroadcastMessageRequired,
+    'admin_broadcast_audience_required' => l10n.adminBroadcastAudienceRequired,
     'unknown_error' || null => l10n.errorUnknown,
     _ => l10n.errorWithKey(errorKey),
   };

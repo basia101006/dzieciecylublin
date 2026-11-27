@@ -1474,6 +1474,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAboutAuthor => 'Author: Barbara Lato';
 
   @override
+  String get profileAdminBroadcast => 'Send a message to users';
+
+  @override
+  String get adminBroadcastTitle => 'Message from the creator';
+
+  @override
+  String get adminBroadcastIntro =>
+      'The message will appear in the notifications of the selected users.';
+
+  @override
+  String get adminBroadcastMessageLabel => 'Message';
+
+  @override
+  String get adminBroadcastMessageHint =>
+      'Write a message to the Mums of Lublin...';
+
+  @override
+  String get adminBroadcastAudienceLabel => 'Audience';
+
+  @override
+  String get adminBroadcastAudienceAll => 'All users';
+
+  @override
+  String get adminBroadcastAudienceDistrict => 'Users from a selected district';
+
+  @override
+  String get adminBroadcastAudienceCategory => 'People watching a category';
+
+  @override
+  String get adminBroadcastDistrictLabel => 'District';
+
+  @override
+  String get adminBroadcastCategoryLabel => 'Category';
+
+  @override
+  String get adminBroadcastSend => 'Send message';
+
+  @override
+  String get adminBroadcastSuccess => 'The message has been sent.';
+
+  @override
+  String get adminBroadcastForbidden =>
+      'This section is available only to the app creator.';
+
+  @override
+  String get adminBroadcastMessageRequired => 'Enter the message text.';
+
+  @override
+  String get adminBroadcastAudienceRequired => 'Choose a district or category.';
+
+  @override
   String get profilePrivacy => 'Privacy policy';
 
   @override
@@ -1589,6 +1640,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsReservationTitle => 'New reservation';
+
+  @override
+  String get notificationsBroadcastTitle => 'Message from the app creator';
 
   @override
   String notificationsReservationBody(String listing, String name) {

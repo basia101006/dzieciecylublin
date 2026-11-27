@@ -1478,6 +1478,59 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profileAboutAuthor => 'Autorka: Barbara Lato';
 
   @override
+  String get profileAdminBroadcast => 'Wyślij wiadomość do użytkowników';
+
+  @override
+  String get adminBroadcastTitle => 'Wiadomość od twórcy';
+
+  @override
+  String get adminBroadcastIntro =>
+      'Wiadomość pojawi się w powiadomieniach wybranych użytkowników.';
+
+  @override
+  String get adminBroadcastMessageLabel => 'Treść wiadomości';
+
+  @override
+  String get adminBroadcastMessageHint =>
+      'Napisz wiadomość do Mam z Lublina...';
+
+  @override
+  String get adminBroadcastAudienceLabel => 'Odbiorcy';
+
+  @override
+  String get adminBroadcastAudienceAll => 'Wszyscy użytkownicy';
+
+  @override
+  String get adminBroadcastAudienceDistrict =>
+      'Użytkownicy z wybranej dzielnicy';
+
+  @override
+  String get adminBroadcastAudienceCategory => 'Osoby obserwujące kategorię';
+
+  @override
+  String get adminBroadcastDistrictLabel => 'Dzielnica';
+
+  @override
+  String get adminBroadcastCategoryLabel => 'Kategoria';
+
+  @override
+  String get adminBroadcastSend => 'Wyślij wiadomość';
+
+  @override
+  String get adminBroadcastSuccess => 'Wiadomość została wysłana.';
+
+  @override
+  String get adminBroadcastForbidden =>
+      'Ta sekcja jest dostępna tylko dla twórcy aplikacji.';
+
+  @override
+  String get adminBroadcastMessageRequired => 'Wpisz treść wiadomości.';
+
+  @override
+  String get adminBroadcastAudienceRequired =>
+      'Wybierz dzielnicę lub kategorię.';
+
+  @override
   String get profilePrivacy => 'Polityka prywatności';
 
   @override
@@ -1597,6 +1650,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notificationsReservationTitle => 'Nowa rezerwacja';
+
+  @override
+  String get notificationsBroadcastTitle => 'Wiadomość od twórcy aplikacji';
 
   @override
   String notificationsReservationBody(String listing, String name) {

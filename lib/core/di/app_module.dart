@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../app/moderation/data/datasources/moderation_data_source.dart';
+import '../../features/admin/data/datasources/admin_data_source.dart';
 import '../../features/auth/data/datasources/auth_data_source.dart';
 import '../../features/chat/data/datasources/conversation_data_source.dart';
 import '../../features/listings/data/datasources/listing_data_source.dart';
@@ -107,6 +108,11 @@ abstract class AppModule {
       AppConfig.usesPreviewDataSources
       ? PreviewSavedSearchDataSource()
       : SupabaseSavedSearchDataSource(supabaseClient);
+
+  @lazySingleton
+  AdminDataSource get adminDataSource => AppConfig.usesPreviewDataSources
+      ? PreviewAdminDataSource()
+      : SupabaseAdminDataSource(supabaseClient);
 
   @lazySingleton
   NotificationDataSource get notificationDataSource =>

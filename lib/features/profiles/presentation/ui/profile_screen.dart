@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../app/admin/presentation/cubit/admin_access_cubit.dart';
+import '../../../../app/admin/ui/admin_broadcast_screen.dart';
 import '../../../../app/developer/ui/developer_screen.dart';
 import '../../../../app/profile/presentation/cubit/account_actions_cubit.dart';
 import '../../../../app/profile/presentation/ui/delete_account_confirmation_screen.dart';
@@ -33,6 +35,9 @@ class ProfileScreen extends StatelessWidget {
         BlocProvider<AccountActionsCubit>(
           create: (_) => getIt<AccountActionsCubit>(),
         ),
+        BlocProvider<AdminAccessCubit>(
+          create: (_) => getIt<AdminAccessCubit>(),
+        ),
       ],
       child: const _ProfileView(),
     );
@@ -47,12 +52,21 @@ class _ProfileView extends StatefulWidget {
 }
 
 class _ProfileViewState extends State<_ProfileView> {
+  Future<void> _openBroadcast(BuildContext context) async {
+    final sent = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(builder: (_) => const AdminBroadcastScreen()),
+    );
+    if (!context.mounted || sent != true) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.adminBroadcastSuccess)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionCubit>().state;
     final firstName = session.sharedUserOrNull?.firstName ?? '';
     final l10n = context.l10n;
-
     return BlocListener<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state.successKey == 'profile_saved') {
@@ -130,6 +144,27 @@ class _ProfileViewState extends State<_ProfileView> {
                                 isEnabled: !isInteractionLocked,
                                 isAnonymousUser: session.isAnonymousUser,
                                 activeAccountAction: activeAccountAction,
+                              ),
+                              BlocBuilder<AdminAccessCubit, AdminAccessState>(
+                                builder: (context, adminState) {
+                                  if (!adminState.isAdmin) {
+                                    return const SizedBox.shrink();
+                                  }
+                                  return Padding(
+                                    padding: const EdgeInsets.only(top: 16),
+                                    child: ProfileActionButton(
+                                      key: const ValueKey(
+                                        'profile-admin-broadcast',
+                                      ),
+                                      label: l10n.profileAdminBroadcast,
+                                      icon: Icons.campaign_outlined,
+                                      tone: ProfileActionTone.secondary,
+                                      onPressed: !isInteractionLocked
+                                          ? () => _openBroadcast(context)
+                                          : null,
+                                    ),
+                                  );
+                                },
                               ),
                               const SizedBox(height: 24),
                               SizedBox(

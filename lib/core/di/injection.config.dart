@@ -14,6 +14,10 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart'
     as _i161;
+import 'package:myapp/app/admin/presentation/cubit/admin_access_cubit.dart'
+    as _i662;
+import 'package:myapp/app/admin/presentation/cubit/admin_broadcast_cubit.dart'
+    as _i427;
 import 'package:myapp/app/locale/data/datasources/app_locale_data_source.dart'
     as _i634;
 import 'package:myapp/app/locale/data/repositories/app_locale_repository.dart'
@@ -43,6 +47,10 @@ import 'package:myapp/app/session/presentation/cubit/session_cubit.dart'
 import 'package:myapp/core/account/account_files_data_source.dart' as _i793;
 import 'package:myapp/core/account/account_files_repository.dart' as _i56;
 import 'package:myapp/core/di/app_module.dart' as _i832;
+import 'package:myapp/features/admin/data/datasources/admin_data_source.dart'
+    as _i738;
+import 'package:myapp/features/admin/data/repositories/admin_repository.dart'
+    as _i824;
 import 'package:myapp/features/auth/data/datasources/auth_data_source.dart'
     as _i538;
 import 'package:myapp/features/auth/data/repositories/account_bootstrap_repository.dart'
@@ -196,6 +204,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i731.SavedSearchDataSource>(
       () => appModule.savedSearchDataSource,
     );
+    gh.lazySingleton<_i738.AdminDataSource>(() => appModule.adminDataSource);
     gh.lazySingleton<_i363.NotificationDataSource>(
       () => appModule.notificationDataSource,
     );
@@ -280,6 +289,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i802.ListingEngagementRepositoryImpl(
         gh<_i282.ListingEngagementDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i824.AdminRepository>(
+      () => _i824.AdminRepositoryImpl(gh<_i738.AdminDataSource>()),
     );
     gh.lazySingleton<_i953.ListingViewRepository>(
       () => _i953.ListingViewRepositoryImpl(gh<_i337.ListingViewDataSource>()),
@@ -413,6 +425,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i526.SessionRepository>(),
         gh<_i413.ListingRepository>(),
         gh<_i830.ListingPhotoRepository>(),
+      ),
+    );
+    gh.factory<_i662.AdminAccessCubit>(
+      () => _i662.AdminAccessCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i824.AdminRepository>(),
+      ),
+    );
+    gh.factory<_i427.AdminBroadcastCubit>(
+      () => _i427.AdminBroadcastCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i824.AdminRepository>(),
       ),
     );
     gh.factoryParam<_i1031.BlockedUserCubit, String, dynamic>(
