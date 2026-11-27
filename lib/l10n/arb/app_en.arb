@@ -277,6 +277,7 @@
   "listingActionInterestedNeutral": "I'm interested",
   "sellNavWatched": "Watched",
   "sellNavReservations": "Reservations",
+  "sellNavCategories": "Categories",
   "sellNavAddListing": "Add listing",
   "sellNavChat": "Chat",
   "sellNavProfile": "Profile",
@@ -310,6 +311,23 @@
   "sellCancelReservationTooltip": "Cancel reservation",
   "sellWatchTooltip": "Add to watched",
   "sellUnwatchTooltip": "Remove from watched",
+  "compareToolbarTooltip": "Compare listings",
+  "compareBarCount": "To compare: {count} of 3",
+  "@compareBarCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareOpenButton": "Compare",
+  "compareClear": "Clear",
+  "compareScreenTitle": "Comparison",
+  "compareAddTooltip": "Add to comparison",
+  "compareRemoveTooltip": "Remove from comparison",
+  "compareLimitNote": "You can compare up to 3 items.",
+  "compareFieldTitle": "Title",
+  "compareFieldPrice": "Price",
   "filtersTitle": "Filters",
   "filtersApplyButton": "Apply",
   "filtersResetButton": "Clear",
@@ -397,6 +415,8 @@
   "listingFormPriceLabel": "Price (PLN)",
   "listingFormConditionLabel": "Condition",
   "listingFormBrandLabel": "Brand",
+  "listingCategorySheetTitle": "Choose a category",
+  "listingCategoryAll": "All",
   "listingFormBrandCustomLabel": "Enter the brand",
   "listingFormBrandCustomHint": "e.g. Kubota",
   "listingFormDefectsLabel": "Defects",

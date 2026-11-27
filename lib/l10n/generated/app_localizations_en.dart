@@ -764,6 +764,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellNavReservations => 'Reservations';
 
   @override
+  String get sellNavCategories => 'Categories';
+
+  @override
   String get sellNavAddListing => 'Add listing';
 
   @override
@@ -863,6 +866,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellUnwatchTooltip => 'Remove from watched';
+
+  @override
+  String get compareToolbarTooltip => 'Compare listings';
+
+  @override
+  String compareBarCount(int count) {
+    return 'To compare: $count of 3';
+  }
+
+  @override
+  String get compareOpenButton => 'Compare';
+
+  @override
+  String get compareClear => 'Clear';
+
+  @override
+  String get compareScreenTitle => 'Comparison';
+
+  @override
+  String get compareAddTooltip => 'Add to comparison';
+
+  @override
+  String get compareRemoveTooltip => 'Remove from comparison';
+
+  @override
+  String get compareLimitNote => 'You can compare up to 3 items.';
+
+  @override
+  String get compareFieldTitle => 'Title';
+
+  @override
+  String get compareFieldPrice => 'Price';
 
   @override
   String get filtersTitle => 'Filters';
@@ -1130,6 +1165,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingFormBrandLabel => 'Brand';
+
+  @override
+  String get listingCategorySheetTitle => 'Choose a category';
+
+  @override
+  String get listingCategoryAll => 'All';
 
   @override
   String get listingFormBrandCustomLabel => 'Enter the brand';

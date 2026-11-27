@@ -766,6 +766,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellNavReservations => 'Rezerwacje';
 
   @override
+  String get sellNavCategories => 'Kategorie';
+
+  @override
   String get sellNavAddListing => 'Dodaj ogłoszenie';
 
   @override
@@ -866,6 +869,38 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sellUnwatchTooltip => 'Usuń z obserwowanych';
+
+  @override
+  String get compareToolbarTooltip => 'Porównaj ogłoszenia';
+
+  @override
+  String compareBarCount(int count) {
+    return 'Do porównania: $count z 3';
+  }
+
+  @override
+  String get compareOpenButton => 'Porównaj';
+
+  @override
+  String get compareClear => 'Wyczyść';
+
+  @override
+  String get compareScreenTitle => 'Porównanie';
+
+  @override
+  String get compareAddTooltip => 'Dodaj do porównania';
+
+  @override
+  String get compareRemoveTooltip => 'Usuń z porównania';
+
+  @override
+  String get compareLimitNote => 'Możesz porównać maksymalnie 3 rzeczy.';
+
+  @override
+  String get compareFieldTitle => 'Tytuł';
+
+  @override
+  String get compareFieldPrice => 'Cena';
 
   @override
   String get filtersTitle => 'Filtry';
@@ -1133,6 +1168,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get listingFormBrandLabel => 'Marka';
+
+  @override
+  String get listingCategorySheetTitle => 'Wybierz kategorię';
+
+  @override
+  String get listingCategoryAll => 'Wszystkie';
 
   @override
   String get listingFormBrandCustomLabel => 'Wpisz markę';

@@ -291,6 +291,7 @@
   "listingActionInterestedNeutral": "Zainteresowany/a",
   "sellNavWatched": "Obserwowane",
   "sellNavReservations": "Rezerwacje",
+  "sellNavCategories": "Kategorie",
   "sellNavAddListing": "Dodaj ogłoszenie",
   "sellNavChat": "Czat",
   "sellNavProfile": "Profil",
@@ -331,6 +332,23 @@
   "sellCancelReservationTooltip": "Anuluj rezerwację",
   "sellWatchTooltip": "Dodaj do obserwowanych",
   "sellUnwatchTooltip": "Usuń z obserwowanych",
+  "compareToolbarTooltip": "Porównaj ogłoszenia",
+  "compareBarCount": "Do porównania: {count} z 3",
+  "@compareBarCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compareOpenButton": "Porównaj",
+  "compareClear": "Wyczyść",
+  "compareScreenTitle": "Porównanie",
+  "compareAddTooltip": "Dodaj do porównania",
+  "compareRemoveTooltip": "Usuń z porównania",
+  "compareLimitNote": "Możesz porównać maksymalnie 3 rzeczy.",
+  "compareFieldTitle": "Tytuł",
+  "compareFieldPrice": "Cena",
   "filtersTitle": "Filtry",
   "filtersApplyButton": "Zastosuj",
   "filtersResetButton": "Wyczyść",
@@ -425,6 +443,8 @@
   "listingFormPriceLabel": "Cena (zł)",
   "listingFormConditionLabel": "Stan",
   "listingFormBrandLabel": "Marka",
+  "listingCategorySheetTitle": "Wybierz kategorię",
+  "listingCategoryAll": "Wszystkie",
   "listingFormBrandCustomLabel": "Wpisz markę",
   "listingFormBrandCustomHint": "np. Kubota",
   "listingFormDefectsLabel": "Wady",

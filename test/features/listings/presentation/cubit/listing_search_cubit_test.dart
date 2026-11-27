@@ -761,5 +761,66 @@ void main() {
         verify(() => listingRepository.watchActiveListings()).called(2);
       },
     );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'compare mode limits the selection to three listings',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.toggleCompareMode();
+        cubit.toggleCompare('listing-1');
+        cubit.toggleCompare('listing-2');
+        cubit.toggleCompare('listing-3');
+        cubit.toggleCompare('listing-4');
+      },
+      verify: (cubit) {
+        expect(cubit.state.isCompareMode, isTrue);
+        expect(cubit.state.compareIds, hasLength(3));
+        expect(cubit.state.compareIds, isNot(contains('listing-4')));
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'compare listings keep the order they were selected in',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.toggleCompare('listing-3');
+        cubit.toggleCompare('listing-1');
+      },
+      verify: (cubit) {
+        expect(
+          cubit.compareListings.map((listing) => listing.id),
+          ['listing-3', 'listing-1'],
+        );
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'tapping a selected listing removes it from the comparison',
+      build: buildCubit,
+      act: (cubit) async {
+        await loadFeed(cubit);
+        cubit.toggleCompare('listing-1');
+        cubit.toggleCompare('listing-1');
+      },
+      verify: (cubit) {
+        expect(cubit.state.compareIds, isEmpty);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'clearCompare resets the selection and leaves compare mode',
+      build: buildCubit,
+      seed: () => const ListingSearchState(
+        compareIds: {'listing-1', 'listing-2'},
+        isCompareMode: true,
+      ),
+      act: (cubit) => cubit.clearCompare(),
+      verify: (cubit) {
+        expect(cubit.state.compareIds, isEmpty);
+        expect(cubit.state.isCompareMode, isFalse);
+      },
+    );
   });
 }

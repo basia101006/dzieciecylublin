@@ -34,6 +34,8 @@ abstract class ListingSearchState with _$ListingSearchState {
     @Default(<String, DateTime>{}) Map<String, DateTime> reservations,
     @Default(<String>{}) Set<String> watchedIds,
     @Default(<String>{}) Set<String> viewedIds,
+    @Default(<String>{}) Set<String> compareIds,
+    @Default(false) bool isCompareMode,
     String? errorKey,
   }) = _ListingSearchState;
 }
@@ -122,6 +124,35 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     if (viewMode == state.viewMode) return;
     emit(state.copyWith(viewMode: viewMode));
   }
+
+  /// Three columns is the widest comparison that still fits a phone screen.
+  static const maxCompareItems = 3;
+
+  void toggleCompareMode() {
+    emit(state.copyWith(isCompareMode: !state.isCompareMode));
+  }
+
+  void toggleCompare(String id) {
+    final selected = {...state.compareIds};
+    if (selected.contains(id)) {
+      selected.remove(id);
+    } else if (selected.length < maxCompareItems) {
+      selected.add(id);
+    }
+    emit(state.copyWith(compareIds: selected));
+  }
+
+  void clearCompare() {
+    if (state.compareIds.isEmpty && !state.isCompareMode) return;
+    emit(state.copyWith(compareIds: const <String>{}, isCompareMode: false));
+  }
+
+  /// Keeps the compare order, so the columns do not jump when the feed is
+  /// filtered or resorted after selecting the listings.
+  List<ListingModel> get compareListings => [
+    for (final id in state.compareIds)
+      ..._allListings.where((listing) => listing.id == id),
+  ];
 
   /// Listings can be held for pickup for 8 hours, which is enough time to
   /// arrange a meeting in the same district.

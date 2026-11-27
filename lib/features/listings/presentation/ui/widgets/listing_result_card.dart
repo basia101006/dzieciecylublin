@@ -18,6 +18,9 @@ class ListingCardActions {
     required this.onToggleWatched,
     required this.onReserve,
     required this.onCancelReservation,
+    required this.isCompareMode,
+    required this.isCompareSelected,
+    required this.onToggleCompare,
     this.showPrice = true,
   });
 
@@ -31,6 +34,9 @@ class ListingCardActions {
   final VoidCallback onToggleWatched;
   final VoidCallback onReserve;
   final VoidCallback onCancelReservation;
+  final bool isCompareMode;
+  final bool isCompareSelected;
+  final VoidCallback onToggleCompare;
 
   /// Give-away and wanted sections have no price at all.
   final bool showPrice;
@@ -50,7 +56,7 @@ class ListingResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (layout) {
+    final card = switch (layout) {
       ListingResultLayout.gallery => _GalleryCard(
         listing: listing,
         actions: actions,
@@ -61,6 +67,29 @@ class ListingResultCard extends StatelessWidget {
         actions: actions,
       ),
     };
+
+    if (!actions.isCompareMode) return card;
+
+    return Stack(
+      children: [
+        card,
+        Positioned(
+          top: 6,
+          left: 6,
+          child: Material(
+            color: Colors.white,
+            shape: const CircleBorder(),
+            elevation: 2,
+            child: Checkbox(
+              key: ValueKey('compare-checkbox-${listing.id}'),
+              value: actions.isCompareSelected,
+              visualDensity: VisualDensity.compact,
+              onChanged: (_) => actions.onToggleCompare(),
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
 

@@ -1478,6 +1478,12 @@ abstract class AppLocalizations {
   /// **'Rezerwacje'**
   String get sellNavReservations;
 
+  /// No description provided for @sellNavCategories.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kategorie'**
+  String get sellNavCategories;
+
   /// No description provided for @sellNavAddListing.
   ///
   /// In pl, this message translates to:
@@ -1675,6 +1681,66 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Usuń z obserwowanych'**
   String get sellUnwatchTooltip;
+
+  /// No description provided for @compareToolbarTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Porównaj ogłoszenia'**
+  String get compareToolbarTooltip;
+
+  /// No description provided for @compareBarCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Do porównania: {count} z 3'**
+  String compareBarCount(int count);
+
+  /// No description provided for @compareOpenButton.
+  ///
+  /// In pl, this message translates to:
+  /// **'Porównaj'**
+  String get compareOpenButton;
+
+  /// No description provided for @compareClear.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyczyść'**
+  String get compareClear;
+
+  /// No description provided for @compareScreenTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Porównanie'**
+  String get compareScreenTitle;
+
+  /// No description provided for @compareAddTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj do porównania'**
+  String get compareAddTooltip;
+
+  /// No description provided for @compareRemoveTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń z porównania'**
+  String get compareRemoveTooltip;
+
+  /// No description provided for @compareLimitNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'Możesz porównać maksymalnie 3 rzeczy.'**
+  String get compareLimitNote;
+
+  /// No description provided for @compareFieldTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tytuł'**
+  String get compareFieldTitle;
+
+  /// No description provided for @compareFieldPrice.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cena'**
+  String get compareFieldPrice;
 
   /// No description provided for @filtersTitle.
   ///
@@ -2197,6 +2263,18 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Marka'**
   String get listingFormBrandLabel;
+
+  /// No description provided for @listingCategorySheetTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz kategorię'**
+  String get listingCategorySheetTitle;
+
+  /// No description provided for @listingCategoryAll.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie'**
+  String get listingCategoryAll;
 
   /// No description provided for @listingFormBrandCustomLabel.
   ///

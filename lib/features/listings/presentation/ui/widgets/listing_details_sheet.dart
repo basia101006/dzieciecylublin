@@ -27,6 +27,8 @@ Future<void> showListingDetailsSheet(
   DateTime? reservationEndsAt,
   bool? isWatched,
   VoidCallback? onToggleWatched,
+  bool? isCompared,
+  VoidCallback? onToggleCompare,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -42,6 +44,8 @@ Future<void> showListingDetailsSheet(
       reservationEndsAt: reservationEndsAt,
       isWatched: isWatched,
       onToggleWatched: onToggleWatched,
+      isCompared: isCompared,
+      onToggleCompare: onToggleCompare,
     ),
   );
 }
@@ -55,6 +59,8 @@ class ListingDetailsSheet extends StatelessWidget {
     this.reservationEndsAt,
     this.isWatched,
     this.onToggleWatched,
+    this.isCompared,
+    this.onToggleCompare,
   });
 
   final ListingModel listing;
@@ -73,6 +79,8 @@ class ListingDetailsSheet extends StatelessWidget {
   /// (the feed). Deep links open the sheet without these callbacks.
   final bool? isWatched;
   final VoidCallback? onToggleWatched;
+  final bool? isCompared;
+  final VoidCallback? onToggleCompare;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +98,8 @@ class ListingDetailsSheet extends StatelessWidget {
         reservationEndsAt: reservationEndsAt,
         isWatched: isWatched,
         onToggleWatched: onToggleWatched,
+        isCompared: isCompared,
+        onToggleCompare: onToggleCompare,
       ),
     );
   }
@@ -103,6 +113,8 @@ class _ListingDetailsView extends StatelessWidget {
     required this.reservationEndsAt,
     required this.isWatched,
     required this.onToggleWatched,
+    required this.isCompared,
+    required this.onToggleCompare,
   });
 
   final ListingModel listing;
@@ -111,6 +123,8 @@ class _ListingDetailsView extends StatelessWidget {
   final DateTime? reservationEndsAt;
   final bool? isWatched;
   final VoidCallback? onToggleWatched;
+  final bool? isCompared;
+  final VoidCallback? onToggleCompare;
 
   @override
   Widget build(BuildContext context) {
@@ -167,6 +181,20 @@ class _ListingDetailsView extends StatelessWidget {
                           ? l10n.sellUnwatchTooltip
                           : l10n.sellWatchTooltip,
                       onPressed: onToggleWatched,
+                    ),
+                  if (onToggleCompare != null)
+                    IconButton(
+                      key: const ValueKey('details-compare'),
+                      icon: Icon(
+                        isCompared ?? false
+                            ? Icons.compare_arrows
+                            : Icons.compare_arrows_outlined,
+                        color: isCompared ?? false ? Colors.blue : null,
+                      ),
+                      tooltip: isCompared ?? false
+                          ? l10n.compareRemoveTooltip
+                          : l10n.compareAddTooltip,
+                      onPressed: onToggleCompare,
                     ),
                   IconButton(
                     icon: const Icon(Icons.share_outlined),

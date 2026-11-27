@@ -15,9 +15,11 @@ import '../../models/listing_sort_option.dart';
 import '../../models/listing_view_mode.dart';
 import '../cubit/listing_search_cubit.dart';
 import '../cubit/saved_searches_cubit.dart';
+import 'listing_compare_screen.dart';
 import 'listing_filter_labels.dart';
 import 'listing_form_screen.dart';
 import 'photo_search.dart';
+import 'widgets/listing_category_sheet.dart';
 import 'widgets/listing_details_sheet.dart';
 import 'widgets/listing_filters_sheet.dart';
 import 'widgets/listing_result_card.dart';
@@ -172,8 +174,31 @@ class _SellViewState extends State<_SellView> {
     context.read<ListingSearchCubit>().setFilters(result);
   }
 
-  Future<void> _openSort(ListingSortOption selected) async {
-    final result = await showModalBottomSheet<ListingSortOption>(
+  Future<void> _openCategories() async {
+    final cubit = context.read<ListingSearchCubit>();
+    final result = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => FractionallySizedBox(
+        heightFactor: 0.7,
+        child: ListingCategorySheet(selected: cubit.state.filters.categories),
+      ),
+    );
+
+    if (!mounted || result == null) return;
+    cubit.setFilters(
+      cubit.state.filters.copyWith(
+        categories: result.isEmpty ? const <String>{} : {result},
+      ),
+    );
+  }
+
+  Future<void> _openSort(ListingSortOption selected) async {    final result = await showModalBottomSheet<ListingSortOption>(
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -318,6 +343,9 @@ class _SellViewState extends State<_SellView> {
             child: _ResultsToolbar(
               sort: state.sort,
               viewMode: state.viewMode,
+              isCompareMode: state.isCompareMode,
+              onToggleCompareMode: () =>
+                  context.read<ListingSearchCubit>().toggleCompareMode(),
               onOpenSort: () => _openSort(state.sort),
               onViewModeChanged: (mode) =>
                   context.read<ListingSearchCubit>().setViewMode(mode),
@@ -349,6 +377,7 @@ class _SellViewState extends State<_SellView> {
           context,
           showPrice: widget.mode == ListingMode.sell,
         ),
+        onOpenCategories: _openCategories,
         onAddListing: _openAddListing,
         onOpenProfile: widget.onOpenProfile,
         onOpenChat: widget.onOpenChat,
@@ -534,12 +563,16 @@ class _ResultsToolbar extends StatelessWidget {
   const _ResultsToolbar({
     required this.sort,
     required this.viewMode,
+    required this.isCompareMode,
+    required this.onToggleCompareMode,
     required this.onOpenSort,
     required this.onViewModeChanged,
   });
 
   final ListingSortOption sort;
   final ListingViewMode viewMode;
+  final bool isCompareMode;
+  final VoidCallback onToggleCompareMode;
   final VoidCallback onOpenSort;
   final ValueChanged<ListingViewMode> onViewModeChanged;
 
@@ -584,6 +617,17 @@ class _ResultsToolbar extends StatelessWidget {
           onSelectionChanged: (selection) => onViewModeChanged(selection.first),
           style: const ButtonStyle(visualDensity: VisualDensity.compact),
         ),
+        IconButton(
+          key: const ValueKey('feed-compare-mode'),
+          tooltip: l10n.compareToolbarTooltip,
+          icon: Icon(
+            isCompareMode
+                ? Icons.compare_arrows
+                : Icons.compare_arrows_outlined,
+            color: isCompareMode ? Colors.blue : null,
+          ),
+          onPressed: onToggleCompareMode,
+        ),
       ],
     );
   }
@@ -610,6 +654,48 @@ class _ActiveFiltersBar extends StatelessWidget {
             ),
           ),
           TextButton(onPressed: onClear, child: Text(l10n.filtersResetButton)),
+        ],
+      ),
+    );
+  }
+}
+
+class _CompareBar extends StatelessWidget {
+  const _CompareBar({
+    required this.count,
+    required this.onOpen,
+    required this.onClear,
+  });
+
+  final int count;
+  final VoidCallback? onOpen;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade50,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              l10n.compareBarCount(count),
+              style: const TextStyle(fontSize: 13, color: Colors.black87),
+            ),
+          ),
+          TextButton(onPressed: onClear, child: Text(l10n.compareClear)),
+          FilledButton(
+            key: const ValueKey('feed-compare-open'),
+            onPressed: onOpen,
+            child: Text(l10n.compareOpenButton),
+          ),
         ],
       ),
     );
@@ -667,11 +753,16 @@ class _ResultsArea extends StatelessWidget {
             reservationEndsAt: state.reservations[listing.id],
             isWatched: state.watchedIds.contains(listing.id),
             onToggleWatched: () => cubit.toggleWatched(listing.id),
+            isCompared: state.compareIds.contains(listing.id),
+            onToggleCompare: () => cubit.toggleCompare(listing.id),
           );
         },
         onToggleWatched: () => cubit.toggleWatched(listing.id),
         onReserve: () => cubit.reserveListing(listing.id),
         onCancelReservation: () => cubit.cancelReservation(listing.id),
+        isCompareMode: state.isCompareMode,
+        isCompareSelected: state.compareIds.contains(listing.id),
+        onToggleCompare: () => cubit.toggleCompare(listing.id),
         showPrice: showPrice,
       );
     }
@@ -705,6 +796,19 @@ class _ResultsArea extends StatelessWidget {
             ],
           ),
         ),
+        if (state.compareIds.isNotEmpty)
+          _CompareBar(
+            count: state.compareIds.length,
+            onOpen: state.compareIds.length < 2
+                ? null
+                : () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          ListingCompareScreen(listings: cubit.compareListings),
+                    ),
+                  ),
+            onClear: cubit.clearCompare,
+          ),
         Expanded(
           child: _ResultsGrid(
             viewMode: state.viewMode,
@@ -953,6 +1057,7 @@ class _BottomNav extends StatelessWidget {
   const _BottomNav({
     required this.onOpenWatched,
     required this.onOpenReservations,
+    required this.onOpenCategories,
     required this.onAddListing,
     required this.onOpenProfile,
     required this.onOpenChat,
@@ -960,6 +1065,7 @@ class _BottomNav extends StatelessWidget {
 
   final VoidCallback onOpenWatched;
   final VoidCallback onOpenReservations;
+  final VoidCallback onOpenCategories;
   final VoidCallback onAddListing;
   final VoidCallback onOpenProfile;
   final VoidCallback onOpenChat;
@@ -982,10 +1088,12 @@ class _BottomNav extends StatelessWidget {
           case 1:
             onOpenReservations();
           case 2:
-            onAddListing();
+            onOpenCategories();
           case 3:
-            onOpenChat();
+            onAddListing();
           case 4:
+            onOpenChat();
+          case 5:
             onOpenProfile();
         }
       },
@@ -997,6 +1105,10 @@ class _BottomNav extends StatelessWidget {
         BottomNavigationBarItem(
           icon: const Icon(Icons.event_available_outlined),
           label: l10n.sellNavReservations,
+        ),
+        BottomNavigationBarItem(
+          icon: const Icon(Icons.category_outlined),
+          label: l10n.sellNavCategories,
         ),
         BottomNavigationBarItem(
           icon: const Icon(Icons.add_circle_outline),
