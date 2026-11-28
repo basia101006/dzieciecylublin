@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../app/moderation/models/report_target_type.dart';
 import '../../../../../app/moderation/presentation/ui/report_dialog.dart';
+import '../../../../../app/session/presentation/cubit/session_cubit.dart';
 import '../../../../../core/di/injection.dart';
 import '../../../../../l10n/l10n.dart';
 import '../../../../../shared/error_messages.dart';
@@ -15,6 +16,7 @@ import '../../../../chat/presentation/cubit/listing_contact_cubit.dart';
 import '../../../../chat/presentation/ui/chat_screen.dart';
 import '../../../../profiles/presentation/cubit/profile_cubit.dart';
 import '../../../models/listing_model.dart';
+import '../../cubit/my_listings_cubit.dart';
 import '../listing_filter_labels.dart';
 import 'listing_photo_image.dart';
 
@@ -90,6 +92,8 @@ class ListingDetailsSheet extends StatelessWidget {
           create: (_) => getIt<ListingContactCubit>(),
         ),
         BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
+        BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
+        BlocProvider<MyListingsCubit>(create: (_) => getIt<MyListingsCubit>()),
       ],
       child: _ListingDetailsView(
         listing: listing,
@@ -287,6 +291,7 @@ class _ListingDetailsView extends StatelessWidget {
                     ],
                     const SizedBox(height: 20),
                     _LocationRow(listing: listing),
+                    _OwnerActions(listing: listing),
                   ],
                 ),
               ),
@@ -696,5 +701,93 @@ class _LocationRow extends StatelessWidget {
         ),
       ],
     );
+  }
+}
+
+/// Owner-only destructive action. Lives in the details sheet so the seller can
+/// remove a listing straight from the feed, not only from "My listings".
+class _OwnerActions extends StatelessWidget {
+  const _OwnerActions({required this.listing});
+
+  final ListingModel listing;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SessionCubit, SessionState>(
+      builder: (context, sessionState) {
+        final isOwner =
+            listing.sellerId.isNotEmpty &&
+            sessionState.userIdOrNull == listing.sellerId;
+        if (!isOwner) return const SizedBox.shrink();
+
+        return BlocBuilder<MyListingsCubit, MyListingsState>(
+          builder: (context, state) {
+            final l10n = context.l10n;
+
+            return Padding(
+              padding: const EdgeInsets.only(top: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  OutlinedButton.icon(
+                    key: const ValueKey('details-delete'),
+                    onPressed: state.isMutating
+                        ? null
+                        : () => _confirmDelete(context),
+                    icon: state.isMutating
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.delete_outline),
+                    label: Text(l10n.myListingsDelete),
+                  ),
+                  if (state.actionErrorKey != null) ...[
+                    const SizedBox(height: 10),
+                    SelectableText(
+                      messageForErrorKey(l10n, state.actionErrorKey),
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _confirmDelete(BuildContext context) async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.myListingsDeleteConfirmTitle),
+        content: Text(l10n.myListingsDeleteConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.myListingsDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final cubit = context.read<MyListingsCubit>();
+
+    await cubit.deleteListing(listing.id, photoUrls: listing.photoUrls);
+    if (!context.mounted || cubit.state.actionErrorKey != null) return;
+
+    navigator.pop();
+    messenger.showSnackBar(SnackBar(content: Text(l10n.myListingsDeleted)));
   }
 }
