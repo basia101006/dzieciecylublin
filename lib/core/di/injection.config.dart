@@ -92,6 +92,8 @@ import 'package:myapp/features/listings/data/datasources/listing_suggestion_data
     as _i144;
 import 'package:myapp/features/listings/data/datasources/listing_view_data_source.dart'
     as _i337;
+import 'package:myapp/features/listings/data/datasources/purchase_data_source.dart'
+    as _i979;
 import 'package:myapp/features/listings/data/datasources/saved_search_data_source.dart'
     as _i731;
 import 'package:myapp/features/listings/data/repositories/listing_engagement_repository.dart'
@@ -104,6 +106,8 @@ import 'package:myapp/features/listings/data/repositories/listing_suggestion_rep
     as _i348;
 import 'package:myapp/features/listings/data/repositories/listing_view_repository.dart'
     as _i953;
+import 'package:myapp/features/listings/data/repositories/purchase_repository.dart'
+    as _i942;
 import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart'
     as _i460;
 import 'package:myapp/features/listings/models/listing_mode.dart' as _i182;
@@ -115,6 +119,8 @@ import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.
     as _i172;
 import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart'
     as _i270;
+import 'package:myapp/features/listings/presentation/cubit/purchases_cubit.dart'
+    as _i516;
 import 'package:myapp/features/listings/presentation/cubit/saved_searches_cubit.dart'
     as _i11;
 import 'package:myapp/features/notifications/data/datasources/notification_data_source.dart'
@@ -200,6 +206,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i282.ListingEngagementDataSource>(
       () => appModule.listingEngagementDataSource,
+    );
+    gh.lazySingleton<_i979.PurchaseDataSource>(
+      () => appModule.purchaseDataSource,
     );
     gh.lazySingleton<_i731.SavedSearchDataSource>(
       () => appModule.savedSearchDataSource,
@@ -301,6 +310,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i504.SharedUserAppsRepository>(),
       ),
     );
+    gh.lazySingleton<_i942.PurchaseRepository>(
+      () => _i942.PurchaseRepositoryImpl(gh<_i979.PurchaseDataSource>()),
+    );
     gh.lazySingleton<_i413.ListingRepository>(
       () => _i413.ListingRepositoryImpl(gh<_i837.ListingDataSource>()),
     );
@@ -353,6 +365,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i165.ConnectivityCubit>(
       () => _i165.ConnectivityCubit(gh<_i220.ConnectivityRepository>()),
+    );
+    gh.factory<_i516.PurchasesCubit>(
+      () => _i516.PurchasesCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i942.PurchaseRepository>(),
+      ),
     );
     gh.lazySingleton<_i463.NotificationsCubit>(
       () => _i463.NotificationsCubit(

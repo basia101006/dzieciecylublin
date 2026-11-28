@@ -12,6 +12,7 @@ import '../../features/listings/data/datasources/listing_engagement_data_source.
 import '../../features/listings/data/datasources/listing_photo_data_source.dart';
 import '../../features/listings/data/datasources/listing_suggestion_data_source.dart';
 import '../../features/listings/data/datasources/listing_view_data_source.dart';
+import '../../features/listings/data/datasources/purchase_data_source.dart';
 import '../../features/listings/data/datasources/saved_search_data_source.dart';
 import '../../features/notifications/data/datasources/notification_data_source.dart';
 import '../../features/notifications/data/datasources/notification_preferences_data_source.dart';
@@ -102,6 +103,11 @@ abstract class AppModule {
       AppConfig.usesPreviewDataSources
       ? PreviewListingEngagementDataSource()
       : SupabaseListingEngagementDataSource(supabaseClient);
+
+  @lazySingleton
+  PurchaseDataSource get purchaseDataSource => AppConfig.usesPreviewDataSources
+      ? PreviewPurchaseDataSource()
+      : SupabasePurchaseDataSource(supabaseClient);
 
   @lazySingleton
   SavedSearchDataSource get savedSearchDataSource =>

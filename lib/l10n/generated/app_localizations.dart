@@ -722,6 +722,42 @@ abstract class AppLocalizations {
   /// **'To Twoje ogłoszenie — nie możesz kupić od siebie.'**
   String get errorListingContactOwnListing;
 
+  /// No description provided for @errorPurchaseSessionMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
+  String get errorPurchaseSessionMissing;
+
+  /// No description provided for @errorPurchaseOwnListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'To Twoje ogłoszenie.'**
+  String get errorPurchaseOwnListing;
+
+  /// No description provided for @errorPurchaseWantedListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'To ogłoszenie „Kupię” — użyj przycisku „Mam to”.'**
+  String get errorPurchaseWantedListing;
+
+  /// No description provided for @errorListingUnavailable.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ogłoszenie nie jest już dostępne.'**
+  String get errorListingUnavailable;
+
+  /// No description provided for @errorPurchaseNotFound.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono zakupu.'**
+  String get errorPurchaseNotFound;
+
+  /// No description provided for @errorListingNotFound.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono ogłoszenia.'**
+  String get errorListingNotFound;
+
   /// No description provided for @languageOptionSystem.
   ///
   /// In pl, this message translates to:
@@ -2599,6 +2635,78 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Pomoc'**
   String get profileHelp;
+
+  /// No description provided for @profilePurchases.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupione'**
+  String get profilePurchases;
+
+  /// No description provided for @purchasesTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupione przedmioty'**
+  String get purchasesTitle;
+
+  /// No description provided for @purchasesEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze kupionych rzeczy.'**
+  String get purchasesEmpty;
+
+  /// No description provided for @purchasesEmptyHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kupione przedmioty pojawią się tutaj po kliknięciu „Kup teraz”.'**
+  String get purchasesEmptyHint;
+
+  /// No description provided for @purchasesCancel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cofnij zakup'**
+  String get purchasesCancel;
+
+  /// No description provided for @purchasesCancelConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Cofnąć zakup?'**
+  String get purchasesCancelConfirmTitle;
+
+  /// No description provided for @purchasesCancelConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ogłoszenie wróci na stronę główną i będzie znów widoczne dla innych użytkowników.'**
+  String get purchasesCancelConfirmBody;
+
+  /// No description provided for @purchasesCancelled.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakup cofnięty. Ogłoszenie jest znów aktywne.'**
+  String get purchasesCancelled;
+
+  /// No description provided for @purchasesMarkReceived.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oznacz jako odebrane'**
+  String get purchasesMarkReceived;
+
+  /// No description provided for @purchasesReceived.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odebrane'**
+  String get purchasesReceived;
+
+  /// No description provided for @purchasesReceivedSuccess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oznaczono jako odebrane.'**
+  String get purchasesReceivedSuccess;
+
+  /// No description provided for @purchasesReceivedNotice.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odebrane przedmioty pozostają w historii.'**
+  String get purchasesReceivedNotice;
 
   /// No description provided for @profileTerms.
   ///

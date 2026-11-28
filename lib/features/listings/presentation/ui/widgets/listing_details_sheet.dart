@@ -17,6 +17,7 @@ import '../../../../chat/presentation/ui/chat_screen.dart';
 import '../../../../profiles/presentation/cubit/profile_cubit.dart';
 import '../../../models/listing_model.dart';
 import '../../cubit/my_listings_cubit.dart';
+import '../../cubit/purchases_cubit.dart';
 import '../listing_filter_labels.dart';
 import 'listing_photo_image.dart';
 
@@ -94,6 +95,7 @@ class ListingDetailsSheet extends StatelessWidget {
         BlocProvider<ProfileCubit>.value(value: getIt<ProfileCubit>()),
         BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
         BlocProvider<MyListingsCubit>(create: (_) => getIt<MyListingsCubit>()),
+        BlocProvider<PurchasesCubit>(create: (_) => getIt<PurchasesCubit>()),
       ],
       child: _ListingDetailsView(
         listing: listing,
@@ -373,15 +375,44 @@ class _ContactActionsState extends State<_ContactActions> {
   bool get _isReserved =>
       widget.reservationEndsAt?.isAfter(DateTime.now()) ?? false;
 
+  /// "Buy now" also records a purchase and hides the listing from the feed.
+  /// Give-away ("Interesuje mnie") and wanted ("Mam to") listings stay public.
+  bool get _shouldPurchase =>
+      widget.showPrice &&
+      widget.listing.pricePln > 0 &&
+      !widget.listing.isWanted &&
+      widget.listing.status == ListingStatus.active;
+
+  Future<void> _handlePrimary(
+    ListingContactCubit contactCubit,
+    ({String label, String message}) action,
+  ) async {
+    if (_shouldPurchase) {
+      final purchased = await context.read<PurchasesCubit>().purchaseListing(
+        widget.listing,
+      );
+      if (!mounted || !purchased) return;
+    }
+
+    await contactCubit.sendBuyNowMessage(
+      sellerId: widget.listing.sellerId,
+      listingId: widget.listing.id,
+      listingTitle: widget.listing.title,
+      message: action.message,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<ListingContactCubit>();
+    final purchaseState = context.watch<PurchasesCubit>().state;
 
     return BlocBuilder<ListingContactCubit, ListingContactState>(
       builder: (context, state) {
         final action = _isReserved ? null : _primaryAction(context);
         final endsAt = widget.reservationEndsAt;
+        final isBusy = state.isSending || purchaseState.isMutating;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -398,15 +429,10 @@ class _ContactActionsState extends State<_ContactActions> {
             if (action != null) ...[
               FilledButton.icon(
                 key: const ValueKey('details-reserve'),
-                onPressed: state.isSending
+                onPressed: isBusy
                     ? null
-                    : () => cubit.sendBuyNowMessage(
-                        sellerId: widget.listing.sellerId,
-                        listingId: widget.listing.id,
-                        listingTitle: widget.listing.title,
-                        message: action.message,
-                      ),
-                icon: state.isSending
+                    : () => _handlePrimary(cubit, action),
+                icon: isBusy
                     ? const SizedBox(
                         width: 18,
                         height: 18,
@@ -451,6 +477,13 @@ class _ContactActionsState extends State<_ContactActions> {
                 ],
               ],
             ),
+            if (purchaseState.actionErrorKey != null) ...[
+              const SizedBox(height: 10),
+              SelectableText(
+                messageForErrorKey(l10n, purchaseState.actionErrorKey),
+                style: const TextStyle(color: Colors.red),
+              ),
+            ],
             if (state.errorKey != null) ...[
               const SizedBox(height: 10),
               SelectableText(

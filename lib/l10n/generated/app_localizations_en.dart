@@ -360,6 +360,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is your own listing — you cannot buy from yourself.';
 
   @override
+  String get errorPurchaseSessionMissing =>
+      'No active session found. Please log in again.';
+
+  @override
+  String get errorPurchaseOwnListing => 'This is your own listing.';
+
+  @override
+  String get errorPurchaseWantedListing =>
+      'This is a “Wanted” listing — use “I have it”.';
+
+  @override
+  String get errorListingUnavailable => 'This listing is no longer available.';
+
+  @override
+  String get errorPurchaseNotFound => 'Purchase not found.';
+
+  @override
+  String get errorListingNotFound => 'Listing not found.';
+
+  @override
   String get languageOptionSystem => 'Automatic';
 
   @override
@@ -1339,6 +1359,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileHelp => 'Help';
+
+  @override
+  String get profilePurchases => 'Purchases';
+
+  @override
+  String get purchasesTitle => 'Purchased items';
+
+  @override
+  String get purchasesEmpty => 'You have not bought anything yet.';
+
+  @override
+  String get purchasesEmptyHint =>
+      'Purchased items appear here after you tap “Buy now”.';
+
+  @override
+  String get purchasesCancel => 'Cancel purchase';
+
+  @override
+  String get purchasesCancelConfirmTitle => 'Cancel purchase?';
+
+  @override
+  String get purchasesCancelConfirmBody =>
+      'The listing will return to the home feed and become visible to other users again.';
+
+  @override
+  String get purchasesCancelled =>
+      'Purchase cancelled. The listing is active again.';
+
+  @override
+  String get purchasesMarkReceived => 'Mark as received';
+
+  @override
+  String get purchasesReceived => 'Received';
+
+  @override
+  String get purchasesReceivedSuccess => 'Marked as received.';
+
+  @override
+  String get purchasesReceivedNotice => 'Received items stay in your history.';
 
   @override
   String get profileTerms => 'Terms';

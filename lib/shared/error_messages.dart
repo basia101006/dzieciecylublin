@@ -66,6 +66,30 @@ String mapErrorToKey(Object error) {
     return 'message_blocked_by_recipient';
   }
 
+  if (message.contains('purchase_not_authenticated')) {
+    return 'purchase_session_missing';
+  }
+
+  if (message.contains('purchase_own_listing')) {
+    return 'purchase_own_listing';
+  }
+
+  if (message.contains('purchase_wanted_listing')) {
+    return 'purchase_wanted_listing';
+  }
+
+  if (message.contains('listing_unavailable')) {
+    return 'listing_unavailable';
+  }
+
+  if (message.contains('purchase_not_found')) {
+    return 'purchase_not_found';
+  }
+
+  if (message.contains('listing_not_found')) {
+    return 'listing_not_found';
+  }
+
   if (message.contains('delete_account_setup_required')) {
     return 'delete_account_setup_required';
   }
@@ -125,6 +149,12 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'chat_attachment_upload_failed' => l10n.chatAttachmentUploadFailed,
     'listing_contact_session_missing' => l10n.errorListingContactSessionMissing,
     'listing_contact_own_listing' => l10n.errorListingContactOwnListing,
+    'purchase_session_missing' => l10n.errorPurchaseSessionMissing,
+    'purchase_own_listing' => l10n.errorPurchaseOwnListing,
+    'purchase_wanted_listing' => l10n.errorPurchaseWantedListing,
+    'listing_unavailable' => l10n.errorListingUnavailable,
+    'purchase_not_found' => l10n.errorPurchaseNotFound,
+    'listing_not_found' => l10n.errorListingNotFound,
     'listing_form_title_required' => l10n.listingFormErrorTitleRequired,
     'listing_form_category_required' => l10n.listingFormErrorCategoryRequired,
     'listing_form_condition_required' => l10n.listingFormErrorConditionRequired,

@@ -361,6 +361,26 @@ class AppLocalizationsPl extends AppLocalizations {
       'To Twoje ogłoszenie — nie możesz kupić od siebie.';
 
   @override
+  String get errorPurchaseSessionMissing =>
+      'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.';
+
+  @override
+  String get errorPurchaseOwnListing => 'To Twoje ogłoszenie.';
+
+  @override
+  String get errorPurchaseWantedListing =>
+      'To ogłoszenie „Kupię” — użyj przycisku „Mam to”.';
+
+  @override
+  String get errorListingUnavailable => 'Ogłoszenie nie jest już dostępne.';
+
+  @override
+  String get errorPurchaseNotFound => 'Nie znaleziono zakupu.';
+
+  @override
+  String get errorListingNotFound => 'Nie znaleziono ogłoszenia.';
+
+  @override
   String get languageOptionSystem => 'Automatyczny';
 
   @override
@@ -1343,6 +1363,46 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profileHelp => 'Pomoc';
+
+  @override
+  String get profilePurchases => 'Kupione';
+
+  @override
+  String get purchasesTitle => 'Kupione przedmioty';
+
+  @override
+  String get purchasesEmpty => 'Nie masz jeszcze kupionych rzeczy.';
+
+  @override
+  String get purchasesEmptyHint =>
+      'Kupione przedmioty pojawią się tutaj po kliknięciu „Kup teraz”.';
+
+  @override
+  String get purchasesCancel => 'Cofnij zakup';
+
+  @override
+  String get purchasesCancelConfirmTitle => 'Cofnąć zakup?';
+
+  @override
+  String get purchasesCancelConfirmBody =>
+      'Ogłoszenie wróci na stronę główną i będzie znów widoczne dla innych użytkowników.';
+
+  @override
+  String get purchasesCancelled =>
+      'Zakup cofnięty. Ogłoszenie jest znów aktywne.';
+
+  @override
+  String get purchasesMarkReceived => 'Oznacz jako odebrane';
+
+  @override
+  String get purchasesReceived => 'Odebrane';
+
+  @override
+  String get purchasesReceivedSuccess => 'Oznaczono jako odebrane.';
+
+  @override
+  String get purchasesReceivedNotice =>
+      'Odebrane przedmioty pozostają w historii.';
 
   @override
   String get profileTerms => 'Regulamin';
