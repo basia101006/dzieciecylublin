@@ -13,6 +13,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../../auth/presentation/ui/register_screen.dart';
+import '../../../listings/presentation/ui/purchases_screen.dart';
 import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
 import 'edit_profile_screen.dart';
@@ -410,6 +411,17 @@ class _ProfileMenuCard extends StatelessWidget {
                 ),
               ),
             ),
+          _ProfileMenuTile(
+            key: const ValueKey('profile-purchases'),
+            icon: Icons.shopping_bag_outlined,
+            label: l10n.profilePurchases,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const PurchasesScreen(),
+              ),
+            ),
+          ),
           _ProfileMenuTile(
             key: const ValueKey('profile-settings'),
             icon: Icons.settings_outlined,
