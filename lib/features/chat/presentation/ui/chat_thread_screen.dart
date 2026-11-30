@@ -201,40 +201,25 @@ class _ThreadActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    // Threads opened from a notification carry no peer id, so the blocking
+    // cubit is not provided. Read it only when the peer is known instead of
+    // crashing the whole app bar.
+    if (peerId.isEmpty) {
+      return _ThreadMenu(
+        conversation: conversation,
+        peerId: peerId,
+        isBlocked: false,
+        onSelected: (action) => _handle(context, action),
+      );
+    }
 
     return BlocBuilder<BlockedUserCubit, BlockedUserState>(
-      builder: (context, state) {
-        return PopupMenuButton<String>(
-          key: const ValueKey('chat-actions'),
-          tooltip: l10n.chatThreadActionsTooltip,
-          onSelected: (action) => _handle(context, action),
-          itemBuilder: (context) => [
-            if (peerId.isNotEmpty) ...[
-              PopupMenuItem(
-                value: 'report',
-                key: ValueKey('chat-report-$peerId'),
-                child: Text(l10n.chatReportPeerAction),
-              ),
-              PopupMenuItem(
-                value: 'block',
-                key: ValueKey('chat-block-$peerId'),
-                child: Text(
-                  state.isBlocked
-                      ? l10n.chatUnblockPeerAction
-                      : l10n.chatBlockPeerAction,
-                ),
-              ),
-              const PopupMenuDivider(),
-            ],
-            PopupMenuItem(
-              value: 'delete',
-              key: ValueKey('chat-delete-${conversation.id}'),
-              child: Text(l10n.chatDeleteConversationAction),
-            ),
-          ],
-        );
-      },
+      builder: (context, state) => _ThreadMenu(
+        conversation: conversation,
+        peerId: peerId,
+        isBlocked: state.isBlocked,
+        onSelected: (action) => _handle(context, action),
+      ),
     );
   }
 
@@ -315,6 +300,55 @@ class _ThreadActions extends StatelessWidget {
       ),
     );
     return result ?? false;
+  }
+}
+
+class _ThreadMenu extends StatelessWidget {
+  const _ThreadMenu({
+    required this.conversation,
+    required this.peerId,
+    required this.isBlocked,
+    required this.onSelected,
+  });
+
+  final ConversationModel conversation;
+  final String peerId;
+  final bool isBlocked;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return PopupMenuButton<String>(
+      key: const ValueKey('chat-actions'),
+      tooltip: l10n.chatThreadActionsTooltip,
+      onSelected: onSelected,
+      itemBuilder: (context) => [
+        if (peerId.isNotEmpty) ...[
+          PopupMenuItem(
+            value: 'report',
+            key: ValueKey('chat-report-$peerId'),
+            child: Text(l10n.chatReportPeerAction),
+          ),
+          PopupMenuItem(
+            value: 'block',
+            key: ValueKey('chat-block-$peerId'),
+            child: Text(
+              isBlocked
+                  ? l10n.chatUnblockPeerAction
+                  : l10n.chatBlockPeerAction,
+            ),
+          ),
+          const PopupMenuDivider(),
+        ],
+        PopupMenuItem(
+          value: 'delete',
+          key: ValueKey('chat-delete-${conversation.id}'),
+          child: Text(l10n.chatDeleteConversationAction),
+        ),
+      ],
+    );
   }
 }
 
