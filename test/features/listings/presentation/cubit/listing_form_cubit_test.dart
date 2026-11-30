@@ -9,6 +9,7 @@ import 'package:myapp/app/session/models/user_session_model.dart';
 import 'package:myapp/features/listings/data/repositories/listing_photo_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_repository.dart';
 import 'package:myapp/features/listings/data/repositories/listing_suggestion_repository.dart';
+import 'package:myapp/features/listings/data/repositories/offer_repository.dart';
 import 'package:myapp/features/listings/models/listing_draft.dart';
 import 'package:myapp/features/listings/models/listing_mode.dart';
 import 'package:myapp/features/listings/models/listing_model.dart';
@@ -24,6 +25,8 @@ class _MockListingPhotoRepository extends Mock
 
 class _MockListingSuggestionRepository extends Mock
     implements ListingSuggestionRepository {}
+
+class _MockOfferRepository extends Mock implements OfferRepository {}
 
 const _authenticatedStatus = SessionStatusModel.authenticated(
   session: UserSessionModel(
@@ -52,6 +55,7 @@ void main() {
   late ListingRepository listingRepository;
   late ListingPhotoRepository photoRepository;
   late ListingSuggestionRepository suggestionRepository;
+  late OfferRepository offerRepository;
 
   setUpAll(() {
     registerFallbackValue(ListingMode.sell);
@@ -76,6 +80,7 @@ void main() {
     listingRepository = _MockListingRepository();
     photoRepository = _MockListingPhotoRepository();
     suggestionRepository = _MockListingSuggestionRepository();
+    offerRepository = _MockOfferRepository();
 
     when(() => sessionRepository.current).thenReturn(_authenticatedStatus);
     when(
@@ -92,6 +97,7 @@ void main() {
     listingRepository,
     photoRepository,
     suggestionRepository,
+    offerRepository,
   );
 
   void fillRequiredFields(ListingFormCubit cubit) {
@@ -275,6 +281,95 @@ void main() {
                 as ListingDraft;
         expect(draft.pricePln, 0);
         expect(draft.isWanted, isTrue);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'initializeOffer opens the form in offer mode',
+      build: buildCubit,
+      act: (cubit) => cubit.initializeOffer(
+        wantedListingId: 'wanted-1',
+        buyerId: 'buyer-1',
+      ),
+      verify: (cubit) {
+        expect(cubit.state.isOffer, isTrue);
+        expect(cubit.state.isEditing, isFalse);
+        expect(cubit.state.mode, ListingMode.sell);
+        expect(cubit.state.title, isEmpty);
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save sends an offer instead of creating a listing',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => offerRepository.createOffer(
+            buyerId: any(named: 'buyerId'),
+            wantedListingId: any(named: 'wantedListingId'),
+            draft: any(named: 'draft'),
+          ),
+        ).thenAnswer((_) async {});
+      },
+      act: (cubit) async {
+        cubit.initializeOffer(
+          wantedListingId: 'wanted-1',
+          buyerId: 'buyer-1',
+        );
+        fillRequiredFields(cubit);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isTrue);
+        expect(cubit.state.errorKey, isNull);
+        final draft =
+            verify(
+                  () => offerRepository.createOffer(
+                    buyerId: 'buyer-1',
+                    wantedListingId: 'wanted-1',
+                    draft: captureAny(named: 'draft'),
+                  ),
+                ).captured.single
+                as ListingDraft;
+        expect(draft.pricePln, 250);
+        expect(draft.title, 'Wózek dziecięcy');
+        verifyNever(() => listingRepository.createListing(any(), any()));
+      },
+    );
+
+    blocTest<ListingFormCubit, ListingFormState>(
+      'save cleans up offer photos when sending fails',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => photoRepository.uploadPhotos(
+            userId: any(named: 'userId'),
+            photos: any(named: 'photos'),
+          ),
+        ).thenAnswer((_) async => const ['https://cdn/new.jpg']);
+        when(
+          () => offerRepository.createOffer(
+            buyerId: any(named: 'buyerId'),
+            wantedListingId: any(named: 'wantedListingId'),
+            draft: any(named: 'draft'),
+          ),
+        ).thenAnswer((_) async => throw Exception('network failed'));
+      },
+      act: (cubit) async {
+        cubit.initializeOffer(
+          wantedListingId: 'wanted-1',
+          buyerId: 'buyer-1',
+        );
+        fillRequiredFields(cubit);
+        cubit.addPhotos([Uint8List.fromList([1, 2, 3])]);
+        await cubit.save();
+      },
+      verify: (cubit) {
+        expect(cubit.state.isSaved, isFalse);
+        expect(cubit.state.errorKey, 'network_error');
+        verify(
+          () => photoRepository.deletePhotos(const ['https://cdn/new.jpg']),
+        ).called(1);
       },
     );
 
