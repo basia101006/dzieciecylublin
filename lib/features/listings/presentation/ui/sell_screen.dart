@@ -755,11 +755,11 @@ class _ResultsArea extends StatelessWidget {
         reservationEndsAt: reservationEndsAt,
         canReserve: listing.status == ListingStatus.active &&
             !listing.isWanted &&
-            !isGuest &&
             !isOwn &&
             reservationEndsAt == null &&
             !hasPendingReservation,
         hasPendingReservation: hasPendingReservation,
+        isGuest: isGuest,
         onOpen: () {
           unawaited(cubit.markViewed(listing.id));
           showListingDetailsSheet(

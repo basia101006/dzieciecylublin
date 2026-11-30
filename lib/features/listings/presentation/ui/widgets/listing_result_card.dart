@@ -16,6 +16,7 @@ class ListingCardActions {
     required this.reservationEndsAt,
     required this.canReserve,
     required this.hasPendingReservation,
+    required this.isGuest,
     required this.onOpen,
     required this.onToggleWatched,
     required this.onReserve,
@@ -37,6 +38,9 @@ class ListingCardActions {
   /// else; own and wanted listings hide the badge entirely.
   final bool canReserve;
   final bool hasPendingReservation;
+
+  /// Guests see the reserve badge but cannot press it.
+  final bool isGuest;
   final VoidCallback onOpen;
   final VoidCallback onToggleWatched;
   final VoidCallback onReserve;
@@ -452,6 +456,20 @@ class _ReserveBadgeState extends State<_ReserveBadge> {
 
     if (!isAccepted) {
       if (!widget.actions.canReserve) return const SizedBox.shrink();
+      if (widget.actions.isGuest) {
+        return _RoundOverlayButton(
+          tooltip: l10n.sellReserveTooltip,
+          onTap: null,
+          child: Text(
+            'R',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+              color: Colors.grey.shade400,
+            ),
+          ),
+        );
+      }
       return _RoundOverlayButton(
         tooltip: l10n.sellReserveTooltip,
         onTap: widget.actions.onReserve,
@@ -537,7 +555,7 @@ class _RoundOverlayButton extends StatelessWidget {
   });
 
   final String tooltip;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget child;
 
   @override

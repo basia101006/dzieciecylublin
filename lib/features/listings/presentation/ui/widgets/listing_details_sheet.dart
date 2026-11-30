@@ -9,7 +9,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../../app/moderation/models/report_target_type.dart';
 import '../../../../../app/moderation/presentation/ui/report_dialog.dart';
 import '../../../../../app/session/presentation/cubit/session_cubit.dart';
-import '../../../../../app/session/presentation/ui/account_registration_action.dart';
 import '../../../../../core/di/injection.dart';
 import '../../../../../l10n/l10n.dart';
 import '../../../../../shared/error_messages.dart';
@@ -332,41 +331,6 @@ class _ListingDetailsView extends StatelessWidget {
   }
 }
 
-class _GuestAccountNotice extends StatelessWidget {
-  const _GuestAccountNotice();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.blue.shade50,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.guestActionRequiresAccount,
-            style: const TextStyle(fontSize: 13, color: Colors.black87),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerRight,
-            child: FilledButton(
-              key: const ValueKey('details-guest-register'),
-              onPressed: () => openAccountRegistration(context),
-              child: Text(l10n.createAccountButtonLabel),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _ContactActions extends StatefulWidget {
   const _ContactActions({
     required this.listing,
@@ -479,12 +443,8 @@ class _ContactActionsState extends State<_ContactActions> {
     final l10n = context.l10n;
     final cubit = context.read<ListingContactCubit>();
     final purchaseState = context.watch<PurchasesCubit>().state;
-
-    // Guests can browse, but buying and contacting sellers needs a real
-    // account so the other side always has a reachable person.
-    if (context.watch<SessionCubit>().state.isAnonymousUser) {
-      return const _GuestAccountNotice();
-    }
+    // Guests see the same actions but they stay disabled.
+    final isGuest = context.watch<SessionCubit>().state.isAnonymousUser;
 
     return BlocBuilder<ListingContactCubit, ListingContactState>(
       builder: (context, state) {
@@ -515,7 +475,7 @@ class _ContactActionsState extends State<_ContactActions> {
             if (action != null) ...[
               FilledButton.icon(
                 key: const ValueKey('details-reserve'),
-                onPressed: isBusy
+                onPressed: (isBusy || isGuest)
                     ? null
                     : () => _handlePrimary(cubit, action),
                 icon: isBusy
@@ -535,28 +495,34 @@ class _ContactActionsState extends State<_ContactActions> {
               children: [
                 OutlinedButton.icon(
                   key: const ValueKey('details-chat'),
-                  onPressed: () {
-                    final navigator = Navigator.of(context);
-                    navigator.pop();
-                    navigator.push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ChatScreen(),
-                      ),
-                    );
-                  },
+                  onPressed: isGuest
+                      ? null
+                      : () {
+                          final navigator = Navigator.of(context);
+                          navigator.pop();
+                          navigator.push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const ChatScreen(),
+                            ),
+                          );
+                        },
                   icon: const Icon(Icons.chat_outlined),
                   label: Text(l10n.listingContactChatButton),
                 ),
                 if (widget.listing.phone.trim().isNotEmpty) ...[
                   OutlinedButton.icon(
                     key: const ValueKey('details-call'),
-                    onPressed: () => _launchPhone(widget.listing.phone),
+                    onPressed: isGuest
+                        ? null
+                        : () => _launchPhone(widget.listing.phone),
                     icon: const Icon(Icons.call_outlined),
                     label: Text(l10n.listingContactCallButton),
                   ),
                   OutlinedButton.icon(
                     key: const ValueKey('details-sms'),
-                    onPressed: () => _launchSms(widget.listing.phone),
+                    onPressed: isGuest
+                        ? null
+                        : () => _launchSms(widget.listing.phone),
                     icon: const Icon(Icons.sms_outlined),
                     label: Text(l10n.listingContactSmsButton),
                   ),

@@ -6,7 +6,6 @@ import '../../../../app/moderation/models/report_target_type.dart';
 import '../../../../app/moderation/presentation/cubit/blocked_user_cubit.dart';
 import '../../../../app/moderation/presentation/ui/report_dialog.dart';
 import '../../../../app/session/presentation/cubit/session_cubit.dart';
-import '../../../../app/session/presentation/ui/account_registration_action.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
@@ -424,40 +423,6 @@ class _MessageBubble extends StatelessWidget {
   }
 }
 
-class _GuestComposer extends StatelessWidget {
-  const _GuestComposer();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return Container(
-      key: const ValueKey('chat-guest-blocked'),
-      color: Colors.white,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            l10n.guestActionRequiresAccount,
-            style: const TextStyle(fontSize: 13, color: Colors.black87),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerRight,
-            child: FilledButton(
-              key: const ValueKey('chat-guest-register'),
-              onPressed: () => openAccountRegistration(context),
-              child: Text(l10n.createAccountButtonLabel),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _MessageComposer extends StatefulWidget {
   const _MessageComposer({
     required this.isGuest,
@@ -498,8 +463,6 @@ class _MessageComposerState extends State<_MessageComposer> {
     final l10n = context.l10n;
     final errorKey = widget.sendErrorKey;
 
-    if (widget.isGuest) return const _GuestComposer();
-
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
@@ -525,14 +488,16 @@ class _MessageComposerState extends State<_MessageComposer> {
               IconButton(
                 key: const ValueKey('chat-attach'),
                 tooltip: l10n.chatAttachPhotoTooltip,
-                onPressed: widget.isSending ? null : widget.onPickPhoto,
+                onPressed: (widget.isSending || widget.isGuest)
+                    ? null
+                    : widget.onPickPhoto,
                 icon: const Icon(Icons.add_photo_alternate_outlined),
               ),
               Expanded(
                 child: TextField(
                   key: const ValueKey('chat-input'),
                   controller: _controller,
-                  enabled: !widget.isSending,
+                  enabled: !widget.isSending && !widget.isGuest,
                   minLines: 1,
                   maxLines: 4,
                   textCapitalization: TextCapitalization.sentences,
@@ -556,7 +521,9 @@ class _MessageComposerState extends State<_MessageComposer> {
                 valueListenable: _controller,
                 builder: (context, value, _) {
                   final canSend =
-                      value.text.trim().isNotEmpty && !widget.isSending;
+                      !widget.isGuest &&
+                      value.text.trim().isNotEmpty &&
+                      !widget.isSending;
                   return IconButton.filled(
                     key: const ValueKey('chat-send'),
                     tooltip: l10n.chatSendTooltip,
