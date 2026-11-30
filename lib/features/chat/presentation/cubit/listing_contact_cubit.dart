@@ -37,9 +37,14 @@ class ListingContactCubit extends Cubit<ListingContactState> {
   }) async {
     if (state.isSending) return;
 
-    final userId = _sessionRepository.current.sessionOrNull?.userId;
+    final session = _sessionRepository.current.sessionOrNull;
+    final userId = session?.userId;
     if (userId == null) {
       emit(state.copyWith(errorKey: 'listing_contact_session_missing'));
+      return;
+    }
+    if (session?.isAnonymous ?? false) {
+      emit(state.copyWith(errorKey: 'guest_action_requires_account'));
       return;
     }
 

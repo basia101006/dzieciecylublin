@@ -5,6 +5,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../../../app/moderation/models/report_target_type.dart';
 import '../../../../app/moderation/presentation/cubit/blocked_user_cubit.dart';
 import '../../../../app/moderation/presentation/ui/report_dialog.dart';
+import '../../../../app/session/presentation/cubit/session_cubit.dart';
+import '../../../../app/session/presentation/ui/account_registration_action.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
@@ -31,6 +33,7 @@ class ChatThreadScreen extends StatelessWidget {
 
     return MultiBlocProvider(
       providers: [
+        BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
         BlocProvider<ChatThreadCubit>(
           create: (_) => getIt<ChatThreadCubit>(param1: conversation.id),
         ),
@@ -56,6 +59,7 @@ class _ChatThreadView extends StatelessWidget {
     final peerName = conversation.peerName.trim().isEmpty
         ? l10n.chatSellerFallbackName
         : conversation.peerName;
+    final isGuest = context.watch<SessionCubit>().state.isAnonymousUser;
 
     return BlocListener<ChatThreadCubit, ChatThreadState>(
       listenWhen: (previous, current) => current.deleted && !previous.deleted,
@@ -152,6 +156,7 @@ class _ChatThreadView extends StatelessWidget {
                     previous.isSending != current.isSending ||
                     previous.sendErrorKey != current.sendErrorKey,
                 builder: (context, state) => _MessageComposer(
+                  isGuest: isGuest,
                   isSending: state.isSending,
                   sendErrorKey: state.sendErrorKey,
                   onSend: (text) =>
@@ -419,14 +424,50 @@ class _MessageBubble extends StatelessWidget {
   }
 }
 
+class _GuestComposer extends StatelessWidget {
+  const _GuestComposer();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Container(
+      key: const ValueKey('chat-guest-blocked'),
+      color: Colors.white,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.guestActionRequiresAccount,
+            style: const TextStyle(fontSize: 13, color: Colors.black87),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              key: const ValueKey('chat-guest-register'),
+              onPressed: () => openAccountRegistration(context),
+              child: Text(l10n.createAccountButtonLabel),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _MessageComposer extends StatefulWidget {
   const _MessageComposer({
+    required this.isGuest,
     required this.isSending,
     required this.sendErrorKey,
     required this.onSend,
     required this.onPickPhoto,
   });
 
+  final bool isGuest;
   final bool isSending;
   final String? sendErrorKey;
   final Future<bool> Function(String text) onSend;
@@ -456,6 +497,8 @@ class _MessageComposerState extends State<_MessageComposer> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final errorKey = widget.sendErrorKey;
+
+    if (widget.isGuest) return const _GuestComposer();
 
     return Container(
       color: Colors.white,

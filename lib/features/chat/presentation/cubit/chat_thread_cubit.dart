@@ -51,6 +51,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
   StreamSubscription<SessionStatusModel>? _sessionSubscription;
   StreamSubscription<List<ChatMessageModel>>? _messagesSubscription;
   String? _userId;
+  bool _isAnonymous = false;
 
   void _onSessionChanged(SessionStatusModel status) {
     if (status.isLoading) {
@@ -59,6 +60,7 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     }
 
     final userId = status.sessionOrNull?.userId;
+    _isAnonymous = status.sessionOrNull?.isAnonymous ?? false;
     if (userId == _userId && _messagesSubscription != null) return;
 
     _userId = userId;
@@ -127,6 +129,10 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
       emit(state.copyWith(sendErrorKey: 'chat_thread_session_missing'));
       return false;
     }
+    if (_isAnonymous) {
+      emit(state.copyWith(sendErrorKey: 'guest_action_requires_account'));
+      return false;
+    }
 
     emit(state.copyWith(isSending: true, sendErrorKey: null));
     try {
@@ -158,6 +164,10 @@ class ChatThreadCubit extends Cubit<ChatThreadState> {
     final userId = _userId;
     if (userId == null) {
       emit(state.copyWith(sendErrorKey: 'chat_thread_session_missing'));
+      return false;
+    }
+    if (_isAnonymous) {
+      emit(state.copyWith(sendErrorKey: 'guest_action_requires_account'));
       return false;
     }
 
