@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../../app/moderation/models/report_target_type.dart';
 import '../../../../../app/moderation/presentation/ui/report_dialog.dart';
 import '../../../../../app/session/presentation/cubit/session_cubit.dart';
+import '../../../../../app/session/presentation/ui/account_registration_action.dart';
 import '../../../../../core/di/injection.dart';
 import '../../../../../l10n/l10n.dart';
 import '../../../../../shared/error_messages.dart';
@@ -29,6 +30,7 @@ Future<void> showListingDetailsSheet(
   ListingModel listing, {
   bool showPrice = true,
   DateTime? reservationEndsAt,
+  bool hasPendingReservation = false,
   bool? isWatched,
   VoidCallback? onToggleWatched,
   bool? isCompared,
@@ -46,6 +48,7 @@ Future<void> showListingDetailsSheet(
       listing: listing,
       showPrice: showPrice,
       reservationEndsAt: reservationEndsAt,
+      hasPendingReservation: hasPendingReservation,
       isWatched: isWatched,
       onToggleWatched: onToggleWatched,
       isCompared: isCompared,
@@ -61,6 +64,7 @@ class ListingDetailsSheet extends StatelessWidget {
     this.showPrice = true,
     this.isFullScreen = false,
     this.reservationEndsAt,
+    this.hasPendingReservation = false,
     this.isWatched,
     this.onToggleWatched,
     this.isCompared,
@@ -78,6 +82,10 @@ class ListingDetailsSheet extends StatelessWidget {
   /// Set while the current user holds an active reservation. The primary
   /// buy/give action stays hidden until this moment passes.
   final DateTime? reservationEndsAt;
+
+  /// Set while the current user's request waits for the seller. The primary
+  /// buy/give action is hidden to avoid acting on a listing being requested.
+  final bool hasPendingReservation;
 
   /// Watch state is only available where the caller owns the search state
   /// (the feed). Deep links open the sheet without these callbacks.
@@ -103,6 +111,7 @@ class ListingDetailsSheet extends StatelessWidget {
         showPrice: showPrice,
         isFullScreen: isFullScreen,
         reservationEndsAt: reservationEndsAt,
+        hasPendingReservation: hasPendingReservation,
         isWatched: isWatched,
         onToggleWatched: onToggleWatched,
         isCompared: isCompared,
@@ -118,6 +127,7 @@ class _ListingDetailsView extends StatelessWidget {
     required this.showPrice,
     required this.isFullScreen,
     required this.reservationEndsAt,
+    required this.hasPendingReservation,
     required this.isWatched,
     required this.onToggleWatched,
     required this.isCompared,
@@ -128,6 +138,7 @@ class _ListingDetailsView extends StatelessWidget {
   final bool showPrice;
   final bool isFullScreen;
   final DateTime? reservationEndsAt;
+  final bool hasPendingReservation;
   final bool? isWatched;
   final VoidCallback? onToggleWatched;
   final bool? isCompared;
@@ -252,6 +263,7 @@ class _ListingDetailsView extends StatelessWidget {
                       listing: listing,
                       showPrice: showPrice,
                       reservationEndsAt: reservationEndsAt,
+                      hasPendingReservation: hasPendingReservation,
                     ),
                     if (listing.description.trim().isNotEmpty) ...[
                       const SizedBox(height: 20),
@@ -320,16 +332,53 @@ class _ListingDetailsView extends StatelessWidget {
   }
 }
 
+class _GuestAccountNotice extends StatelessWidget {
+  const _GuestAccountNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade50,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.guestActionRequiresAccount,
+            style: const TextStyle(fontSize: 13, color: Colors.black87),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              key: const ValueKey('details-guest-register'),
+              onPressed: () => openAccountRegistration(context),
+              child: Text(l10n.createAccountButtonLabel),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ContactActions extends StatefulWidget {
   const _ContactActions({
     required this.listing,
     required this.showPrice,
     required this.reservationEndsAt,
+    required this.hasPendingReservation,
   });
 
   final ListingModel listing;
   final bool showPrice;
   final DateTime? reservationEndsAt;
+  final bool hasPendingReservation;
 
   @override
   State<_ContactActions> createState() => _ContactActionsState();
@@ -375,6 +424,9 @@ class _ContactActionsState extends State<_ContactActions> {
 
   bool get _isReserved =>
       widget.reservationEndsAt?.isAfter(DateTime.now()) ?? false;
+
+  bool get _hasPendingRequest =>
+      widget.hasPendingReservation && !_isReserved;
 
   /// "Buy now" also records a purchase and hides the listing from the feed.
   /// Give-away ("Interesuje mnie") and wanted ("Mam to") listings stay public.
@@ -428,16 +480,30 @@ class _ContactActionsState extends State<_ContactActions> {
     final cubit = context.read<ListingContactCubit>();
     final purchaseState = context.watch<PurchasesCubit>().state;
 
+    // Guests can browse, but buying and contacting sellers needs a real
+    // account so the other side always has a reachable person.
+    if (context.watch<SessionCubit>().state.isAnonymousUser) {
+      return const _GuestAccountNotice();
+    }
+
     return BlocBuilder<ListingContactCubit, ListingContactState>(
       builder: (context, state) {
-        final action = _isReserved ? null : _primaryAction(context);
+        final action = (_isReserved || _hasPendingRequest)
+            ? null
+            : _primaryAction(context);
         final endsAt = widget.reservationEndsAt;
         final isBusy = state.isSending || purchaseState.isMutating;
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_isReserved && endsAt != null) ...[
+            if (_hasPendingRequest) ...[
+              Text(
+                l10n.listingReservationPendingNotice,
+                style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
+              ),
+              const SizedBox(height: 10),
+            ] else if (_isReserved && endsAt != null) ...[
               Text(
                 l10n.listingReservationActiveNotice(
                   DateFormat.Hm().format(endsAt),

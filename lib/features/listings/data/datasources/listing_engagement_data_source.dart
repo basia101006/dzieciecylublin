@@ -4,18 +4,24 @@ import 'package:flutter/foundation.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Raw transport access to buyer reservations and the per-user watchlist.
-/// Preview mode keeps the same row shapes in memory so the UI works without a
-/// backend.
+/// Raw transport access to buyer reservations, seller requests and the
+/// per-user watchlist. Preview mode keeps the same row shapes in memory so the
+/// UI works without a backend.
 abstract class ListingEngagementDataSource {
   Stream<List<Map<String, dynamic>>> watchReservations(String userId);
 
+  Stream<List<Map<String, dynamic>>> watchReservationsForSeller(String sellerId);
+
   Stream<List<Map<String, dynamic>>> watchWatches(String userId);
 
-  Future<void> reserve({
+  Future<void> requestReservation({
     required String listingId,
     required String userId,
-    required DateTime reservedUntil,
+  });
+
+  Future<void> respondReservation({
+    required String reservationId,
+    required String status,
   });
 
   Future<void> cancelReservation({
@@ -41,11 +47,11 @@ class SupabaseListingEngagementDataSource
 
   @override
   Stream<List<Map<String, dynamic>>> watchReservations(String userId) {
-    debugPrint('ℹ️ [ListingEngagementDataSource] watchReservations $userId');
+    debugPrint('[ListingEngagementDataSource] watchReservations $userId');
     unawaited(_expireReservations());
     return _supabaseClient
         .from(_reservationsTable)
-        .stream(primaryKey: ['listing_id'])
+        .stream(primaryKey: ['id'])
         .eq('reserver_id', userId)
         .map(
           (rows) => rows.map(Map<String, dynamic>.from).toList(growable: false),
@@ -53,8 +59,25 @@ class SupabaseListingEngagementDataSource
   }
 
   @override
+  Stream<List<Map<String, dynamic>>> watchReservationsForSeller(
+    String sellerId,
+  ) {
+    debugPrint(
+      '[ListingEngagementDataSource] watchReservationsForSeller $sellerId',
+    );
+    unawaited(_expireReservations());
+    return _supabaseClient
+        .from(_reservationsTable)
+        .stream(primaryKey: ['id'])
+        .eq('seller_id', sellerId)
+        .map(
+          (rows) => rows.map(Map<String, dynamic>.from).toList(growable: false),
+        );
+  }
+
+  @override
   Stream<List<Map<String, dynamic>>> watchWatches(String userId) {
-    debugPrint('ℹ️ [ListingEngagementDataSource] watchWatches $userId');
+    debugPrint('[ListingEngagementDataSource] watchWatches $userId');
     return _supabaseClient
         .from(_watchesTable)
         .stream(primaryKey: ['user_id', 'listing_id'])
@@ -65,19 +88,37 @@ class SupabaseListingEngagementDataSource
   }
 
   @override
-  Future<void> reserve({
+  Future<void> requestReservation({
     required String listingId,
     required String userId,
-    required DateTime reservedUntil,
   }) async {
     try {
-      await _supabaseClient.from(_reservationsTable).upsert({
-        'listing_id': listingId,
-        'reserver_id': userId,
-        'reserved_until': reservedUntil.toUtc().toIso8601String(),
-      });
+      await _supabaseClient.rpc(
+        'dzieciecylublin__request_reservation',
+        params: {'p_listing_id': listingId},
+      );
     } catch (error) {
-      debugPrint('❌ [ListingEngagementDataSource] reserve error: $error');
+      debugPrint(
+        '[ListingEngagementDataSource] requestReservation error: $error',
+      );
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> respondReservation({
+    required String reservationId,
+    required String status,
+  }) async {
+    try {
+      await _supabaseClient.rpc(
+        'dzieciecylublin__respond_reservation',
+        params: {'p_reservation_id': reservationId, 'p_status': status},
+      );
+    } catch (error) {
+      debugPrint(
+        '[ListingEngagementDataSource] respondReservation error: $error',
+      );
       rethrow;
     }
   }
@@ -95,7 +136,7 @@ class SupabaseListingEngagementDataSource
           .eq('reserver_id', userId);
     } catch (error) {
       debugPrint(
-        '❌ [ListingEngagementDataSource] cancelReservation error: $error',
+        '[ListingEngagementDataSource] cancelReservation error: $error',
       );
       rethrow;
     }
@@ -121,7 +162,7 @@ class SupabaseListingEngagementDataSource
             .eq('listing_id', listingId);
       }
     } catch (error) {
-      debugPrint('❌ [ListingEngagementDataSource] setWatched error: $error');
+      debugPrint('[ListingEngagementDataSource] setWatched error: $error');
       rethrow;
     }
   }
@@ -132,7 +173,7 @@ class SupabaseListingEngagementDataSource
     } catch (error) {
       // Expiry is best-effort; a stale row must not block the feed.
       debugPrint(
-        '❌ [ListingEngagementDataSource] expireReservations error: $error',
+        '[ListingEngagementDataSource] expireReservations error: $error',
       );
     }
   }
@@ -140,35 +181,91 @@ class SupabaseListingEngagementDataSource
 
 class PreviewListingEngagementDataSource
     implements ListingEngagementDataSource {
-  final Map<String, Map<String, DateTime>> _reservations = {};
+  final Map<String, Map<String, dynamic>> _reservations = {};
   final Map<String, Set<String>> _watches = {};
   final Map<String, BehaviorSubject<List<Map<String, dynamic>>>>
-  _reservationSubjects = {};
+  _buyerSubjects = {};
+  final Map<String, BehaviorSubject<List<Map<String, dynamic>>>>
+  _sellerSubjects = {};
   final Map<String, BehaviorSubject<List<Map<String, dynamic>>>>
   _watchSubjects = {};
+  int _sequence = 0;
 
   @override
   Stream<List<Map<String, dynamic>>> watchReservations(String userId) {
+    debugPrint('[PreviewListingEngagementDataSource] watchReservations $userId');
+    return _buyerSubject(userId).stream;
+  }
+
+  @override
+  Stream<List<Map<String, dynamic>>> watchReservationsForSeller(
+    String sellerId,
+  ) {
     debugPrint(
-      'ℹ️ [PreviewListingEngagementDataSource] watchReservations $userId',
+      '[PreviewListingEngagementDataSource] watchReservationsForSeller '
+      '$sellerId',
     );
-    return _reservationSubject(userId).stream;
+    _seedSellerRequest(sellerId);
+    return _sellerSubject(sellerId).stream;
   }
 
   @override
   Stream<List<Map<String, dynamic>>> watchWatches(String userId) {
-    debugPrint('ℹ️ [PreviewListingEngagementDataSource] watchWatches $userId');
+    debugPrint('[PreviewListingEngagementDataSource] watchWatches $userId');
     return _watchSubject(userId).stream;
   }
 
   @override
-  Future<void> reserve({
+  Future<void> requestReservation({
     required String listingId,
     required String userId,
-    required DateTime reservedUntil,
   }) async {
-    _reservations.putIfAbsent(userId, () => {})[listingId] = reservedUntil;
-    _reservationSubject(userId).add(_reservationSnapshot(userId));
+    final id = 'preview-reservation-${++_sequence}';
+    _reservations[id] = {
+      'id': id,
+      'listing_id': listingId,
+      'reserver_id': userId,
+      'seller_id': '',
+      'reserver_name': 'Ja',
+      'listing_title': '',
+      'price_pln': 0,
+      'district': '',
+      'category': '',
+      'photo_url': '',
+      'status': 'pending',
+      'reserved_until': null,
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    _emitAll();
+  }
+
+  @override
+  Future<void> respondReservation({
+    required String reservationId,
+    required String status,
+  }) async {
+    final reservation = _reservations[reservationId];
+    if (reservation == null || reservation['status'] != 'pending') {
+      return;
+    }
+
+    reservation['status'] = status;
+    reservation['reserved_until'] = status == 'accepted'
+        ? DateTime.now().add(const Duration(hours: 8)).toUtc().toIso8601String()
+        : null;
+
+    if (status == 'accepted') {
+      for (final other in _reservations.values) {
+        if (other['id'] != reservationId &&
+            other['listing_id'] == reservation['listing_id'] &&
+            other['status'] == 'pending') {
+          other['status'] = 'rejected';
+          other['reserved_until'] = null;
+        }
+      }
+    }
+
+    _emitAll();
   }
 
   @override
@@ -176,8 +273,13 @@ class PreviewListingEngagementDataSource
     required String listingId,
     required String userId,
   }) async {
-    _reservations[userId]?.remove(listingId);
-    _reservationSubject(userId).add(_reservationSnapshot(userId));
+    _reservations.removeWhere(
+      (_, row) =>
+          row['listing_id'] == listingId &&
+          row['reserver_id'] == userId &&
+          row['status'] != 'rejected',
+    );
+    _emitAll();
   }
 
   @override
@@ -195,13 +297,20 @@ class PreviewListingEngagementDataSource
     _watchSubject(userId).add(_watchSnapshot(userId));
   }
 
-  BehaviorSubject<List<Map<String, dynamic>>> _reservationSubject(
-    String userId,
-  ) {
-    return _reservationSubjects.putIfAbsent(
+  BehaviorSubject<List<Map<String, dynamic>>> _buyerSubject(String userId) {
+    return _buyerSubjects.putIfAbsent(
       userId,
       () => BehaviorSubject<List<Map<String, dynamic>>>.seeded(
-        _reservationSnapshot(userId),
+        _buyerSnapshot(userId),
+      ),
+    );
+  }
+
+  BehaviorSubject<List<Map<String, dynamic>>> _sellerSubject(String sellerId) {
+    return _sellerSubjects.putIfAbsent(
+      sellerId,
+      () => BehaviorSubject<List<Map<String, dynamic>>>.seeded(
+        _sellerSnapshot(sellerId),
       ),
     );
   }
@@ -215,17 +324,72 @@ class PreviewListingEngagementDataSource
     );
   }
 
-  List<Map<String, dynamic>> _reservationSnapshot(String userId) {
-    final rows = _reservations[userId];
-    if (rows == null) return const [];
-    return rows.entries
-        .map<Map<String, dynamic>>(
-          (entry) => {
-            'listing_id': entry.key,
-            'reserved_until': entry.value.toUtc().toIso8601String(),
-          },
+  void _emitAll() {
+    for (final entry in _buyerSubjects.entries) {
+      entry.value.add(_buyerSnapshot(entry.key));
+    }
+    for (final entry in _sellerSubjects.entries) {
+      entry.value.add(_sellerSnapshot(entry.key));
+    }
+  }
+
+  List<Map<String, dynamic>> _buyerSnapshot(String userId) {
+    final now = DateTime.now();
+    return _reservations.values
+        .where(
+          (row) =>
+              row['reserver_id'] == userId &&
+              _isVisible(row, now),
         )
+        .map(Map<String, dynamic>.from)
         .toList(growable: false);
+  }
+
+  List<Map<String, dynamic>> _sellerSnapshot(String sellerId) {
+    final now = DateTime.now();
+    return _reservations.values
+        .where(
+          (row) =>
+              row['seller_id'] == sellerId &&
+              _isVisible(row, now),
+        )
+        .map(Map<String, dynamic>.from)
+        .toList(growable: false);
+  }
+
+  bool _isVisible(Map<String, dynamic> row, DateTime now) {
+    final status = row['status'];
+    if (status == 'rejected') return false;
+    if (status == 'pending') return true;
+
+    final reservedUntil = DateTime.tryParse(
+      row['reserved_until'] as String? ?? '',
+    );
+    return reservedUntil != null && reservedUntil.isAfter(now);
+  }
+
+  void _seedSellerRequest(String sellerId) {
+    final alreadySeeded = _reservations.values.any(
+      (row) => row['seller_id'] == sellerId,
+    );
+    if (alreadySeeded) return;
+
+    final id = 'preview-reservation-${++_sequence}';
+    _reservations[id] = {
+      'id': id,
+      'listing_id': 'preview-listing-reservation',
+      'reserver_id': 'preview-buyer',
+      'seller_id': sellerId,
+      'reserver_name': 'Marta',
+      'listing_title': 'Rower dziecięcy 16 cali',
+      'price_pln': 120,
+      'district': 'LSM',
+      'category': 'bikes',
+      'photo_url': '',
+      'status': 'pending',
+      'reserved_until': null,
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+    };
   }
 
   List<Map<String, dynamic>> _watchSnapshot(String userId) {

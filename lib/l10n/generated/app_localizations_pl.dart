@@ -176,6 +176,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get continueAsGuestButtonLabel => 'Kontynuuj jako gość';
 
   @override
+  String get guestActionRequiresAccount =>
+      'Utwórz konto, aby kupować, rezerwować i wysyłać wiadomości.';
+
+  @override
   String get loginButtonLabel => 'Zaloguj się';
 
   @override
@@ -401,6 +405,33 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get errorOfferTargetMissing =>
       'Nie udało się ustalić odbiorcy oferty.';
+
+  @override
+  String get errorReservationSessionMissing =>
+      'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.';
+
+  @override
+  String get errorReservationOwnListing =>
+      'Nie możesz poprosić o rezerwację własnego ogłoszenia.';
+
+  @override
+  String get errorReservationNotAllowed =>
+      'Nie można zarezerwować tego ogłoszenia.';
+
+  @override
+  String get errorReservationExists =>
+      'Twoja prośba o rezerwację już oczekuje na decyzję.';
+
+  @override
+  String get errorReservationInvalidStatus =>
+      'Nieprawidłowa decyzja o rezerwacji.';
+
+  @override
+  String get errorReservationNotPending =>
+      'Ta prośba o rezerwację została już rozpatrzona.';
+
+  @override
+  String get errorReservationNotFound => 'Nie znaleziono rezerwacji.';
 
   @override
   String get errorSupportSessionMissing =>
@@ -912,7 +943,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sellNewBadge => 'Nowe';
 
   @override
-  String get sellReserveTooltip => 'Zarezerwuj na 8 h';
+  String get sellReserveTooltip => 'Poproś o rezerwację na 8 h';
+
+  @override
+  String get sellReservePendingTooltip => 'Prośba o rezerwację oczekuje';
 
   @override
   String get sellCancelReservationTooltip => 'Anuluj rezerwację';
@@ -1491,6 +1525,55 @@ class AppLocalizationsPl extends AppLocalizations {
   String get offersStatusRejected => 'Odrzucona';
 
   @override
+  String get profileReservationRequests => 'Rezerwacje';
+
+  @override
+  String get reservationRequestsTitle => 'Rezerwacje';
+
+  @override
+  String get reservationRequestsEmpty => 'Nie masz jeszcze próśb o rezerwację.';
+
+  @override
+  String get reservationRequestsEmptyHint =>
+      'Gdy ktoś poprosi o rezerwację Twojego ogłoszenia, zobaczysz to tutaj.';
+
+  @override
+  String get reservationRequestsAccept => 'Potwierdź';
+
+  @override
+  String get reservationRequestsReject => 'Odrzuć';
+
+  @override
+  String get reservationRequestsRejectConfirmTitle =>
+      'Odrzucić prośbę o rezerwację?';
+
+  @override
+  String get reservationRequestsRejectConfirmBody =>
+      'Osoba prosząca o rezerwację otrzyma powiadomienie o odrzuceniu.';
+
+  @override
+  String get reservationRequestsAcceptedSnackbar => 'Rezerwacja potwierdzona.';
+
+  @override
+  String get reservationRequestsRejectedSnackbar => 'Rezerwacja odrzucona.';
+
+  @override
+  String get reservationRequestPending => 'Oczekuje';
+
+  @override
+  String get reservationRequestAccepted => 'Potwierdzona';
+
+  @override
+  String reservationRequestedBy(String name) {
+    return 'Prośba od: $name';
+  }
+
+  @override
+  String reservationAcceptedUntil(String time) {
+    return 'Zarezerwowane do $time';
+  }
+
+  @override
   String get profileTerms => 'Regulamin';
 
   @override
@@ -1795,14 +1878,30 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get notificationsReservationTitle => 'Nowa rezerwacja';
+  String get notificationsReservationTitle => 'Nowa prośba o rezerwację';
 
   @override
   String get notificationsBroadcastTitle => 'Wiadomość od twórcy aplikacji';
 
   @override
   String notificationsReservationBody(String listing, String name) {
-    return 'Twoje ogłoszenie „$listing” zostało zarezerwowane przez: $name.';
+    return 'Twoje ogłoszenie „$listing” — $name prosi o rezerwację.';
+  }
+
+  @override
+  String get notificationsReservationAcceptedTitle => 'Rezerwacja potwierdzona';
+
+  @override
+  String notificationsReservationAcceptedBody(String listing, String name) {
+    return 'Twoja rezerwacja „$listing” została potwierdzona przez $name.';
+  }
+
+  @override
+  String get notificationsReservationRejectedTitle => 'Rezerwacja odrzucona';
+
+  @override
+  String notificationsReservationRejectedBody(String listing) {
+    return 'Twoja rezerwacja „$listing” została odrzucona.';
   }
 
   @override
@@ -1978,4 +2077,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String listingReservationActiveNotice(String time) {
     return 'Przedmiot jest zarezerwowany do $time. Kupno i odbiór będą dostępne po zakończeniu rezerwacji.';
   }
+
+  @override
+  String get listingReservationPendingNotice =>
+      'Twoja prośba o rezerwację czeka na potwierdzenie sprzedającego.';
 }

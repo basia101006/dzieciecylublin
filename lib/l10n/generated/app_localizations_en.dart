@@ -175,6 +175,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueAsGuestButtonLabel => 'Continue as guest';
 
   @override
+  String get guestActionRequiresAccount =>
+      'Create an account to buy, reserve and send messages.';
+
+  @override
   String get loginButtonLabel => 'Log in';
 
   @override
@@ -400,6 +404,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorOfferTargetMissing =>
       'Could not determine the offer recipient.';
+
+  @override
+  String get errorReservationSessionMissing =>
+      'No active session found. Please log in again.';
+
+  @override
+  String get errorReservationOwnListing =>
+      'You cannot request a reservation for your own listing.';
+
+  @override
+  String get errorReservationNotAllowed => 'This listing cannot be reserved.';
+
+  @override
+  String get errorReservationExists =>
+      'Your reservation request is already waiting for a decision.';
+
+  @override
+  String get errorReservationInvalidStatus => 'Invalid reservation decision.';
+
+  @override
+  String get errorReservationNotPending =>
+      'This reservation request has already been decided.';
+
+  @override
+  String get errorReservationNotFound => 'Reservation not found.';
 
   @override
   String get errorSupportSessionMissing =>
@@ -909,7 +938,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellNewBadge => 'New';
 
   @override
-  String get sellReserveTooltip => 'Reserve for 8 h';
+  String get sellReserveTooltip => 'Request an 8 h reservation';
+
+  @override
+  String get sellReservePendingTooltip => 'Reservation request pending';
 
   @override
   String get sellCancelReservationTooltip => 'Cancel reservation';
@@ -1486,6 +1518,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offersStatusRejected => 'Rejected';
 
   @override
+  String get profileReservationRequests => 'Reservations';
+
+  @override
+  String get reservationRequestsTitle => 'Reservations';
+
+  @override
+  String get reservationRequestsEmpty =>
+      'You have no reservation requests yet.';
+
+  @override
+  String get reservationRequestsEmptyHint =>
+      'When someone asks to reserve your listing, it will appear here.';
+
+  @override
+  String get reservationRequestsAccept => 'Confirm';
+
+  @override
+  String get reservationRequestsReject => 'Reject';
+
+  @override
+  String get reservationRequestsRejectConfirmTitle =>
+      'Reject this reservation request?';
+
+  @override
+  String get reservationRequestsRejectConfirmBody =>
+      'The person requesting the reservation will be notified.';
+
+  @override
+  String get reservationRequestsAcceptedSnackbar => 'Reservation confirmed.';
+
+  @override
+  String get reservationRequestsRejectedSnackbar => 'Reservation rejected.';
+
+  @override
+  String get reservationRequestPending => 'Pending';
+
+  @override
+  String get reservationRequestAccepted => 'Confirmed';
+
+  @override
+  String reservationRequestedBy(String name) {
+    return 'Request from: $name';
+  }
+
+  @override
+  String reservationAcceptedUntil(String time) {
+    return 'Reserved until $time';
+  }
+
+  @override
   String get profileTerms => 'Terms';
 
   @override
@@ -1784,14 +1866,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notificationsReservationTitle => 'New reservation';
+  String get notificationsReservationTitle => 'New reservation request';
 
   @override
   String get notificationsBroadcastTitle => 'Message from the app creator';
 
   @override
   String notificationsReservationBody(String listing, String name) {
-    return 'Your listing “$listing” was reserved by $name.';
+    return 'Your listing “$listing” — $name is asking to reserve it.';
+  }
+
+  @override
+  String get notificationsReservationAcceptedTitle => 'Reservation confirmed';
+
+  @override
+  String notificationsReservationAcceptedBody(String listing, String name) {
+    return 'Your reservation for “$listing” was confirmed by $name.';
+  }
+
+  @override
+  String get notificationsReservationRejectedTitle => 'Reservation rejected';
+
+  @override
+  String notificationsReservationRejectedBody(String listing) {
+    return 'Your reservation for “$listing” was rejected.';
   }
 
   @override
@@ -1965,4 +2063,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String listingReservationActiveNotice(String time) {
     return 'This item is reserved until $time. Buying and pickup unlock when the reservation ends.';
   }
+
+  @override
+  String get listingReservationPendingNotice =>
+      'Your reservation request is waiting for the seller\'s confirmation.';
 }

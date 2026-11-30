@@ -110,6 +110,34 @@ String mapErrorToKey(Object error) {
     return 'offer_not_found';
   }
 
+  if (message.contains('reservation_not_authenticated')) {
+    return 'reservation_session_missing';
+  }
+
+  if (message.contains('reservation_own_listing')) {
+    return 'reservation_own_listing';
+  }
+
+  if (message.contains('reservation_not_allowed')) {
+    return 'reservation_not_allowed';
+  }
+
+  if (message.contains('reservation_exists')) {
+    return 'reservation_exists';
+  }
+
+  if (message.contains('reservation_invalid_status')) {
+    return 'reservation_invalid_status';
+  }
+
+  if (message.contains('reservation_not_pending')) {
+    return 'reservation_not_pending';
+  }
+
+  if (message.contains('reservation_not_found')) {
+    return 'reservation_not_found';
+  }
+
   if (message.contains('support_not_authenticated')) {
     return 'support_session_missing';
   }
@@ -193,6 +221,14 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'offer_invalid_status' => l10n.errorOfferInvalidStatus,
     'offer_not_found' => l10n.errorOfferNotFound,
     'offer_target_missing' => l10n.errorOfferTargetMissing,
+    'reservation_session_missing' => l10n.errorReservationSessionMissing,
+    'reservation_own_listing' => l10n.errorReservationOwnListing,
+    'reservation_not_allowed' => l10n.errorReservationNotAllowed,
+    'reservation_exists' => l10n.errorReservationExists,
+    'reservation_invalid_status' => l10n.errorReservationInvalidStatus,
+    'reservation_not_pending' => l10n.errorReservationNotPending,
+    'reservation_not_found' => l10n.errorReservationNotFound,
+    'guest_action_requires_account' => l10n.guestActionRequiresAccount,
     'support_session_missing' => l10n.errorSupportSessionMissing,
     'support_unavailable' => l10n.errorSupportUnavailable,
     'support_own_account' => l10n.errorSupportOwnAccount,

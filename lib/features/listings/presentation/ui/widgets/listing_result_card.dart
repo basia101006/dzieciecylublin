@@ -14,6 +14,8 @@ class ListingCardActions {
     required this.isWatched,
     required this.isViewed,
     required this.reservationEndsAt,
+    required this.canReserve,
+    required this.hasPendingReservation,
     required this.onOpen,
     required this.onToggleWatched,
     required this.onReserve,
@@ -30,6 +32,11 @@ class ListingCardActions {
   final bool isWatched;
   final bool isViewed;
   final DateTime? reservationEndsAt;
+
+  /// Reservation requests only make sense for active listings owned by someone
+  /// else; own and wanted listings hide the badge entirely.
+  final bool canReserve;
+  final bool hasPendingReservation;
   final VoidCallback onOpen;
   final VoidCallback onToggleWatched;
   final VoidCallback onReserve;
@@ -393,7 +400,9 @@ class _ReserveBadgeState extends State<_ReserveBadge> {
   void didUpdateWidget(covariant _ReserveBadge oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.actions.reservationEndsAt !=
-        widget.actions.reservationEndsAt) {
+            widget.actions.reservationEndsAt ||
+        oldWidget.actions.hasPendingReservation !=
+            widget.actions.hasPendingReservation) {
       _syncTimer();
     }
   }
@@ -427,8 +436,22 @@ class _ReserveBadgeState extends State<_ReserveBadge> {
     final remaining = widget.actions.reservationEndsAt?.difference(
       DateTime.now(),
     );
+    final isAccepted = remaining != null && remaining > Duration.zero;
 
-    if (remaining == null || remaining <= Duration.zero) {
+    if (widget.actions.hasPendingReservation && !isAccepted) {
+      return _RoundOverlayButton(
+        tooltip: l10n.sellReservePendingTooltip,
+        onTap: widget.actions.onCancelReservation,
+        child: const Icon(
+          Icons.hourglass_top,
+          size: 16,
+          color: Colors.orange,
+        ),
+      );
+    }
+
+    if (!isAccepted) {
+      if (!widget.actions.canReserve) return const SizedBox.shrink();
       return _RoundOverlayButton(
         tooltip: l10n.sellReserveTooltip,
         onTap: widget.actions.onReserve,

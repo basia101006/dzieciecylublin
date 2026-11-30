@@ -32,6 +32,7 @@ abstract class ListingSearchState with _$ListingSearchState {
     @Default(<ListingModel>[]) List<ListingModel> results,
     Uint8List? photoBytes,
     @Default(<String, DateTime>{}) Map<String, DateTime> reservations,
+    @Default(<String>{}) Set<String> pendingReservationIds,
     @Default(<String>{}) Set<String> watchedIds,
     @Default(<String>{}) Set<String> viewedIds,
     @Default(<String>{}) Set<String> compareIds,
@@ -75,6 +76,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   StreamSubscription<Set<String>>? _watchedSubscription;
   List<ListingModel> _allListings = const [];
   String? _userId;
+  bool _isAnonymous = false;
 
   void setQuery(String query) {
     if (query == state.query) return;
@@ -154,36 +156,45 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
       ..._allListings.where((listing) => listing.id == id),
   ];
 
-  /// Listings can be held for pickup for 8 hours, which is enough time to
-  /// arrange a meeting in the same district.
-  static const reservationDuration = Duration(hours: 8);
-
   void reserveListing(String id) {
-    final endsAt = DateTime.now().add(reservationDuration);
+    if (state.reservations.containsKey(id) ||
+        state.pendingReservationIds.contains(id)) {
+      return;
+    }
+
+    final userId = _userId;
+    if (userId == null) {
+      emit(state.copyWith(errorKey: 'reservation_session_missing'));
+      return;
+    }
+    if (_isAnonymous) {
+      emit(state.copyWith(errorKey: 'guest_action_requires_account'));
+      return;
+    }
+
+    // The seller must approve the request, so the listing stays active and the
+    // buyer only sees an optimistic "waiting" badge until the stream confirms.
     emit(
       state.copyWith(
-        reservations: {...state.reservations, id: endsAt},
+        pendingReservationIds: {...state.pendingReservationIds, id},
         errorKey: null,
       ),
     );
-    unawaited(_persistReservation(id, endsAt));
+    unawaited(_persistReservationRequest(id, userId));
   }
 
-  Future<void> _persistReservation(String id, DateTime endsAt) async {
-    final userId = _userId;
-    if (userId == null) return;
+  Future<void> _persistReservationRequest(String id, String userId) async {
     try {
-      await _listingEngagementRepository.reserve(
+      await _listingEngagementRepository.requestReservation(
         listingId: id,
         userId: userId,
-        reservedUntil: endsAt,
       );
     } catch (error) {
       debugPrint('❌ [ListingSearchCubit] reserve error: $error');
       if (isClosed) return;
       emit(
         state.copyWith(
-          reservations: {...state.reservations}..remove(id),
+          pendingReservationIds: {...state.pendingReservationIds}..remove(id),
           errorKey: mapErrorToKey(error),
         ),
       );
@@ -191,10 +202,13 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
   }
 
   void cancelReservation(String id) {
-    if (!state.reservations.containsKey(id)) return;
+    final hasReservation = state.reservations.containsKey(id);
+    final hasRequest = state.pendingReservationIds.contains(id);
+    if (!hasReservation && !hasRequest) return;
     emit(
       state.copyWith(
         reservations: {...state.reservations}..remove(id),
+        pendingReservationIds: {...state.pendingReservationIds}..remove(id),
         errorKey: null,
       ),
     );
@@ -267,6 +281,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
 
   void _onSessionChanged(SessionStatusModel status) {
     final userId = status.sessionOrNull?.userId;
+    _isAnonymous = status.sessionOrNull?.isAnonymous ?? false;
     if (userId == _userId && _viewedSubscription != null) return;
 
     _userId = userId;
@@ -285,6 +300,7 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
           state.copyWith(
             viewedIds: const <String>{},
             reservations: const <String, DateTime>{},
+            pendingReservationIds: const <String>{},
             watchedIds: const <String>{},
           ),
         );
@@ -309,13 +325,21 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
         .listen(
           (reservations) {
             final now = DateTime.now();
+            final accepted = <String, DateTime>{};
+            final pending = <String>{};
+            for (final reservation in reservations) {
+              if (reservation.isPending) {
+                pending.add(reservation.listingId);
+              } else if (reservation.isActiveAt(now)) {
+                final endsAt = reservation.reservedUntil;
+                if (endsAt != null) accepted[reservation.listingId] = endsAt;
+              }
+            }
+            pending.removeAll(accepted.keys);
             emit(
               state.copyWith(
-                reservations: {
-                  for (final reservation in reservations)
-                    if (reservation.isActiveAt(now))
-                      reservation.listingId: reservation.reservedUntil,
-                },
+                reservations: accepted,
+                pendingReservationIds: pending,
               ),
             );
           },
@@ -339,6 +363,8 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
         );
   }
 
+  String? get currentUserId => _userId;
+
   /// Reserved listings from the full feed, including ones hidden by the
   /// current search query or filters.
   List<ListingModel> get reservedListings {
@@ -346,6 +372,15 @@ class ListingSearchCubit extends Cubit<ListingSearchState> {
     return _allListings
         .where(
           (listing) => state.reservations[listing.id]?.isAfter(now) ?? false,
+        )
+        .toList();
+  }
+
+  /// Listings with a request waiting for the seller, from the full feed.
+  List<ListingModel> get pendingListings {
+    return _allListings
+        .where(
+          (listing) => state.pendingReservationIds.contains(listing.id),
         )
         .toList();
   }

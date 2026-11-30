@@ -86,6 +86,7 @@
   "welcomeTitle": "Welcome",
   "welcomeBody": "Continue as a guest or sign in to an existing account.",
   "continueAsGuestButtonLabel": "Continue as guest",
+  "guestActionRequiresAccount": "Create an account to buy, reserve and send messages.",
   "loginButtonLabel": "Log in",
   "loginScreenTitle": "Log in",
   "loginExistingAccountTitle": "Log in to an existing account",
@@ -160,6 +161,13 @@
   "errorOfferInvalidStatus": "Invalid offer decision.",
   "errorOfferNotFound": "Offer not found.",
   "errorOfferTargetMissing": "Could not determine the offer recipient.",
+  "errorReservationSessionMissing": "No active session found. Please log in again.",
+  "errorReservationOwnListing": "You cannot request a reservation for your own listing.",
+  "errorReservationNotAllowed": "This listing cannot be reserved.",
+  "errorReservationExists": "Your reservation request is already waiting for a decision.",
+  "errorReservationInvalidStatus": "Invalid reservation decision.",
+  "errorReservationNotPending": "This reservation request has already been decided.",
+  "errorReservationNotFound": "Reservation not found.",
   "errorSupportSessionMissing": "No active session found. Please log in again.",
   "errorSupportUnavailable": "Contact is unavailable right now.",
   "errorSupportOwnAccount": "You cannot start a chat with your own account.",
@@ -322,7 +330,8 @@
   "sellNoResultsBody": "Try a different phrase or filters.",
   "sellClearFiltersButton": "Clear filters",
   "sellNewBadge": "New",
-  "sellReserveTooltip": "Reserve for 8 h",
+  "sellReserveTooltip": "Request an 8 h reservation",
+  "sellReservePendingTooltip": "Reservation request pending",
   "sellCancelReservationTooltip": "Cancel reservation",
   "sellWatchTooltip": "Add to watched",
   "sellUnwatchTooltip": "Remove from watched",
@@ -528,6 +537,34 @@
   "offersStatusPending": "New",
   "offersStatusAccepted": "Accepted",
   "offersStatusRejected": "Rejected",
+  "profileReservationRequests": "Reservations",
+  "reservationRequestsTitle": "Reservations",
+  "reservationRequestsEmpty": "You have no reservation requests yet.",
+  "reservationRequestsEmptyHint": "When someone asks to reserve your listing, it will appear here.",
+  "reservationRequestsAccept": "Confirm",
+  "reservationRequestsReject": "Reject",
+  "reservationRequestsRejectConfirmTitle": "Reject this reservation request?",
+  "reservationRequestsRejectConfirmBody": "The person requesting the reservation will be notified.",
+  "reservationRequestsAcceptedSnackbar": "Reservation confirmed.",
+  "reservationRequestsRejectedSnackbar": "Reservation rejected.",
+  "reservationRequestPending": "Pending",
+  "reservationRequestAccepted": "Confirmed",
+  "reservationRequestedBy": "Request from: {name}",
+  "@reservationRequestedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reservationAcceptedUntil": "Reserved until {time}",
+  "@reservationAcceptedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "profileTerms": "Terms",
   "profileAbout": "About",
   "profileLogout": "Logout",
@@ -643,15 +680,36 @@
       }
     }
   },
-  "notificationsReservationTitle": "New reservation",
+  "notificationsReservationTitle": "New reservation request",
   "notificationsBroadcastTitle": "Message from the app creator",
-  "notificationsReservationBody": "Your listing “{listing}” was reserved by {name}.",
+  "notificationsReservationBody": "Your listing “{listing}” — {name} is asking to reserve it.",
   "@notificationsReservationBody": {
     "placeholders": {
       "listing": {
         "type": "String"
       },
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationAcceptedTitle": "Reservation confirmed",
+  "notificationsReservationAcceptedBody": "Your reservation for “{listing}” was confirmed by {name}.",
+  "@notificationsReservationAcceptedBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationRejectedTitle": "Reservation rejected",
+  "notificationsReservationRejectedBody": "Your reservation for “{listing}” was rejected.",
+  "@notificationsReservationRejectedBody": {
+    "placeholders": {
+      "listing": {
         "type": "String"
       }
     }
@@ -716,5 +774,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "listingReservationPendingNotice": "Your reservation request is waiting for the seller's confirmation."
 }

@@ -94,6 +94,8 @@ class NotificationRepositoryImpl implements NotificationRepository {
       AppNotificationType.listingMatch => 'listing_match',
       AppNotificationType.listingWatched => 'listing_watched',
       AppNotificationType.reservation => 'reservation',
+      AppNotificationType.reservationAccepted => 'reservation_accepted',
+      AppNotificationType.reservationRejected => 'reservation_rejected',
       AppNotificationType.broadcast => 'broadcast',
     };
   }
@@ -103,6 +105,8 @@ class NotificationRepositoryImpl implements NotificationRepository {
       'message' => AppNotificationType.message,
       'listing_watched' => AppNotificationType.listingWatched,
       'reservation' => AppNotificationType.reservation,
+      'reservation_accepted' => AppNotificationType.reservationAccepted,
+      'reservation_rejected' => AppNotificationType.reservationRejected,
       'broadcast' => AppNotificationType.broadcast,
       _ => AppNotificationType.listingMatch,
     };

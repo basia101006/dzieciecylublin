@@ -380,6 +380,12 @@ abstract class AppLocalizations {
   /// **'Kontynuuj jako gość'**
   String get continueAsGuestButtonLabel;
 
+  /// No description provided for @guestActionRequiresAccount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz konto, aby kupować, rezerwować i wysyłać wiadomości.'**
+  String get guestActionRequiresAccount;
+
   /// No description provided for @loginButtonLabel.
   ///
   /// In pl, this message translates to:
@@ -793,6 +799,48 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Nie udało się ustalić odbiorcy oferty.'**
   String get errorOfferTargetMissing;
+
+  /// No description provided for @errorReservationSessionMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
+  String get errorReservationSessionMissing;
+
+  /// No description provided for @errorReservationOwnListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie możesz poprosić o rezerwację własnego ogłoszenia.'**
+  String get errorReservationOwnListing;
+
+  /// No description provided for @errorReservationNotAllowed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie można zarezerwować tego ogłoszenia.'**
+  String get errorReservationNotAllowed;
+
+  /// No description provided for @errorReservationExists.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoja prośba o rezerwację już oczekuje na decyzję.'**
+  String get errorReservationExists;
+
+  /// No description provided for @errorReservationInvalidStatus.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nieprawidłowa decyzja o rezerwacji.'**
+  String get errorReservationInvalidStatus;
+
+  /// No description provided for @errorReservationNotPending.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ta prośba o rezerwację została już rozpatrzona.'**
+  String get errorReservationNotPending;
+
+  /// No description provided for @errorReservationNotFound.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono rezerwacji.'**
+  String get errorReservationNotFound;
 
   /// No description provided for @errorSupportSessionMissing.
   ///
@@ -1751,8 +1799,14 @@ abstract class AppLocalizations {
   /// No description provided for @sellReserveTooltip.
   ///
   /// In pl, this message translates to:
-  /// **'Zarezerwuj na 8 h'**
+  /// **'Poproś o rezerwację na 8 h'**
   String get sellReserveTooltip;
+
+  /// No description provided for @sellReservePendingTooltip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prośba o rezerwację oczekuje'**
+  String get sellReservePendingTooltip;
 
   /// No description provided for @sellCancelReservationTooltip.
   ///
@@ -2864,6 +2918,90 @@ abstract class AppLocalizations {
   /// **'Odrzucona'**
   String get offersStatusRejected;
 
+  /// No description provided for @profileReservationRequests.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacje'**
+  String get profileReservationRequests;
+
+  /// No description provided for @reservationRequestsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacje'**
+  String get reservationRequestsTitle;
+
+  /// No description provided for @reservationRequestsEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze próśb o rezerwację.'**
+  String get reservationRequestsEmpty;
+
+  /// No description provided for @reservationRequestsEmptyHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gdy ktoś poprosi o rezerwację Twojego ogłoszenia, zobaczysz to tutaj.'**
+  String get reservationRequestsEmptyHint;
+
+  /// No description provided for @reservationRequestsAccept.
+  ///
+  /// In pl, this message translates to:
+  /// **'Potwierdź'**
+  String get reservationRequestsAccept;
+
+  /// No description provided for @reservationRequestsReject.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzuć'**
+  String get reservationRequestsReject;
+
+  /// No description provided for @reservationRequestsRejectConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzucić prośbę o rezerwację?'**
+  String get reservationRequestsRejectConfirmTitle;
+
+  /// No description provided for @reservationRequestsRejectConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Osoba prosząca o rezerwację otrzyma powiadomienie o odrzuceniu.'**
+  String get reservationRequestsRejectConfirmBody;
+
+  /// No description provided for @reservationRequestsAcceptedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacja potwierdzona.'**
+  String get reservationRequestsAcceptedSnackbar;
+
+  /// No description provided for @reservationRequestsRejectedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacja odrzucona.'**
+  String get reservationRequestsRejectedSnackbar;
+
+  /// No description provided for @reservationRequestPending.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oczekuje'**
+  String get reservationRequestPending;
+
+  /// No description provided for @reservationRequestAccepted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Potwierdzona'**
+  String get reservationRequestAccepted;
+
+  /// No description provided for @reservationRequestedBy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prośba od: {name}'**
+  String reservationRequestedBy(String name);
+
+  /// No description provided for @reservationAcceptedUntil.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zarezerwowane do {time}'**
+  String reservationAcceptedUntil(String time);
+
   /// No description provided for @profileTerms.
   ///
   /// In pl, this message translates to:
@@ -3371,7 +3509,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsReservationTitle.
   ///
   /// In pl, this message translates to:
-  /// **'Nowa rezerwacja'**
+  /// **'Nowa prośba o rezerwację'**
   String get notificationsReservationTitle;
 
   /// No description provided for @notificationsBroadcastTitle.
@@ -3383,8 +3521,32 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsReservationBody.
   ///
   /// In pl, this message translates to:
-  /// **'Twoje ogłoszenie „{listing}” zostało zarezerwowane przez: {name}.'**
+  /// **'Twoje ogłoszenie „{listing}” — {name} prosi o rezerwację.'**
   String notificationsReservationBody(String listing, String name);
+
+  /// No description provided for @notificationsReservationAcceptedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacja potwierdzona'**
+  String get notificationsReservationAcceptedTitle;
+
+  /// No description provided for @notificationsReservationAcceptedBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoja rezerwacja „{listing}” została potwierdzona przez {name}.'**
+  String notificationsReservationAcceptedBody(String listing, String name);
+
+  /// No description provided for @notificationsReservationRejectedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rezerwacja odrzucona'**
+  String get notificationsReservationRejectedTitle;
+
+  /// No description provided for @notificationsReservationRejectedBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoja rezerwacja „{listing}” została odrzucona.'**
+  String notificationsReservationRejectedBody(String listing);
 
   /// No description provided for @notificationsReservationUnknownName.
   ///
@@ -3709,6 +3871,12 @@ abstract class AppLocalizations {
   /// In pl, this message translates to:
   /// **'Przedmiot jest zarezerwowany do {time}. Kupno i odbiór będą dostępne po zakończeniu rezerwacji.'**
   String listingReservationActiveNotice(String time);
+
+  /// No description provided for @listingReservationPendingNotice.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoja prośba o rezerwację czeka na potwierdzenie sprzedającego.'**
+  String get listingReservationPendingNotice;
 }
 
 class _AppLocalizationsDelegate

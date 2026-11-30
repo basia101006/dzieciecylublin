@@ -140,6 +140,10 @@ class _NotificationTile extends StatelessWidget {
                   Icons.bookmark_add_outlined,
                 AppNotificationType.reservation =>
                   Icons.event_available_outlined,
+                AppNotificationType.reservationAccepted =>
+                  Icons.check_circle_outline,
+                AppNotificationType.reservationRejected =>
+                  Icons.cancel_outlined,
                 AppNotificationType.broadcast => Icons.campaign_outlined,
               }, color: theme.colorScheme.primary),
               const SizedBox(width: 12),
@@ -196,6 +200,10 @@ class _NotificationTile extends StatelessWidget {
       AppNotificationType.listingWatched =>
         l10n.notificationsListingWatchedTitle,
       AppNotificationType.reservation => l10n.notificationsReservationTitle,
+      AppNotificationType.reservationAccepted =>
+        l10n.notificationsReservationAcceptedTitle,
+      AppNotificationType.reservationRejected =>
+        l10n.notificationsReservationRejectedTitle,
       AppNotificationType.broadcast => l10n.notificationsBroadcastTitle,
     };
   }
@@ -217,6 +225,17 @@ class _NotificationTile extends StatelessWidget {
             ? l10n.notificationsReservationUnknownName
             : notification.peerName,
       ),
+      AppNotificationType.reservationAccepted =>
+        l10n.notificationsReservationAcceptedBody(
+          notification.listingTitle,
+          notification.peerName.isEmpty
+              ? l10n.notificationsReservationUnknownName
+              : notification.peerName,
+        ),
+      AppNotificationType.reservationRejected =>
+        l10n.notificationsReservationRejectedBody(
+          notification.listingTitle,
+        ),
       AppNotificationType.broadcast => notification.searchQuery,
     };
   }

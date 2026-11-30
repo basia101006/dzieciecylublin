@@ -17,6 +17,7 @@ import '../../../chat/presentation/cubit/support_contact_cubit.dart';
 import '../../../chat/presentation/ui/chat_thread_screen.dart';
 import '../../../listings/presentation/ui/offers_screen.dart';
 import '../../../listings/presentation/ui/purchases_screen.dart';
+import '../../../listings/presentation/ui/reservation_requests_screen.dart';
 import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
 import 'edit_profile_screen.dart';
@@ -436,6 +437,17 @@ class _ProfileMenuCard extends StatelessWidget {
             onTap: () => Navigator.of(context).push<void>(
               MaterialPageRoute<void>(
                 builder: (_) => const OffersScreen(),
+              ),
+            ),
+          ),
+          _ProfileMenuTile(
+            key: const ValueKey('profile-reservation-requests'),
+            icon: Icons.event_available_outlined,
+            label: l10n.profileReservationRequests,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => const ReservationRequestsScreen(),
               ),
             ),
           ),

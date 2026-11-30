@@ -129,6 +129,8 @@ import 'package:myapp/features/listings/presentation/cubit/offers_cubit.dart'
     as _i746;
 import 'package:myapp/features/listings/presentation/cubit/purchases_cubit.dart'
     as _i516;
+import 'package:myapp/features/listings/presentation/cubit/reservation_requests_cubit.dart'
+    as _i832;
 import 'package:myapp/features/listings/presentation/cubit/saved_searches_cubit.dart'
     as _i11;
 import 'package:myapp/features/notifications/data/datasources/notification_data_source.dart'
@@ -365,6 +367,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i526.SessionRepository>(),
         gh<_i413.ListingRepository>(),
         gh<_i953.ListingViewRepository>(),
+        gh<_i802.ListingEngagementRepository>(),
+      ),
+    );
+    gh.factory<_i832.ReservationRequestsCubit>(
+      () => _i832.ReservationRequestsCubit(
+        gh<_i526.SessionRepository>(),
         gh<_i802.ListingEngagementRepository>(),
       ),
     );

@@ -7,7 +7,11 @@ import '../../../../../l10n/l10n.dart';
 import '../../../models/listing_model.dart';
 import '../../cubit/listing_search_cubit.dart';
 
-typedef _ReservedItem = ({ListingModel listing, DateTime endsAt});
+typedef _ReservedItem = ({
+  ListingModel listing,
+  DateTime? endsAt,
+  bool isPending,
+});
 
 /// Shows the active reservations for the current search feed. The sheet keeps
 /// its own copy of the items so cancelled or expired rows disappear without
@@ -17,14 +21,22 @@ Future<void> showReservationsSheet(
   bool showPrice = true,
 }) {
   final cubit = context.read<ListingSearchCubit>();
-  final items = cubit.reservedListings
-      .map(
-        (listing) => (
-          listing: listing,
-          endsAt: cubit.state.reservations[listing.id]!,
-        ),
-      )
-      .toList();
+  final items = [
+    ...cubit.pendingListings.map(
+      (listing) => (
+        listing: listing,
+        endsAt: null,
+        isPending: true,
+      ),
+    ),
+    ...cubit.reservedListings.map(
+      (listing) => (
+        listing: listing,
+        endsAt: cubit.state.reservations[listing.id],
+        isPending: false,
+      ),
+    ),
+  ];
 
   return showModalBottomSheet<void>(
     context: context,
@@ -186,7 +198,17 @@ class _ReservationTile extends StatelessWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _CountdownText(endsAt: item.endsAt, onExpired: onExpired),
+          if (item.isPending)
+            Text(
+              l10n.reservationRequestPending,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Colors.orange,
+              ),
+            )
+          else if (item.endsAt != null)
+            _CountdownText(endsAt: item.endsAt!, onExpired: onExpired),
           IconButton(
             icon: const Icon(Icons.close, size: 20),
             tooltip: l10n.sellCancelReservationTooltip,

@@ -46,6 +46,7 @@ class PurchasesCubit extends Cubit<PurchasesState> {
   StreamSubscription<SessionStatusModel>? _sessionSubscription;
   StreamSubscription<List<PurchaseModel>>? _purchasesSubscription;
   String? _userId;
+  bool _isAnonymous = false;
 
   void _onSessionChanged(SessionStatusModel status) {
     if (status.isLoading) {
@@ -54,6 +55,7 @@ class PurchasesCubit extends Cubit<PurchasesState> {
     }
 
     final userId = status.sessionOrNull?.userId;
+    _isAnonymous = status.sessionOrNull?.isAnonymous ?? false;
     if (userId == _userId && _purchasesSubscription != null) return;
 
     _userId = userId;
@@ -105,6 +107,10 @@ class PurchasesCubit extends Cubit<PurchasesState> {
     final userId = _userId;
     if (userId == null) {
       emit(state.copyWith(actionErrorKey: 'purchase_session_missing'));
+      return false;
+    }
+    if (_isAnonymous) {
+      emit(state.copyWith(actionErrorKey: 'guest_action_requires_account'));
       return false;
     }
     if (state.isMutating) return false;

@@ -7,6 +7,8 @@ enum AppNotificationType {
   listingMatch,
   listingWatched,
   reservation,
+  reservationAccepted,
+  reservationRejected,
   broadcast,
 }
 

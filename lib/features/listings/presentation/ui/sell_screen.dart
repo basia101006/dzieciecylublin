@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../app/session/presentation/cubit/session_cubit.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
@@ -737,20 +738,36 @@ class _ResultsArea extends StatelessWidget {
     }
 
     final cubit = context.read<ListingSearchCubit>();
+    final isGuest = context.watch<SessionCubit>().state.isAnonymousUser;
 
     ListingCardActions actionsFor(ListingModel listing) {
+      final reservationEndsAt = state.reservations[listing.id];
+      final hasPendingReservation = state.pendingReservationIds.contains(
+        listing.id,
+      );
+      final isOwn = listing.sellerId.isNotEmpty &&
+          listing.sellerId == cubit.currentUserId;
+
       return ListingCardActions(
         listingId: listing.id,
         isWatched: state.watchedIds.contains(listing.id),
         isViewed: state.viewedIds.contains(listing.id),
-        reservationEndsAt: state.reservations[listing.id],
+        reservationEndsAt: reservationEndsAt,
+        canReserve: listing.status == ListingStatus.active &&
+            !listing.isWanted &&
+            !isGuest &&
+            !isOwn &&
+            reservationEndsAt == null &&
+            !hasPendingReservation,
+        hasPendingReservation: hasPendingReservation,
         onOpen: () {
           unawaited(cubit.markViewed(listing.id));
           showListingDetailsSheet(
             context,
             listing,
             showPrice: showPrice,
-            reservationEndsAt: state.reservations[listing.id],
+            reservationEndsAt: reservationEndsAt,
+            hasPendingReservation: hasPendingReservation,
             isWatched: state.watchedIds.contains(listing.id),
             onToggleWatched: () => cubit.toggleWatched(listing.id),
             isCompared: state.compareIds.contains(listing.id),

@@ -86,6 +86,7 @@
   "welcomeTitle": "Witaj",
   "welcomeBody": "Kontynuuj jako gość albo zaloguj się na istniejące konto.",
   "continueAsGuestButtonLabel": "Kontynuuj jako gość",
+  "guestActionRequiresAccount": "Utwórz konto, aby kupować, rezerwować i wysyłać wiadomości.",
   "loginButtonLabel": "Zaloguj się",
   "loginScreenTitle": "Logowanie",
   "loginExistingAccountTitle": "Zaloguj się na istniejące konto",
@@ -160,6 +161,13 @@
   "errorOfferInvalidStatus": "Nieprawidłowa decyzja o ofercie.",
   "errorOfferNotFound": "Nie znaleziono oferty.",
   "errorOfferTargetMissing": "Nie udało się ustalić odbiorcy oferty.",
+  "errorReservationSessionMissing": "Nie znaleziono aktywnej sesji. Zaloguj się ponownie.",
+  "errorReservationOwnListing": "Nie możesz poprosić o rezerwację własnego ogłoszenia.",
+  "errorReservationNotAllowed": "Nie można zarezerwować tego ogłoszenia.",
+  "errorReservationExists": "Twoja prośba o rezerwację już oczekuje na decyzję.",
+  "errorReservationInvalidStatus": "Nieprawidłowa decyzja o rezerwacji.",
+  "errorReservationNotPending": "Ta prośba o rezerwację została już rozpatrzona.",
+  "errorReservationNotFound": "Nie znaleziono rezerwacji.",
   "errorSupportSessionMissing": "Nie znaleziono aktywnej sesji. Zaloguj się ponownie.",
   "errorSupportUnavailable": "Kontakt jest chwilowo niedostępny.",
   "errorSupportOwnAccount": "Nie możesz rozpocząć czatu z własnym kontem.",
@@ -343,7 +351,8 @@
   "sellNoResultsBody": "Spróbuj zmienić frazę lub filtry.",
   "sellClearFiltersButton": "Wyczyść filtry",
   "sellNewBadge": "Nowe",
-  "sellReserveTooltip": "Zarezerwuj na 8 h",
+  "sellReserveTooltip": "Poproś o rezerwację na 8 h",
+  "sellReservePendingTooltip": "Prośba o rezerwację oczekuje",
   "sellCancelReservationTooltip": "Anuluj rezerwację",
   "sellWatchTooltip": "Dodaj do obserwowanych",
   "sellUnwatchTooltip": "Usuń z obserwowanych",
@@ -556,6 +565,34 @@
   "offersStatusPending": "Nowa",
   "offersStatusAccepted": "Zaakceptowana",
   "offersStatusRejected": "Odrzucona",
+  "profileReservationRequests": "Rezerwacje",
+  "reservationRequestsTitle": "Rezerwacje",
+  "reservationRequestsEmpty": "Nie masz jeszcze próśb o rezerwację.",
+  "reservationRequestsEmptyHint": "Gdy ktoś poprosi o rezerwację Twojego ogłoszenia, zobaczysz to tutaj.",
+  "reservationRequestsAccept": "Potwierdź",
+  "reservationRequestsReject": "Odrzuć",
+  "reservationRequestsRejectConfirmTitle": "Odrzucić prośbę o rezerwację?",
+  "reservationRequestsRejectConfirmBody": "Osoba prosząca o rezerwację otrzyma powiadomienie o odrzuceniu.",
+  "reservationRequestsAcceptedSnackbar": "Rezerwacja potwierdzona.",
+  "reservationRequestsRejectedSnackbar": "Rezerwacja odrzucona.",
+  "reservationRequestPending": "Oczekuje",
+  "reservationRequestAccepted": "Potwierdzona",
+  "reservationRequestedBy": "Prośba od: {name}",
+  "@reservationRequestedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reservationAcceptedUntil": "Zarezerwowane do {time}",
+  "@reservationAcceptedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "profileTerms": "Regulamin",
   "profileAbout": "O aplikacji",
   "profileLogout": "Wyloguj",
@@ -671,15 +708,36 @@
       }
     }
   },
-  "notificationsReservationTitle": "Nowa rezerwacja",
+  "notificationsReservationTitle": "Nowa prośba o rezerwację",
   "notificationsBroadcastTitle": "Wiadomość od twórcy aplikacji",
-  "notificationsReservationBody": "Twoje ogłoszenie „{listing}” zostało zarezerwowane przez: {name}.",
+  "notificationsReservationBody": "Twoje ogłoszenie „{listing}” — {name} prosi o rezerwację.",
   "@notificationsReservationBody": {
     "placeholders": {
       "listing": {
         "type": "String"
       },
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationAcceptedTitle": "Rezerwacja potwierdzona",
+  "notificationsReservationAcceptedBody": "Twoja rezerwacja „{listing}” została potwierdzona przez {name}.",
+  "@notificationsReservationAcceptedBody": {
+    "placeholders": {
+      "listing": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsReservationRejectedTitle": "Rezerwacja odrzucona",
+  "notificationsReservationRejectedBody": "Twoja rezerwacja „{listing}” została odrzucona.",
+  "@notificationsReservationRejectedBody": {
+    "placeholders": {
+      "listing": {
         "type": "String"
       }
     }
@@ -744,5 +802,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "listingReservationPendingNotice": "Twoja prośba o rezerwację czeka na potwierdzenie sprzedającego."
 }
