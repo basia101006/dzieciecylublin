@@ -21,7 +21,7 @@ Aktualizuj go tylko na starcie i końcu etapu.
 | `done` | `plan` | `docs/commands/05_plan.md` |
 | `done` | `build` | `docs/commands/06_build.md` |
 | `done` | `test` | `docs/commands/07_test.md` |
-| `not-started` | `publish` | `docs/commands/08_publish.md` |
+| `in-progress` | `publish` | `docs/commands/08_publish.md` |
 | `done` | `onboarding` | `docs/commands/09_onboarding.md` |
 | `in-progress` | `limits` | `docs/commands/10_limits.md` |
 | `not-started` | `revenuecat` | `docs/commands/11_revenuecat.md` |
