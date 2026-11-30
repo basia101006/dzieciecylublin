@@ -35,6 +35,10 @@ abstract class ConversationRepository {
     required String userId,
   });
 
+  /// Returns (and creates on first use) the user's chat with the app owner.
+  Future<({ConversationModel conversation, String peerId})>
+  openSupportConversation(String userId);
+
   Future<String> uploadAttachment({
     required String userId,
     required String conversationId,
@@ -191,6 +195,37 @@ class ConversationRepositoryImpl implements ConversationRepository {
       );
     } catch (error) {
       debugPrint('❌ [ConversationRepository] uploadAttachment error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<({ConversationModel conversation, String peerId})>
+  openSupportConversation(String userId) async {
+    try {
+      final raw = await _dataSource.openSupportConversation(userId);
+      final peerId =
+          raw['peer_id'] as String? ?? raw['seller_id'] as String? ?? '';
+      return (
+        conversation: ConversationModel(
+          id:
+              raw['conversation_id'] as String? ??
+              raw['id'] as String? ??
+              '',
+          peerName: raw['peer_name'] as String? ?? '',
+          listingTitle: '',
+          lastMessage: '',
+          lastMessageAt: DateTime.now(),
+          buyerId: userId,
+          sellerId: peerId,
+          listingId: '',
+        ),
+        peerId: peerId,
+      );
+    } catch (error) {
+      debugPrint(
+        '❌ [ConversationRepository] openSupportConversation error: $error',
+      );
       rethrow;
     }
   }

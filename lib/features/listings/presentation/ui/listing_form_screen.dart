@@ -17,8 +17,20 @@ import 'widgets/listing_photo_image.dart';
 
 const int _maxPhotos = 5;
 
+/// Target of an offer sent from a wanted ad. The buyer is the ad's author; the
+/// form saves into the offers table instead of creating a listing.
+class OfferTarget {
+  const OfferTarget({
+    required this.wantedListingId,
+    required this.buyerId,
+  });
+
+  final String wantedListingId;
+  final String buyerId;
+}
+
 class ListingFormScreen extends StatelessWidget {
-  const ListingFormScreen({super.key, this.initial, this.mode});
+  const ListingFormScreen({super.key, this.initial, this.mode, this.offerTarget});
 
   /// When provided the form edits the listing instead of creating a new one.
   final ListingModel? initial;
@@ -26,10 +38,24 @@ class ListingFormScreen extends StatelessWidget {
   /// When omitted the mode is derived from the listing price (free = give-away).
   final ListingMode? mode;
 
+  /// When provided the form sends an offer for a wanted ad.
+  final OfferTarget? offerTarget;
+
   @override
   Widget build(BuildContext context) {
+    final target = offerTarget;
     return BlocProvider<ListingFormCubit>(
-      create: (_) => getIt<ListingFormCubit>()..initialize(initial, mode: mode),
+      create: (_) {
+        final cubit = getIt<ListingFormCubit>();
+        if (target != null) {
+          return cubit
+            ..initializeOffer(
+              wantedListingId: target.wantedListingId,
+              buyerId: target.buyerId,
+            );
+        }
+        return cubit..initialize(initial, mode: mode);
+      },
       child: const _ListingFormView(),
     );
   }
@@ -91,7 +117,9 @@ class _ListingFormViewState extends State<_ListingFormView> {
       listenWhen: (previous, current) => current.isSaved && !previous.isSaved,
       listener: (context, state) {
         final messenger = ScaffoldMessenger.of(context);
-        final message = state.isEditing
+        final message = state.isOffer
+            ? l10n.offerSentSnackbar
+            : state.isEditing
             ? l10n.listingFormUpdated
             : l10n.listingFormCreated;
         Navigator.of(context).pop();
@@ -143,14 +171,16 @@ class _ListingFormViewState extends State<_ListingFormView> {
                   elevation: 0,
                   foregroundColor: Colors.black87,
                   title: Text(
-                    switch (state.mode) {
-                      ListingMode.give => l10n.listingFormGiveTitle,
-                      ListingMode.buy => l10n.listingFormBuyTitle,
-                      ListingMode.sell =>
-                        state.isEditing
-                            ? l10n.listingFormEditTitle
-                            : l10n.listingFormAddTitle,
-                    },
+                    state.isOffer
+                        ? l10n.listingFormOfferTitle
+                        : switch (state.mode) {
+                            ListingMode.give => l10n.listingFormGiveTitle,
+                            ListingMode.buy => l10n.listingFormBuyTitle,
+                            ListingMode.sell =>
+                              state.isEditing
+                                  ? l10n.listingFormEditTitle
+                                  : l10n.listingFormAddTitle,
+                          },
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
@@ -226,7 +256,11 @@ class _ListingFormViewState extends State<_ListingFormView> {
                                         strokeWidth: 2,
                                       ),
                                     )
-                                  : Text(l10n.listingFormSave),
+                                  : Text(
+                                      state.isOffer
+                                          ? l10n.listingFormSendOffer
+                                          : l10n.listingFormSave,
+                                    ),
                             ),
                             const SizedBox(height: 8),
                           ],

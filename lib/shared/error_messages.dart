@@ -90,6 +90,38 @@ String mapErrorToKey(Object error) {
     return 'listing_not_found';
   }
 
+  if (message.contains('offer_not_authenticated')) {
+    return 'offer_session_missing';
+  }
+
+  if (message.contains('offer_own_listing')) {
+    return 'offer_own_listing';
+  }
+
+  if (message.contains('offer_not_wanted_listing')) {
+    return 'offer_not_wanted_listing';
+  }
+
+  if (message.contains('offer_invalid_status')) {
+    return 'offer_invalid_status';
+  }
+
+  if (message.contains('offer_not_found')) {
+    return 'offer_not_found';
+  }
+
+  if (message.contains('support_not_authenticated')) {
+    return 'support_session_missing';
+  }
+
+  if (message.contains('support_unavailable')) {
+    return 'support_unavailable';
+  }
+
+  if (message.contains('support_own_account')) {
+    return 'support_own_account';
+  }
+
   if (message.contains('delete_account_setup_required')) {
     return 'delete_account_setup_required';
   }
@@ -155,6 +187,15 @@ String messageForErrorKey(AppLocalizations l10n, String? errorKey) {
     'listing_unavailable' => l10n.errorListingUnavailable,
     'purchase_not_found' => l10n.errorPurchaseNotFound,
     'listing_not_found' => l10n.errorListingNotFound,
+    'offer_session_missing' => l10n.errorOfferSessionMissing,
+    'offer_own_listing' => l10n.errorOfferOwnListing,
+    'offer_not_wanted_listing' => l10n.errorOfferNotWantedListing,
+    'offer_invalid_status' => l10n.errorOfferInvalidStatus,
+    'offer_not_found' => l10n.errorOfferNotFound,
+    'offer_target_missing' => l10n.errorOfferTargetMissing,
+    'support_session_missing' => l10n.errorSupportSessionMissing,
+    'support_unavailable' => l10n.errorSupportUnavailable,
+    'support_own_account' => l10n.errorSupportOwnAccount,
     'listing_form_title_required' => l10n.listingFormErrorTitleRequired,
     'listing_form_category_required' => l10n.listingFormErrorCategoryRequired,
     'listing_form_condition_required' => l10n.listingFormErrorConditionRequired,

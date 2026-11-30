@@ -9,6 +9,7 @@ import '../../../../shared/error_messages.dart';
 import '../../data/repositories/listing_photo_repository.dart';
 import '../../data/repositories/listing_repository.dart';
 import '../../data/repositories/listing_suggestion_repository.dart';
+import '../../data/repositories/offer_repository.dart';
 import '../../models/listing_draft.dart';
 import '../../models/listing_filter_options.dart';
 import '../../models/listing_mode.dart';
@@ -35,6 +36,9 @@ abstract class ListingFormState with _$ListingFormState {
     @Default(<String>[]) List<String> existingPhotoUrls,
     @Default(false) bool isEditing,
     @Default(ListingMode.sell) ListingMode mode,
+    /// The form was opened from a wanted ad to send an offer instead of
+    /// creating a listing.
+    @Default(false) bool isOffer,
     @Default(false) bool isSaving,
     @Default(false) bool isSuggesting,
     @Default(false) bool isSaved,
@@ -52,15 +56,19 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     this._listingRepository,
     this._photoRepository,
     this._suggestionRepository,
+    this._offerRepository,
   ) : super(const ListingFormState());
 
   final SessionRepository _sessionRepository;
   final ListingRepository _listingRepository;
   final ListingPhotoRepository _photoRepository;
   final ListingSuggestionRepository _suggestionRepository;
+  final OfferRepository _offerRepository;
 
   String? _editingId;
   List<String> _originalPhotoUrls = const [];
+  String? _offerWantedListingId;
+  String? _offerBuyerId;
 
   /// Prefills the form when editing. Safe to call with null for a new listing.
   /// Without an explicit mode, an existing free listing stays in give-away
@@ -70,15 +78,18 @@ class ListingFormCubit extends Cubit<ListingFormState> {
     final resolvedMode = mode ?? _modeFor(listing);
     _editingId = listing?.id;
     _originalPhotoUrls = [...?listing?.photoUrls];
+    _offerWantedListingId = null;
+    _offerBuyerId = null;
     if (listing == null) {
-      if (resolvedMode != ListingMode.sell) {
-        emit(state.copyWith(mode: resolvedMode));
+      if (resolvedMode != ListingMode.sell || state.isOffer) {
+        emit(state.copyWith(mode: resolvedMode, isOffer: false));
       }
       return;
     }
     emit(
       state.copyWith(
         isEditing: true,
+        isOffer: false,
         mode: resolvedMode,
         title: listing.title,
         description: listing.description,
@@ -99,6 +110,24 @@ class ListingFormCubit extends Cubit<ListingFormState> {
         defects: listing.defects,
         swapFor: listing.swapFor,
         existingPhotoUrls: listing.photoUrls,
+      ),
+    );
+  }
+
+  /// Opens the same form in offer mode. The buyer is the author of the wanted
+  /// ad, so the RPC can attribute the offer without trusting client input.
+  void initializeOffer({
+    required String wantedListingId,
+    required String buyerId,
+  }) {
+    _editingId = null;
+    _originalPhotoUrls = const [];
+    _offerWantedListingId = wantedListingId;
+    _offerBuyerId = buyerId;
+    emit(
+      const ListingFormState(
+        isOffer: true,
+        mode: ListingMode.sell,
       ),
     );
   }
@@ -239,6 +268,14 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       return;
     }
 
+    final offerWantedListingId = _offerWantedListingId;
+    final offerBuyerId = _offerBuyerId;
+    if (state.isOffer &&
+        (offerWantedListingId == null || offerBuyerId == null)) {
+      emit(state.copyWith(errorKey: 'offer_target_missing'));
+      return;
+    }
+
     emit(state.copyWith(isSaving: true, errorKey: null));
     var uploadedUrls = const <String>[];
     try {
@@ -269,7 +306,13 @@ class ListingFormCubit extends Cubit<ListingFormState> {
       );
 
       final editingId = _editingId;
-      if (editingId != null) {
+      if (state.isOffer) {
+        await _offerRepository.createOffer(
+          buyerId: offerBuyerId!,
+          wantedListingId: offerWantedListingId!,
+          draft: draft,
+        );
+      } else if (editingId != null) {
         await _listingRepository.updateListing(editingId, draft);
         await _deleteRemovedPhotos();
       } else {

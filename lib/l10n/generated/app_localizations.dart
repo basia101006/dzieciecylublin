@@ -758,6 +758,60 @@ abstract class AppLocalizations {
   /// **'Nie znaleziono ogłoszenia.'**
   String get errorListingNotFound;
 
+  /// No description provided for @errorOfferSessionMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
+  String get errorOfferSessionMissing;
+
+  /// No description provided for @errorOfferOwnListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie możesz wysłać oferty do własnego ogłoszenia.'**
+  String get errorOfferOwnListing;
+
+  /// No description provided for @errorOfferNotWantedListing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferty można wysyłać tylko do ogłoszeń „Kupię”.'**
+  String get errorOfferNotWantedListing;
+
+  /// No description provided for @errorOfferInvalidStatus.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nieprawidłowa decyzja o ofercie.'**
+  String get errorOfferInvalidStatus;
+
+  /// No description provided for @errorOfferNotFound.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono oferty.'**
+  String get errorOfferNotFound;
+
+  /// No description provided for @errorOfferTargetMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się ustalić odbiorcy oferty.'**
+  String get errorOfferTargetMissing;
+
+  /// No description provided for @errorSupportSessionMissing.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.'**
+  String get errorSupportSessionMissing;
+
+  /// No description provided for @errorSupportUnavailable.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontakt jest chwilowo niedostępny.'**
+  String get errorSupportUnavailable;
+
+  /// No description provided for @errorSupportOwnAccount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie możesz rozpocząć czatu z własnym kontem.'**
+  String get errorSupportOwnAccount;
+
   /// No description provided for @languageOptionSystem.
   ///
   /// In pl, this message translates to:
@@ -2366,6 +2420,24 @@ abstract class AppLocalizations {
   /// **'Ogłoszenie zostało zaktualizowane.'**
   String get listingFormUpdated;
 
+  /// No description provided for @listingFormOfferTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij ofertę'**
+  String get listingFormOfferTitle;
+
+  /// No description provided for @listingFormSendOffer.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij ofertę'**
+  String get listingFormSendOffer;
+
+  /// No description provided for @offerSentSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferta została wysłana.'**
+  String get offerSentSnackbar;
+
   /// No description provided for @listingFormErrorTitleRequired.
   ///
   /// In pl, this message translates to:
@@ -2708,6 +2780,90 @@ abstract class AppLocalizations {
   /// **'Odebrane przedmioty pozostają w historii.'**
   String get purchasesReceivedNotice;
 
+  /// No description provided for @profileOffers.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferty'**
+  String get profileOffers;
+
+  /// No description provided for @profileContact.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontakt'**
+  String get profileContact;
+
+  /// No description provided for @offersTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferty'**
+  String get offersTitle;
+
+  /// No description provided for @offersEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze ofert.'**
+  String get offersEmpty;
+
+  /// No description provided for @offersEmptyHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferty na Twoje ogłoszenia „Kupię” pojawią się tutaj.'**
+  String get offersEmptyHint;
+
+  /// No description provided for @offersAccept.
+  ///
+  /// In pl, this message translates to:
+  /// **'Akceptuj'**
+  String get offersAccept;
+
+  /// No description provided for @offersReject.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzuć'**
+  String get offersReject;
+
+  /// No description provided for @offersRejectConfirmTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzucić ofertę?'**
+  String get offersRejectConfirmTitle;
+
+  /// No description provided for @offersRejectConfirmBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferta zostanie odrzucona. Nie będzie można tego cofnąć.'**
+  String get offersRejectConfirmBody;
+
+  /// No description provided for @offersAcceptedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferta zaakceptowana.'**
+  String get offersAcceptedSnackbar;
+
+  /// No description provided for @offersRejectedSnackbar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oferta odrzucona.'**
+  String get offersRejectedSnackbar;
+
+  /// No description provided for @offersStatusPending.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowa'**
+  String get offersStatusPending;
+
+  /// No description provided for @offersStatusAccepted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaakceptowana'**
+  String get offersStatusAccepted;
+
+  /// No description provided for @offersStatusRejected.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzucona'**
+  String get offersStatusRejected;
+
   /// No description provided for @profileTerms.
   ///
   /// In pl, this message translates to:
@@ -2777,7 +2933,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileHelpContactAnswer.
   ///
   /// In pl, this message translates to:
-  /// **'Otwórz szczegóły ogłoszenia i wybierz Czat, Zadzwoń lub SMS. W sekcji Kupię użyj przycisku „Mam to”, który wyśle wiadomość do osoby szukającej przedmiotu.'**
+  /// **'Otwórz szczegóły ogłoszenia i wybierz Czat, Zadzwoń lub SMS. W sekcji Kupię użyj przycisku „Mam to”, który otworzy formularz oferty — oferta trafi do osoby szukającej przedmiotu w zakładce „Oferty”.'**
   String get profileHelpContactAnswer;
 
   /// No description provided for @profileHelpWatchQuestion.

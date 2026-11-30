@@ -381,6 +381,39 @@ class AppLocalizationsPl extends AppLocalizations {
   String get errorListingNotFound => 'Nie znaleziono ogłoszenia.';
 
   @override
+  String get errorOfferSessionMissing =>
+      'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.';
+
+  @override
+  String get errorOfferOwnListing =>
+      'Nie możesz wysłać oferty do własnego ogłoszenia.';
+
+  @override
+  String get errorOfferNotWantedListing =>
+      'Oferty można wysyłać tylko do ogłoszeń „Kupię”.';
+
+  @override
+  String get errorOfferInvalidStatus => 'Nieprawidłowa decyzja o ofercie.';
+
+  @override
+  String get errorOfferNotFound => 'Nie znaleziono oferty.';
+
+  @override
+  String get errorOfferTargetMissing =>
+      'Nie udało się ustalić odbiorcy oferty.';
+
+  @override
+  String get errorSupportSessionMissing =>
+      'Nie znaleziono aktywnej sesji. Zaloguj się ponownie.';
+
+  @override
+  String get errorSupportUnavailable => 'Kontakt jest chwilowo niedostępny.';
+
+  @override
+  String get errorSupportOwnAccount =>
+      'Nie możesz rozpocząć czatu z własnym kontem.';
+
+  @override
   String get languageOptionSystem => 'Automatyczny';
 
   @override
@@ -1224,6 +1257,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get listingFormUpdated => 'Ogłoszenie zostało zaktualizowane.';
 
   @override
+  String get listingFormOfferTitle => 'Wyślij ofertę';
+
+  @override
+  String get listingFormSendOffer => 'Wyślij ofertę';
+
+  @override
+  String get offerSentSnackbar => 'Oferta została wysłana.';
+
+  @override
   String get listingFormErrorTitleRequired => 'Podaj tytuł ogłoszenia.';
 
   @override
@@ -1405,6 +1447,50 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odebrane przedmioty pozostają w historii.';
 
   @override
+  String get profileOffers => 'Oferty';
+
+  @override
+  String get profileContact => 'Kontakt';
+
+  @override
+  String get offersTitle => 'Oferty';
+
+  @override
+  String get offersEmpty => 'Nie masz jeszcze ofert.';
+
+  @override
+  String get offersEmptyHint =>
+      'Oferty na Twoje ogłoszenia „Kupię” pojawią się tutaj.';
+
+  @override
+  String get offersAccept => 'Akceptuj';
+
+  @override
+  String get offersReject => 'Odrzuć';
+
+  @override
+  String get offersRejectConfirmTitle => 'Odrzucić ofertę?';
+
+  @override
+  String get offersRejectConfirmBody =>
+      'Oferta zostanie odrzucona. Nie będzie można tego cofnąć.';
+
+  @override
+  String get offersAcceptedSnackbar => 'Oferta zaakceptowana.';
+
+  @override
+  String get offersRejectedSnackbar => 'Oferta odrzucona.';
+
+  @override
+  String get offersStatusPending => 'Nowa';
+
+  @override
+  String get offersStatusAccepted => 'Zaakceptowana';
+
+  @override
+  String get offersStatusRejected => 'Odrzucona';
+
+  @override
   String get profileTerms => 'Regulamin';
 
   @override
@@ -1445,7 +1531,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profileHelpContactAnswer =>
-      'Otwórz szczegóły ogłoszenia i wybierz Czat, Zadzwoń lub SMS. W sekcji Kupię użyj przycisku „Mam to”, który wyśle wiadomość do osoby szukającej przedmiotu.';
+      'Otwórz szczegóły ogłoszenia i wybierz Czat, Zadzwoń lub SMS. W sekcji Kupię użyj przycisku „Mam to”, który otworzy formularz oferty — oferta trafi do osoby szukającej przedmiotu w zakładce „Oferty”.';
 
   @override
   String get profileHelpWatchQuestion =>

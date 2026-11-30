@@ -49,6 +49,10 @@ abstract class ConversationDataSource {
     String path, {
     Duration expiresIn = const Duration(hours: 1),
   });
+
+  /// Returns the current user's support conversation with the app owner,
+  /// creating it on first use.
+  Future<Map<String, dynamic>> openSupportConversation(String userId);
 }
 
 class SupabaseConversationDataSource implements ConversationDataSource {
@@ -360,6 +364,25 @@ class SupabaseConversationDataSource implements ConversationDataSource {
         row['id'] as String: (row['first_name'] as String?)?.trim() ?? '',
     };
   }
+
+  @override
+  Future<Map<String, dynamic>> openSupportConversation(String userId) async {
+    try {
+      final response = await _supabaseClient.rpc(
+        'dzieciecylublin__support_conversation',
+      );
+      final rows = response as List<dynamic>;
+      if (rows.isEmpty) {
+        throw Exception('support_unavailable');
+      }
+      return Map<String, dynamic>.from(rows.first as Map);
+    } catch (error) {
+      debugPrint(
+        '❌ [ConversationDataSource] openSupportConversation error: $error',
+      );
+      rethrow;
+    }
+  }
 }
 
 class PreviewConversationDataSource implements ConversationDataSource {
@@ -522,6 +545,34 @@ class PreviewConversationDataSource implements ConversationDataSource {
     Duration expiresIn = const Duration(hours: 1),
   }) async {
     return path;
+  }
+
+  @override
+  Future<Map<String, dynamic>> openSupportConversation(String userId) async {
+    final controller = _controllerFor(userId);
+    final id = 'support-$userId';
+    final existing = controller.value.where((row) => row['id'] == id);
+    if (existing.isNotEmpty) {
+      return Map<String, dynamic>.from(existing.first);
+    }
+
+    final row = {
+      'id': id,
+      'buyer_id': userId,
+      'seller_id': 'support-admin',
+      'peer_id': 'support-admin',
+      'peer_name': 'Pomoc',
+      'listing_id': null,
+      'listing_title': 'Pomoc',
+      'last_message': '',
+      'last_message_at': DateTime.now().toUtc().toIso8601String(),
+      'unread_count': 0,
+      'buyer_unread_count': 0,
+      'seller_unread_count': 0,
+      'is_archived': false,
+    };
+    controller.add([row, ...controller.value]);
+    return Map<String, dynamic>.from(row);
   }
 
   @override

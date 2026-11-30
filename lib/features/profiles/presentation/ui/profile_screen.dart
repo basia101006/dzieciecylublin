@@ -13,6 +13,9 @@ import '../../../../core/di/injection.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/error_messages.dart';
 import '../../../auth/presentation/ui/register_screen.dart';
+import '../../../chat/presentation/cubit/support_contact_cubit.dart';
+import '../../../chat/presentation/ui/chat_thread_screen.dart';
+import '../../../listings/presentation/ui/offers_screen.dart';
 import '../../../listings/presentation/ui/purchases_screen.dart';
 import '../../models/user_profile_model.dart';
 import '../cubit/profile_cubit.dart';
@@ -38,6 +41,9 @@ class ProfileScreen extends StatelessWidget {
         ),
         BlocProvider<AdminAccessCubit>(
           create: (_) => getIt<AdminAccessCubit>(),
+        ),
+        BlocProvider<SupportContactCubit>(
+          create: (_) => getIt<SupportContactCubit>(),
         ),
       ],
       child: const _ProfileView(),
@@ -423,6 +429,17 @@ class _ProfileMenuCard extends StatelessWidget {
             ),
           ),
           _ProfileMenuTile(
+            key: const ValueKey('profile-offers'),
+            icon: Icons.local_offer_outlined,
+            label: l10n.profileOffers,
+            isEnabled: isEnabled,
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const OffersScreen(),
+              ),
+            ),
+          ),
+          _ProfileMenuTile(
             key: const ValueKey('profile-settings'),
             icon: Icons.settings_outlined,
             label: l10n.profileSettings,
@@ -444,6 +461,7 @@ class _ProfileMenuCard extends StatelessWidget {
               ),
             ),
           ),
+          _ContactTile(isEnabled: isEnabled),
           _ProfileMenuTile(
             key: const ValueKey('profile-terms'),
             icon: Icons.description_outlined,
@@ -492,6 +510,60 @@ class _ProfileMenuCard extends StatelessWidget {
               onTap: () => context.read<AccountActionsCubit>().signOut(),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _ContactTile extends StatelessWidget {
+  const _ContactTile({required this.isEnabled});
+
+  final bool isEnabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
+    return BlocBuilder<SupportContactCubit, SupportContactState>(
+      builder: (context, state) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _ProfileMenuTile(
+              key: const ValueKey('profile-contact'),
+              icon: Icons.support_agent_outlined,
+              label: l10n.profileContact,
+              isEnabled: isEnabled && !state.isOpening,
+              onTap: () => _open(context),
+            ),
+            if (state.errorKey != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(48, 0, 16, 8),
+                child: SelectableText(
+                  messageForErrorKey(l10n, state.errorKey),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _open(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    final result = await context.read<SupportContactCubit>().open();
+    if (!context.mounted || result == null) return;
+
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ChatThreadScreen(
+          conversation: result.conversation,
+          peerId: result.peerId,
+        ),
       ),
     );
   }

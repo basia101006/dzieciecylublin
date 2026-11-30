@@ -380,6 +380,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorListingNotFound => 'Listing not found.';
 
   @override
+  String get errorOfferSessionMissing =>
+      'No active session found. Please log in again.';
+
+  @override
+  String get errorOfferOwnListing =>
+      'You cannot send an offer to your own listing.';
+
+  @override
+  String get errorOfferNotWantedListing =>
+      'Offers can only be sent to “Wanted” listings.';
+
+  @override
+  String get errorOfferInvalidStatus => 'Invalid offer decision.';
+
+  @override
+  String get errorOfferNotFound => 'Offer not found.';
+
+  @override
+  String get errorOfferTargetMissing =>
+      'Could not determine the offer recipient.';
+
+  @override
+  String get errorSupportSessionMissing =>
+      'No active session found. Please log in again.';
+
+  @override
+  String get errorSupportUnavailable => 'Contact is unavailable right now.';
+
+  @override
+  String get errorSupportOwnAccount =>
+      'You cannot start a chat with your own account.';
+
+  @override
   String get languageOptionSystem => 'Automatic';
 
   @override
@@ -1221,6 +1254,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingFormUpdated => 'Listing updated.';
 
   @override
+  String get listingFormOfferTitle => 'Send an offer';
+
+  @override
+  String get listingFormSendOffer => 'Send offer';
+
+  @override
+  String get offerSentSnackbar => 'Offer sent.';
+
+  @override
   String get listingFormErrorTitleRequired => 'Enter a listing title.';
 
   @override
@@ -1400,6 +1442,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchasesReceivedNotice => 'Received items stay in your history.';
 
   @override
+  String get profileOffers => 'Offers';
+
+  @override
+  String get profileContact => 'Contact';
+
+  @override
+  String get offersTitle => 'Offers';
+
+  @override
+  String get offersEmpty => 'You have no offers yet.';
+
+  @override
+  String get offersEmptyHint =>
+      'Offers for your “Wanted” listings will appear here.';
+
+  @override
+  String get offersAccept => 'Accept';
+
+  @override
+  String get offersReject => 'Reject';
+
+  @override
+  String get offersRejectConfirmTitle => 'Reject this offer?';
+
+  @override
+  String get offersRejectConfirmBody =>
+      'The offer will be rejected. This cannot be undone.';
+
+  @override
+  String get offersAcceptedSnackbar => 'Offer accepted.';
+
+  @override
+  String get offersRejectedSnackbar => 'Offer rejected.';
+
+  @override
+  String get offersStatusPending => 'New';
+
+  @override
+  String get offersStatusAccepted => 'Accepted';
+
+  @override
+  String get offersStatusRejected => 'Rejected';
+
+  @override
   String get profileTerms => 'Terms';
 
   @override
@@ -1439,7 +1525,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileHelpContactAnswer =>
-      'Open the listing details and choose Chat, Call, or SMS. In the Wanted section, use the \"I have it\" button to send a message to the person looking for the item.';
+      'Open the listing details and choose Chat, Call, or SMS. In the Wanted section, use the \"I have it\" button to open the offer form — the offer goes to the person looking for the item under \"Offers\".';
 
   @override
   String get profileHelpWatchQuestion =>

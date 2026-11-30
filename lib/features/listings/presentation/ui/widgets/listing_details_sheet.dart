@@ -19,6 +19,7 @@ import '../../../models/listing_model.dart';
 import '../../cubit/my_listings_cubit.dart';
 import '../../cubit/purchases_cubit.dart';
 import '../listing_filter_labels.dart';
+import '../listing_form_screen.dart';
 import 'listing_photo_image.dart';
 
 /// Read-only listing preview opened from the feed. Opening it also marks the
@@ -387,6 +388,25 @@ class _ContactActionsState extends State<_ContactActions> {
     ListingContactCubit contactCubit,
     ({String label, String message}) action,
   ) async {
+    // "Mam to" opens the full listing form; the resulting offer is delivered to
+    // the wanted ad's author instead of creating a public listing.
+    if (widget.listing.isWanted) {
+      final navigator = Navigator.of(context);
+      final listing = widget.listing;
+      navigator.pop();
+      await navigator.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ListingFormScreen(
+            offerTarget: OfferTarget(
+              wantedListingId: listing.id,
+              buyerId: listing.sellerId,
+            ),
+          ),
+        ),
+      );
+      return;
+    }
+
     if (_shouldPurchase) {
       final purchased = await context.read<PurchasesCubit>().purchaseListing(
         widget.listing,

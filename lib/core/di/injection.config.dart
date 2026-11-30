@@ -76,6 +76,8 @@ import 'package:myapp/features/chat/presentation/cubit/chat_thread_cubit.dart'
     as _i759;
 import 'package:myapp/features/chat/presentation/cubit/listing_contact_cubit.dart'
     as _i515;
+import 'package:myapp/features/chat/presentation/cubit/support_contact_cubit.dart'
+    as _i584;
 import 'package:myapp/features/connectivity/data/datasources/connectivity_data_source.dart'
     as _i895;
 import 'package:myapp/features/connectivity/data/repositories/connectivity_repository.dart'
@@ -92,6 +94,8 @@ import 'package:myapp/features/listings/data/datasources/listing_suggestion_data
     as _i144;
 import 'package:myapp/features/listings/data/datasources/listing_view_data_source.dart'
     as _i337;
+import 'package:myapp/features/listings/data/datasources/offer_data_source.dart'
+    as _i964;
 import 'package:myapp/features/listings/data/datasources/purchase_data_source.dart'
     as _i979;
 import 'package:myapp/features/listings/data/datasources/saved_search_data_source.dart'
@@ -106,6 +110,8 @@ import 'package:myapp/features/listings/data/repositories/listing_suggestion_rep
     as _i348;
 import 'package:myapp/features/listings/data/repositories/listing_view_repository.dart'
     as _i953;
+import 'package:myapp/features/listings/data/repositories/offer_repository.dart'
+    as _i132;
 import 'package:myapp/features/listings/data/repositories/purchase_repository.dart'
     as _i942;
 import 'package:myapp/features/listings/data/repositories/saved_search_repository.dart'
@@ -119,6 +125,8 @@ import 'package:myapp/features/listings/presentation/cubit/listing_search_cubit.
     as _i172;
 import 'package:myapp/features/listings/presentation/cubit/my_listings_cubit.dart'
     as _i270;
+import 'package:myapp/features/listings/presentation/cubit/offers_cubit.dart'
+    as _i746;
 import 'package:myapp/features/listings/presentation/cubit/purchases_cubit.dart'
     as _i516;
 import 'package:myapp/features/listings/presentation/cubit/saved_searches_cubit.dart'
@@ -210,6 +218,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i979.PurchaseDataSource>(
       () => appModule.purchaseDataSource,
     );
+    gh.lazySingleton<_i964.OfferDataSource>(() => appModule.offerDataSource);
     gh.lazySingleton<_i731.SavedSearchDataSource>(
       () => appModule.savedSearchDataSource,
     );
@@ -282,6 +291,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i895.ConnectivityDataSource>(
       () => _i895.InternetConnectionDataSource(gh<_i161.InternetConnection>()),
+    );
+    gh.lazySingleton<_i132.OfferRepository>(
+      () => _i132.OfferRepositoryImpl(gh<_i964.OfferDataSource>()),
     );
     gh.lazySingleton<_i801.NotificationPreferencesRepository>(
       () => _i801.NotificationPreferencesRepositoryImpl(
@@ -408,6 +420,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i981.ConversationRepository>(),
       ),
     );
+    gh.factory<_i584.SupportContactCubit>(
+      () => _i584.SupportContactCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i981.ConversationRepository>(),
+      ),
+    );
     gh.factory<_i639.AccountActionsCubit>(
       () => _i639.AccountActionsCubit(
         gh<_i37.AuthRepository>(),
@@ -421,6 +439,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i217.ModerationRepository>(),
       ),
     );
+    gh.factory<_i430.ListingFormCubit>(
+      () => _i430.ListingFormCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i413.ListingRepository>(),
+        gh<_i830.ListingPhotoRepository>(),
+        gh<_i348.ListingSuggestionRepository>(),
+        gh<_i132.OfferRepository>(),
+      ),
+    );
     gh.lazySingleton<_i463.ProfileCubit>(
       () => _i463.ProfileCubit(
         gh<_i526.SessionRepository>(),
@@ -430,6 +457,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i934.SessionCubit>(
       () => _i934.SessionCubit(gh<_i526.SessionRepository>()),
+    );
+    gh.factory<_i746.OffersCubit>(
+      () => _i746.OffersCubit(
+        gh<_i526.SessionRepository>(),
+        gh<_i132.OfferRepository>(),
+      ),
     );
     gh.factoryParam<_i759.ChatThreadCubit, String, dynamic>(
       (conversationId, _) => _i759.ChatThreadCubit(
@@ -468,14 +501,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i11.SavedSearchesCubit(
         gh<_i526.SessionRepository>(),
         gh<_i460.SavedSearchRepository>(),
-      ),
-    );
-    gh.factory<_i430.ListingFormCubit>(
-      () => _i430.ListingFormCubit(
-        gh<_i526.SessionRepository>(),
-        gh<_i413.ListingRepository>(),
-        gh<_i830.ListingPhotoRepository>(),
-        gh<_i348.ListingSuggestionRepository>(),
       ),
     );
     gh.lazySingleton<_i300.PaywallPresenter>(
