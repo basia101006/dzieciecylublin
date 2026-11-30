@@ -58,6 +58,7 @@ class SellScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider<SessionCubit>.value(value: getIt<SessionCubit>()),
         BlocProvider<ListingSearchCubit>(
           create: (_) => getIt<ListingSearchCubit>(param1: mode),
         ),
