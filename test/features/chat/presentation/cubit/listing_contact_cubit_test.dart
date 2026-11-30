@@ -28,6 +28,16 @@ void main() {
     ),
   );
 
+  const guestStatus = SessionStatusModel.authenticated(
+    session: UserSessionModel(
+      userId: 'guest-1',
+      email: null,
+      isAnonymous: true,
+      sharedUser: null,
+      isPro: false,
+    ),
+  );
+
   setUp(() {
     sessionRepository = _MockSessionRepository();
     conversationRepository = _MockConversationRepository();
@@ -114,6 +124,29 @@ void main() {
       expect: () => const [
         ListingContactState(errorKey: 'listing_contact_session_missing'),
       ],
+    );
+
+    blocTest<ListingContactCubit, ListingContactState>(
+      'blocks buy-now messages for guests',
+      build: buildCubit,
+      setUp: () {
+        when(() => sessionRepository.current).thenReturn(guestStatus);
+      },
+      act: send,
+      expect: () => const [
+        ListingContactState(errorKey: 'guest_action_requires_account'),
+      ],
+      verify: (_) {
+        verifyNever(
+          () => conversationRepository.sendMessage(
+            buyerId: any(named: 'buyerId'),
+            sellerId: any(named: 'sellerId'),
+            listingId: any(named: 'listingId'),
+            listingTitle: any(named: 'listingTitle'),
+            message: any(named: 'message'),
+          ),
+        );
+      },
     );
 
     blocTest<ListingContactCubit, ListingContactState>(

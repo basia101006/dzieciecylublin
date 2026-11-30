@@ -49,6 +49,16 @@ void main() {
     ),
   );
 
+  const guestStatus = SessionStatusModel.authenticated(
+    session: UserSessionModel(
+      userId: 'guest-1',
+      email: null,
+      isAnonymous: true,
+      sharedUser: null,
+      isPro: false,
+    ),
+  );
+
   final nearest = ListingModel(
     id: 'listing-1',
     title: 'Wózek dziecięcy 3w1',
@@ -136,10 +146,9 @@ void main() {
       () => listingEngagementRepository.watchWatchedListingIds(any()),
     ).thenAnswer((_) => watchedController.stream);
     when(
-      () => listingEngagementRepository.reserve(
+      () => listingEngagementRepository.requestReservation(
         listingId: any(named: 'listingId'),
         userId: any(named: 'userId'),
-        reservedUntil: any(named: 'reservedUntil'),
       ),
     ).thenAnswer((_) async {});
     when(
@@ -459,19 +468,45 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
-      'reserves a listing for eight hours',
+      'requests a reservation and marks it pending',
       build: buildCubit,
       act: (cubit) async {
+        await authenticate();
         await loadFeed(cubit);
         cubit.reserveListing('listing-1');
+        await pumpEventQueue();
       },
       verify: (cubit) {
-        final endsAt = cubit.state.reservations['listing-1'];
-        expect(endsAt, isNotNull);
-        final remaining = endsAt!.difference(DateTime.now());
-        expect(remaining, greaterThan(const Duration(hours: 7, minutes: 59)));
-        expect(remaining, lessThanOrEqualTo(const Duration(hours: 8)));
+        expect(cubit.state.pendingReservationIds, {'listing-1'});
+        expect(cubit.state.reservations, isEmpty);
         expect(cubit.state.results, [far, middle, nearest]);
+        verify(
+          () => listingEngagementRepository.requestReservation(
+            listingId: 'listing-1',
+            userId: 'user-1',
+          ),
+        ).called(1);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
+      'blocks reservation requests for guests',
+      build: buildCubit,
+      act: (cubit) async {
+        sessionController.add(guestStatus);
+        await Future<void>.delayed(Duration.zero);
+        cubit.reserveListing('listing-1');
+        await pumpEventQueue();
+      },
+      verify: (cubit) {
+        expect(cubit.state.pendingReservationIds, isEmpty);
+        expect(cubit.state.errorKey, 'guest_action_requires_account');
+        verifyNever(
+          () => listingEngagementRepository.requestReservation(
+            listingId: any(named: 'listingId'),
+            userId: any(named: 'userId'),
+          ),
+        );
       },
     );
 
@@ -530,9 +565,12 @@ void main() {
     blocTest<ListingSearchCubit, ListingSearchState>(
       'lists active reservations even when filters hide them',
       build: buildCubit,
+      seed: () => ListingSearchState(
+        isLoading: false,
+        reservations: {'listing-1': reservedUntil},
+      ),
       act: (cubit) async {
         await loadFeed(cubit);
-        cubit.reserveListing('listing-1');
         cubit.setQuery('LSM');
       },
       verify: (cubit) {
@@ -620,7 +658,7 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
-      'persists a reservation for the signed-in user',
+      'persists a reservation request for the signed-in user',
       build: buildCubit,
       act: (cubit) async {
         await authenticate();
@@ -629,10 +667,9 @@ void main() {
       },
       verify: (_) {
         verify(
-          () => listingEngagementRepository.reserve(
+          () => listingEngagementRepository.requestReservation(
             listingId: 'listing-1',
             userId: 'user-1',
-            reservedUntil: any(named: 'reservedUntil'),
           ),
         ).called(1);
       },
@@ -699,6 +736,25 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
+      'loads pending reservation requests for the signed-in user',
+      build: buildCubit,
+      act: (cubit) async {
+        await authenticate();
+        reservationsController.add([
+          const ListingReservation(
+            listingId: 'listing-1',
+            status: ReservationStatus.pending,
+          ),
+        ]);
+        await pumpEventQueue();
+      },
+      verify: (cubit) {
+        expect(cubit.state.pendingReservationIds, {'listing-1'});
+        expect(cubit.state.reservations, isEmpty);
+      },
+    );
+
+    blocTest<ListingSearchCubit, ListingSearchState>(
       'ignores expired reservations from the stream',
       build: buildCubit,
       act: (cubit) async {
@@ -728,13 +784,12 @@ void main() {
     );
 
     blocTest<ListingSearchCubit, ListingSearchState>(
-      'reverts a reservation when persisting fails',
+      'reverts a pending request when persisting fails',
       setUp: () {
         when(
-          () => listingEngagementRepository.reserve(
+          () => listingEngagementRepository.requestReservation(
             listingId: any(named: 'listingId'),
             userId: any(named: 'userId'),
-            reservedUntil: any(named: 'reservedUntil'),
           ),
         ).thenThrow(Exception('boom'));
       },
@@ -745,7 +800,7 @@ void main() {
         await pumpEventQueue();
       },
       verify: (cubit) {
-        expect(cubit.state.reservations, isEmpty);
+        expect(cubit.state.pendingReservationIds, isEmpty);
         expect(cubit.state.errorKey, 'unknown_error');
       },
     );

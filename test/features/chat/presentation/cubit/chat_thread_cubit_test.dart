@@ -25,6 +25,16 @@ const _authenticatedStatus = SessionStatusModel.authenticated(
   ),
 );
 
+const _guestStatus = SessionStatusModel.authenticated(
+  session: UserSessionModel(
+    userId: 'guest-1',
+    email: null,
+    isAnonymous: true,
+    sharedUser: null,
+    isPro: false,
+  ),
+);
+
 final _message = ChatMessageModel(
   id: 'message-1',
   conversationId: 'conversation-1',
@@ -128,6 +138,57 @@ void main() {
             message: 'Cześć!',
           ),
         ).called(1);
+      },
+    );
+
+    blocTest<ChatThreadCubit, ChatThreadState>(
+      'blocks guests from sending messages',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => sessionRepository.sessionStream,
+        ).thenAnswer((_) => Stream.value(_guestStatus));
+      },
+      act: (cubit) async {
+        await cubit.stream.firstWhere((state) => !state.isLoading);
+        final sent = await cubit.sendMessage('Cześć!');
+        expect(sent, isFalse);
+      },
+      verify: (cubit) {
+        expect(cubit.state.sendErrorKey, 'guest_action_requires_account');
+        verifyNever(
+          () => conversationRepository.sendMessageToConversation(
+            conversationId: any(named: 'conversationId'),
+            senderId: any(named: 'senderId'),
+            message: any(named: 'message'),
+          ),
+        );
+      },
+    );
+
+    blocTest<ChatThreadCubit, ChatThreadState>(
+      'blocks guests from sending photos',
+      build: buildCubit,
+      setUp: () {
+        when(
+          () => sessionRepository.sessionStream,
+        ).thenAnswer((_) => Stream.value(_guestStatus));
+      },
+      act: (cubit) async {
+        await cubit.stream.firstWhere((state) => !state.isLoading);
+        final sent = await cubit.sendPhoto(Uint8List.fromList([1, 2, 3]), 'jpg');
+        expect(sent, isFalse);
+      },
+      verify: (cubit) {
+        expect(cubit.state.sendErrorKey, 'guest_action_requires_account');
+        verifyNever(
+          () => conversationRepository.uploadAttachment(
+            userId: any(named: 'userId'),
+            conversationId: any(named: 'conversationId'),
+            bytes: any(named: 'bytes'),
+            fileExtension: any(named: 'fileExtension'),
+          ),
+        );
       },
     );
 

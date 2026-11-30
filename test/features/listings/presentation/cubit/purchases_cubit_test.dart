@@ -31,6 +31,16 @@ void main() {
     ),
   );
 
+  const guestStatus = SessionStatusModel.authenticated(
+    session: UserSessionModel(
+      userId: 'guest-1',
+      email: null,
+      isAnonymous: true,
+      sharedUser: null,
+      isPro: false,
+    ),
+  );
+
   const purchase = PurchaseModel(
     id: 'purchase-1',
     listingId: 'listing-1',
@@ -190,6 +200,31 @@ void main() {
       expect: () => const [
         PurchasesState(actionErrorKey: 'purchase_session_missing'),
       ],
+    );
+
+    blocTest<PurchasesCubit, PurchasesState>(
+      'blocks purchases for guests',
+      build: buildCubit,
+      act: (cubit) async {
+        sessionController.add(guestStatus);
+        await Future<void>.delayed(Duration.zero);
+        final purchased = await cubit.purchaseListing(listing);
+        expect(purchased, isFalse);
+      },
+      verify: (cubit) {
+        expect(cubit.state.actionErrorKey, 'guest_action_requires_account');
+        verifyNever(
+          () => purchaseRepository.purchaseListing(
+            any(),
+            any(),
+            title: any(named: 'title'),
+            pricePln: any(named: 'pricePln'),
+            photoUrl: any(named: 'photoUrl'),
+            district: any(named: 'district'),
+            category: any(named: 'category'),
+          ),
+        );
+      },
     );
 
     blocTest<PurchasesCubit, PurchasesState>(
