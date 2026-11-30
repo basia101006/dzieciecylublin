@@ -97,7 +97,7 @@ void main() {
         id: 'l1',
         title: 'Rower dziecięcy',
         pricePln: 120,
-        district: 'Lublin',
+        district: 'Rury',
         sellerId: 'user-1',
         category: 'toys',
         condition: 'good',
