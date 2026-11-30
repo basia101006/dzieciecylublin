@@ -1,6 +1,6 @@
 # 🚀 Publish Checklist & Data Template
 
-Ten dokument zawiera gotowe treści ASO oraz wypełnione odpowiedzi do formularzy Google Play i App Store dla aplikacji **Dziecięcy Lublin**. Wszędzie, gdzie brakuje danych administracyjnych, pozostawiono placeholder `🛑 [TODO: UZUPEŁNIJ]`.
+Ten dokument zawiera gotowe treści ASO oraz wypełnione odpowiedzi do formularzy Google Play i App Store dla aplikacji **Dziecięcy Lublin**.
 
 ---
 
@@ -8,9 +8,9 @@ Ten dokument zawiera gotowe treści ASO oraz wypełnione odpowiedzi do formularz
 
 - **App Name (Robocza)**: Dziecięcy Lublin
 - **Bundle ID**: `com.barbaralato.dzieciecylublin`
-- **Support Email**: 🛑 [TODO: UZUPEŁNIJ]
-- **Privacy Policy URL**: 🛑 [TODO: UZUPEŁNIJ]
-- **Delete Account URL**: 🛑 [TODO: UZUPEŁNIJ]
+- **Support Email**: `farmaceuta-online@wp.pl`
+- **Privacy Policy URL**: `https://basia101006.github.io/dzieciecylublin/legal/privacy/`
+- **Delete Account URL**: `https://basia101006.github.io/dzieciecylublin/legal/delete-account/`
 
 ---
 
@@ -219,8 +219,8 @@ Docelowa grupa wiekowa:
 - Czy aplikacja zbiera lub udostępnia typy danych? `Tak`
 - Zaszyfrowane podczas przesyłania? `Tak`
 - Metody tworzenia konta: `[x] Nazwa użytkownika i hasło` (oraz konto gościa/anonymous tworzone automatycznie)
-- Umożliwiasz prośby o usunięcie części danych? `Tak`. URL: 🛑 [TODO: UZUPEŁNIJ]
-- Umożliwiasz prośby o usunięcie konta (w aplikacji i poza nią)? `Tak`. URL: 🛑 [TODO: UZUPEŁNIJ]
+- Umożliwiasz prośby o usunięcie części danych? `Tak`. URL: `https://basia101006.github.io/dzieciecylublin/legal/delete-account/`
+- Umożliwiasz prośby o usunięcie konta (w aplikacji i poza nią)? `Tak`. URL: `https://basia101006.github.io/dzieciecylublin/legal/delete-account/`
 
 **Typ Danych: Nazwa**
 - Zbierane / Udostępniane: `[x] Zbierane`
@@ -314,7 +314,7 @@ REGULATED INDUSTRY
 Not applicable. This app does not operate in a regulated industry (healthcare, finance, gambling, etc.).
 
 CONTACT
-🛑 [TODO: UZUPEŁNIJ]
+farmaceuta-online@wp.pl
 ```
 
 ---
